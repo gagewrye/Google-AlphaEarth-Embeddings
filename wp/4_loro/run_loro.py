@@ -30,12 +30,42 @@ import argparse
 import csv
 import datetime
 import logging
+import os
 import subprocess
 import time
 from dataclasses import replace
 from pathlib import Path
 
+# The PC is shared: the whole queue stays within CPU_CAP cores (BLAS/OpenMP threads, kNN n_jobs
+# and DataLoader workers all count). Set before numpy / torch are imported.
+CPU_CAP = 3
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[_v] = str(CPU_CAP)
+LOADER_WORKERS = CPU_CAP - 1     # plus the training process itself, held to one thread
+
 log = logging.getLogger("wp4")
+
+
+def apply_caps():
+    """Below-normal priority (inherited by DataLoader workers), capped threads, and kNN without
+    its n_jobs=-1 (BLAS already uses CPU_CAP threads; predictions are unchanged)."""
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.SetPriorityClass(k.GetCurrentProcess(), 0x00004000)   # BELOW_NORMAL_PRIORITY_CLASS
+    else:
+        os.nice(5)
+    from mangrove_embed import pixel
+    if not getattr(pixel.make, "_wp4_capped", False):
+        make = pixel.make
+
+        def capped(name, seed=0):
+            m = make(name, seed)
+            if name == "knn":
+                m.set_params(n_jobs=1)
+            return m
+        capped._wp4_capped = True
+        pixel.make = capped
 
 ORIG4 = ("everglades", "jamaica", "mekong", "sundarbans")
 PIXEL = {"knn": "knn", "logreg": "logreg", "pixel_mlp": "mlp"}   # ours -> compare-pixel's name
@@ -69,7 +99,8 @@ def pixel_folder(model, seed):
 
 def seg_config(model, seed, chips_dir, out_dir, **overrides):
     from mangrove_embed.seg.train import TrainConfig
-    tc = TrainConfig(chips_dir=str(chips_dir), out_dir=str(out_dir), seed=seed, name_seed=True)
+    tc = TrainConfig(chips_dir=str(chips_dir), out_dir=str(out_dir), seed=seed, name_seed=True,
+                     workers=LOADER_WORKERS)
     return replace(tc, **SEG[model], **overrides)
 
 
@@ -161,6 +192,8 @@ def run_queue(chips_dir, results_dir, models, seeds, train_set="all11", holdouts
                                     limit_hours, model, seed, r)
                         return n_run
                     wait_for_gpu(min_free_mb)
+                    import torch
+                    torch.set_num_threads(1 if seg_overrides.get("workers", LOADER_WORKERS) else CPU_CAP)
                     tc = seg_config(model, seed, chips_dir, out_dir, **seg_overrides)
                     if wandb:
                         tc = replace(tc, wandb=True, wandb_project=WB_PROJECT, wandb_group=WB_GROUP,
@@ -206,8 +239,9 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
     from mangrove_embed import config
+    apply_caps()
     cfg = config.load(a.config)
-    over = {k: v for k, v in dict(epochs=a.epochs, workers=a.loader_workers,
+    over = {k: v for k, v in dict(epochs=a.epochs, workers=None if a.loader_workers is None else min(a.loader_workers, LOADER_WORKERS),
                                   device=a.device).items() if v is not None}
     n = run_queue(f"{cfg.data_dir}/chips", cfg.results_dir, a.models, a.seeds, a.train_set,
                   a.holdouts, a.wandb, a.min_free_mb, limit_hours=a.limit_hours, **over)
