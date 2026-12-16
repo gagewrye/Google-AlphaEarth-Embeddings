@@ -7,3 +7,17 @@ all11,fcn_rf1,pooled_fcn_rf1_s0,0,1499.5,cuda,3ec00a4,2026-12-16
 all11,fcn_rf63,pooled_fcn_s0,0,1629.7,cuda,3ec00a4,2026-12-16
 all11,segformer,pooled_s0,0,1116.0,cuda,3ec00a4,2026-12-16
 all11,logreg,pooled_pixel_logreg_s1,1,600.4,cpu,ea837fa,2026-12-16
+no_mexpac,logreg,pooled_pixel_logreg_s0,0,58.3,cpu,ea837fa,2026-12-16
+no_mexpac,logreg,pooled_pixel_logreg_s1,1,70.3,cpu,ea837fa,2026-12-16
+all11,pixel_mlp,pooled_pixel_mlp_s1,1,148.2,cpu,9d1ab2e,2026-12-16
+no_mexpac,logreg,pooled_pixel_logreg_s2,2,71.7,cpu,ea837fa,2026-12-16
+all11,logreg,pooled_pixel_logreg_s2,2,91.3,cpu,9d1ab2e,2026-12-16
+all11,pixel_mlp,pooled_pixel_mlp_s2,2,153.3,cpu,9d1ab2e,2026-12-16
+no_mexpac,mlp_h128-64_bn_do0.1,pooled_mlp_h128-64_bn_do0.1_s0,0,619.5,cuda,ea837fa,2026-12-16
+no_mexpac,fcn_rf1,pooled_fcn_rf1_s0,0,689.9,cuda,ea837fa,2026-12-16
+all11,mlp_h128-64_bn_do0.1,pooled_mlp_h128-64_bn_do0.1_s1,1,2068.7,cuda,9d1ab2e,2026-12-16
+no_mexpac,mlp_h128-64_bn_do0.1,pooled_mlp_h128-64_bn_do0.1_s1,1,811.4,cuda,ea837fa,2026-12-16
+no_mexpac,fcn_rf1,pooled_fcn_rf1_s1,1,760.7,cuda,ea837fa,2026-12-16
+no_mexpac,mlp_h128-64_bn_do0.1,pooled_mlp_h128-64_bn_do0.1_s2,2,743.8,cuda,ea837fa,2026-12-16
+all11,mlp_h128-64,pooled_mlp_h128-64_s1,1,2017.1,cuda,9d1ab2e,2026-12-16
+no_mexpac,fcn_rf1,pooled_fcn_rf1_s2,2,1144.2,cuda,ea837fa,2026-12-16
