@@ -74,6 +74,19 @@ Classes (use exactly these words):
 | `pond` | aquaculture, salt or other man-made pond (water or drained floor inside straight banks) |
 | `unclear` | cannot tell |
 
+Choosing a class:
+
+- **Vegetation that floods.** Marsh, grass or trees standing in water on some dates stay
+  `herbaceous` or `woody`. `intertidal` is only for unvegetated mud or sand.
+- **Pixel on a boundary.** Label the pixel by the cover that fills most of the square. If the
+  boundary is in the same place in both years, `changed` is `no` even when you are unsure which
+  of the two classes the pixel is; give your best class, the same in both years, and lower the
+  confidence.
+- **Water that is never seen exposed.** If the pixel is under water on the least-water date of
+  both years, it is `water`.
+- Under turbid water the true colour, NDVI and MNDWI panels can be flat; use the false colour
+  panels.
+
 ## What to record
 
 Write one CSV file named `labels.csv` in this folder, with a header row and exactly these columns:
@@ -84,23 +97,25 @@ Write one CSV file named `labels.csv` in this folder, with a header row and exac
 - `changed`: `yes`, `no` or `unclear`.
 - `from_class`, `to_class`: the pixel's class in the before and after year, from the table above.
   They are equal when `changed` is `no`.
-- `cause`: your best reading of why the pixel looks different between the two years, one of
+- `cause`: your best reading of why the pixel looks different between the two years, whether or
+  not you called it a change (a pixel can be `changed = no` with cause `tide_stage`), one of
   - `none`: nothing differs
-  - `tide_stage`: the difference is tide stage or water level at image time, the surface is the same
+  - `tide_stage`: the difference is tide stage or water level at image time (a wetter or drier
+    year included), the surface is the same
   - `phenology_or_noise`: seasonal greenness, haze, cloud remnants, registration
   - `storm_damage`: canopy browned, thinned or flattened over a broad area without straight edges
   - `clearing_conversion`: vegetation cut, land cleared, pond, field, road or building made (sharp or straight edges)
   - `erosion`: shoreline or bank retreated, land or vegetation became water or flat at the water's edge
   - `accretion_colonisation`: new flat, bar or land, or new vegetation spreading onto flat or bare ground
-  - `flooding_drying`: a pond, lake or wetland filled or drained (not tidal)
+  - `flooding_drying`: a pond, lake or wetland filled or drained and stayed that way (the class changed)
   - `other`: something else (say what in `note`)
 - `tide_stage_artifact`: `yes` if the apparent before / after difference at this pixel looks like
   tide stage or water level rather than a lasting change, else `no`.
-- `canopy_damage`: for a pixel that is vegetation in the before year: `none`, `partial` (visibly
-  browner or thinner in the after year but still vegetated) or `severe` (most canopy gone). `na`
+- `canopy_damage`: for a pixel that is `woody` or `herbaceous` in the before year: `none`, `partial` (visibly
+  browner or thinner in the after year but still vegetated) or `severe` (most of the vegetation gone). `na`
   when the pixel was not vegetation before.
 - `confidence`: `high`, `medium` or `low`, for the `changed` call.
-- `note`: at most 15 words on what you saw. No commas (use semicolons).
+- `note`: about 20 words at most on what you saw. No commas (use semicolons).
 
 Finish by replying with the number of ids labelled and the path of `labels.csv`. Do not include
 anything else you were not asked for.
