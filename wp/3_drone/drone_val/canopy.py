@@ -37,7 +37,7 @@ MANGROVE, TIDAL_FLAT, WATER = 1, 3, 4
 NON_VEG = (3, 4, 5, 7)          # tidal flat, water, seasonal water, barren
 B3, B4, B8, B11 = 1, 2, 6, 8    # positions in WP1's S2 stack (B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12,...)
 S2_MARGIN = 64
-SENSITIVITY = (0.2, 0.3, 0.5)   # other thresholds reported separately (0.3: a common
+SENSITIVITY = (0.3, 0.4, 0.5)   # other thresholds reported separately (0.3: a common
                                 # sparse-vegetation cut-off)
 
 
