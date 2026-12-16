@@ -141,6 +141,7 @@ def one(s, cfg, device=None, wandb=True):
 
 
 def _one(args):
+    L.limit_resources()
     os.environ.setdefault("WANDB_SILENT", "true")
     return one(*args)
 
@@ -157,6 +158,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, help="only the first N runs (smoke test)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    L.limit_resources()
 
     if a.cmd == "cache":
         df = L.load_index(cfg["chips_dir"])

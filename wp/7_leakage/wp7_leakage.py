@@ -4,7 +4,7 @@ WP7 spatial leakage check: shared helpers.
   splits      block assignment at any block size (optionally with a random grid origin), test / val
               selection matched on the *chip* fraction, distance buffers and a size-matched
               random-drop control
-  cache       all chips in one float16 memmap, so sweeps do not re-read 3300 npz files per run
+  cache       all chips in one float16 file, so sweeps do not re-read 3300 npz files per run
   models      logistic regression (the repo's `pixel.make`) and the repo's per-pixel torch models
               trained by `seg.train.fit` itself, both scored per test chip on every valid pixel
   variogram   empirical semivariogram accumulated per chip pair (so chips can be bootstrapped),
@@ -135,18 +135,61 @@ def random_drop(df, role, like, rng):
 
 
 # ------------------------------------------------------------------ chip cache
+class _ChipReader:
+    """Reads chips from the cache file with plain file reads. A memory map would work too, but
+    every chip a process touches then stays in its working set (7 GB for the full set)."""
+    def __init__(self, path):
+        m = np.load(path, mmap_mode="r")
+        self.shape, self.dtype, self.offset = m.shape, m.dtype, m.offset
+        del m
+        self.f = open(path, "rb", buffering=0)
+        self.step = int(np.prod(self.shape[1:])) * self.dtype.itemsize
+
+    def _one(self, i):
+        self.f.seek(self.offset + int(i) * self.step)
+        return np.frombuffer(self.f.read(self.step), self.dtype).reshape(self.shape[1:])
+
+    def __getitem__(self, i):
+        if np.ndim(i) == 0:
+            return self._one(i)
+        return np.stack([self._one(j) for j in i])
+
+
 class ChipCache:
-    """All chips as one float16 memmap [N, C, H, W] plus labels [N, H, W]."""
+    """All chips in one float16 file [N, C, H, W] (read chip by chip) plus labels [N, H, W]."""
     def __init__(self, cache_dir):
         d = Path(cache_dir)
         meta = json.loads((d / "meta.json").read_text())
         self.paths = meta["paths"]
         self.row = {p: i for i, p in enumerate(self.paths)}
-        self.x = np.load(d / "x.npy", mmap_mode="r")
-        self.y = np.load(d / "y.npy", mmap_mode="r")
+        self.x = _ChipReader(d / "x.npy")
+        self.y = np.load(d / "y.npy")
 
     def rows(self, paths):
         return np.array([self.row[p] for p in paths], int)
+
+
+def limit_resources(threads=1):
+    """One compute thread and below-normal priority: the machine is shared."""
+    import os
+    for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        os.environ[k] = str(threads)
+    try:
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        k32.GetCurrentProcess.restype = ctypes.c_void_p
+        k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+        k32.SetPriorityClass(k32.GetCurrentProcess(), 0x4000)      # BELOW_NORMAL_PRIORITY_CLASS
+    except Exception:
+        try:
+            os.nice(5)
+        except Exception:
+            pass
+    try:
+        from threadpoolctl import threadpool_limits
+        threadpool_limits(threads)
+    except Exception:
+        pass
 
 
 def build_cache(df, cache_dir):
@@ -238,9 +281,9 @@ def _per_chip(df, role, cache, prob_fn, thr):
     test = df[role == "test"]
     rows = cache.rows(test.path)
     out = []
-    for s in range(0, len(rows), 64):
-        arg, pm = prob_fn(rows[s:s + 64])
-        for k, i in enumerate(rows[s:s + 64]):
+    for s in range(0, len(rows), 16):
+        arg, pm = prob_fn(rows[s:s + 16])
+        for k, i in enumerate(rows[s:s + 16]):
             y = np.asarray(cache.y[i])
             c = chip_counts(y, arg[k])
             t = chip_counts(y, pm[k] >= thr)
@@ -270,8 +313,7 @@ def run_sklearn(cache, df, role, model="logreg", seed=0, n_train_per_region=30_0
     c, h, w = cache.x.shape[1:]
 
     def prob(rows):
-        x = np.asarray(cache.x[np.sort(rows)]).astype(np.float32)       # sorted: memmap fancy index
-        x = x[np.argsort(np.argsort(rows))]
+        x = cache.x[rows].astype(np.float32)
         p = m.predict_proba(x.transpose(0, 2, 3, 1).reshape(-1, c))
         return ((p.argmax(1) == k).reshape(len(rows), h, w), p[:, k].reshape(len(rows), h, w))
 
@@ -292,6 +334,7 @@ def run_torch(cache, df, role, model, seed, run_dir, tag, epochs=40, device=None
     test chip with the best checkpoint."""
     import torch
     from mangrove_embed.seg import train as T
+    torch.set_num_threads(1)
 
     class CachedChips(torch.utils.data.Dataset):        # = T.ChipDataset reading the cache
         def __init__(self, paths, augment=False):
@@ -333,14 +376,14 @@ def run_torch(cache, df, role, model, seed, run_dir, tag, epochs=40, device=None
 
     @torch.no_grad()
     def prob(rows):
-        x = np.asarray(cache.x[np.sort(rows)]).astype(np.float32)[np.argsort(np.argsort(rows))]
+        x = cache.x[rows].astype(np.float32)
         p = net(torch.from_numpy(x).to(dev)).float().softmax(1)
         return (p.argmax(1) == 0).cpu().numpy(), p[:, 0].cpu().numpy()
 
     per_chip = _per_chip(df, role, cache, prob, thr)
     if not keep_checkpoint:
         (run_dir / f"{tag}_best.pt").unlink(missing_ok=True)
-    info = dict(train_chips=len(train_paths), val_chips=len(val_paths), threshold=float(thr),
+    info = dict(threshold=float(thr),
                 best_epoch=res["best_epoch"], val_mangrove_iou=res["val_mangrove_iou"],
                 repo_eval={r: m["mangrove_iou"] for r, m in res["test"].items()},
                 config={k: v for k, v in asdict(tc).items() if not k.startswith("wandb")})

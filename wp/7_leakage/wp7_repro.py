@@ -40,6 +40,7 @@ def main(argv=None):
     ap.add_argument("--loader-workers", type=int, default=4)
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    L.limit_resources()
     out = HERE / "results" / "repro" / "model_comparison"
     for m in a.models:
         for s in a.seeds:

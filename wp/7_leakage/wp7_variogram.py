@@ -135,6 +135,7 @@ def main(argv=None):
     ap.add_argument("--out", default=str(HERE / "results"))
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    L.limit_resources()
     df = L.load_index(cfg["chips_dir"])
     cache = L.ChipCache(cfg["cache_dir"])
     pts, emb = sample_points(df, cache, a.px_per_chip)
