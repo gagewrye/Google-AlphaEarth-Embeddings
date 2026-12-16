@@ -179,6 +179,98 @@ is more than twice the canopy area (0.72 of pixels against a mean canopy cover o
   measure extent, so the mangrove scores above are agreement with canopy, not a test of GMW's extent.
 - Models scored are the per-pixel ones (logreg, MLP, kNN). FCN and SegFormer were not run.
 
+## Lead: canopy-supported training labels
+
+Lead note: `leads/2026-12-16-canopy-supported-labels.md`. Code: `drone_val/canopy.py`. Tables:
+`results/canopy/tables.md`. All numbers measured; 13 chunks at three sites, one of them (La
+Paz) a single chunk.
+
+**Result: dropping or relabelling the training pixels that the extent label calls mangrove but
+that have low Sentinel-2 NDVI moves the maps toward the canopy target at every site, with a small
+cost against the extent labels. At the threshold fixed in advance (NDVI 0.2) it closes part of
+the gap; it does not close it.**
+
+**Setup.**
+- Canopy signal: NDVI of the 2020 Sentinel-2 annual median (Cloud Score+ masked), on the shared
+  chip grids, pulled by WP1 and read from its folder. Global, and independent of the drone data.
+- Threshold: 0.2, fixed before any model was scored against drone labels (commit f1f2d9e,
+  `results/canopy/threshold.json`). Rule: the NDVI value that best separates label-mangrove
+  pixels from label water, tidal flat, seasonal water and barren pixels (maximum Youden J, 0.90)
+  on the seed-0 training pixels of all 11 regions.
+- Pixels that fail (label mangrove, NDVI < 0.2): variant `mask` drops them from training;
+  variant `relabel` makes them water if MNDWI > 0 and tidal flat otherwise.
+- How many fail: 0.8% (Papua) to 16% (Mekong) of a region's label-mangrove training pixels;
+  7% in Jamaica, 5% in `mexico_pacific` (`results/canopy/label_effect.csv`).
+- Models: logreg and a regularized pixel MLP (128-64, BatchNorm, dropout 0.1; my own
+  implementation on sampled pixels, not the repo's `train-seg` run), 30,000 pixels per training
+  region, seeds 0-2. The `original` rows are refits under this lead's sampling and agree with the
+  main results (Jamaica held-out logreg 0.424 here, 0.425 above).
+- Targets: **canopy** = drone mangrove fraction ≥ 0.5 (`stable` mask); **extent** = the original
+  2020 labels on 100,000 pixels of the held-out region's chips.
+
+**Region held out, NDVI 0.2 (mean over seeds 0-2):**
+
+| site | model | canopy IoU: original | mask | relabel | extent IoU: original | mask | relabel |
+|---|---|---|---|---|---|---|---|
+| Jamaica | logreg | 0.424 | 0.460 | 0.658 | 0.827 | 0.826 | 0.805 |
+| Jamaica | MLP | 0.443 | 0.494 | 0.661 | 0.815 | 0.816 | 0.795 |
+| La Paz | logreg | 0.655 | 0.754 | 0.745 | 0.870 | 0.847 | 0.859 |
+| La Paz | MLP | 0.655 | 0.705 | 0.729 | 0.890 | 0.909 | 0.903 |
+| Puerto San Carlos | logreg | 0.680 | 0.743 | 0.735 | 0.870 | 0.847 | 0.859 |
+| Puerto San Carlos | MLP | 0.706 | 0.701 | 0.714 | 0.890 | 0.909 | 0.903 |
+
+(The two Mexican sites share one held-out region, so their extent columns are the same numbers.)
+
+- **Gain against canopy:** +0.04 to +0.10 IoU with `mask` (one exception: the MLP at Puerto San
+  Carlos, −0.005, inside its seed spread of 0.03). With `relabel`, +0.22 to +0.23 in Jamaica and
+  +0.01 to +0.09 at the Mexican sites.
+- **Cost against extent:** from +0.02 to −0.02 IoU on the held-out region's chips.
+- **Where the gain comes from:** precision. Jamaica held-out logreg precision goes 0.43 → 0.46
+  (`mask`) → 0.67 (`relabel`) while recall stays at 0.98.
+- **Relabelling matters most in Jamaica.** Masking only removes the low-NDVI examples; relabelling
+  tells the model what they are. On the Jamaica drone pixels the relabelled model's agreement
+  with the extent label falls from 0.83 to 0.56 IoU, the mirror image of its canopy gain.
+- **Pooled models gain less** than held-out ones at the Mexican sites (logreg `mask`: +0.03 La
+  Paz, +0.02 Puerto San Carlos) and the same in Jamaica (+0.04; `relabel` +0.22). Pooled extent
+  IoU on validation blocks: 0.923 → 0.923 (`mask`) → 0.910 (`relabel`) for logreg.
+- **Mangrove fraction-cover MAE** (held-out logreg): Jamaica 0.394 → 0.320 → 0.168; La Paz
+  0.219 → 0.140 → 0.137; Puerto San Carlos 0.140 → 0.107 → 0.108 (original → mask → relabel).
+- **Water** (held-out logreg, intertidal excluded): Jamaica 0.513 → 0.541 → 0.657; Puerto San
+  Carlos 0.826 → 0.833 → 0.792.
+
+**Sensitivity to the NDVI threshold (reported after the fact; not used to choose 0.2).**
+`mask` variant, held-out logreg, canopy IoU / extent IoU:
+
+| site | original | 0.2 (fixed) | 0.3 | 0.4 | 0.5 |
+|---|---|---|---|---|---|
+| Jamaica | 0.424 / 0.827 | 0.460 / 0.826 | 0.489 / 0.824 | 0.573 / 0.820 | 0.659 / 0.815 |
+| La Paz | 0.655 / 0.870 | 0.754 / 0.847 | 0.776 / 0.843 | 0.789 / 0.842 | 0.804 / 0.834 |
+| Puerto San Carlos | 0.680 / 0.870 | 0.743 / 0.847 | 0.750 / 0.843 | 0.762 / 0.842 | 0.772 / 0.834 |
+
+Canopy IoU rises with the threshold at every site and extent IoU falls by 0.01-0.04. The
+threshold chosen in advance is the most cautious of the four. A higher one would have scored
+better against canopy, but picking it from this table would be tuning on the test sites; it would
+need its own rule or other canopy labels.
+
+**What this does and does not show.**
+- It shows that the extent-versus-canopy gap is partly learnable from a global canopy signal:
+  the embeddings carry the distinction, and the label decides which side the map takes.
+- It does not show that GMW's extent is wrong, and canopy labels cannot show that.
+- Even the best row leaves Jamaica at 0.66 IoU against canopy. Three sites, 13 chunks.
+- Not run: the per-pixel FCN and SegFormer. The FCN trains through `train-seg` on whole chips;
+  retraining it on modified labels needs a relabelled copy of all 3,300 chips. The regularized
+  pixel MLP is the same kind of model (per pixel, 64 inputs).
+- Whether the paper reports against extent, canopy or both is not decided here.
+
+Reproduce (after the main steps):
+
+```bash
+python -m drone_val.canopy sample      # data/canopy/samples_s*.npz (reads WP1's S2 chips; --s2-dir)
+python -m drone_val.canopy threshold   # results/canopy/threshold.json, label_effect.csv; no drone data
+python -m drone_val.canopy run         # results/canopy/canopy_detail.csv, extent_detail.csv; W&B group wp3
+python -m drone_val.canopy report > results/canopy/tables.md
+```
+
 ## What was scored
 
 **Truth.** E4E's hand-relabelled 0.1 m drone orthomosaic labels (private, read from
