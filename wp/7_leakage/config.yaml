@@ -1,0 +1,33 @@
+# WP7 spatial leakage check. Paths: chips_dir is the shared extraction (read-only);
+# cache_dir and runs_dir are relative to this folder and gitignored (data/).
+chips_dir: A:/Desktop/AlphaEarth/repo/data/chips
+cache_dir: data/cache
+runs_dir: data/runs
+
+test_frac: 0.2            # of each region's chips, by whole blocks (train-seg pooled: 20% of blocks)
+val_frac: 0.1             # of the remaining chips, by whole blocks (train-seg: 10% of blocks)
+n_train_per_region: 30000 # compare-pixel defaults
+n_val: 30000
+epochs: 40                # train-seg default
+
+# seeds: [split seed, model seed] pairs. Model seeds 0-2 at every split seed for logreg; for the
+# torch models, model seeds 0-2 at split seed 0 and model seed 0 at split seeds 1-4, which still
+# separates the two sources of spread at a third of the GPU time.
+experiments:
+  blocks:                 # block size sweep; 0 = random chip split (no blocking)
+    sklearn:
+      block_deg: [0, 0.05, 0.1, 0.2]
+      seeds: [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[3,2],[4,0],[4,1],[4,2],
+              [5,0],[5,1],[5,2],[6,0],[6,1],[6,2],[7,0],[7,1],[7,2],[8,0],[8,1],[8,2],[9,0],[9,1],[9,2]]
+    torch:
+      block_deg: [0, 0.05, 0.1, 0.2]
+      seeds: [[0,0],[0,1],[0,2],[1,0],[2,0],[3,0],[4,0]]
+  buffer:                 # fixed test chips; drop train chips near them, vs a random-drop control
+    sklearn:
+      block_deg: [0.05, 0.1]
+      buffer_km: [1.81, 5, 10, 20]
+      seeds: [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0]]
+    torch:
+      block_deg: [0.05]
+      buffer_km: [1.81, 5, 10]
+      seeds: [[0,0],[1,0],[2,0]]
