@@ -4,85 +4,84 @@
 
 ## Answer
 
-**Partly. The maps find almost all of the drone-labelled mangrove (recall 0.95-1.00) but map
-far more mangrove than the drone labels show, so IoU against the drone labels is 0.43 in Jamaica
-and 0.61-0.70 in Baja California Sur, against 0.83-0.87 when the same models are scored on the
-2020 training labels. The 2020 training labels have the same error and the maps reproduce it.**
+**Partly, and the gap is a difference of target. The drone labels measure mangrove canopy; the
+2020 training labels (GMW v3) measure mangrove extent. The maps find almost all drone-labelled
+canopy (recall 0.95-1.00) but, like the extent labels they were trained on, also mark mud, water
+and gaps in and beside the stands. Against the canopy target mangrove IoU is 0.43 in Jamaica and
+0.61-0.70 in Baja California Sur; against the extent labels the same models score 0.83-0.87.**
 
 All numbers below are measured, by `python -m drone_val.score` (commit dfe9bec,
 2026-12-16), with the drone fraction threshold at 0.5, the argmax map, the flight-year
 embedding and seeds 0-2 (mean ± sd). Full tables: `results/tables.md`.
 
-### Mangrove (pixels the reference map calls unchanged; `mask = stable`)
+### Mangrove against the canopy target (pixels the reference map calls unchanged; `mask = stable`)
 
 | site | map | IoU | precision | recall | scored pixels |
 |---|---|---|---|---|---|
 | Jamaica | logreg, `jamaica` held out | 0.425 ± 0.001 | 0.43 | 0.98 | 19,137 |
 | Jamaica | MLP, `jamaica` held out | 0.437 ± 0.022 | | | 19,137 |
 | Jamaica | logreg, pooled | 0.428 ± 0.001 | 0.43 | 0.98 | 19,137 |
-| Jamaica | **2020 training label** | 0.411 | | | 15,171 |
+| Jamaica | **2020 extent label** | 0.411 | | | 15,171 |
 | La Paz | logreg, `mexico_pacific` held out | 0.674 ± 0.013 | 0.68 | 1.00 | 3,450 |
 | La Paz | MLP, `mexico_pacific` held out | 0.639 ± 0.053 | | | 3,450 |
 | La Paz | logreg, pooled | 0.614 ± 0.006 | 0.61 | 1.00 | 3,450 |
-| La Paz | **2020 training label** | 0.616 | | | 2,906 |
+| La Paz | **2020 extent label** | 0.616 | | | 2,906 |
+| Puerto San Carlos | logreg, `mexico_pacific` held out | 0.694 ± 0.011 | 0.72 | 0.95 | 5,943 |
+| Puerto San Carlos | logreg, pooled | 0.660 ± 0.001 | 0.67 | 0.99 | 5,943 |
+| Puerto San Carlos | **2020 extent label** | 0.689 | | | 5,361 |
 
-Supplementary site, Puerto San Carlos. Its flight year (May 2018) is read from the names of
-E4E's original mask files and is not confirmed, so it is kept out of the table above. Mangrove
-IoU by embedding year (logreg, `stable` mask):
-
-| map | 2017 | 2018 | 2019 | 2020 |
-|---|---|---|---|---|
-| logreg, `mexico_pacific` held out | 0.716 | 0.694 ± 0.011 | 0.709 | 0.721 |
-| logreg, pooled | 0.663 | 0.660 ± 0.001 | 0.661 | 0.669 |
-| 2020 training label | | | | 0.689 |
-
-The result does not depend on the year: 0.69-0.72 held out, 0.66-0.67 pooled (precision 0.72,
-recall 0.95 for 2018 held out; 5,943 pixels).
-
+- Year sensitivity at Puerto San Carlos (held-out logreg): 0.716 / 0.694 / 0.709 / 0.721 with
+  2017 / 2018 / 2019 / 2020 embeddings; pooled 0.663 / 0.660 / 0.661 / 0.669. The result does
+  not depend on the year.
 - Without the `stable` mask the IoUs are 0.02-0.07 lower (Jamaica held-out logreg 0.404, La Paz
   0.629, Puerto San Carlos 0.676); the mask keeps 89-95% of pixels.
 - The validation-tuned threshold instead of argmax adds 0.01-0.03.
-- kNN scores within 0.03 of logreg at every site on the drone labels (Jamaica 0.413 held out),
-  although it is far behind on the 2020 labels there (0.43 against 0.83).
-- Pooled training does not help: at every site the pooled logreg is level with or below the
-  held-out one. Having the region in training makes the map follow the region's labels more
-  closely, including where they are wrong.
+- kNN scores within 0.03 of logreg at every site against canopy (Jamaica 0.413 held out),
+  although it is far behind against the extent labels there (0.43 against 0.83).
+- Pooled training does not help against canopy: at every site the pooled logreg is level with or
+  below the held-out one. Having the region in training makes the map follow the region's extent
+  labels more closely.
 
-### Label error vs model error (the lead)
+### Extent labels vs canopy labels (the lead)
 
 On pixels where the 2020 label is defined, threshold 0.5, logreg with the region held out
 (`results/attribution.csv`):
 
-| site | pixels | label says mangrove, drone does not | drone says mangrove, label does not | map IoU vs drone | label IoU vs drone | map IoU vs label |
+| site | pixels | extent label mangrove, canopy < 0.5 | canopy ≥ 0.5, extent label not mangrove | map IoU vs canopy | extent label IoU vs canopy | map IoU vs extent label |
 |---|---|---|---|---|---|---|
 | Jamaica | 16,042 | 5,783 | 137 | 0.370 | 0.401 | 0.830 |
 | La Paz | 3,320 | 960 | 1 | 0.634 | 0.572 | 0.751 |
 | Puerto San Carlos | 5,639 | 845 | 29 | 0.707 | 0.665 | 0.825 |
 
-- **The disagreement is one-sided and the maps inherit it.** In Jamaica the label calls 5,783
-  pixels mangrove that have under 50% drone mangrove cover and misses 137. A model that never saw
-  Jamaica repeats 5,393 of those 5,920 label errors.
-- **It is not the drone labels.** `drone_val/greenness.py` measures green vegetation on the
-  drone image with neither label. Jamaica pixels where label and drone agree on mangrove are 90%
-  green; the 4,884 label-mangrove pixels with under 10% drone mangrove are 12% green, and the
-  drone labellers called them 67% bare soil / mud and 27% water (La Paz: 730 pixels, 10% green;
-  Puerto San Carlos: 582 pixels, 44% green). The drone mangrove mask is E4E's original
-  hand-drawn mask, so it does not depend on the November 2026 relabelling.
+- **The two targets differ in one direction and the maps follow the extent labels.** In Jamaica
+  the extent label marks 5,783 pixels mangrove that have under 50% canopy and leaves out 137
+  canopy pixels. A model that never saw Jamaica sides with the extent label on 5,393 of those
+  5,920 pixels.
+- **The canopy labels describe the image.** `drone_val/greenness.py` measures green vegetation
+  on the drone image with neither label. Jamaica pixels where extent label and canopy agree are
+  90% green; the 4,884 extent-mangrove pixels with under 10% canopy are 12% green, and the drone
+  labellers called them 67% bare soil / mud and 27% water (La Paz: 730 pixels, 10% green; Puerto
+  San Carlos: 582 pixels, 44% green). The drone mangrove mask is E4E's original hand-drawn mask,
+  so it does not depend on the November 2026 relabelling.
 - **It is not change between 2020 and the flight.** Applied to the 2020 embeddings the Jamaica
-  maps score 0.438 (held out) and 0.445 (pooled), within 0.02 of the 2022 scores.
-- **What it probably is:** GMW v3 maps mangrove *extent* at about 25 m and includes mud flats,
-  channels and gaps inside and beside stands; the drone labels measure *canopy cover*. The
-  embeddings separate canopy from mud at 10 m (the held-out models correct 9% of the label
-  errors in Jamaica, 43% in La Paz and 37% in Puerto San Carlos), but a model trained on extent
-  labels learns extent.
-- The label also masks many true mangrove pixels as "ambiguous": 1,994 of the 4,207 masked
-  Jamaica pixels have at least 50% drone mangrove cover.
-- Jamaica is uneven: per chunk, label IoU runs from 0.05 to 0.84 (`results/per_chunk.csv`). One
-  chunk that the label calls 81% mangrove has 6% drone mangrove cover.
+  maps score 0.438 (held out) and 0.445 (pooled) against canopy, within 0.02 of the 2022 scores.
+- **Interpretation.** GMW v3 maps mangrove *extent* at about 25 m, which includes mud flats,
+  channels and gaps inside and beside stands; the drone labels measure *canopy* (confirmed by
+  Gage). A model trained on extent labels learns extent. The embeddings do carry the canopy
+  distinction at 10 m: the held-out models side with canopy on 9% of the disputed pixels in
+  Jamaica, 43% in La Paz and 37% in Puerto San Carlos.
+- **What this cannot settle.** Whether GMW's extent is itself too generous is not something
+  canopy labels can decide. What can be measured is how much of the gap a canopy-supported
+  training label removes and what it costs against the extent labels: the follow-up lead
+  (`leads/2026-12-16-canopy-supported-labels.md`).
+- The extent label also masks canopy pixels as "ambiguous": 1,994 of the 4,207 masked Jamaica
+  pixels have at least 50% canopy.
+- Jamaica is uneven: per chunk, extent-label IoU against canopy runs from 0.05 to 0.84
+  (`results/per_chunk.csv`). One chunk that the extent label calls 81% mangrove has 6% canopy.
 
 ### Water, buildings, roads
 
-| site | class | logreg, held out | logreg, pooled | 2020 label | drone positives |
+| site | class | logreg, held out | logreg, pooled | 2020 global-product label | drone positives |
 |---|---|---|---|---|---|
 | Jamaica | water | 0.525 ± 0.007 | 0.496 ± 0.002 | 0.679 | 3,630 |
 | Puerto San Carlos | water | 0.826 ± 0.007 | 0.696 ± 0.021 | 0.874 | 1,178 |
@@ -98,7 +97,7 @@ On pixels where the 2020 label is defined, threshold 0.5, logreg with the region
   (recall 0.50-0.83). What the map calls water is water; the drone water it misses is mostly
   called mangrove (46% of water-dominated drone pixels in Jamaica, 18% in Puerto San Carlos, all
   masks; the 2020 label calls 25% and 11% of them mangrove; `results/confusion.csv`). This is the
-  same over-mapping of mangrove seen from the water side. The exclusion matters: with
+  extent-versus-canopy difference seen from the water side: channels inside a stand are extent. The exclusion matters: with
   intertidal pixels left in, IoU is 0.05-0.14 lower in Jamaica and Puerto San Carlos. La Paz has
   only 120 water pixels left after the exclusion, in a lagoon the products call seasonal or
   tidal; its water score carries no weight.
@@ -140,8 +139,8 @@ out; `results/fraction_mae.csv` has every model, the hard-map MAE and the bias):
 | Puerto San Carlos | 0.134 | 0.056 | 0.111 | 0.135 | 0.330 | +0.069 |
 
 The 2020 label's own hard-map mangrove MAE is 0.374 (Jamaica), 0.277 (La Paz) and 0.148 (Puerto
-San Carlos). Nearly all mangrove error is over-mapping: in Jamaica the map's mangrove area is
-more than twice the drone's (0.72 of pixels against a mean cover of 0.31).
+San Carlos). Nearly all of the mangrove difference is in one direction: in Jamaica the map's mangrove area
+is more than twice the canopy area (0.72 of pixels against a mean canopy cover of 0.31).
 
 ### Fraction threshold: recommend 0.5
 
@@ -155,7 +154,7 @@ more than twice the drone's (0.72 of pixels against a mean cover of 0.31).
   cover (mangrove 0.313 vs 0.314, water 0.220 vs 0.223 in Jamaica), so a 0.5 map has the same
   area as the drone labels. 0.3 inflates the truth area by 12% and 0.7 shrinks it by 12%.
 - **Results move by about ±0.05 IoU and no conclusion changes.** Mangrove IoU falls with the
-  threshold (the maps over-map, so a stricter truth leaves more false positives) and water IoU
+  threshold (the maps mark more than canopy, so a stricter truth leaves more false positives) and water IoU
   rises (the maps under-map water). The spread from 0.3 to 0.7 is 0.08-0.12 IoU for mangrove and
   0.05-0.09 for water. The ranking of sites and the map-vs-label comparison are the same at all three.
 - Buildings and roads depend most on the threshold (IoU roughly halves from 0.3 to 0.5), since
@@ -175,12 +174,9 @@ more than twice the drone's (0.72 of pixels against a mean cover of 0.31).
 - **The "unchanged" mask comes from a map under test.** The `stable` mask is defined by the
   pooled logreg's own year-to-year agreement, so it removes pixels where that map is unsure and
   flatters the maps. Unmasked scores are 0.02-0.07 lower and are in every table.
-- **Puerto San Carlos' year is unconfirmed** (see above); rows for it in the tables below are
-  supplementary.
 - **One annotator, few sites.** 13 chunks at three sites; the La Paz result rests on one chunk.
-- **Canopy vs extent.** The drone labels measure canopy cover at flight time; a map of mangrove
-  extent is expected to exceed it somewhat. The size of the gap in Jamaica (map area twice the
-  canopy area, missed pixels 12% green) is more than that definition accounts for.
+- **Canopy vs extent.** The drone labels measure canopy at flight time and the training labels
+  measure extent, so the mangrove scores above are agreement with canopy, not a test of GMW's extent.
 - Models scored are the per-pixel ones (logreg, MLP, kNN). FCN and SegFormer were not run.
 
 ## What was scored
@@ -202,16 +198,17 @@ Nothing under `0_1m` (pseudo-labels) is used.
 |---|---|---|---|---|---|
 | Jamaica | 10 | March 2022 | 2022 | `jamaica` | 20,249 |
 | La Paz | 1 | July 2018 | 2018 | `mexico_pacific` | 3,880 |
-| Puerto San Carlos (supplementary) | 2 | May 2018 | 2018 | `mexico_pacific` | 6,305 |
+| Puerto San Carlos | 2 | May 2018 | 2018 | `mexico_pacific` | 6,305 |
 
 - No relabelled chunk is on the duplicates list in `_info.txt`.
 - La Paz lies about 3 km south of the `mexico_pacific` box (south edge 24.2° N), so no training
   chip covers it under either split; "pooled" there means the region is in training, not the lagoon.
+- Flight dates for all three sites are known only from E4E's file and folder names (the spec
+  gives March 2022 for Jamaica and July 2018 for La Paz; the Puerto San Carlos mask files carry
+  May 2018).
 - Puerto San Carlos is in Magdalena Bay, inside the `mexico_pacific` box. Three relabelled chunk
   folders are georeferenced there; two hold labels and are scored, one holds only an empty
-  (0-byte) relabel file. The spec names only Jamaica and La Paz, so it is reported as a
-  supplementary site. Its year, 2018, comes from the names of E4E's original mask files (May 2018) and is
-  unconfirmed; 2017 and 2019 embeddings are scored too (`extra_years` in `config.yaml`).
+  (0-byte) relabel file. 2017 and 2019 embeddings are scored too (`extra_years` in `config.yaml`).
 - Two more chunk folders sit directly under `A:\Drone_Data`, outside `0_1m_relabelled`; they are
   not scored.
 
@@ -260,7 +257,7 @@ validation-tuned probability threshold is reported too (`decision = tuned`).
   training label calls tidal flat or seasonal water. A drone flight sees one tide stage; these
   are the pixels where "water" depends on it.
 
-**The training labels themselves** are scored the same way (`model = labels_2020`, and
+**The training labels themselves** (mangrove extent, from GMW v3) are scored the same way (`model = labels_2020`, and
 `labels_2018` at the Mexican sites), on the pixels where the label is defined (the label masks
 "ambiguous" pixels and pixels outside the coastal zone).
 
@@ -294,7 +291,7 @@ with `--labels-dir`, `--label-key`, `--chips-dir`, `--data-dir`. `run_all.sh` ru
 | `results/detail.csv` | the per-seed rows behind it |
 | `results/fraction_mae.csv` | fraction-cover MAE and bias per site and class |
 | `results/narrow_roads.csv` | built-up rate on narrow-road vs wide-road pixels |
-| `results/attribution.csv` | mangrove: model error vs label error |
+| `results/attribution.csv` | mangrove: map vs canopy, extent label vs canopy, map vs extent label |
 | `results/confusion.csv` | drone dominant class vs label class and vs predicted class |
 | `results/per_chunk.csv` | mangrove IoU per chunk |
 | `results/shift_check.csv` | registration check |
