@@ -1,0 +1,58 @@
+# WP8: mangrove risk factors from Sentinel-2 and the AlphaEarth embeddings.
+project: intricate-web-334523
+data_dir: data            # gitignored cache of every Earth Engine pull
+results_dir: results
+shared_data_dir: "A:/Desktop/AlphaEarth/repo/data"     # read-only shared 2020 extraction
+start: "2017-01"          # first and last month of the Sentinel-2 series
+end: "2026-11"
+emb_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+n_points: 1500            # random pixels inside the GMW 2020 mangrove extent, per area
+workers: 3                # Earth Engine requests at once (quota is shared)
+seed: 0
+block_deg: 0.01           # spatial block for bootstrap intervals (about 1 km)
+damage_drop: 0.1          # "canopy drop" = seasonally adjusted NDVI falls by more than this
+storm_km: 100             # an IBTrACS storm is an event if it passed within this distance ...
+storm_min_kt: 50          # ... with at least this wind there (50 kt = strong tropical storm)
+
+# Areas of interest, [west, south, east, north]. Baja California Sur first (confirmed priority).
+# `events` adds dated events that the Earth Engine copy of IBTrACS (ends May 2024) cannot give.
+areas:
+  la_paz:
+    label: "Ensenada de La Paz and Balandra"
+    bbox: [-110.50, 24.08, -110.25, 24.36]
+  magdalena_psc:
+    label: "Magdalena Bay at Puerto San Carlos"
+    bbox: [-112.25, 24.65, -111.95, 24.95]
+  baja_pacific:
+    label: "Magdalena Bay to La Paz (mexico_pacific box)"
+    bbox: [-112.3, 24.2, -110.2, 25.4]
+  baja_north:
+    label: "San Ignacio, Loreto, Mulege, Bahia Concepcion (baja_north box)"
+    bbox: [-113.6, 25.5, -111.3, 27.0]
+  jamaica_portland:
+    label: "Jamaica, Portland Bight (E4E drone site)"
+    bbox: [-77.35, 17.70, -76.95, 17.98]
+    events:
+      - {name: Beryl, date: "2024-07-03", note: "Cat 4, eyewall brushed the south coast"}
+      - {name: Melissa, date: "2025-10-28", note: "Cat 5 landfall about 100 km to the west"}
+  jamaica_sw:
+    label: "Jamaica, Black River (Melissa landfall)"
+    bbox: [-78.05, 17.95, -77.70, 18.15]
+    events:
+      - {name: Beryl, date: "2024-07-03", note: "Cat 4 passing south"}
+      - {name: Melissa, date: "2025-10-28", note: "Cat 5 landfall at New Hope"}
+  jamaica_east:
+    label: "Jamaica, east coast (control)"
+    bbox: [-76.70, 17.85, -76.20, 18.25]
+    events:
+      - {name: Beryl, date: "2024-07-03", note: "control: far side of the island"}
+      - {name: Melissa, date: "2025-10-28", note: "control: about 200 km from landfall"}
+
+# Private drone aggregates written by WP3 (read-only; nothing derived from them is committed
+# except aggregate tables). year = flight year, month = flight month.
+drone:
+  agg_dir: "A:/Desktop/AlphaEarth/wt/wp3/wp/3_drone/data/agg"
+  sites:
+    la_paz: {year: 2018, month: 7, label: "La Paz"}
+    puerto_san_carlos: {year: 2018, month: 5, label: "Puerto San Carlos"}
+    jamaica: {year: 2022, month: 3, label: "Jamaica"}
