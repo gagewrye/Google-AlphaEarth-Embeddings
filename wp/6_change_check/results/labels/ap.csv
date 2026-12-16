@@ -1,0 +1,5 @@
+truth,score,n,base_rate,ap,ap_lo,ap_hi,persistence_ap,persistence_lo,persistence_hi,diff,diff_lo,diff_hi
+blind labels (real change),forecast_p_change,440,0.0212,0.0337,0.0134,0.0765,0.026,0.0098,0.061,0.0076,0.0014,0.0189
+blind labels (real change),detect_p_change,440,0.0212,0.0294,0.0207,0.0585,0.026,0.0098,0.061,0.0034,-0.0036,0.0224
+blind labels (real change),one_minus_cosine,440,0.0212,0.1197,0.0633,0.3555,0.026,0.0098,0.061,0.0937,0.0382,0.3447
+model's own target (map change),forecast_p_change,440,0.064,0.4312,0.3482,0.5457,0.4973,0.4142,0.6162,-0.0661,-0.1711,0.0379

@@ -1,0 +1,9 @@
+prediction,labels,precision,recall,pred_share,true_share,n,n_pred,n_true,precision_lo,precision_hi,recall_lo,recall_hi,true_share_lo,true_share_hi
+detected change (map 2024 != map 2025),main (unclear left out),0.0277,0.0837,0.064,0.0212,440,242,25,0.0128,0.0459,0.0323,0.3097,0.0059,0.042
+detected change (map 2024 != map 2025),high or medium confidence only,0.0258,0.2808,0.0642,0.0059,402,219,16,0.0108,0.0452,0.1237,0.589,0.0027,0.0088
+detected change (map 2024 != map 2025),unclear counted as no change,0.0277,0.0837,0.064,0.0212,440,242,25,0.0128,0.0459,0.0323,0.3097,0.0059,0.042
+detected change (map 2024 != map 2025),unclear counted as change,0.0277,0.0837,0.064,0.0212,440,242,25,0.0128,0.0459,0.0323,0.3097,0.0059,0.042
+forecast change (forecast class != current class),main (unclear left out),0.0161,0.0311,0.0409,0.0212,440,118,25,0.0019,0.0343,0.0028,0.1389,0.0059,0.042
+forecast change (forecast class != current class),high or medium confidence only,0.0074,0.0519,0.0414,0.0059,402,109,16,0.0,0.016,0.0,0.1422,0.0027,0.0088
+forecast change (forecast class != current class),unclear counted as no change,0.0161,0.0311,0.0409,0.0212,440,118,25,0.0019,0.0343,0.0028,0.1389,0.0059,0.042
+forecast change (forecast class != current class),unclear counted as change,0.0161,0.0311,0.0409,0.0212,440,118,25,0.0019,0.0343,0.0028,0.1389,0.0059,0.042
