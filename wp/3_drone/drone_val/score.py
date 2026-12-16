@@ -99,9 +99,40 @@ def intertidal(aux, label_year=2020):
     return ((seas >= 1) & (seas <= 9)) | (gwl == 187) | np.isin(lab, (3, 5))
 
 
+def knn_proba_gpu(model, X, batch=1024):
+    """predict_proba of a fitted cosine KNeighborsClassifier (uniform weights) on the GPU: the same
+    votes as scikit-learn, without its all-core brute-force search."""
+    import torch
+    dev = "cuda"
+    T = torch.nn.functional.normalize(torch.as_tensor(np.asarray(model._fit_X), dtype=torch.float32,
+                                                      device=dev), dim=1)
+    y = torch.as_tensor(np.asarray(model._y), device=dev).long()
+    k, nc = model.n_neighbors, len(model.classes_)
+    out = []
+    for i in range(0, len(X), batch):
+        q = torch.nn.functional.normalize(torch.as_tensor(X[i:i + batch], dtype=torch.float32,
+                                                          device=dev), dim=1)
+        idx = (q @ T.T).topk(k, dim=1).indices
+        out.append(torch.nn.functional.one_hot(y[idx], nc).float().mean(1).cpu().numpy())
+    return np.concatenate(out)
+
+
+def model_proba(model, X):
+    from sklearn.neighbors import KNeighborsClassifier
+    if isinstance(model, KNeighborsClassifier) and model.metric == "cosine" and model.weights == "uniform":
+        try:
+            import torch
+            if torch.cuda.is_available():
+                return knn_proba_gpu(model, X)
+        except ImportError:
+            pass
+        model.set_params(n_jobs=3)
+    return model.predict_proba(X)
+
+
 def predict(bundle, X):
     """(argmax class [N], proba [N, 11] in class order 1..11)."""
-    p = bundle["model"].predict_proba(X)
+    p = model_proba(bundle["model"], X)
     full = np.zeros((len(X), len(MODEL_NAMES)), np.float32)
     full[:, np.asarray(bundle["classes"]) - 1] = p
     return full.argmax(1) + 1, full

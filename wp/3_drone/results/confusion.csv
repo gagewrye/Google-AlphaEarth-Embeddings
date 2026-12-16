@@ -1,0 +1,432 @@
+site,source,split,model,seed,emb_year,features,drone_class,map_class,n
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,mangrove,124
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,tidal_flat,3
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,seasonal_water,2
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,built_up,110
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,barren,5
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,coastal_forest,42
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,herbaceous_wetland,7
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,other_land,82
+jamaica,labels,none,labels_2020,,2020,global_products,mixed,masked,97
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,mangrove,3960
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,tidal_flat,6
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,water,11
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,seasonal_water,3
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,built_up,11
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,coastal_forest,36
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,herbaceous_wetland,12
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,other_land,58
+jamaica,labels,none,labels_2020,,2020,global_products,mangrove,masked,1994
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,mangrove,81
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,tidal_flat,2
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,built_up,50
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,barren,5
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,coastal_forest,311
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,herbaceous_wetland,8
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,other_land,163
+jamaica,labels,none,labels_2020,,2020,global_products,other tree,masked,56
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,mangrove,253
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,tidal_flat,15
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,built_up,65
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,barren,11
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,coastal_forest,67
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,herbaceous_wetland,9
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,other_land,142
+jamaica,labels,none,labels_2020,,2020,global_products,low vegetation,masked,100
+jamaica,labels,none,labels_2020,,2020,global_products,water,mangrove,1602
+jamaica,labels,none,labels_2020,,2020,global_products,water,tidal_flat,1321
+jamaica,labels,none,labels_2020,,2020,global_products,water,water,2199
+jamaica,labels,none,labels_2020,,2020,global_products,water,seasonal_water,162
+jamaica,labels,none,labels_2020,,2020,global_products,water,built_up,2
+jamaica,labels,none,labels_2020,,2020,global_products,water,coastal_forest,1
+jamaica,labels,none,labels_2020,,2020,global_products,water,herbaceous_wetland,3
+jamaica,labels,none,labels_2020,,2020,global_products,water,other_land,5
+jamaica,labels,none,labels_2020,,2020,global_products,water,masked,1095
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,mangrove,3679
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,tidal_flat,61
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,water,1
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,seasonal_water,29
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,built_up,458
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,barren,221
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,coastal_forest,170
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,herbaceous_wetland,22
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,other_land,257
+jamaica,labels,none,labels_2020,,2020,global_products,bare soil / mud,masked,810
+jamaica,labels,none,labels_2020,,2020,global_products,building,seasonal_water,2
+jamaica,labels,none,labels_2020,,2020,global_products,building,built_up,28
+jamaica,labels,none,labels_2020,,2020,global_products,building,barren,1
+jamaica,labels,none,labels_2020,,2020,global_products,building,coastal_forest,3
+jamaica,labels,none,labels_2020,,2020,global_products,road / impervious,mangrove,44
+jamaica,labels,none,labels_2020,,2020,global_products,road / impervious,built_up,82
+jamaica,labels,none,labels_2020,,2020,global_products,road / impervious,barren,8
+jamaica,labels,none,labels_2020,,2020,global_products,road / impervious,herbaceous_wetland,1
+jamaica,labels,none,labels_2020,,2020,global_products,road / impervious,other_land,26
+jamaica,labels,none,labels_2020,,2020,global_products,road / impervious,masked,55
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,mangrove,304
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,tidal_flat,1
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,water,2
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,seasonal_water,1
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,built_up,41
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,barren,39
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,coastal_forest,69
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mixed,other_land,15
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mangrove,mangrove,5942
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mangrove,tidal_flat,2
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mangrove,barren,5
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mangrove,coastal_forest,133
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,mangrove,other_land,9
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,other tree,mangrove,267
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,other tree,built_up,5
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,other tree,barren,11
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,other tree,coastal_forest,345
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,other tree,other_land,48
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,mangrove,423
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,tidal_flat,8
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,seasonal_water,1
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,built_up,13
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,barren,47
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,coastal_forest,118
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,low vegetation,other_land,52
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,water,mangrove,2916
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,water,tidal_flat,338
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,water,water,3128
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,water,seasonal_water,8
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,mangrove,4599
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,tidal_flat,55
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,water,3
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,seasonal_water,8
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,built_up,157
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,barren,539
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,coastal_forest,287
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,other_land,60
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,building,mangrove,4
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,building,built_up,9
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,building,barren,12
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,building,coastal_forest,9
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,road / impervious,mangrove,140
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,road / impervious,tidal_flat,2
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,road / impervious,built_up,31
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,road / impervious,barren,33
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,road / impervious,coastal_forest,9
+jamaica,model,holdout_jamaica,logreg,0.0000,2022,alphaearth_2022,road / impervious,other_land,1
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,mangrove,291
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,tidal_flat,3
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,seasonal_water,1
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,built_up,72
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,barren,25
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,coastal_forest,37
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mixed,other_land,43
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,mangrove,5968
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,tidal_flat,1
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,built_up,1
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,barren,4
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,coastal_forest,101
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,herbaceous_wetland,3
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,mangrove,other_land,13
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,other tree,mangrove,233
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,other tree,built_up,15
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,other tree,barren,6
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,other tree,coastal_forest,305
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,other tree,other_land,117
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,mangrove,388
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,tidal_flat,7
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,built_up,26
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,barren,41
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,coastal_forest,78
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,herbaceous_wetland,13
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,low vegetation,other_land,109
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,water,mangrove,2934
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,water,tidal_flat,959
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,water,water,2487
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,water,seasonal_water,8
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,water,built_up,2
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,mangrove,4558
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,tidal_flat,29
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,seasonal_water,4
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,built_up,268
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,barren,503
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,coastal_forest,125
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,herbaceous_wetland,8
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,bare soil / mud,other_land,213
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,building,mangrove,4
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,building,built_up,21
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,building,barren,4
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,building,coastal_forest,3
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,building,other_land,2
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,road / impervious,mangrove,140
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,road / impervious,built_up,51
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,road / impervious,barren,21
+jamaica,model,pooled,logreg,0.0000,2022,alphaearth_2022,road / impervious,other_land,4
+la_paz,labels,none,labels_2020,,2020,global_products,mixed,mangrove,50
+la_paz,labels,none,labels_2020,,2020,global_products,mixed,tidal_flat,1
+la_paz,labels,none,labels_2020,,2020,global_products,mixed,seasonal_water,5
+la_paz,labels,none,labels_2020,,2020,global_products,mixed,barren,2
+la_paz,labels,none,labels_2020,,2020,global_products,mixed,masked,30
+la_paz,labels,none,labels_2020,,2020,global_products,mangrove,mangrove,1283
+la_paz,labels,none,labels_2020,,2020,global_products,mangrove,seasonal_water,1
+la_paz,labels,none,labels_2020,,2020,global_products,mangrove,masked,303
+la_paz,labels,none,labels_2020,,2020,global_products,low vegetation,mangrove,127
+la_paz,labels,none,labels_2020,,2020,global_products,low vegetation,seasonal_water,23
+la_paz,labels,none,labels_2020,,2020,global_products,low vegetation,barren,4
+la_paz,labels,none,labels_2020,,2020,global_products,low vegetation,other_land,33
+la_paz,labels,none,labels_2020,,2020,global_products,low vegetation,masked,38
+la_paz,labels,none,labels_2020,,2020,global_products,water,mangrove,69
+la_paz,labels,none,labels_2020,,2020,global_products,water,tidal_flat,63
+la_paz,labels,none,labels_2020,,2020,global_products,water,seasonal_water,11
+la_paz,labels,none,labels_2020,,2020,global_products,water,masked,58
+la_paz,labels,none,labels_2020,,2020,global_products,bare soil / mud,mangrove,714
+la_paz,labels,none,labels_2020,,2020,global_products,bare soil / mud,tidal_flat,20
+la_paz,labels,none,labels_2020,,2020,global_products,bare soil / mud,seasonal_water,418
+la_paz,labels,none,labels_2020,,2020,global_products,bare soil / mud,barren,335
+la_paz,labels,none,labels_2020,,2020,global_products,bare soil / mud,other_land,161
+la_paz,labels,none,labels_2020,,2020,global_products,bare soil / mud,masked,131
+la_paz,labels,none,labels_2018,,2018,global_products,mixed,mangrove,53
+la_paz,labels,none,labels_2018,,2018,global_products,mixed,seasonal_water,4
+la_paz,labels,none,labels_2018,,2018,global_products,mixed,barren,1
+la_paz,labels,none,labels_2018,,2018,global_products,mixed,masked,30
+la_paz,labels,none,labels_2018,,2018,global_products,mangrove,mangrove,1279
+la_paz,labels,none,labels_2018,,2018,global_products,mangrove,seasonal_water,1
+la_paz,labels,none,labels_2018,,2018,global_products,mangrove,masked,307
+la_paz,labels,none,labels_2018,,2018,global_products,low vegetation,mangrove,126
+la_paz,labels,none,labels_2018,,2018,global_products,low vegetation,seasonal_water,29
+la_paz,labels,none,labels_2018,,2018,global_products,low vegetation,barren,4
+la_paz,labels,none,labels_2018,,2018,global_products,low vegetation,other_land,31
+la_paz,labels,none,labels_2018,,2018,global_products,low vegetation,masked,35
+la_paz,labels,none,labels_2018,,2018,global_products,water,mangrove,78
+la_paz,labels,none,labels_2018,,2018,global_products,water,tidal_flat,64
+la_paz,labels,none,labels_2018,,2018,global_products,water,seasonal_water,9
+la_paz,labels,none,labels_2018,,2018,global_products,water,barren,2
+la_paz,labels,none,labels_2018,,2018,global_products,water,masked,48
+la_paz,labels,none,labels_2018,,2018,global_products,bare soil / mud,mangrove,800
+la_paz,labels,none,labels_2018,,2018,global_products,bare soil / mud,tidal_flat,24
+la_paz,labels,none,labels_2018,,2018,global_products,bare soil / mud,seasonal_water,358
+la_paz,labels,none,labels_2018,,2018,global_products,bare soil / mud,barren,318
+la_paz,labels,none,labels_2018,,2018,global_products,bare soil / mud,other_land,154
+la_paz,labels,none,labels_2018,,2018,global_products,bare soil / mud,masked,125
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,mangrove,81
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,salt_marsh,7
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,mangrove,1584
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,salt_marsh,3
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,mangrove,92
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,salt_marsh,58
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,other_land,75
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,mangrove,116
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,salt_marsh,21
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,tidal_flat,4
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,water,54
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,seasonal_water,6
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,mangrove,677
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,salt_marsh,587
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,tidal_flat,152
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,seasonal_water,2
+la_paz,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,other_land,361
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,mangrove,88
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,mangrove,mangrove,1587
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,mangrove,152
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,barren,13
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,other_land,60
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,mangrove,140
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,tidal_flat,48
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,water,12
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,seasonal_water,1
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,mangrove,986
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,tidal_flat,125
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,seasonal_water,39
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,barren,388
+la_paz,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,other_land,241
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,mangrove,102
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,tidal_flat,5
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,seasonal_water,2
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,built_up,41
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,barren,70
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,coastal_forest,1
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,other_land,33
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mixed,masked,26
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,mangrove,1734
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,tidal_flat,3
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,seasonal_water,4
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,built_up,2
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,barren,5
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,coastal_forest,11
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,other_land,4
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,mangrove,masked,247
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,other tree,mangrove,1
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,other tree,built_up,8
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,other tree,barren,1
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,other tree,other_land,4
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,other tree,masked,1
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,low vegetation,mangrove,217
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,low vegetation,tidal_flat,4
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,low vegetation,built_up,8
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,low vegetation,barren,47
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,low vegetation,other_land,51
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,low vegetation,masked,42
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,mangrove,177
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,tidal_flat,255
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,water,998
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,seasonal_water,16
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,barren,5
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,other_land,2
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,water,masked,179
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,mangrove,282
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,tidal_flat,55
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,seasonal_water,30
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,built_up,175
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,barren,650
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,coastal_forest,2
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,other_land,169
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,bare soil / mud,masked,136
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,building,mangrove,1
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,building,built_up,58
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,building,barren,19
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,building,other_land,4
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,mangrove,65
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,tidal_flat,20
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,seasonal_water,2
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,built_up,43
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,barren,204
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,other_land,48
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,road / impervious,masked,35
+puerto_san_carlos,labels,none,labels_2020,,2020,global_products,car,built_up,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,mangrove,109
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,tidal_flat,4
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,seasonal_water,2
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,built_up,41
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,barren,70
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,coastal_forest,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,other_land,32
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mixed,masked,21
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,mangrove,1813
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,tidal_flat,3
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,seasonal_water,2
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,built_up,2
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,barren,3
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,coastal_forest,6
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,other_land,3
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,mangrove,masked,178
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,other tree,mangrove,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,other tree,built_up,8
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,other tree,barren,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,other tree,other_land,4
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,other tree,masked,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,low vegetation,mangrove,222
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,low vegetation,tidal_flat,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,low vegetation,built_up,8
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,low vegetation,barren,47
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,low vegetation,other_land,47
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,low vegetation,masked,44
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,mangrove,172
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,tidal_flat,326
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,water,919
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,seasonal_water,26
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,barren,3
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,other_land,2
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,water,masked,184
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,mangrove,293
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,tidal_flat,64
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,seasonal_water,20
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,built_up,178
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,barren,651
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,coastal_forest,2
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,other_land,168
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,bare soil / mud,masked,123
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,building,mangrove,1
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,building,built_up,58
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,building,barren,19
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,building,other_land,4
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,mangrove,66
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,tidal_flat,11
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,seasonal_water,2
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,built_up,43
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,barren,214
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,other_land,49
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,road / impervious,masked,32
+puerto_san_carlos,labels,none,labels_2018,,2018,global_products,car,built_up,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,mangrove,98
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,salt_marsh,11
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,tidal_flat,2
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,water,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,seasonal_water,4
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,built_up,94
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,barren,5
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mixed,other_land,65
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,mangrove,1892
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,salt_marsh,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,seasonal_water,11
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,built_up,43
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,barren,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,coastal_forest,4
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,mangrove,other_land,58
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,other tree,built_up,14
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,other tree,other_land,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,mangrove,148
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,salt_marsh,16
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,built_up,58
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,low vegetation,other_land,147
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,mangrove,297
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,salt_marsh,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,tidal_flat,62
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,water,1253
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,water,seasonal_water,19
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,mangrove,246
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,salt_marsh,145
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,tidal_flat,36
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,water,11
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,seasonal_water,8
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,built_up,306
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,barren,66
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,other_land,681
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,building,mangrove,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,building,built_up,66
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,building,barren,1
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,building,other_land,14
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,mangrove,59
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,salt_marsh,47
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,tidal_flat,2
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,water,5
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,seasonal_water,5
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,built_up,148
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,barren,42
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,road / impervious,other_land,109
+puerto_san_carlos,model,holdout_mexico_pacific,logreg,0.0000,2018,alphaearth_2018,car,built_up,1
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,mangrove,121
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,tidal_flat,3
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,seasonal_water,3
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,built_up,60
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,barren,80
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mixed,other_land,13
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mangrove,mangrove,1959
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mangrove,seasonal_water,6
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mangrove,built_up,19
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,mangrove,barren,26
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,other tree,mangrove,1
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,other tree,built_up,8
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,other tree,barren,4
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,other tree,other_land,2
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,mangrove,236
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,built_up,37
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,barren,63
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,low vegetation,other_land,33
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,mangrove,353
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,tidal_flat,311
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,water,947
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,seasonal_water,19
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,water,barren,2
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,mangrove,422
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,tidal_flat,45
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,water,1
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,seasonal_water,4
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,built_up,159
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,barren,814
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,bare soil / mud,other_land,54
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,building,mangrove,1
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,building,built_up,60
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,building,barren,17
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,building,other_land,4
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,road / impervious,mangrove,90
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,road / impervious,tidal_flat,5
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,road / impervious,seasonal_water,1
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,road / impervious,built_up,58
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,road / impervious,barren,259
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,road / impervious,other_land,4
+puerto_san_carlos,model,pooled,logreg,0.0000,2018,alphaearth_2018,car,built_up,1
