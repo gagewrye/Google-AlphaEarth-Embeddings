@@ -34,4 +34,15 @@ Labels (Section 1) and every IoU measured against them (2.1 to 2.3): those numbe
 agreement with GMW v3, and at these sites GMW v3 overmaps mangrove.
 
 ## Result
-See the "Label error vs model error" section of `../README.md` for the numbers; summary there.
+Closed 2026-12-16, confirmed. Numbers in the "Label error vs model error" section of `../README.md`.
+
+1. Image check: Jamaica pixels the label calls mangrove with under 10% drone mangrove are 12%
+   green, against 90% where label and drone agree. The drone labels are right about those pixels.
+2. Not change: on the 2020 embeddings the Jamaica maps score 0.438 / 0.445 IoU against the drone
+   labels, against 0.425 / 0.428 on 2022.
+3. The maps inherit the error: a logreg that never saw Jamaica repeats 5,393 of the label's 5,920
+   mangrove errors there; map-vs-label IoU is 0.83 while map-vs-drone IoU is 0.37.
+
+Proposed follow-up (not run, needs Gage: it changes how the paper reports accuracy): retrain
+with mangrove labels restricted to pixels a canopy signal supports, or report canopy-based and
+extent-based accuracy separately.
