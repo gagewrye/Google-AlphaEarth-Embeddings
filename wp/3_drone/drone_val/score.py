@@ -341,7 +341,7 @@ def run(cfg, data_dir, results_dir, models=None, sites=None, write=True):
         for (split, name, seed), b in sorted(models.items()):
             if split not in wanted:
                 continue
-            for y in sorted({s["year"], ly}):
+            for y in sorted({s["year"], ly} | set(s.get("extra_years", []))):
                 cls, proba = predict(b, d["emb"][y])
                 src = dict(tag, source="model", split=split, model=name, seed=seed, emb_year=y,
                            features=f"alphaearth_{y}", primary_year=y == s["year"])

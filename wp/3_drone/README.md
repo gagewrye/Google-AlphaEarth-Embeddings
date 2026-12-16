@@ -25,9 +25,19 @@ embedding and seeds 0-2 (mean ± sd). Full tables: `results/tables.md`.
 | La Paz | MLP, `mexico_pacific` held out | 0.639 ± 0.053 | | | 3,450 |
 | La Paz | logreg, pooled | 0.614 ± 0.006 | 0.61 | 1.00 | 3,450 |
 | La Paz | **2020 training label** | 0.616 | | | 2,906 |
-| Puerto San Carlos | logreg, `mexico_pacific` held out | 0.695 ± 0.011 | 0.72 | 0.95 | 5,943 |
-| Puerto San Carlos | logreg, pooled | 0.660 ± 0.001 | 0.67 | 0.99 | 5,943 |
-| Puerto San Carlos | **2020 training label** | 0.689 | | | 5,361 |
+
+Supplementary site, Puerto San Carlos. Its flight year (May 2018) is read from the names of
+E4E's original mask files and is not confirmed, so it is kept out of the table above. Mangrove
+IoU by embedding year (logreg, `stable` mask):
+
+| map | 2017 | 2018 | 2019 | 2020 |
+|---|---|---|---|---|
+| logreg, `mexico_pacific` held out | 0.716 | 0.694 ± 0.011 | 0.709 | 0.721 |
+| logreg, pooled | 0.663 | 0.660 ± 0.001 | 0.661 | 0.669 |
+| 2020 training label | | | | 0.689 |
+
+The result does not depend on the year: 0.69-0.72 held out, 0.66-0.67 pooled (precision 0.72,
+recall 0.95 for 2018 held out; 5,943 pixels).
 
 - Without the `stable` mask the IoUs are 0.02-0.07 lower (Jamaica held-out logreg 0.404, La Paz
   0.629, Puerto San Carlos 0.676); the mask keeps 89-95% of pixels.
@@ -162,6 +172,11 @@ more than twice the drone's (0.72 of pixels against a mean cover of 0.31).
   give 0.58. kNN (0.425 vs 0.433) and MLP (0.766 vs 0.786) agree with the repo. The chips are a
   fresh extraction and the 11 regions here include `mexico_pacific`; which of these moved logreg
   is not established. See the question in the PR.
+- **The "unchanged" mask comes from a map under test.** The `stable` mask is defined by the
+  pooled logreg's own year-to-year agreement, so it removes pixels where that map is unsure and
+  flatters the maps. Unmasked scores are 0.02-0.07 lower and are in every table.
+- **Puerto San Carlos' year is unconfirmed** (see above); rows for it in the tables below are
+  supplementary.
 - **One annotator, few sites.** 13 chunks at three sites; the La Paz result rests on one chunk.
 - **Canopy vs extent.** The drone labels measure canopy cover at flight time; a map of mangrove
   extent is expected to exceed it somewhat. The size of the gap in Jamaica (map area twice the
@@ -195,7 +210,8 @@ Nothing under `0_1m` (pseudo-labels) is used.
 - Puerto San Carlos is in Magdalena Bay, inside the `mexico_pacific` box. Three relabelled chunk
   folders are georeferenced there; two hold labels and are scored, one holds only an empty
   (0-byte) relabel file. The spec names only Jamaica and La Paz, so it is reported as a
-  supplementary site. Its year, 2018, comes from the names of E4E's original mask files (May 2018).
+  supplementary site. Its year, 2018, comes from the names of E4E's original mask files (May 2018) and is
+  unconfirmed; 2017 and 2019 embeddings are scored too (`extra_years` in `config.yaml`).
 - Two more chunk folders sit directly under `A:\Drone_Data`, outside `0_1m_relabelled`; they are
   not scored.
 

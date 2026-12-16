@@ -35,8 +35,9 @@ sites:
   puerto_san_carlos:
     crs: "EPSG:32612"
     bbox: [-112.3, 24.6, -111.9, 25.0]        # Magdalena Bay, inside `mexico_pacific`
-    year: 2018                                 # flown May 2018 (supplementary site)
+    year: 2018                                 # May 2018, from E4E's original mask file names; unconfirmed
     stable_years: [2017, 2018, 2019]
+    extra_years: [2017, 2019]                  # year-sensitivity rows
     holdout: mexico_pacific
 
 # 10 m aggregation
