@@ -433,6 +433,9 @@ def main(argv=None):
                    help="wait until the shared GPU has this much free memory before a GPU run")
     r.add_argument("--limit-hours", type=float,
                    help="stop starting GPU runs once timing.csv holds this many GPU hours")
+    r.add_argument("--n-test", type=int, default=500_000,
+                   help="sklearn models: test pixels sampled per test set (kNN was run with "
+                        "100000, brute-force cosine search being the slow step)")
     r.add_argument("--epochs", type=int)
     r.add_argument("--loader-workers", type=int)
     r.add_argument("--device")
@@ -448,7 +451,7 @@ def main(argv=None):
     over = {k: v for k, v in dict(epochs=a.epochs, workers=a.loader_workers,
                                   device=a.device).items() if v is not None}
     n = run_queue(a.chips, a.test_chips, a.results, a.models, a.seeds, a.train_set, a.wandb,
-                  a.min_free_mb, a.limit_hours, **over)
+                  a.min_free_mb, a.limit_hours, n_test=a.n_test, **over)
     print(f"ran {n}; GPU hours logged so far: {gpu_hours(a.results):.2f}")
 
 
