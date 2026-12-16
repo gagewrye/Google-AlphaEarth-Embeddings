@@ -28,6 +28,18 @@ Train sets
 (team columns), tables.md and errors.csv (which classes are confused with mangrove).
 """
 import argparse
+import os
+import sys
+
+# The PC is shared: cap this process at WP5_THREADS cores (default 2) before numpy / torch load,
+# and run at below-normal priority.
+THREADS = int(os.environ.get("WP5_THREADS", "2"))
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ[_v] = str(THREADS)
+if sys.platform == "win32":
+    import ctypes
+    ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+
 import csv
 import datetime
 import json
@@ -189,7 +201,10 @@ def fit_pixel(model, seed, df, masks, tests, n_train=30_000, n_test=500_000):
         X, Y = pixel.sample_pixels(list(df.path[train & (df.region == g).values]), n_train, seed)
         Xs.append(X); Ys.append(Y)
     Xtr, ytr = np.concatenate(Xs), np.concatenate(Ys)
-    m = pixel.make(PIXEL[model], seed).fit(Xtr, ytr)
+    m = pixel.make(PIXEL[model], seed)
+    if model == "knn":
+        m.set_params(n_jobs=THREADS)
+    m.fit(Xtr, ytr)
     cl = np.asarray(m.classes_)
     out = {}
     for name, paths in tests.items():
@@ -208,6 +223,7 @@ def fit_seg(model, seed, chips_dir, regions, tests, out_dir, wandb_cfg=None, **o
     """train-seg pooled on `regions`, then the saved best-validation checkpoint on each test set."""
     import torch
     from mangrove_embed.seg import train as seg
+    torch.set_num_threads(1)
     tc = replace(seg.TrainConfig(chips_dir=str(chips_dir), out_dir=str(out_dir), seed=seed,
                                  name_seed=True), **SEG[model], **overrides)
     if wandb_cfg:

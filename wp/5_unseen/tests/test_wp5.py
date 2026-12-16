@@ -137,3 +137,13 @@ def test_refuses_overlapping_test_region(tmp_path):
     _chips(tmp_path / "test", ("b",))
     with pytest.raises(SystemExit):
         unseen.run_queue(tmp_path / "train", tmp_path / "test", tmp_path / "r", ["logreg"], [0])
+
+
+def test_within_region(tmp_path):
+    wr = _load("within_region")
+    _chips(tmp_path / "test", ("far",), n=12)
+    out = wr.run(tmp_path / "test", tmp_path / "w.csv", k=3, seeds=(0,), n_train=500, n_test=1500)
+    assert len(out) == 1 and out.mangrove_iou.iloc[0] > 0.8 and (tmp_path / "w.csv").exists()
+    from mangrove_embed.seg.train import load_index
+    f = wr.block_folds(load_index(tmp_path / "test"), 3, 0)
+    assert set(f) == {0, 1, 2}
