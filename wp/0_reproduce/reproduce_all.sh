@@ -15,6 +15,7 @@
 #                configs/default.yaml. If set, data/chips and data/processed are linked to it
 #                (read-only use). If unset, both are extracted here from Earth Engine.
 #   EE_WORKERS   concurrent Earth Engine requests (default 3)
+#   CPU_THREADS, LOADER_WORKERS  optional CPU caps, see capped.py (unset = the repo's defaults)
 #   GPU_FREE_MB  wait until this much GPU memory is free before a GPU job (default 8000; 0 = no wait)
 set -euo pipefail
 
@@ -36,7 +37,8 @@ R4="everglades jamaica mekong sundarbans"
 R10="everglades jamaica mahakam matang mekong niger_delta papua para rufiji sundarbans"
 MC=results/model_comparison
 
-mg() { "$PY" -m mangrove_embed.cli "$@"; }
+mg() { "$PY" capped.py -m mangrove_embed.cli "$@"; }
+py() { "$PY" capped.py "$@"; }
 say() { echo; echo "=== $(date '+%F %T') $* ==="; }
 gpu_wait() {
   [ "$GPU_FREE_MB" = 0 ] && return 0
@@ -136,17 +138,17 @@ stage_rf() {
 # results README 2, third bullet: regularized MLP + mean-pooled neighbourhoods
 stage_context() {
   gpu_wait; say "context sweep"
-  "$PY" "$REPO/scripts/context_sweep.py"
+  py "$REPO/scripts/context_sweep.py"
 }
 
 # results README 5: side probes (CPU)
 stage_probes() {
   if [ ! -f data/pxsample/sundarbans.npz ]; then
-    for r in $R4; do "$PY" "$REPO/scripts/sample_pixels.py" data/chips data/pxsample $r 0.04; done
+    for r in $R4; do py "$REPO/scripts/sample_pixels.py" data/chips data/pxsample $r 0.04; done
   fi
   mkdir -p results/calibration
-  say "calibration probe"; "$PY" "$REPO/scripts/calibration_probe.py"
-  say "kNN k sweep";       "$PY" "$REPO/scripts/knn_k_sweep.py"
+  say "calibration probe"; py "$REPO/scripts/calibration_probe.py"
+  say "kNN k sweep";       py "$REPO/scripts/knn_k_sweep.py"
   if [ -d data/processed ]; then say "point diagnostics"; mg diagnose; fi
 }
 
@@ -182,7 +184,7 @@ stage_change() {
 
 stage_sweep() {
   gpu_wait; say "change training-variant sweep"
-  "$PY" "$REPO/scripts/change_sweep.py"
+  py "$REPO/scripts/change_sweep.py"
 }
 
 # README 2.5: partner report, with the bundle rebuilt in stage_change and with the shipped bundle
@@ -200,8 +202,8 @@ stage_report() {
 # README 2.5 storm check (Sentinel-2, Earth Engine). Reads the report cache left by stage_report
 # (shipped bundle) and writes results/change_report/storm_*.csv.
 stage_storm() {
-  say "storm check"; "$PY" "$REPO/scripts/storm_check.py"
-  say "storm damage by confidence"; "$PY" "$REPO/scripts/storm_damage_by_confidence.py"
+  say "storm check"; py "$REPO/scripts/storm_check.py"
+  say "storm damage by confidence"; py "$REPO/scripts/storm_damage_by_confidence.py"
 }
 
 stage_plots() { say "figures"; mg plots; }
