@@ -1,0 +1,9 @@
+# WP1 config: the shared default extraction, read-only, with results kept in this package.
+# Same regions, year and sampling as configs/default.yaml (that file is loaded for the regions).
+data_dir: A:\Desktop\AlphaEarth\repo\data          # shared extract + chips (read-only)
+own_data_dir: wp/1_baselines/data                   # rasters, points and embeddings pulled here
+results_dir: wp/1_baselines/results
+year: 2020
+project: intricate-web-334523
+workers: 3                                          # Earth Engine quota is shared
+seeds: [0, 1, 2]
