@@ -4,6 +4,8 @@
 set -euo pipefail
 PY=${PY:-.venv/Scripts/python.exe}
 export PYTHONPATH=".;../../src"
+# shared machine: 3 CPU threads per job, one job at a time (baselines.limits also lowers priority)
+export OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3
 
 # 1. Earth Engine pulls keyed to the shared extraction (3 workers)
 $PY -m baselines.pull --kinds points s2 ccdc hls

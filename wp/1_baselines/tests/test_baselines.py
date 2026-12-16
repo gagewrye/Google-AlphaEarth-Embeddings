@@ -163,9 +163,9 @@ def test_mlp_and_metrics():
 def test_scaler_handles_missing():
     X = np.array([[1.0, np.nan], [3.0, 2.0]], np.float32)
     mu, sd = M.fit_scaler(X)
-    Z = M.apply_scaler(X, mu, sd)
+    Z = M.apply_scaler(X.copy(), mu, sd)                 # scaling is in place
     assert np.allclose(Z[:, 0], [-1, 1]) and Z[0, 1] == 0
-    assert np.allclose(M.apply_scaler(X, mu, sd, scale=False), [[1, 2], [3, 2]])
+    assert np.allclose(M.apply_scaler(X.copy(), mu, sd, scale=False), [[1, 2], [3, 2]])
 
 
 # ------------------------------------------------------------------ models that need no weights

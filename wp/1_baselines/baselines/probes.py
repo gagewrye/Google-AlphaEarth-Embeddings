@@ -19,9 +19,15 @@ MANGROVE = 1
 # ------------------------------------------------------------------ preprocessing
 def fit_scaler(X):
     """Per-feature mean and std ignoring NaN (missing inputs). Constant features get std 1."""
-    X = np.asarray(X, np.float32)
-    mu = np.nanmean(X, 0)
-    sd = np.nanstd(X, 0)
+    n = np.zeros(X.shape[1]); s = np.zeros(X.shape[1]); s2 = np.zeros(X.shape[1])
+    for lo in range(0, len(X), 20_000):                   # chunked: no full-size temporaries
+        x = np.asarray(X[lo:lo + 20_000], np.float64)
+        ok = np.isfinite(x)
+        x = np.where(ok, x, 0.0)
+        n += ok.sum(0); s += x.sum(0); s2 += (x * x).sum(0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        mu = s / n
+        sd = np.sqrt(np.maximum(s2 / n - mu ** 2, 0.0))
     mu = np.where(np.isfinite(mu), mu, 0.0).astype(np.float32)
     sd = np.where(np.isfinite(sd) & (sd > 1e-8), sd, 1.0).astype(np.float32)
     return mu, sd
@@ -30,12 +36,18 @@ def fit_scaler(X):
 def apply_scaler(X, mu, sd, scale=True):
     """z-score (or leave as is when scale=False); missing values become the training mean."""
     X = np.asarray(X, np.float32)
-    if scale:
-        X = (X - mu) / sd
-        return np.nan_to_num(X, nan=0.0, posinf=0.0, neginf=0.0)
-    bad = ~np.isfinite(X)
-    if bad.any():
-        X = np.where(bad, mu, X)
+    if not X.flags.writeable or not X.flags.owndata:
+        X = X.copy()
+    for lo in range(0, len(X), 20_000):                   # in place, chunked
+        x = X[lo:lo + 20_000]
+        if scale:
+            x -= mu
+            x /= sd
+            np.nan_to_num(x, copy=False, nan=0.0, posinf=0.0, neginf=0.0)
+        else:
+            bad = ~np.isfinite(x)
+            if bad.any():
+                x[bad] = np.broadcast_to(mu, x.shape)[bad]
     return X
 
 

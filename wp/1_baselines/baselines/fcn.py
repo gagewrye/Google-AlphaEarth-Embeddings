@@ -105,7 +105,7 @@ def train(name, seeds, holdouts, own=DATA, shared=SHARED_DATA, out=RESULTS, wand
             if done.exists():
                 continue
             tc = TrainConfig(chips_dir=str(chips), out_dir=str(run_dir), model="fcn", seed=seed,
-                             name_seed=True, epochs=epochs, wandb=wandb,
+                             name_seed=True, epochs=epochs, wandb=wandb, workers=2,
                              wandb_project="alphaearth-mangrove-paper", wandb_group="wp1",
                              wandb_name=f"wp1/loro_chips_fcn/{name}/s{seed}",
                              wandb_tags=("wp1", name, "fcn"),
@@ -151,6 +151,8 @@ if __name__ == "__main__":
     ap.add_argument("--epochs", type=int, default=40)
     ap.add_argument("--wandb", action="store_true")
     a = ap.parse_args()
+    from .limits import apply
+    apply()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
     if a.stage == "prepare":

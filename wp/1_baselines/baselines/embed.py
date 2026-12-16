@@ -254,6 +254,8 @@ if __name__ == "__main__":
     ap.add_argument("--regions", nargs="*")
     ap.add_argument("--batch", type=int, default=16)
     a = ap.parse_args()
+    from .limits import apply
+    apply()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
     run(a.model, a.regions, batch=a.batch)

@@ -97,13 +97,19 @@ def extract_features(kind, names, seeds, regions=None, own=DATA, shared=SHARED_D
 
 
 # ------------------------------------------------------------------ stage 3
-def load_job(kind, name, seed, regions, own=DATA):
-    data = {}
-    for r in regions:
-        idx = P.load_pool(pool_path(kind, "index", r, seed, own))
-        z = np.load(pool_path(kind, name, r, seed, own))
-        data[r] = {s: (z[s], idx[s]["y"].astype(int)) for s in P.SPLITS}
-    return data
+def load_split(kind, name, seed, regions, split, own=DATA):
+    """(X float32, y) of one split concatenated over regions, read from disk on demand so only
+    the current fold is in memory."""
+    ys = [P.load_pool(pool_path(kind, "index", r, seed, own))[split]["y"].astype(int)
+          for r in regions]
+    first = np.load(pool_path(kind, name, regions[0], seed, own))[split]
+    X = np.empty((sum(len(y) for y in ys), first.shape[1]), np.float32)
+    lo = 0
+    for r, y in zip(regions, ys):
+        X[lo:lo + len(y)] = first if r == regions[0] else np.load(
+            pool_path(kind, name, r, seed, own))[split]
+        lo += len(y)
+    return X, np.concatenate(ys)
 
 
 def _rows(model, n_labels, region, metrics, notes=""):
@@ -162,15 +168,12 @@ def run_job(kind, name, seed, regions=None, own=DATA, shared=SHARED_DATA, out=RE
             device="cpu", wandb=False, models=("knn", "linear", "logreg", "mlp"), shots=SHOTS,
             holdouts=None):
     regions = regions or regions_available(kind, shared)
-    data = load_job(kind, name, seed, regions, own)
     rows, t0 = [], time.time()
     for h in holdouts or regions:
         tr = [r for r in regions if r != h]
-        Xtr = np.concatenate([data[r]["train"][0] for r in tr]).astype(np.float32)
-        ytr = np.concatenate([data[r]["train"][1] for r in tr])
-        Xva = np.concatenate([data[r]["val"][0] for r in tr]).astype(np.float32)
-        yva = np.concatenate([data[r]["val"][1] for r in tr])
-        Xte, yte = data[h]["test"][0].astype(np.float32), data[h]["test"][1]
+        Xtr, ytr = load_split(kind, name, seed, tr, "train", own)
+        Xva, yva = load_split(kind, name, seed, tr, "val", own)
+        Xte, yte = load_split(kind, name, seed, [h], "test", own)
         fold = probe_fold(Xtr, ytr, Xva, yva, Xte, yte, h, seed, F.SCALE.get(name, True), device,
                           models, shots)
         rows += fold
@@ -226,6 +229,8 @@ def main(argv=None):
     ap.add_argument("--wandb", action="store_true")
     ap.add_argument("--force", action="store_true", help="probe: rerun jobs that have a csv")
     a = ap.parse_args(argv)
+    from .limits import apply
+    apply()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
     import torch
