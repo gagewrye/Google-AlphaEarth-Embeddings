@@ -398,7 +398,8 @@ def tables_md(summary, errors, unseen_order=None):
             d = summary[(summary.split == split) & (summary.metric == metric)]
             if d.empty:
                 continue
-            t = d.groupby(["model", "region"]).value.apply(_pm).unstack("region").reindex(order)
+            present = [m for m in order if m in set(d.model)]
+            t = d.groupby(["model", "region"]).value.apply(_pm).unstack("region").reindex(present)
             cols = list(t.columns)
             if split.startswith("unseen") and unseen_order:
                 cols = [c for c in unseen_order if c in cols] + [c for c in cols if c not in unseen_order]
@@ -406,7 +407,7 @@ def tables_md(summary, errors, unseen_order=None):
                 by_seed = d.groupby(["model", "seed"]).value.mean()
                 t["mean of regions"] = by_seed.groupby("model").apply(_pm)
                 cols = ["mean of regions"] + cols
-            n = d.groupby("model").seed.nunique().reindex(order)
+            n = d.groupby("model").seed.nunique().reindex(present).astype(int)
             t.insert(0, "seeds", n)
             out.append(f"### {split}: {metric} (mean ± std over seeds)\n")
             out.append(_md(t[["seeds"] + cols].dropna(how="all")) + "\n")
