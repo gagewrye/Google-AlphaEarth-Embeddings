@@ -164,12 +164,38 @@ def log_wandb(df, name, seed, commit):
     d = df[(df.seed == seed) & (df.model != "dot_product")]
     run = wandb.init(project="alphaearth-mangrove-paper", group="wp2", job_type="probe-eval",
                      name=f"wp2-{name}-seed{seed}", reinit="finish_previous",
+                     settings=wandb.Settings(init_timeout=180),
                      config={"dataset": name, "seed": seed, "commit": commit,
-                             "C_grid": {k: list(v) for k, v in probes.C_GRID.items()}, "ridge_grid": probes.RIDGE_GRID},
+                             "C_grid": {k: list(v) for k, v in probes.C_GRID.items()},
+                             "ridge_grid": probes.RIDGE_GRID},
                      notes=(f"WP2: does a CV-tuned linear probe beat Google's kNN and least-squares "
                             f"probes on the released {name} evaluation (AlphaEarth annual embeddings)?"))
     run.summary.update({f"{r.metric}/{r.model}/n{r.n_per_class}": r.value for r in d.itertuples()})
     run.finish()
+
+
+def sync_wandb(out):
+    """Log one W&B run per (evaluation, seed) from the per-dataset CSVs, skipping runs that
+    already exist. Kept apart from the evaluation so a W&B outage cannot lose results."""
+    import wandb
+    api = wandb.Api(timeout=60)
+    path = f"{api.default_entity}/alphaearth-mangrove-paper"
+    try:
+        have = {r.name for r in api.runs(path, filters={"group": "wp2"}) if r.state == "finished"}
+    except Exception:  # noqa: BLE001 - project may not exist yet
+        have = set()
+    for f in sorted(Path(out).glob("*.csv")):
+        df = pd.read_csv(f)
+        for seed in sorted(df.seed.unique()):
+            if f"wp2-{f.stem}-seed{seed}" in have:
+                continue
+            for attempt in range(4):
+                try:
+                    log_wandb(df, f.stem, int(seed), str(df.commit.iloc[0]))
+                    break
+                except Exception as e:  # noqa: BLE001
+                    log.warning("W&B %s seed %s failed (%s), attempt %d", f.stem, seed, str(e)[:80], attempt)
+                    time.sleep(20 * (attempt + 1))
 
 
 def main():
@@ -198,9 +224,8 @@ def main():
         df["commit"] = a.commit
         df["date"] = time.strftime("%Y-%m-%d")
         df.to_csv(f, index=False)
-        if a.wandb:
-            for seed in a.seeds:
-                log_wandb(df, name, seed, a.commit)
+    if a.wandb:
+        sync_wandb(out)
 
 
 if __name__ == "__main__":
