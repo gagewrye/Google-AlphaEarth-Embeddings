@@ -93,8 +93,9 @@ chip is scored. IoU is the mean over regions.
 | per-pixel FCN (3 assignments) | 0.938 (1 run) | 0.920 | 0.927 | 0.916 | 0.007 | 0.0008 |
 | MLP 128-64 + BN + dropout (3 assignments) | not run | 0.915 | 0.921 | 0.915 | 0.006 | 0.0010 |
 
-Balanced accuracy (mangrove vs rest) moves the same way: logreg 0.961 / 0.959 / 0.956 / 0.953;
-FCN 0.969 / 0.961 / 0.966 / 0.960; MLP 0.959 / 0.962 / 0.959 at 0.05 / 0.1 / 0.2 degrees.
+Balanced accuracy (mangrove vs rest) moves the same way. At single chips / 0.05 / 0.1 / 0.2
+degrees: logreg 0.961 / 0.959 / 0.956 / 0.953; FCN 0.969 / 0.961 / 0.966 / 0.960; at 0.05 / 0.1 /
+0.2 degrees: MLP 0.959 / 0.962 / 0.959.
 
 - Logistic regression: 5.6 -> 11 km blocks, -0.010 (standard error 0.005); 5.6 -> 22 km, -0.019
   (0.007). The spread over block assignments grows from 0.009 to 0.020 as blocks get larger,
@@ -138,7 +139,7 @@ between the two is the effect of proximity alone.
 - At 10 km the buffer removes most of the training data of the small regions (the smallest
   region keeps 4 chips on average, and some keep none), so the 0.038 drop is the model losing
   the region, not leakage; it is the start of the slide from the pooled score towards the
-  leave-one-region-out score (0.83 in the README). A 20 km buffer leaves no training chips in 6 of
+  leave-one-region-out score (0.83 in the README). A 20 km buffer leaves no training chips in about 6 of
   11 regions and was not run (`results/split_geometry.csv`).
 
 ## What this means for the paper
