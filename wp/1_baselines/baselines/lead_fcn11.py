@@ -60,11 +60,17 @@ def run(budget_hours, seeds=(0, 1, 2), wandb=True, out=OUT):
     fcn.prepare_concat()
     fcn.DESCRIPTION = ("WP1 lead fcn11: dilated TinyFCN LORO on {features} rasters, held-out "
                        "{holdout}, seed {seed}; AlphaEarth vs S2+S1 composite vs both stacked")
-    for seed in seeds:
-        for name in ("s2s1", "aef", "aef_s2s1"):
-            if not fcn.train(name, [seed], regions(), out=out, wandb=wandb, deadline=deadline,
-                             wandb_prefix="wp1/lead_fcn11"):
-                return False
+    regs = regions()
+    papua_first = sorted(regs, key=lambda r: r != "papua")
+    # order chosen so a partial finish is usable: the stacked input at seed 0, then seed spread
+    # for the two single inputs, then seed spread for the stacked input (Papua first)
+    queue = [("aef_s2s1", [0], regs)]
+    queue += [(n, [s], regs) for s in seeds if s != 0 for n in ("s2s1", "aef")]
+    queue += [("aef_s2s1", [s], papua_first) for s in seeds if s != 0]
+    for name, ss, order in queue:
+        if not fcn.train(name, ss, order, out=out, wandb=wandb, deadline=deadline,
+                         wandb_prefix="wp1/lead_fcn11"):
+            return False
     return True
 
 
@@ -73,11 +79,12 @@ def paired(df, a, b, metric="mangrove_iou"):
     """Per-region mean over the seeds both inputs have, and b - a."""
     d = df[(df.metric == metric) & df.features.isin([a, b])]
     if not {a, b} <= set(d.features):
-        return pd.DataFrame(columns=[a, b, "diff", "seeds"])
+        return pd.DataFrame(columns=[a, b, "diff", "sd", "seeds"])
     p = d.pivot_table(index=["region", "seed"], columns="features", values="value").dropna()
     g = p.groupby("region").agg(["mean", "count"])
+    sd = (p[b] - p[a]).groupby("region").std(ddof=1)          # sd of the per-seed differences
     return pd.DataFrame({a: g[a]["mean"], b: g[b]["mean"], "diff": g[b]["mean"] - g[a]["mean"],
-                         "seeds": g[a]["count"]})
+                         "sd": sd, "seeds": g[a]["count"]})
 
 
 def mean_sd(df, name, metric, regs):
@@ -133,18 +140,23 @@ def report(out=OUT):
             if p.empty:
                 continue
             L += ["", f"### Paired by region: {LABEL[b]} minus {LABEL[a]} (same seeds)", "",
-                  f"| held-out region | {LABEL[a]} | {LABEL[b]} | difference | seeds |",
-                  "|---|---|---|---|---|"]
+                  f"| held-out region | {LABEL[a]} | {LABEL[b]} | difference | seed sd | seeds |",
+                  "|---|---|---|---|---|---|"]
             for r, row in p.iterrows():
                 flag = " *" if r in FLAGGED else ""
                 L.append(f"| {r}{flag} | {row[a]:.3f} | {row[b]:.3f} | {row['diff']:+.3f} | "
-                         f"{int(row.seeds)} |")
+                         f"{fmt(float(row.sd))} | {int(row.seeds)} |")
             L.append(f"| **mean** | {p[a].mean():.3f} | {p[b].mean():.3f} | "
-                     f"{p['diff'].mean():+.3f} | |")
+                     f"{p['diff'].mean():+.3f} | | |")
             L.append("")
+            has = p[p.sd.notna()]
+            clear = has[has["diff"].abs() > 2 * has.sd]
+            names = ", ".join(f"{r} {v:+.3f}" for r, v in clear["diff"].items())
             L.append(f"{LABEL[b]} is ahead in {(p['diff'] > 0).sum()} of {len(p)} regions; "
                      f"differences range {p['diff'].min():+.3f} to {p['diff'].max():+.3f}. "
-                     "\\* flagged regions (see the lead note).")
+                     f"The difference exceeds twice its seed sd in {len(clear)} of {len(has)} "
+                     "regions with more than one seed" + (f" ({names})" if names else "")
+                     + ". \* flagged regions (see the lead note).")
     text = "\n".join(L) + "\n"
     (Path(out) / "table.md").write_text(text, encoding="utf-8")
     return text

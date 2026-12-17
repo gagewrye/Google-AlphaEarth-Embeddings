@@ -253,6 +253,7 @@ def test_lead_fcn11_report(tmp_path):
     assert list(s.columns) == SUMMARY_COLUMNS and set(s.features) == {"aef", "s2s1"}
     p = L.paired(s, "aef", "s2s1")
     assert len(p) == 3 and (p.seeds == 2).all() and abs(p["diff"].mean() - 0.02) < 0.02
+    assert "exceeds twice its seed sd in" in text and p.sd.notna().all()
     assert "papua *" in text and "| AlphaEarth (64 ch) | 123 |" in text
     # balanced accuracy from precision/recall/pixel counts: recall 0.9, 100 false positives of 2000
     ba = s[s.metric == "balanced_accuracy"].value.iloc[0]
