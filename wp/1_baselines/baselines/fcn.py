@@ -110,7 +110,13 @@ def train(name, seeds, holdouts, own=DATA, shared=SHARED_DATA, out=RESULTS, wand
                              wandb_name=f"wp1/loro_chips_fcn/{name}/s{seed}",
                              wandb_tags=("wp1", name, "fcn"),
                              wandb_notes=DESCRIPTION.format(features=name, holdout=h, seed=seed))
-            run(tc, "loro", h)
+            for attempt in range(3):         # a W&B or loader hiccup must not end the queue
+                try:
+                    run(tc, "loro", h)
+                    break
+                except Exception as e:
+                    log.error("fcn %s s%d %s failed (attempt %d): %s", name, seed, h,
+                              attempt + 1, str(e)[:300])
 
 
 def rows(out=RESULTS):
