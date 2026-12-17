@@ -1,0 +1,327 @@
+id,changed,from_class,to_class,cause,tide_stage_artifact,canopy_damage,confidence,note,batch
+cl0001,yes,woody,bare,other,no,severe,medium,mangrove edge before; dune sand advanced over pixel after; sand burial,batch_02
+cl0002,yes,woody,bare,clearing_conversion,no,severe,high,closed canopy before; after broad pink bare ground that floods at high water; remnant green clumps,batch_01
+cl0003,yes,woody,herbaceous,clearing_conversion,no,severe,high,dense canopy near river before; cleared to sparse pinkish cover after,batch_02
+cl0004,no,woody,woody,phenology_or_noise,no,none,medium,pixel on channel bank edge both periods; boundary unchanged; canopy greener after,batch_01
+cl0005,yes,woody,pond,clearing_conversion,no,severe,medium,green strip between pond channels before; blue-purple water and red NDVI after; straight edges,batch_06
+cl0006,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,same mosaic of vegetation and small pools both periods; pixel vegetated both,batch_05
+cl0007,yes,herbaceous,intertidal,storm_damage,no,severe,medium,sparse marsh before; after unvegetated flat bare at low water and flooded at high; broad irregular loss,batch_01
+cl0008,no,bare,bare,phenology_or_noise,no,na,low,pixel on sand and vegetation boundary both periods; boundary within about one pixel,batch_07
+cl0009,no,pond,pond,none,no,na,high,aquaculture ponds with straight banks in both periods; water in pixel both,batch_02
+cl0010,no,pond,pond,none,no,na,medium,pond corner beside vegetated dike in both periods; edges unchanged,batch_02
+cl0011,no,woody,woody,phenology_or_noise,no,none,low,pixel on river bank edge in both periods; boundary within about one pixel,batch_07
+cl0012,no,woody,woody,none,no,none,high,closed canopy both periods,batch_05
+cl0013,no,woody,woody,none,no,none,high,canopy beside tidal creek both periods; creek edge unchanged,batch_05
+cl0014,yes,woody,water,erosion,no,severe,high,island corner eroded; mangrove before and turbid open water after on both dates,batch_06
+cl0015,yes,woody,water,erosion,no,severe,medium,bank edge pixel before; bank retreated about two pixels and pixel in channel water after,batch_06
+cl0016,yes,woody,bare,erosion,no,severe,high,vegetated island edge replaced by white sand bar; NDVI green to red; sand overwash at retreating shore,batch_04
+cl0017,yes,woody,bare,storm_damage,no,severe,low,pixel at canopy edge before; bare purple flat spread about two pixels over it after; irregular edge,batch_06
+cl0018,no,woody,woody,phenology_or_noise,no,none,medium,green canopy next to small pool in both periods; only brightness differs,batch_01
+cl0019,yes,woody,water,erosion,no,severe,low,pixel on shoreline edge before; shore retreated two to three pixels; pixel now open water,batch_01
+cl0020,yes,woody,pond,clearing_conversion,no,severe,low,vegetated mangrove-pond plot with ditch before; all vegetation cleared to open pond water after,batch_02
+cl0021,no,woody,woody,none,no,none,high,closed canopy both periods,batch_05
+cl0022,no,intertidal,intertidal,tide_stage,yes,na,low,unvegetated flat both periods; exposed at low dates and flooded at high dates; after median wetter,batch_05
+cl0023,yes,woody,herbaceous,clearing_conversion,no,partial,low,forest harvest blocks appear after; pixel in brighter patchy regrowth area; low date shows cleared patches nearby,batch_04
+cl0024,yes,woody,bare,clearing_conversion,no,severe,high,closed canopy before; large cleared purple patch with low NDVI after,batch_04
+cl0025,yes,woody,water,erosion,no,severe,high,mangrove before; whole coastal strip gone and pixel open sea after,batch_04
+cl0026,no,water,water,phenology_or_noise,no,na,low,pixel on creek channel edge in both periods; bank position unchanged within a pixel,batch_01
+cl0027,no,bare,bare,none,no,na,medium,bare flat with very sparse cover in both periods; settlement nearby grew but not at pixel,batch_07
+cl0028,yes,woody,water,erosion,no,severe,medium,pixel at vegetated river bank before; bank retreated and pixel open water after,batch_04
+cl0029,no,woody,woody,none,no,none,high,mangrove canopy both periods; creeks unchanged,batch_05
+cl0030,no,pond,pond,clearing_conversion,no,na,low,pond bank in pond complex both periods; vegetation on adjacent dike removed after,batch_02
+cl0031,yes,woody,pond,clearing_conversion,no,severe,low,vegetation strips in ponds before; after vegetation gone and all pond; pixel was on strip edge,batch_01
+cl0032,no,herbaceous,herbaceous,phenology_or_noise,no,none,high,marsh both periods; only wetness and greenness differ,batch_03
+cl0033,yes,woody,intertidal,erosion,no,severe,high,mangrove canopy before; shoreline retreated; sand and mud flat after,batch_02
+cl0034,yes,herbaceous,pond,clearing_conversion,no,severe,high,vegetated block before; after open water pond inside straight banks,batch_05
+cl0035,yes,herbaceous,bare,erosion,no,severe,medium,sparse vegetation strip on sand spit before; spit reshaped and pixel bare sand after,batch_06
+cl0036,no,bare,bare,phenology_or_noise,no,na,medium,salt flat bare in both periods; slightly brighter and drier after,batch_07
+cl0037,yes,woody,water,erosion,no,severe,medium,vegetated shore edge before; shoreline retreated about three pixels; pixel water after,batch_04
+cl0038,no,woody,woody,phenology_or_noise,no,none,medium,riverbank vegetation both periods; hazier before and greener after; bank not retreated,batch_06
+cl0039,no,bare,bare,none,no,na,medium,sand tongue at mangrove edge both periods; sand slightly fuller after,batch_03
+cl0040,yes,woody,intertidal,erosion,no,severe,high,shoreline retreated; mangrove before; bare flat exposed at low water and flooded at high water after,batch_06
+cl0041,no,woody,woody,phenology_or_noise,no,none,high,closed canopy both periods; slightly greener after,batch_05
+cl0042,yes,herbaceous,bare,erosion,no,severe,medium,vegetated fringe of sand spit lost; pixel is bare sand after as spit reshaped,batch_07
+cl0043,no,herbaceous,herbaceous,phenology_or_noise,no,partial,medium,low vegetation both periods; a little less green after; after high-water date is cloud shadow,batch_05
+cl0044,no,woody,woody,none,no,none,high,closed mangrove canopy both periods; creek edge several pixels away and unchanged,batch_06
+cl0045,no,intertidal,intertidal,tide_stage,yes,na,medium,edge of tidal lobe against bare sand; same position both periods; floods at high water,batch_02
+cl0046,yes,herbaceous,bare,other,no,severe,medium,sparse vegetation near shore replaced by bright sand; sand body moved onto pixel,batch_07
+cl0047,no,pond,pond,none,no,na,medium,aquaculture ponds with straight banks in both periods; pixel on pond floor or bank,batch_02
+cl0048,no,woody,woody,none,no,none,medium,pixel on river bank canopy edge; bank in same place both periods,batch_03
+cl0049,no,woody,woody,none,no,none,high,closed canopy both periods; no difference,batch_01
+cl0050,yes,herbaceous,water,erosion,no,severe,medium,pixel on left bank of narrow channel before; channel widened to double width; pixel water after,batch_04
+cl0051,no,bare,bare,none,no,na,medium,sand flat near mangrove fringe both periods; boundary in same place,batch_05
+cl0052,yes,woody,water,erosion,no,severe,medium,river bank retreated about two pixels; pixel was canopy edge and is now open water,batch_07
+cl0053,no,pond,pond,none,no,na,medium,pixel on pond edge in both periods; pond and bank layout unchanged,batch_07
+cl0054,no,herbaceous,herbaceous,phenology_or_noise,no,none,low,sparse vegetation before; greener after; same cover type; hazy before median,batch_02
+cl0055,yes,herbaceous,pond,clearing_conversion,no,severe,low,low vegetation at pond edge before; after new straight bund crosses pixel; NDVI orange,batch_01
+cl0056,no,herbaceous,herbaceous,none,no,none,medium,hazy low sparse vegetation in both periods; no visible difference,batch_07
+cl0057,yes,woody,water,erosion,no,severe,high,coast retreated far inland; mangrove before and open water after,batch_06
+cl0058,yes,woody,water,erosion,no,severe,medium,pixel on green bank edge before; bank retreated about two pixels; pixel now channel water,batch_01
+cl0059,no,woody,woody,phenology_or_noise,no,none,high,dense vegetation both periods; slightly paler after; no class change,batch_04
+cl0060,yes,woody,water,erosion,no,severe,high,coast retreated several pixels; mangrove before and open water after,batch_06
+cl0061,no,woody,woody,phenology_or_noise,no,none,medium,hazy closed vegetation both periods; no structural difference,batch_06
+cl0062,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,field plot with sparse vegetation both periods; field pattern unchanged,batch_04
+cl0063,yes,woody,built,clearing_conversion,no,severe,high,green wetland vegetation before; bright cleared and constructed patch after,batch_06
+cl0064,no,woody,woody,phenology_or_noise,no,none,medium,hazy before median; canopy on single dates both periods; before high-water date is cloud shadow,batch_05
+cl0065,no,bare,bare,phenology_or_noise,no,na,low,pixel on sand to sparse scrub boundary both periods; edge shift about one pixel,batch_06
+cl0066,no,woody,woody,phenology_or_noise,no,none,medium,vegetated lobe near channel edge in both periods; after slightly greener; boundary unmoved,batch_02
+cl0067,yes,woody,bare,clearing_conversion,no,severe,high,closed canopy before; large cleared patch with low NDVI and dry MNDWI after,batch_04
+cl0068,yes,woody,water,erosion,no,severe,medium,river bank retreated about two pixels; pixel green bank edge before and water after,batch_06
+cl0069,no,herbaceous,herbaceous,none,no,none,medium,village garden vegetation beside buildings; same layout and greenness both periods,batch_06
+cl0070,no,water,water,erosion,no,na,low,water just off shoreline before; shoreline retreated far; open water after,batch_02
+cl0071,yes,herbaceous,pond,clearing_conversion,no,severe,medium,enclosure had vegetation before; after it is open pond water at the pixel,batch_07
+cl0072,yes,woody,water,erosion,no,severe,high,mangrove well inland of shore before; coast retreated strongly and pixel is open sea after,batch_04
+cl0073,yes,woody,bare,erosion,no,severe,medium,beach shoreline retreated about three pixels; vegetated before and beach sand edge after,batch_06
+cl0074,no,woody,woody,storm_damage,no,partial,low,pixel on edge of green patch; surrounding canopy thinned and flat expanded after; pixel still vegetated but paler,batch_06
+cl0075,no,woody,woody,none,no,none,high,mangrove canopy both periods; water bodies unchanged,batch_04
+cl0076,yes,pond,bare,flooding_drying,no,na,low,small dark wet patch with positive MNDWI before; dry grey-purple with sparse cover after,batch_04
+cl0077,no,herbaceous,herbaceous,phenology_or_noise,no,none,low,hazy sparse wet vegetation both periods; slightly greener after,batch_04
+cl0078,no,woody,woody,phenology_or_noise,no,none,medium,forest canopy both periods; before median hazy so NDVI lower,batch_03
+cl0079,yes,woody,water,erosion,no,severe,medium,shore retreated about two pixels; pixel just inside canopy before and at water edge after,batch_06
+cl0080,yes,woody,pond,clearing_conversion,no,severe,low,pixel on thin vegetated strip in pond before; strip gone and pond water after,batch_04
+cl0081,no,pond,pond,clearing_conversion,no,na,low,pixel in wet area beside vegetated strip before; strip gone after; pixel itself wet mud or pond both,batch_05
+cl0082,no,pond,pond,phenology_or_noise,no,na,medium,pixel inside rectangular pond cell both periods; mostly dry floor with sparse cover,batch_05
+cl0083,no,water,water,phenology_or_noise,no,na,low,pixel on river bank boundary both periods; edge shift about one pixel only,batch_06
+cl0084,no,herbaceous,herbaceous,none,no,none,medium,sparse dry vegetation mosaic in both periods; no difference at pixel,batch_07
+cl0085,yes,woody,pond,clearing_conversion,no,severe,medium,uniform vegetation before; new dikes and plots after with sparse cover and purple floor,batch_06
+cl0086,yes,woody,water,erosion,no,severe,medium,river bank retreated about three pixels; pixel was green bank edge and is now channel water,batch_01
+cl0087,yes,woody,water,erosion,no,severe,medium,vegetated tip of headland eroded; pixel at vegetation edge before and open water after,batch_06
+cl0088,yes,woody,pond,clearing_conversion,no,severe,high,dense vegetation before; after cleared and cut into pond compartments with dykes; sparse cover,batch_05
+cl0089,yes,woody,bare,clearing_conversion,no,severe,low,pixel on edge of vegetated strip between ponds before; strip narrowed to bare dyke after,batch_04
+cl0090,yes,intertidal,water,erosion,no,na,low,pixel on inlet margin of dead vegetation flat before; inlet widened and pixel water after,batch_03
+cl0091,yes,herbaceous,pond,clearing_conversion,no,severe,medium,sparsely vegetated compartment before; open water pond with straight banks after,batch_03
+cl0092,no,woody,woody,none,no,none,high,dense closed canopy in both periods,batch_07
+cl0093,no,water,water,erosion,no,na,low,pixel on river bank edge; bank within about one pixel of same place; slight retreat possible,batch_05
+cl0094,no,pond,pond,phenology_or_noise,no,na,low,shrimp pond strips with thin vegetation rows both periods; pixel low NDVI wet both,batch_05
+cl0095,no,woody,woody,none,no,none,high,closed mangrove canopy both periods; channel unchanged,batch_06
+cl0096,no,woody,woody,phenology_or_noise,no,none,low,hazy; slightly dull patch before and greener after; vegetated both periods,batch_04
+cl0097,yes,intertidal,herbaceous,accretion_colonisation,no,na,medium,wet unvegetated flat before; after NDVI higher and low-water date clearly green; vegetation colonising,batch_05
+cl0098,no,water,water,phenology_or_noise,no,na,low,pixel on narrow creek junction both periods; creek in same place; nearby vegetation thinner after,batch_05
+cl0099,no,woody,woody,none,no,none,medium,dense bright green vegetation patch both periods; no difference,batch_03
+cl0100,yes,woody,pond,clearing_conversion,no,severe,low,pixel on vegetated strip edge before; strip narrowed; pond water after,batch_02
+cl0101,no,water,water,none,no,na,medium,open water just seaward of shoreline in both periods; shoreline within a pixel,batch_02
+cl0102,yes,woody,built,clearing_conversion,no,severe,high,dense canopy before; bright constructed surfaces of large development after,batch_03
+cl0103,yes,woody,pond,clearing_conversion,no,severe,high,green vegetated block before; block converted to pond water with straight banks after,batch_04
+cl0104,yes,herbaceous,bare,erosion,no,severe,low,pixel at vegetated edge before; sand overwash advanced over edge after; pixel at sand margin,batch_05
+cl0105,no,water,water,none,no,na,medium,river water near bank both periods; bank position same within a pixel,batch_04
+cl0106,yes,woody,intertidal,erosion,no,severe,low,pixel on vegetated shore edge before; after shore about one to two pixels inland; pixel on mud flat,batch_01
+cl0107,no,woody,woody,phenology_or_noise,no,none,low,pixel on river bank edge both periods; boundary shift about one pixel,batch_07
+cl0108,no,woody,woody,none,no,none,medium,pixel on mangrove edge beside sand; edge in same place both periods,batch_03
+cl0109,no,herbaceous,herbaceous,tide_stage,yes,none,low,sparse marsh prairie both periods; after period wetter median and brighter dry date; water level differences,batch_06
+cl0110,yes,woody,water,erosion,no,severe,low,vegetated two to three pixels inside shore before; shoreline retreated to pixel after; now on water edge,batch_05
+cl0111,no,woody,woody,phenology_or_noise,no,none,medium,vegetation both periods; before paler and hazier; greener after,batch_02
+cl0112,no,pond,pond,clearing_conversion,no,na,low,disused pond with patchy vegetation before; rebuilt with new dyke and open water after,batch_05
+cl0113,yes,intertidal,water,erosion,no,na,medium,pixel on beach edge before; shoreline retreated about three pixels; open water after on both dates,batch_05
+cl0114,yes,bare,herbaceous,accretion_colonisation,no,na,low,bare or dead flat before (pink low NDVI); sparse regreening after; pixel pale yellow-green NDVI,batch_05
+cl0115,no,intertidal,intertidal,tide_stage,yes,na,low,edge of unvegetated pool flat that dries and floods; same shape both periods; wetter after,batch_01
+cl0116,no,bare,bare,erosion,no,na,low,sand inside mangrove fringe before; fringe lost seaward; pixel still sand after,batch_03
+cl0117,yes,woody,herbaceous,clearing_conversion,no,severe,medium,continuous canopy before; straight-edged cleared field block after; pixel at its edge,batch_02
+cl0118,no,woody,woody,phenology_or_noise,no,none,medium,hazy before median; vegetated both periods on single dates; no structural difference,batch_05
+cl0119,yes,herbaceous,built,clearing_conversion,no,severe,medium,sparse green plot before; bright built surfaces expanded over pixel after,batch_04
+cl0120,yes,woody,bare,clearing_conversion,no,severe,medium,pixel at canopy edge before; canopy removed over wide area leaving bare purple ground after,batch_04
+cl0121,no,bare,bare,none,no,na,high,bare ground patch both periods; same shape,batch_03
+cl0122,yes,woody,water,erosion,no,severe,high,vegetated coastal strip before; coastline retreated far inland; open water after,batch_02
+cl0123,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,sparse low vegetation beside greener patch in both periods; same pattern,batch_02
+cl0124,no,water,water,tide_stage,yes,na,low,edge of small pool in marl flat both periods; pool slightly larger after; water level,batch_06
+cl0125,yes,woody,bare,other,no,severe,medium,sand dune front advanced over mangrove edge; pixel vegetated edge before and sand margin after,batch_04
+cl0126,no,pond,pond,phenology_or_noise,no,na,low,mixed pond and dyke mosaic both periods; pixel low NDVI wet both; no clear difference,batch_05
+cl0127,yes,woody,intertidal,erosion,no,severe,medium,shore retreated about three pixels; vegetated before; mud at low water and water at high after,batch_07
+cl0128,yes,woody,bare,storm_damage,no,severe,medium,green canopy before; after broad purple-grey zone with yellow NDVI; irregular edges; likely dead standing canopy,batch_01
+cl0129,no,woody,woody,phenology_or_noise,no,none,low,hazy; pixel on edge of vegetated patch and wetter ground; edge unchanged,batch_03
+cl0130,no,woody,woody,phenology_or_noise,no,none,medium,vegetation near river bank both periods; haze differs; bank unchanged,batch_04
+cl0131,no,woody,woody,phenology_or_noise,no,none,medium,dense vegetation both periods; slightly paler after from haze,batch_02
+cl0132,yes,woody,pond,clearing_conversion,no,severe,high,vegetated strip plot before; whole plot open water with straight banks after,batch_06
+cl0133,no,pond,pond,none,no,na,medium,pond interior beside dyke both periods; slight NDVI drop only,batch_04
+cl0134,yes,woody,water,erosion,no,severe,high,mangrove fringe before; fringe gone and pixel open sea after,batch_03
+cl0135,no,pond,pond,phenology_or_noise,no,na,medium,aquaculture ponds with strip banks both periods; less strip vegetation after but pixel stays pond,batch_01
+cl0136,yes,bare,water,erosion,no,na,medium,pixel on coastal bund strip in front of ponds before; coast eroded; open water after,batch_01
+cl0137,no,herbaceous,herbaceous,none,no,none,medium,vegetated strip beside buildings both periods; same pattern,batch_04
+cl0138,no,woody,woody,none,no,none,medium,canopy beside small creek in both periods; no visible difference,batch_07
+cl0139,no,woody,woody,phenology_or_noise,no,none,medium,vegetation beside dyke both periods; slightly greener after,batch_04
+cl0140,yes,woody,bare,storm_damage,no,severe,high,dense canopy before; after broad irregular band of dead bare ground with wet patch; no straight edges,batch_05
+cl0141,no,woody,woody,none,no,none,medium,small thinner gap in canopy present in both periods; unchanged,batch_02
+cl0142,yes,woody,water,erosion,no,severe,medium,river bank retreated about three pixels; pixel on canopy edge before and open water after,batch_07
+cl0143,yes,herbaceous,water,clearing_conversion,no,severe,high,vegetated bank between ponds replaced by wide straight-edged water body,batch_07
+cl0144,yes,woody,water,erosion,no,severe,medium,river bank edge at pixel before; bank retreated two to three pixels; pixel water after,batch_03
+cl0145,no,woody,woody,none,no,none,high,closed canopy in both periods,batch_07
+cl0146,no,pond,pond,none,no,na,low,striped aquaculture ponds both periods; pixel low NDVI both; pattern similar,batch_04
+cl0147,yes,intertidal,water,erosion,no,na,high,shore flat at mangrove edge before; shoreline retreated far and pixel open water after,batch_06
+cl0148,no,water,water,phenology_or_noise,no,na,low,pixel on river bank boundary; bank within one pixel of same place both periods,batch_04
+cl0149,yes,woody,pond,clearing_conversion,no,severe,medium,vegetated strip before; pond water after,batch_03
+cl0150,no,water,water,none,no,na,medium,canal between settlement rows in both periods; unchanged,batch_02
+cl0151,yes,herbaceous,pond,clearing_conversion,no,severe,low,dry sparsely vegetated plot among ponds before; flooded pond water after,batch_06
+cl0152,no,pond,pond,tide_stage,yes,na,medium,pond strip between dykes both periods; wetter after; same layout,batch_05
+cl0153,no,woody,woody,none,no,none,high,closed mangrove canopy both periods; river bank unchanged,batch_03
+cl0154,no,woody,woody,erosion,no,none,low,pixel on shoreline canopy edge both periods; small notch after but within one pixel,batch_03
+cl0155,no,water,water,none,no,na,medium,pixel on river edge; bank within a pixel of same place both periods,batch_03
+cl0156,yes,woody,pond,clearing_conversion,no,severe,medium,vegetated strip edge before; plot cleared to water with red NDVI after,batch_06
+cl0157,yes,woody,bare,clearing_conversion,no,severe,high,closed forest before; logged block with strips and pale NDVI after; river unchanged,batch_06
+cl0158,yes,herbaceous,intertidal,storm_damage,no,severe,low,vegetation green on early date then brown before; bare flat that floods after; broad irregular area,batch_04
+cl0159,yes,woody,bare,clearing_conversion,no,severe,medium,green canopy south of building before; cleared sparse ground that floods seasonally after,batch_03
+cl0160,no,bare,bare,flooding_drying,no,na,low,pixel on pond bank both periods; adjacent pond drained and vegetated after,batch_03
+cl0161,yes,water,built,clearing_conversion,no,na,medium,wet low-NDVI creek patch before; straight road or embankment built across pixel after,batch_05
+cl0162,yes,intertidal,bare,flooding_drying,no,na,medium,seasonally wet flat beside lagoon became bright white dry surface; lagoon area dried or filled,batch_03
+cl0163,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,sparse low vegetation on flat both periods; pale NDVI both; no structural difference,batch_05
+cl0164,yes,woody,bare,clearing_conversion,no,severe,high,closed canopy before; large cleared patch after with low NDVI and pink on low-water date,batch_05
+cl0165,no,woody,woody,phenology_or_noise,no,none,medium,hazy vegetation both periods; after slightly greener; no edges or class change,batch_04
+cl0166,no,woody,woody,phenology_or_noise,no,none,medium,before median washed out by haze; single dates show canopy both periods,batch_05
+cl0167,no,herbaceous,herbaceous,tide_stage,yes,none,medium,sparse wet flat vegetation both periods; slightly drier after; same pattern,batch_06
+cl0168,yes,woody,pond,clearing_conversion,no,severe,low,sparse vegetated pond edge before; open pond water after; nearby vegetation reduced,batch_03
+cl0169,no,woody,woody,none,no,none,high,continuous dense canopy both periods,batch_02
+cl0170,yes,woody,bare,other,no,severe,medium,vegetation edge before; dune sand advanced about two pixels and buried it,batch_03
+cl0171,no,woody,woody,phenology_or_noise,no,none,medium,pixel at end of narrow creek in canopy; slightly greener after; same cover,batch_05
+cl0172,yes,herbaceous,intertidal,erosion,no,severe,medium,sparse vegetated edge beside sand before; shore retreated; pixel wet flat or water after,batch_04
+cl0173,yes,woody,pond,clearing_conversion,no,severe,low,vegetated strips in pond plots mostly removed; pixel sparse green before and water after,batch_07
+cl0174,no,built,built,none,no,na,low,pixel beside small buildings and track in both periods; bright patch slightly larger after,batch_06
+cl0175,no,woody,woody,none,no,none,high,closed mangrove canopy both periods; creeks in same place,batch_06
+cl0176,yes,intertidal,water,erosion,no,na,low,pixel on muddy shore fringe before; shoreline retreated several pixels; water after,batch_02
+cl0177,yes,woody,water,erosion,no,severe,high,large coastal retreat; mangrove before and open sea after on both dates,batch_06
+cl0178,yes,bare,intertidal,erosion,no,na,medium,dry sandy sparse fringe at vegetation edge before; after wet flat seaward of retreated shore,batch_01
+cl0179,no,herbaceous,herbaceous,tide_stage,yes,none,low,hazy low vegetation that floods; same pattern both periods; differences follow water level,batch_01
+cl0180,yes,woody,water,erosion,no,severe,high,vegetated spit present before; open water at low and high dates after,batch_02
+cl0181,yes,woody,water,erosion,no,severe,medium,pixel at vegetated shore edge before; shoreline retreated about three pixels; pixel sea after,batch_04
+cl0182,yes,woody,built,clearing_conversion,no,severe,medium,forest edge beside settlement before; settlement expanded over pixel after; low NDVI bright surfaces,batch_05
+cl0183,yes,woody,herbaceous,clearing_conversion,no,severe,medium,dense canopy before; after a sharp-edged block of lower NDVI lighter green cover; drier,batch_05
+cl0184,yes,woody,bare,storm_damage,no,severe,high,dense mangrove before; broad irregular dieback to bare flat after,batch_03
+cl0185,yes,woody,intertidal,erosion,no,severe,medium,vegetated island tip eroded away; pixel was at tip edge; now water with flat exposed at low water,batch_01
+cl0186,no,intertidal,intertidal,none,no,na,low,pixel at channel margin of mangrove islet in both periods; same shape; after low date cloudy,batch_06
+cl0187,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,sparse vegetation in old pond grid; somewhat greener after; same cover,batch_03
+cl0188,no,bare,bare,phenology_or_noise,no,na,low,pixel on boundary of mangrove fringe and sand barrier; boundary within a pixel both periods,batch_05
+cl0189,yes,woody,water,erosion,no,severe,medium,pixel on vegetated bank edge before; bank retreated a few pixels and pixel is open water after,batch_04
+cl0190,yes,woody,water,erosion,no,severe,medium,pixel on shore edge before; shoreline retreated several pixels; pixel now open water,batch_01
+cl0191,yes,woody,herbaceous,clearing_conversion,no,severe,medium,edge of dense woody patch before; patch cleared to sparse cover after,batch_02
+cl0192,no,water,water,tide_stage,yes,na,medium,pixel on narrow creek both periods; surrounding flat wetter after but creek same place,batch_05
+cl0193,no,woody,woody,phenology_or_noise,no,none,medium,hazy vegetation both periods; small greener patch after; same class,batch_01
+cl0194,no,pond,pond,none,no,na,medium,aquaculture pond both periods; pond deeper or fuller after,batch_03
+cl0195,yes,woody,intertidal,erosion,no,severe,high,mangrove shore lost; pixel now sand and mud flat exposed at low water and under water at high,batch_06
+cl0196,yes,woody,intertidal,erosion,no,severe,low,pixel on vegetated shore edge before; shore retreated one to two pixels; now flat exposed only at low water,batch_01
+cl0197,yes,woody,bare,erosion,no,severe,medium,shore retreated to the pixel; canopy gone; bare patch at new shoreline edge,batch_01
+cl0198,no,woody,woody,phenology_or_noise,no,none,medium,hazy forest both periods; greener after due to less haze,batch_03
+cl0199,no,woody,woody,phenology_or_noise,no,none,high,closed canopy both periods; slightly lighter after,batch_03
+cl0200,yes,woody,water,erosion,no,severe,medium,channel bank shifted; pixel on vegetated bank before and inside channel after,batch_07
+cl0201,no,woody,woody,none,no,none,medium,moderate canopy a few pixels inside shoreline; same in both periods,batch_01
+cl0202,yes,herbaceous,intertidal,storm_damage,no,severe,medium,vegetation green early then dead brown before; wet mudflat with channels after; dries pink and floods,batch_04
+cl0203,yes,intertidal,water,erosion,no,na,medium,shoreline retreated about ten pixels; pixel at shore edge before is open water after,batch_01
+cl0204,no,pond,pond,phenology_or_noise,no,na,medium,pond margin beside river in both periods; slightly less vegetation on bank after,batch_07
+cl0205,yes,woody,water,erosion,no,severe,medium,pixel on vegetated river bank edge before; bank retreated several pixels; water after on both dates,batch_05
+cl0206,no,pond,pond,none,no,na,medium,pond water both periods; same layout,batch_03
+cl0207,yes,woody,bare,clearing_conversion,no,severe,high,closed canopy before; after pink cleared ground with straight edges and new ponds nearby,batch_01
+cl0208,no,pond,pond,phenology_or_noise,no,na,medium,aquaculture ponds in both periods; slightly less vegetation in pond after,batch_07
+cl0209,no,woody,woody,none,no,none,high,dense mangrove both periods; channel edges unchanged,batch_02
+cl0210,yes,woody,bare,clearing_conversion,no,severe,medium,continuous canopy before; after pixel at edge of new pink cleared patch; NDVI yellow,batch_01
+cl0211,no,water,water,none,no,na,medium,pixel on shoreline edge of vegetated spit; boundary in same place both periods,batch_05
+cl0212,yes,woody,pond,clearing_conversion,no,severe,high,uniform green canopy before; after straight-banked pond with water; NDVI red,batch_01
+cl0213,no,intertidal,intertidal,none,no,na,medium,bank edge at small creek mouth; same position in both periods; class uncertain,batch_02
+cl0214,no,water,water,none,no,na,medium,pixel on river edge; bank within a pixel of same place both periods,batch_03
+cl0215,yes,woody,intertidal,erosion,no,severe,high,vegetated island edge before; coast retreated; mud flat at low water and water at high after,batch_02
+cl0216,no,woody,woody,other,no,none,medium,thin damaged canopy before; dense recovered canopy after; vegetated both periods,batch_03
+cl0217,no,pond,pond,none,no,na,medium,pixel on edge of pond bank in both periods; pond layout unchanged at pixel,batch_07
+cl0218,yes,herbaceous,pond,clearing_conversion,no,severe,low,sparsely vegetated dry plot inside pond complex before; open pond water with straight banks after,batch_06
+cl0219,yes,woody,herbaceous,clearing_conversion,no,severe,medium,dense canopy before; mostly cleared to sparse cover after; pixel at edge of remnant strip,batch_02
+cl0220,no,woody,woody,phenology_or_noise,no,none,medium,continuous green cover both periods; NDVI slightly lower after,batch_02
+cl0221,no,woody,woody,none,no,none,high,closed canopy both periods; nearby gap regrew,batch_03
+cl0222,no,woody,woody,phenology_or_noise,no,none,low,hazy vegetated land both periods; greener after but same cover; shoreline unchanged,batch_06
+cl0223,no,woody,woody,phenology_or_noise,no,none,high,closed canopy both periods; NDVI slightly lower after but still dense,batch_07
+cl0224,yes,herbaceous,bare,erosion,no,severe,medium,sparse back-barrier vegetation before; shoreline retreated; beach sand over pixel after,batch_02
+cl0225,no,intertidal,intertidal,tide_stage,yes,na,medium,pixel on unvegetated shore strip seaward of vegetation in both periods; slight retreat nearby,batch_01
+cl0226,yes,woody,water,erosion,no,severe,low,island edge retreated about one to two pixels; pixel on canopy edge before and water after,batch_07
+cl0227,yes,intertidal,water,erosion,no,na,high,muddy shore edge before; shoreline retreated about 100 m; open water on both dates after,batch_05
+cl0228,yes,herbaceous,bare,erosion,no,severe,medium,pixel at vegetated edge above beach before; sand band moved inland over pixel after,batch_05
+cl0229,yes,bare,intertidal,erosion,no,na,medium,dry sand beach at mangrove edge before; sand removed and pixel wet flat or water after,batch_06
+cl0230,yes,woody,intertidal,erosion,no,severe,high,mangrove canopy before; shoreline retreated and pixel is mud flat or shallow water after,batch_03
+cl0231,no,intertidal,intertidal,accretion_colonisation,no,na,low,tidal channel edge before; sand flat filled in after; unvegetated and tidally flooded both periods,batch_05
+cl0232,yes,woody,water,erosion,no,severe,low,river bank edge at pixel before; bank about one to two pixels further back after,batch_03
+cl0233,no,pond,pond,clearing_conversion,no,na,low,pond strips with sparse vegetation before; pixel at edge of larger open water pond after,batch_05
+cl0234,yes,herbaceous,water,erosion,no,severe,high,shoreline retreated several pixels; sparse vegetated fringe before and open water after,batch_07
+cl0235,no,woody,woody,phenology_or_noise,no,none,low,pixel on mangrove and salt flat boundary both periods; slightly greener after; boundary unmoved,batch_04
+cl0236,yes,woody,intertidal,storm_damage,no,severe,medium,vegetated early 2017 then dead; after is flat exposed at low water and flooded at high,batch_03
+cl0237,no,pond,pond,phenology_or_noise,no,na,medium,pond inside banks both periods; slightly greener water before,batch_03
+cl0238,yes,woody,water,erosion,no,severe,medium,pixel on shore edge before; shoreline retreated two to three pixels; now open water,batch_01
+cl0239,yes,woody,intertidal,erosion,no,severe,medium,shore retreated about four pixels; vegetated before; exposed mud at low water after,batch_07
+cl0240,yes,woody,water,erosion,no,severe,low,pixel on river bank edge before; bank retreated one to two pixels; water after,batch_02
+cl0241,yes,woody,water,erosion,no,severe,medium,pixel on vegetated shoreline edge before; shore retreated several pixels; water after,batch_02
+cl0242,yes,woody,water,erosion,no,severe,high,coast retreated many pixels; vegetated land before and open water after,batch_07
+cl0243,no,pond,pond,phenology_or_noise,no,na,low,pond beside dyke both periods; slight fringe vegetation before less after,batch_04
+cl0244,yes,herbaceous,pond,clearing_conversion,no,severe,high,sparsely vegetated land converted to ponds; pixel on new pond dyke and water,batch_07
+cl0245,yes,woody,bare,clearing_conversion,no,severe,medium,dense canopy patch replaced by pink-purple bare ground; NDVI green to yellow-orange; pixel near remaining canopy edge,batch_01
+cl0246,no,herbaceous,herbaceous,phenology_or_noise,no,none,low,low sparse vegetation patch both periods; small pink spots nearby after but pixel similar,batch_06
+cl0247,yes,woody,water,erosion,no,severe,high,coast retreated about six pixels; vegetated land before and open sea after,batch_06
+cl0248,no,intertidal,intertidal,tide_stage,yes,na,high,unvegetated flat exposed at low and flooded at high water in both periods,batch_01
+cl0249,no,woody,woody,none,no,none,high,uniform canopy both periods; creek unchanged,batch_04
+cl0250,yes,woody,pond,clearing_conversion,no,severe,medium,thin vegetated strip in pond system before; open pond water after,batch_03
+cl0251,yes,woody,pond,clearing_conversion,no,severe,medium,vegetated strip beside pond replaced by a new straight water channel at the pixel,batch_07
+cl0252,yes,herbaceous,bare,storm_damage,no,severe,medium,sparse green vegetation before; broad pink bare area after without straight edges,batch_04
+cl0253,no,water,water,none,no,na,medium,tidal creek in both periods; pixel at creek south edge; banks within a pixel,batch_02
+cl0254,no,woody,woody,phenology_or_noise,no,none,medium,continuous vegetation both periods; before median hazier and paler,batch_02
+cl0255,yes,woody,water,erosion,no,severe,medium,shoreline retreated two to three pixels; pixel was inside canopy and is now at water edge,batch_07
+cl0256,no,woody,woody,none,no,none,medium,pixel still canopy after; clearings appeared nearby but not on the pixel,batch_07
+cl0257,yes,intertidal,bare,other,no,na,low,damp flat at dune toe before; dune front advanced; dry sand after,batch_02
+cl0258,no,intertidal,intertidal,erosion,no,na,medium,wet sand flat seaward of beach before; tidal flat after; shore eroded nearby,batch_02
+cl0259,no,woody,woody,clearing_conversion,no,partial,low,widespread canopy loss just south after; pixel sits at edge of remaining green canopy,batch_05
+cl0260,yes,woody,intertidal,storm_damage,no,severe,medium,green canopy early in before period then browned; after is unvegetated mud flooded at high water,batch_02
+cl0261,no,intertidal,intertidal,tide_stage,yes,na,medium,small pool in mud flat both periods; after median wetter; low-water dates similar,batch_01
+cl0262,no,bare,bare,none,no,na,medium,pixel on sand flat beside mangrove edge; boundary in same place both periods,batch_04
+cl0263,no,pond,pond,tide_stage,yes,na,medium,inside diked pond both periods; shallow with sparse growth before and fuller water after,batch_06
+cl0264,yes,bare,intertidal,erosion,no,na,medium,sandy shore edge beside mangrove before; whole point eroded to tidal flat and water after,batch_02
+cl0265,no,bare,bare,accretion_colonisation,no,na,low,salt flat both periods; vegetation patches spreading nearby; pixel only slightly greener,batch_03
+cl0266,no,intertidal,intertidal,tide_stage,yes,na,high,unvegetated flat exposed at low water and flooded at high water in both periods,batch_02
+cl0267,yes,woody,water,erosion,no,severe,medium,pixel one pixel inside vegetated shore before; shore retreated about two pixels; now water edge,batch_01
+cl0268,yes,woody,water,erosion,no,severe,medium,vegetated river bank edge before; bank retreated and pixel open water after,batch_04
+cl0269,no,bare,bare,none,no,na,medium,sparse pale flat in both periods; pattern unchanged,batch_07
+cl0270,yes,woody,water,erosion,no,severe,medium,pixel on river bank edge before; bank retreated two to three pixels; water after,batch_02
+cl0271,no,woody,woody,none,no,none,high,mangrove canopy interior both periods; no difference,batch_01
+cl0272,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,sparse low-NDVI vegetation both periods; hazy medians; no structural difference,batch_05
+cl0273,no,water,water,erosion,no,na,low,pixel on bank edge of point; edge shifted about one pixel landward after; within registration,batch_05
+cl0274,no,bare,bare,accretion_colonisation,no,na,low,beach sand both periods; before wetter lower beach edge; beach slightly wider after,batch_02
+cl0275,yes,woody,water,erosion,no,severe,medium,pixel on sparse vegetated shore edge before; shore retreated about two pixels; now water,batch_01
+cl0276,no,woody,woody,phenology_or_noise,no,partial,medium,dense canopy both periods; NDVI somewhat lower after with paler patch nearby,batch_02
+cl0277,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,mottled marsh and shrub mosaic; same pattern in both periods,batch_01
+cl0278,yes,woody,water,erosion,no,severe,low,pixel on river bank edge before; bank moved about one to two pixels; pixel now water,batch_01
+cl0279,no,water,water,none,no,na,medium,pixel at north edge of channel in both periods; bank position same within a pixel,batch_06
+cl0280,yes,woody,intertidal,erosion,no,severe,high,vegetated spit tip before; coast retreated far and pixel tidal flat or shallow water after,batch_03
+cl0281,yes,woody,water,erosion,no,severe,high,vegetated shore edge before; shoreline retreated well inland; open water after on both dates,batch_05
+cl0282,yes,woody,bare,storm_damage,no,severe,medium,dense canopy before; irregular dieback patch after with pale NDVI and purple flat; floods on high date,batch_06
+cl0283,no,pond,pond,none,no,na,medium,pond water beside canal both periods; low NDVI both,batch_04
+cl0284,yes,herbaceous,bare,other,no,severe,medium,sand dune front advanced several pixels over sparse vegetation edge; pixel bright sand after,batch_06
+cl0285,yes,woody,water,erosion,no,severe,low,pixel on vegetated shore edge before and water side after; retreat one to two pixels,batch_06
+cl0286,no,woody,woody,none,no,none,high,uniform dense canopy both periods,batch_04
+cl0287,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,field plots with sparse vegetation in both periods; same layout,batch_07
+cl0288,yes,woody,water,erosion,no,severe,medium,river bank retreated two to three pixels; pixel on vegetated bank edge before and in water after,batch_06
+cl0289,no,herbaceous,herbaceous,none,no,none,medium,pixel on river bank edge in both periods; bank in same place; sparse vegetation,batch_07
+cl0290,yes,woody,bare,storm_damage,no,severe,high,dense green canopy before; broad irregular pink bare belt with low NDVI after,batch_04
+cl0291,yes,woody,bare,clearing_conversion,no,severe,high,dense canopy before; pixel inside new bare cleared patch after,batch_07
+cl0292,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,mottled marsh with shrub clumps; same pattern both periods; slightly greener after,batch_01
+cl0293,yes,woody,bare,clearing_conversion,no,severe,medium,canopy patch before; patch shrank and pixel sparse or bare after,batch_03
+cl0294,no,water,water,none,no,na,high,tidal creek water in both periods; banks unchanged,batch_02
+cl0295,no,intertidal,intertidal,none,no,na,medium,lagoon flat exposed purple at low water and dark water at high in both periods,batch_06
+cl0296,no,pond,pond,phenology_or_noise,no,na,low,striped mangrove shrimp pond; pixel on strip boundary; same pattern both periods,batch_03
+cl0297,yes,woody,built,clearing_conversion,no,severe,high,dense canopy replaced by bright constructed surfaces and buildings across the headland,batch_07
+cl0298,no,woody,woody,none,no,none,high,dense canopy both periods; river bank unchanged,batch_04
+cl0299,yes,herbaceous,intertidal,storm_damage,no,severe,medium,sparse marsh before; after an irregular unvegetated wet flat; exposed at low and flooded at high water,batch_07
+cl0300,no,woody,woody,none,no,none,high,dense canopy in both periods; shore unchanged,batch_07
+cl0301,no,woody,woody,phenology_or_noise,no,none,medium,hazy forest both periods; small gap near pixel before now vegetated,batch_03
+cl0302,no,pond,pond,phenology_or_noise,no,na,medium,pond interior both periods; scattered vegetation clumps before mostly water after,batch_04
+cl0303,yes,intertidal,water,erosion,no,na,medium,pixel at shoreline mud edge before; shoreline retreated several pixels and pixel open water after,batch_03
+cl0304,no,intertidal,intertidal,erosion,no,na,low,pixel on shore boundary both periods; edge retreated about one pixel; mud exposed at low water,batch_01
+cl0305,no,bare,bare,none,no,na,medium,dune sand margin against mangrove in both periods; boundary within a pixel,batch_02
+cl0306,yes,herbaceous,water,erosion,no,severe,high,sparse vegetation patch on sand spit before; spit gone; open water at both dates after,batch_01
+cl0307,yes,woody,water,erosion,no,severe,low,vegetated shore edge before; shoreline moved inland one to two pixels; pixel mostly water after,batch_04
+cl0308,yes,woody,bare,clearing_conversion,no,severe,medium,bare patch expanded over pixel; pixel on vegetated edge before and bare after,batch_07
+cl0309,no,woody,woody,phenology_or_noise,no,none,medium,mangrove fringe beside sand; slightly greener after; boundary in same place,batch_01
+cl0310,no,water,water,erosion,no,na,low,pixel at river bank water edge before; bank retreated slightly; water both,batch_02
+cl0311,no,woody,woody,none,no,none,high,closed canopy in both periods; no visible difference,batch_01
+cl0312,no,water,water,none,no,na,medium,narrow creek bend in both periods; same course,batch_02
+cl0313,yes,woody,water,erosion,no,severe,low,shoreline vegetation edge before; vegetation replaced by sand and pixel at water edge after,batch_03
+cl0314,yes,woody,bare,other,no,severe,medium,small canopy gap of two to three pixels opened at pixel; NDVI yellow spot; dark spot in false colour,batch_01
+cl0315,yes,woody,bare,clearing_conversion,no,severe,high,continuous canopy before; patchy clearings and pixel bare ground after,batch_03
+cl0316,no,bare,bare,tide_stage,yes,na,medium,bare salt flat both periods; floods on high-water dates; same surface,batch_05
+cl0317,no,bare,bare,none,no,na,high,bare salt flat in both periods; floods at high water in both,batch_07
+cl0318,no,pond,pond,none,no,na,medium,striped aquaculture pond near bund junction in both periods; same layout,batch_01
+cl0319,no,herbaceous,herbaceous,phenology_or_noise,no,none,medium,field plot with sparse vegetation in both periods; plot outlines same,batch_07
+cl0320,yes,intertidal,bare,accretion_colonisation,no,na,low,purple wet flat before; after bright sand bar exposed even at high water date,batch_01
+cl0321,no,woody,woody,phenology_or_noise,no,none,high,closed canopy in both periods; slightly lighter after,batch_07
+cl0322,no,woody,woody,phenology_or_noise,no,partial,low,pixel on river bank edge both periods; bank about same place; vegetation behind thinner after,batch_07
+cl0323,yes,woody,intertidal,erosion,no,severe,medium,vegetated before; shoreline retreated and pixel on exposed mud at low water after,batch_03
+cl0324,yes,woody,built,clearing_conversion,no,severe,medium,green canopy at pixel before; bright built surface extended onto pixel after,batch_04
+cl0325,yes,herbaceous,pond,clearing_conversion,no,severe,medium,edge of vegetated compartment before; open water pond after,batch_03
+cl0326,yes,woody,water,erosion,no,severe,medium,pixel on green bank edge before; bank retreated about two pixels; now channel water,batch_01
