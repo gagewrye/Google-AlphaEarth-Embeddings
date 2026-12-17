@@ -1,4 +1,6 @@
 """Synthetic-data tests for the WP1 baseline harness (no Earth Engine, no model weights)."""
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -231,3 +233,27 @@ def test_ridge_probe_beats_least_squares_when_labels_match_dimension(tmp_path):
                          shots={1: 2, 10: 2})
     assert list(df.columns) == SUMMARY_COLUMNS and set(df.model) == {"ridge"}
     assert (tmp_path / "r" / "runs" / "loro_chips_ridge__aef__s0.csv").exists()
+
+
+def test_lead_fcn11_report(tmp_path):
+    from baselines import lead_fcn11 as L
+    rng = np.random.default_rng(0)
+    for name, base in (("aef", 0.80), ("s2s1", 0.82)):
+        for seed in (0, 1):
+            d = tmp_path / "fcn" / name / f"loro_fcn_s{seed}"
+            d.mkdir(parents=True)
+            for region in ("a", "b", "papua"):
+                m = dict(mangrove_iou=base + rng.normal() * 0.01, mangrove_recall=0.9,
+                         mangrove_precision=0.9, mangrove_px=1000, valid_px=3000,
+                         mangrove_iou_tuned=base)
+                (d / f"holdout_{region}.json").write_text(json.dumps(
+                    dict(best_epoch=3, model_info=dict(params=123), test={region: m})))
+    text = L.report(tmp_path)
+    s = pd.read_csv(tmp_path / "summary.csv")
+    assert list(s.columns) == SUMMARY_COLUMNS and set(s.features) == {"aef", "s2s1"}
+    p = L.paired(s, "aef", "s2s1")
+    assert len(p) == 3 and (p.seeds == 2).all() and abs(p["diff"].mean() - 0.02) < 0.02
+    assert "papua *" in text and "| AlphaEarth (64 ch) | 123 |" in text
+    # balanced accuracy from precision/recall/pixel counts: recall 0.9, 100 false positives of 2000
+    ba = s[s.metric == "balanced_accuracy"].value.iloc[0]
+    assert abs(ba - 0.5 * (0.9 + 1 - 100 / 2000)) < 1e-6

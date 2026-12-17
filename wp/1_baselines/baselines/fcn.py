@@ -54,6 +54,27 @@ def dense(name, row, own=DATA):
     return f.T.reshape(-1, h, w)
 
 
+def prepare_concat(own=DATA, shared=SHARED_DATA, name="aef_s2s1", other="s2s1"):
+    """78-channel chips: AlphaEarth as released (64) + the prepared, z-scored `other` raster (14).
+    Needs prepare(other) first."""
+    out = Path(own) / "fcn_chips" / name
+    for f in sorted((Path(shared) / "chips").glob("*/index.csv")):
+        region = f.parent.name
+        (out / region).mkdir(parents=True, exist_ok=True)
+        shutil.copy(f, out / region / "index.csv")
+        for r in pd.read_csv(f).itertuples():
+            dst = out / region / f"{r.chip}.npz"
+            a, b = f.parent / f"{r.chip}.npz", Path(own) / "fcn_chips" / other / region / f"{r.chip}.npz"
+            if dst.exists() or not a.exists() or not b.exists():
+                continue
+            za = np.load(a)
+            x = np.concatenate([za["x"], np.load(b)["x"]]).astype(np.float16)
+            tmp = dst.with_suffix(".tmp.npz")
+            np.savez_compressed(tmp, x=x, y=za["y"])
+            tmp.replace(dst)
+        log.info("fcn chips %s %s ready", name, region)
+
+
 def prepare(name, own=DATA, shared=SHARED_DATA, every=5):
     out = Path(own) / "fcn_chips" / name
     idx_files = sorted((Path(shared) / "chips").glob("*/index.csv"))
@@ -95,7 +116,10 @@ def prepare(name, own=DATA, shared=SHARED_DATA, every=5):
 
 
 def train(name, seeds, holdouts, own=DATA, shared=SHARED_DATA, out=RESULTS, wandb=False,
-          epochs=40):
+          epochs=40, deadline=None, wandb_prefix="wp1/loro_chips_fcn"):
+    """deadline: time.time() value after which no new fold is started (GPU budget guard).
+    Wall seconds per fold are appended to <out>/fcn/timing.csv."""
+    import time
     from mangrove_embed.seg.train import TrainConfig, run
     chips = Path(shared) / "chips" if name == "aef" else Path(own) / "fcn_chips" / name
     for seed in seeds:
@@ -104,10 +128,14 @@ def train(name, seeds, holdouts, own=DATA, shared=SHARED_DATA, out=RESULTS, wand
             done = run_dir / f"loro_fcn_s{seed}" / f"holdout_{h}.json"
             if done.exists():
                 continue
+            if deadline is not None and time.time() > deadline:
+                log.warning("budget reached: not starting %s s%d %s", name, seed, h)
+                return False
+            t0 = time.time()
             tc = TrainConfig(chips_dir=str(chips), out_dir=str(run_dir), model="fcn", seed=seed,
                              name_seed=True, epochs=epochs, wandb=wandb, workers=2,
                              wandb_project="alphaearth-mangrove-paper", wandb_group="wp1",
-                             wandb_name=f"wp1/loro_chips_fcn/{name}/s{seed}",
+                             wandb_name=f"{wandb_prefix}/{name}/s{seed}",
                              wandb_tags=("wp1", name, "fcn"),
                              wandb_notes=DESCRIPTION.format(features=name, holdout=h, seed=seed))
             for attempt in range(3):         # a W&B or loader hiccup must not end the queue
@@ -117,11 +145,17 @@ def train(name, seeds, holdouts, own=DATA, shared=SHARED_DATA, out=RESULTS, wand
                 except Exception as e:
                     log.error("fcn %s s%d %s failed (attempt %d): %s", name, seed, h,
                               attempt + 1, str(e)[:300])
+            if done.exists():
+                with open(Path(out) / "fcn" / "timing.csv", "a", encoding="utf-8") as fh:
+                    fh.write(f"{name},{seed},{h},{time.time() - t0:.0f}
+")
+    return True
 
 
 def rows(out=RESULTS):
-    """Convert the trainer's per-fold json into summary.csv rows."""
+    """Convert the trainer's per-fold json into summary.csv rows (written under <out>/runs)."""
     made = []
+    (Path(out) / "runs").mkdir(parents=True, exist_ok=True)
     for d in sorted((Path(out) / "fcn").glob("*/loro_fcn_s*")):
         name, seed = d.parent.name, int(d.name.rsplit("_s", 1)[1])
         recs = []
