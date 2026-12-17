@@ -2,4 +2,16 @@ truth,score,n,base_rate,ap,ap_lo,ap_hi,persistence_ap,persistence_lo,persistence
 blind labels (real change),forecast_p_change,440,0.0212,0.0337,0.0134,0.0765,0.026,0.0098,0.061,0.0076,0.0014,0.0189
 blind labels (real change),detect_p_change,440,0.0212,0.0294,0.0207,0.0585,0.026,0.0098,0.061,0.0034,-0.0036,0.0224
 blind labels (real change),one_minus_cosine,440,0.0212,0.1197,0.0633,0.3555,0.026,0.0098,0.061,0.0937,0.0382,0.3447
+blind labels (real change),tf_none,440,0.0212,0.0348,0.0132,0.0786,0.026,0.0098,0.061,0.0088,0.0018,0.0216
+blind labels (real change),tf_tide_all,440,0.0212,0.0351,0.0112,0.0857,0.026,0.0098,0.061,0.0091,-0.0007,0.0264
+blind labels (real change),tf_tide_clear,440,0.0212,0.0335,0.0104,0.0814,0.026,0.0098,0.061,0.0075,-0.002,0.0223
+blind labels (real change),tf_placebo,440,0.0212,0.0324,0.0108,0.077,0.026,0.0098,0.061,0.0064,-0.0018,0.019
+blind labels (real change),tf_persist_cal,440,0.0212,0.0306,0.0099,0.0742,0.026,0.0098,0.061,0.0046,-0.0022,0.0148
+blind labels (real change),tf_persist_tide,440,0.0212,0.0282,0.0097,0.0618,0.026,0.0098,0.061,0.0022,-0.0034,0.0088
 model's own target (map change),forecast_p_change,440,0.064,0.4312,0.3482,0.5457,0.4973,0.4142,0.6162,-0.0661,-0.1711,0.0379
+model's own target (map change),tf_none,440,0.064,0.4679,0.3999,0.5556,0.4973,0.4142,0.6162,-0.0293,-0.1289,0.05
+model's own target (map change),tf_tide_all,440,0.064,0.4726,0.3834,0.6019,0.4973,0.4142,0.6162,-0.0246,-0.1259,0.0812
+model's own target (map change),tf_tide_clear,440,0.064,0.4956,0.4023,0.6252,0.4973,0.4142,0.6162,-0.0016,-0.1079,0.1028
+model's own target (map change),tf_placebo,440,0.064,0.5002,0.4108,0.6157,0.4973,0.4142,0.6162,0.003,-0.1111,0.1078
+model's own target (map change),tf_persist_cal,440,0.064,0.453,0.3615,0.6001,0.4973,0.4142,0.6162,-0.0443,-0.117,0.0437
+model's own target (map change),tf_persist_tide,440,0.064,0.3744,0.2729,0.5639,0.4973,0.4142,0.6162,-0.1229,-0.2303,0.0216

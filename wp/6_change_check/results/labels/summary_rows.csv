@@ -1,12 +1,18 @@
 package,model,features,split,region,seed,n_labels,metric,value,commit,date,notes
-wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,440,change_precision,0.0277,f6af678,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.013-0.046
-wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,440,change_recall,0.0837,f6af678,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.032-0.310
-wp6,next_class forecast of 2025 from 2023-2024,alphaearth,"blind sample, held-out test blocks",all,0,440,change_precision,0.0161,f6af678,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.002-0.034
-wp6,next_class forecast of 2025 from 2023-2024,alphaearth,"blind sample, held-out test blocks",all,0,440,change_recall,0.0311,f6af678,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.003-0.139
-wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,145,mangrove_loss_precision,0.0024,f6af678,2026-12-16,vs labelled lasting woody cover change; 95% CI 0.000-0.007
-wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,145,mangrove_loss_recall,0.0035,f6af678,2026-12-16,vs labelled lasting woody cover change; 95% CI 0.000-0.048
-wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,295,mangrove_gain_precision,0.0,f6af678,2026-12-16,vs labelled lasting woody cover change; 95% CI 0.000-0.000
-wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,295,mangrove_gain_recall,,f6af678,2026-12-16,vs labelled lasting woody cover change; 95% CI nan-nan
-wp6,score forecast_p_change,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0337,f6af678,2026-12-16,vs blind labels; 95% CI 0.013-0.077; persistence 0.026; difference CI 0.001 to 0.019
-wp6,score detect_p_change,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0294,f6af678,2026-12-16,vs blind labels; 95% CI 0.021-0.058; persistence 0.026; difference CI -0.004 to 0.022
-wp6,score one_minus_cosine,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.1197,f6af678,2026-12-16,vs blind labels; 95% CI 0.063-0.356; persistence 0.026; difference CI 0.038 to 0.345
+wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,440,change_precision,0.0277,dee6a19,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.013-0.046
+wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,440,change_recall,0.0837,dee6a19,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.032-0.310
+wp6,next_class forecast of 2025 from 2023-2024,alphaearth,"blind sample, held-out test blocks",all,0,440,change_precision,0.0161,dee6a19,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.002-0.034
+wp6,next_class forecast of 2025 from 2023-2024,alphaearth,"blind sample, held-out test blocks",all,0,440,change_recall,0.0311,dee6a19,2026-12-16,vs blind agent labels from Sentinel-2; 95% CI 0.003-0.139
+wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,145,mangrove_loss_precision,0.0024,dee6a19,2026-12-16,vs labelled lasting woody cover change; 95% CI 0.000-0.007
+wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,145,mangrove_loss_recall,0.0035,dee6a19,2026-12-16,vs labelled lasting woody cover change; 95% CI 0.000-0.048
+wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,295,mangrove_gain_precision,0.0,dee6a19,2026-12-16,vs labelled lasting woody cover change; 95% CI 0.000-0.000
+wp6,logreg map differencing 2024->2025,alphaearth,"blind sample, held-out test blocks",all,0,295,mangrove_gain_recall,,dee6a19,2026-12-16,vs labelled lasting woody cover change; 95% CI nan-nan
+wp6,score forecast_p_change,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0337,dee6a19,2026-12-16,vs blind labels; 95% CI 0.013-0.077; persistence 0.026; difference CI 0.001 to 0.019
+wp6,score detect_p_change,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0294,dee6a19,2026-12-16,vs blind labels; 95% CI 0.021-0.058; persistence 0.026; difference CI -0.004 to 0.022
+wp6,score one_minus_cosine,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.1197,dee6a19,2026-12-16,vs blind labels; 95% CI 0.063-0.356; persistence 0.026; difference CI 0.038 to 0.345
+wp6,score tf_none,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0348,dee6a19,2026-12-16,vs blind labels; 95% CI 0.013-0.079; persistence 0.026; difference CI 0.002 to 0.022
+wp6,score tf_tide_all,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0351,dee6a19,2026-12-16,vs blind labels; 95% CI 0.011-0.086; persistence 0.026; difference CI -0.001 to 0.026
+wp6,score tf_tide_clear,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0335,dee6a19,2026-12-16,vs blind labels; 95% CI 0.010-0.081; persistence 0.026; difference CI -0.002 to 0.022
+wp6,score tf_placebo,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0324,dee6a19,2026-12-16,vs blind labels; 95% CI 0.011-0.077; persistence 0.026; difference CI -0.002 to 0.019
+wp6,score tf_persist_cal,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0306,dee6a19,2026-12-16,vs blind labels; 95% CI 0.010-0.074; persistence 0.026; difference CI -0.002 to 0.015
+wp6,score tf_persist_tide,alphaearth,"blind sample, held-out test blocks",all,0,440,change_ap,0.0282,dee6a19,2026-12-16,vs blind labels; 95% CI 0.010-0.062; persistence 0.026; difference CI -0.003 to 0.009
