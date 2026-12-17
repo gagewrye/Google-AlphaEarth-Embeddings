@@ -1,4 +1,17 @@
 run,region,chips,mangrove_iou,balanced_accuracy,mangrove_px,valid_px,mangrove_iou_tuned,exp,model,block_deg,split_seed,model_seed,buffer_km,control
+fcn_rf1_b0_ss0_ms0,everglades,60,0.96103,0.97921,522640,855870,0.96413,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,jamaica,60,0.8597,0.93476,216851,904173,0.86824,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,mahakam,60,0.90048,0.95145,329656,777155,0.91024,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,matang,60,0.96628,0.98154,509483,940902,0.96419,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,mekong,60,0.87778,0.93957,382556,844778,0.88509,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,mexico_pacific,60,0.94216,0.97611,179857,931666,0.9437,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,niger_delta,60,0.97136,0.98079,641705,885121,0.97311,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,papua,60,0.97245,0.9856,481300,893106,0.97543,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,para,60,0.95401,0.97654,463226,904841,0.95707,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,rufiji,60,0.93537,0.96882,364175,836288,0.93815,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,sundarbans,60,0.98057,0.98658,622274,934583,0.98075,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,region_mean,660,0.93829,0.96918,4713723,9708483,0.94183,blocks,fcn_rf1,0,0,0,0,False
+fcn_rf1_b0_ss0_ms0,micro,660,0.94752,0.97378,4713723,9708483,0.95041,blocks,fcn_rf1,0,0,0,0,False
 logreg_b0.05_ss0_ms0,everglades,59,0.89425,0.93267,536729,862033,0.8944,blocks,logreg,0.05,0,0,0,False
 logreg_b0.05_ss0_ms0,jamaica,58,0.84642,0.95221,144589,899284,0.85336,blocks,logreg,0.05,0,0,0,False
 logreg_b0.05_ss0_ms0,mahakam,60,0.87441,0.9435,317560,782425,0.87847,blocks,logreg,0.05,0,0,0,False
