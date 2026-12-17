@@ -131,7 +131,7 @@ def fig_canopy(res, cfg, out):
     ax.set_ylabel("IoU against drone canopy (>= 50% of the cell)", color=INK2, fontsize=8.5)
     _style(ax)
     ax.legend(frameon=False, fontsize=8, loc="upper left")
-    ax.set_title("Extent maps over-map canopy; a Sentinel-2 greenness test removes most of the excess",
+    ax.set_title("Agreement with drone canopy labels, with and without a Sentinel-2 greenness test",
                  loc="left", fontsize=11, color=INK)
     fig.tight_layout()
     fig.savefig(out, dpi=150)
