@@ -7,8 +7,11 @@
 | knn | 0.814 | 0.007 | 0.906 | 0.004 | 0.152 | 0.425 | jamaica | 3 | 11 |
 | logreg | 0.850 | 0.001 | 0.906 | 0.000 | 0.131 | 0.500 | papua | 3 | 11 |
 | pixel_mlp | 0.846 | 0.018 | 0.920 | 0.015 | 0.083 | 0.685 | niger_delta | 3 | 11 |
+| mlp_h128-64 | 0.859 |  | 0.910 |  | 0.128 | 0.511 | papua | 1 | 11 |
 | mlp_h128-64_bn_do0.1 | 0.890 |  | 0.943 |  | 0.058 | 0.812 | mekong | 1 | 11 |
+| fcn_rf1 | 0.863 |  | 0.918 |  | 0.104 | 0.597 | papua | 1 | 11 |
 | fcn_rf63 | 0.867 |  | 0.922 |  | 0.075 | 0.719 | papua | 1 | 11 |
+| segformer | 0.853 |  | 0.903 |  | 0.119 | 0.524 | papua | 1 | 11 |
 
 ## loro: mangrove IoU per held-out region (mean ± std over seeds)
 
@@ -17,11 +20,11 @@
 | knn | 0.901 ± 0.005 | 0.425 ± 0.018 | 0.819 ± 0.011 | 0.918 ± 0.004 | 0.717 ± 0.006 | 0.820 ± 0.019 | 0.902 ± 0.010 | 0.891 ± 0.025 | 0.901 ± 0.029 | 0.705 ± 0.028 | 0.955 ± 0.010 |
 | logreg | 0.857 ± 0.008 | 0.828 ± 0.008 | 0.861 ± 0.004 | 0.950 ± 0.001 | 0.756 ± 0.009 | 0.871 ± 0.013 | 0.949 ± 0.005 | 0.500 ± 0.002 | 0.926 ± 0.016 | 0.893 ± 0.002 | 0.956 ± 0.003 |
 | pixel_mlp | 0.917 ± 0.012 | 0.789 ± 0.033 | 0.831 ± 0.031 | 0.943 ± 0.008 | 0.755 ± 0.024 | 0.863 ± 0.040 | 0.685 ± 0.210 | 0.800 ± 0.182 | 0.935 ± 0.003 | 0.853 ± 0.012 | 0.931 ± 0.013 |
-| mlp_h128-64 | nan | 0.842 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
-| mlp_h128-64_bn_do0.1 | 0.887 | 0.817 | 0.825 | 0.964 | 0.812 | 0.864 | 0.947 | 0.863 | 0.937 | 0.907 | 0.967 |
-| fcn_rf1 | 0.821 | 0.840 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
+| mlp_h128-64 | 0.835 | 0.842 | 0.819 | 0.950 | 0.831 | 0.886 | 0.962 | 0.511 | 0.947 | 0.896 | 0.967 |
+| mlp_h128-64_bn_do0.1 | 0.901 ± 0.020 | 0.824 ± 0.010 | 0.823 ± 0.002 | 0.963 ± 0.001 | 0.792 ± 0.028 | 0.864 | 0.947 | 0.863 | 0.937 | 0.907 | 0.967 |
+| fcn_rf1 | 0.821 | 0.840 | 0.836 | 0.959 | 0.816 | 0.881 | 0.937 | 0.597 | 0.942 | 0.902 | 0.960 |
 | fcn_rf63 | 0.862 | 0.797 | 0.833 | 0.952 | 0.817 | 0.856 | 0.893 | 0.719 | 0.942 | 0.883 | 0.979 |
-| segformer | 0.853 | 0.853 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
+| segformer | 0.853 | 0.853 | 0.829 | 0.961 | 0.824 | 0.849 | 0.941 | 0.524 | 0.931 | 0.898 | 0.915 |
 
 ## loro: balanced accuracy, mangrove vs rest (mean ± std over seeds)
 
@@ -30,27 +33,27 @@
 | knn | 0.938 ± 0.003 | 0.811 ± 0.011 | 0.916 ± 0.006 | 0.953 ± 0.003 | 0.855 ± 0.004 | 0.955 ± 0.002 | 0.846 ± 0.019 | 0.945 ± 0.014 | 0.943 ± 0.019 | 0.840 ± 0.020 | 0.966 ± 0.008 |
 | logreg | 0.892 ± 0.007 | 0.947 ± 0.002 | 0.936 ± 0.002 | 0.974 ± 0.001 | 0.881 ± 0.005 | 0.940 ± 0.007 | 0.965 ± 0.002 | 0.550 ± 0.002 | 0.959 ± 0.010 | 0.949 ± 0.001 | 0.970 ± 0.004 |
 | pixel_mlp | 0.948 ± 0.013 | 0.926 ± 0.010 | 0.918 ± 0.017 | 0.969 ± 0.005 | 0.880 ± 0.014 | 0.952 ± 0.007 | 0.826 ± 0.098 | 0.864 ± 0.153 | 0.966 ± 0.002 | 0.929 ± 0.006 | 0.944 ± 0.016 |
-| mlp_h128-64 | nan | 0.952 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
-| mlp_h128-64_bn_do0.1 | 0.921 | 0.935 | 0.914 | 0.981 | 0.912 | 0.939 | 0.936 | 0.929 | 0.968 | 0.956 | 0.982 |
-| fcn_rf1 | 0.860 | 0.935 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
+| mlp_h128-64 | 0.873 | 0.952 | 0.911 | 0.974 | 0.919 | 0.955 | 0.954 | 0.570 | 0.973 | 0.951 | 0.981 |
+| mlp_h128-64_bn_do0.1 | 0.932 ± 0.017 | 0.937 ± 0.003 | 0.913 ± 0.001 | 0.981 ± 0.000 | 0.901 ± 0.015 | 0.939 | 0.936 | 0.929 | 0.968 | 0.956 | 0.982 |
+| fcn_rf1 | 0.860 | 0.935 | 0.920 | 0.978 | 0.913 | 0.948 | 0.956 | 0.698 | 0.970 | 0.954 | 0.968 |
 | fcn_rf63 | 0.902 | 0.935 | 0.919 | 0.974 | 0.914 | 0.934 | 0.842 | 0.826 | 0.970 | 0.942 | 0.983 |
-| segformer | 0.892 | 0.949 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
+| segformer | 0.892 | 0.949 | 0.915 | 0.980 | 0.918 | 0.945 | 0.915 | 0.593 | 0.965 | 0.951 | 0.912 |
 
 ## loro: model ranking per region
 
-| region | best | worst | spread | median_seed_std | best_by_seed | seed_rank_agreement | agreement_with_overall | top_stable |
+| region | order | spread | lead_over_second | median_seed_std | lead_exceeds_2std | agreement_with_overall | best_by_seed | seed_rank_agreement |
 |---|---|---|---|---|---|---|---|---|
-| everglades | pixel_mlp | fcn_rf1 | 0.096 | 0.008 |  |  | -0.071 | False |
-| jamaica | segformer | knn | 0.428 | 0.018 | segformer |  | 0.143 | True |
-| mahakam | logreg | knn | 0.043 | 0.011 |  |  | 0.300 | False |
-| matang | mlp_h128-64_bn_do0.1 | knn | 0.046 | 0.004 |  |  | 1.000 | False |
-| mekong | fcn_rf63 | knn | 0.101 | 0.009 |  |  | 0.900 | False |
-| mexico_pacific | logreg | knn | 0.050 | 0.019 |  |  | 0.500 | False |
-| niger_delta | logreg | pixel_mlp | 0.265 | 0.010 |  |  | 0.300 | False |
-| papua | knn | logreg | 0.391 | 0.025 |  |  | -0.300 | False |
-| para | fcn_rf63 | knn | 0.041 | 0.016 |  |  | 0.800 | False |
-| rufiji | mlp_h128-64_bn_do0.1 | knn | 0.202 | 0.012 |  |  | 0.900 | False |
-| sundarbans | fcn_rf63 | pixel_mlp | 0.047 | 0.010 |  |  | 0.800 | False |
+| everglades | pixel_mlp > knn > mlp_h128-64_bn_do0.1 > fcn_rf63 > logreg > segformer > mlp_h128-64 > fcn_rf1 | 0.096 | 0.016 | 0.010 | False | -0.381 | pixel_mlp pixel_mlp knn | 0.667 |
+| jamaica | segformer > mlp_h128-64 > fcn_rf1 > logreg > mlp_h128-64_bn_do0.1 > fcn_rf63 > pixel_mlp > knn | 0.428 | 0.011 | 0.014 | False | 0.333 | logreg logreg logreg | 1.000 |
+| mahakam | logreg > fcn_rf1 > fcn_rf63 > pixel_mlp > segformer > mlp_h128-64_bn_do0.1 > mlp_h128-64 > knn | 0.043 | 0.025 | 0.008 | True | 0.167 | logreg logreg logreg | 0.667 |
+| matang | mlp_h128-64_bn_do0.1 > segformer > fcn_rf1 > fcn_rf63 > mlp_h128-64 > logreg > pixel_mlp > knn | 0.045 | 0.002 | 0.003 | False | 0.833 | pixel_mlp logreg logreg | 0.667 |
+| mekong | mlp_h128-64 > segformer > fcn_rf63 > fcn_rf1 > mlp_h128-64_bn_do0.1 > logreg > pixel_mlp > knn | 0.114 | 0.007 | 0.016 | False | 0.571 | logreg pixel_mlp pixel_mlp | 0.667 |
+| mexico_pacific | mlp_h128-64 > fcn_rf1 > logreg > mlp_h128-64_bn_do0.1 > pixel_mlp > fcn_rf63 > segformer > knn | 0.065 | 0.005 | 0.019 | False | 0.381 | logreg pixel_mlp pixel_mlp | 0.667 |
+| niger_delta | mlp_h128-64 > logreg > mlp_h128-64_bn_do0.1 > segformer > fcn_rf1 > knn > fcn_rf63 > pixel_mlp | 0.278 | 0.013 | 0.010 | False | 0.238 | logreg logreg logreg | 1.000 |
+| papua | knn > mlp_h128-64_bn_do0.1 > pixel_mlp > fcn_rf63 > fcn_rf1 > segformer > mlp_h128-64 > logreg | 0.391 | 0.028 | 0.025 | False | -0.048 | knn pixel_mlp knn | 0.667 |
+| para | mlp_h128-64 > fcn_rf63 > fcn_rf1 > mlp_h128-64_bn_do0.1 > pixel_mlp > segformer > logreg > knn | 0.045 | 0.004 | 0.016 | False | 0.714 | knn logreg pixel_mlp | -0.333 |
+| rufiji | mlp_h128-64_bn_do0.1 > fcn_rf1 > segformer > mlp_h128-64 > logreg > fcn_rf63 > pixel_mlp > knn | 0.202 | 0.006 | 0.012 | False | 0.738 | logreg logreg logreg | 1.000 |
+| sundarbans | fcn_rf63 > mlp_h128-64_bn_do0.1 > mlp_h128-64 > fcn_rf1 > logreg > knn > pixel_mlp > segformer | 0.063 | 0.012 | 0.010 | False | 0.786 | logreg logreg knn | 0.667 |
 
 ## loro (train on 10): overall over the README's 4 held-out regions only
 
@@ -59,8 +62,11 @@
 | knn | 0.749 | 0.008 | 0.892 | 0.005 | 0.239 | 0.425 | jamaica | 3 | 4 |
 | logreg | 0.849 | 0.002 | 0.922 | 0.001 | 0.083 | 0.756 | mekong | 3 | 4 |
 | pixel_mlp | 0.848 | 0.009 | 0.924 | 0.005 | 0.089 | 0.755 | mekong | 3 | 4 |
+| mlp_h128-64 | 0.869 |  | 0.931 |  | 0.066 | 0.831 | mekong | 1 | 4 |
 | mlp_h128-64_bn_do0.1 | 0.871 |  | 0.937 |  | 0.073 | 0.812 | mekong | 1 | 4 |
+| fcn_rf1 | 0.859 |  | 0.919 |  | 0.068 | 0.816 | mekong | 1 | 4 |
 | fcn_rf63 | 0.864 |  | 0.933 |  | 0.081 | 0.797 | jamaica | 1 | 4 |
+| segformer | 0.861 |  | 0.918 |  | 0.038 | 0.824 | mekong | 1 | 4 |
 
 ## loro_orig4: overall (mean over regions per seed, then mean and std over seeds)
 
@@ -88,12 +94,12 @@
 
 ## loro_orig4: model ranking per region
 
-| region | best | worst | spread | median_seed_std | best_by_seed | seed_rank_agreement | agreement_with_overall | top_stable |
+| region | order | spread | lead_over_second | median_seed_std | lead_exceeds_2std | agreement_with_overall | best_by_seed | seed_rank_agreement |
 |---|---|---|---|---|---|---|---|---|
-| everglades | pixel_mlp | logreg | 0.025 | 0.006 | logreg pixel_mlp pixel_mlp | 0.000 | -0.500 | True |
-| jamaica | pixel_mlp | knn | 0.251 | 0.019 | pixel_mlp pixel_mlp pixel_mlp | 1.000 | 0.500 | True |
-| mekong | logreg | knn | 0.066 | 0.008 | logreg logreg logreg | 1.000 | 1.000 | True |
-| sundarbans | logreg | pixel_mlp | 0.260 | 0.009 | logreg logreg logreg | 1.000 | 0.500 | True |
+| everglades | pixel_mlp > knn > logreg | 0.025 | 0.007 | 0.006 | False | -0.500 | logreg pixel_mlp pixel_mlp | 0.000 |
+| jamaica | pixel_mlp > logreg > knn | 0.251 | 0.139 | 0.019 | True | 0.500 | pixel_mlp pixel_mlp pixel_mlp | 1.000 |
+| mekong | logreg > pixel_mlp > knn | 0.066 | 0.033 | 0.008 | True | 1.000 | logreg logreg logreg | 1.000 |
+| sundarbans | logreg > knn > pixel_mlp | 0.260 | 0.006 | 0.009 | False | 0.500 | logreg logreg logreg | 1.000 |
 
 ## Check against the checked-in 4-region LORO numbers
 
@@ -116,6 +122,9 @@
 | all11 | pixel_mlp | mean4 | 0.848 | 0.824 | 0.024 | False | 0 1 2 | 0 1 2 |  |
 | all11 | fcn_rf1 | everglades | 0.821 | 0.896 | -0.076 | True | 0 | 0 1 2 | -0.100 |
 | all11 | fcn_rf1 | jamaica | 0.840 | 0.791 | 0.049 | True | 0 | 0 1 2 | 0.050 |
+| all11 | fcn_rf1 | mekong | 0.816 | 0.693 | 0.124 | True | 0 | 0 1 2 | 0.103 |
+| all11 | fcn_rf1 | sundarbans | 0.960 | 0.955 | 0.005 | False | 0 | 0 1 2 | 0.017 |
+| all11 | fcn_rf1 | mean4 | 0.859 | 0.834 | 0.026 | False | 0 | 0 1 2 |  |
 | all11 | fcn_rf63 | everglades | 0.862 | 0.868 | -0.006 | False | 0 | 0 1 2 | -0.041 |
 | all11 | fcn_rf63 | jamaica | 0.797 | 0.783 | 0.014 | False | 0 | 0 1 2 | 0.016 |
 | all11 | fcn_rf63 | mekong | 0.817 | 0.760 | 0.057 | True | 0 | 0 1 2 | 0.005 |
@@ -123,6 +132,9 @@
 | all11 | fcn_rf63 | mean4 | 0.864 | 0.845 | 0.019 | False | 0 | 0 1 2 |  |
 | all11 | segformer | everglades | 0.853 | 0.813 | 0.040 | True | 0 | 42 |  |
 | all11 | segformer | jamaica | 0.853 | 0.730 | 0.123 | True | 0 | 42 |  |
+| all11 | segformer | mekong | 0.824 | 0.813 | 0.011 | False | 0 | 42 |  |
+| all11 | segformer | sundarbans | 0.915 | 0.970 | -0.055 | True | 0 | 42 |  |
+| all11 | segformer | mean4 | 0.861 | 0.832 | 0.030 | False | 0 | 42 |  |
 | orig4 | knn | everglades | 0.900 | 0.867 | 0.034 | True | 0 1 2 | 0 | 0.029 |
 | orig4 | knn | jamaica | 0.389 | 0.433 | -0.044 | True | 0 1 2 | 0 | -0.054 |
 | orig4 | knn | mekong | 0.752 | 0.775 | -0.023 | False | 0 1 2 | 0 | -0.018 |

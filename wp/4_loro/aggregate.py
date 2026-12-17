@@ -146,35 +146,34 @@ def _spearman(a, b):
     return float(np.corrcoef(a, b)[0, 1])
 
 
-def ranking(folds, tie=0.01):
-    """Per held-out region: models ordered by seed-mean IoU, how well single seeds agree with each
-    other (mean pairwise Spearman of the model ordering) and with the all-region ordering.
-    `top_stable` = the model with the best seed-mean IoU is best, or within `tie` IoU of the best,
-    in every single seed."""
+def ranking(folds):
+    """Per held-out region: models ordered by seed-mean IoU, the lead of the best over the second
+    and whether it exceeds twice the median seed std, agreement of the region's ordering with the
+    all-region ordering (Spearman), and, among the models that have every seed, the best model
+    in each seed and the mean pairwise Spearman of the per-seed orderings."""
     models = _models(folds)
     piv_all = folds.groupby(["model", "region"]).mangrove_iou.mean().unstack("region").reindex(models)
     global_score = piv_all.mean(axis=1)
+    all_seeds = sorted(folds.seed.unique())
     rows = []
     for region in sorted(folds.region.unique()):
         f = folds[folds.region == region]
         seeds = f.pivot_table(index="model", columns="seed", values="mangrove_iou").reindex(models)
-        seeds = seeds.dropna(axis=1, how="any").dropna(axis=0, how="all")
+        seeds = seeds.reindex(columns=all_seeds).dropna(axis=0, how="any")
         mean = piv_all[region].dropna().sort_values(ascending=False)
-        best_by_seed = [seeds[s].idxmax() for s in seeds.columns]
-        worst_by_seed = [seeds[s].idxmin() for s in seeds.columns]
         pairs = [_spearman(seeds[a], seeds[b]) for a, b in itertools.combinations(seeds.columns, 2)]
-        # is the mean-best model best, or within `tie` of best, in every seed?
-        top_ok = all(seeds[s].max() - seeds.loc[mean.index[0], s] <= tie for s in seeds.columns) \
-            if len(seeds.columns) and mean.index[0] in seeds.index else False
         std = f.groupby("model").mangrove_iou.std().reindex(mean.index)
+        med = float(std.median()) if std.notna().any() else float("nan")
+        lead = float(mean.iloc[0] - mean.iloc[1]) if len(mean) > 1 else float("nan")
         rows.append(dict(
             region=region, order=" > ".join(mean.index), best=mean.index[0], worst=mean.index[-1],
             best_iou=mean.iloc[0], worst_iou=mean.iloc[-1], spread=mean.iloc[0] - mean.iloc[-1],
-            median_seed_std=float(std.median()) if std.notna().any() else float("nan"),
-            best_by_seed=" ".join(best_by_seed), worst_by_seed=" ".join(worst_by_seed),
-            seed_rank_agreement=float(np.nanmean(pairs)) if pairs else float("nan"),
+            lead_over_second=lead, median_seed_std=med,
+            lead_exceeds_2std=bool(lead > 2 * med) if med == med else False,
             agreement_with_overall=_spearman(mean, global_score.reindex(mean.index)),
-            top_stable=bool(top_ok), seeds=len(seeds.columns)))
+            multi_seed_models=" ".join(seeds.index),
+            best_by_seed=" ".join(seeds[s].idxmax() for s in seeds.columns) if len(seeds) else "",
+            seed_rank_agreement=float(np.nanmean(pairs)) if pairs and len(seeds) > 1 else float("nan")))
     return pd.DataFrame(rows)
 
 
@@ -260,8 +259,9 @@ def run(results_dir, readme_results=None):
                _md(region_table(pr)),
                f"\n## {SPLIT[k]}: balanced accuracy, mangrove vs rest (mean ± std over seeds)\n",
                _md(region_table(pr, "bacc")), f"\n## {SPLIT[k]}: model ranking per region\n",
-               _md(rk[["region", "best", "worst", "spread", "median_seed_std", "best_by_seed",
-                       "seed_rank_agreement", "agreement_with_overall", "top_stable"]]), ""]
+               _md(rk[["region", "order", "spread", "lead_over_second", "median_seed_std",
+                       "lead_exceeds_2std", "agreement_with_overall", "best_by_seed",
+                       "seed_rank_agreement"]]), ""]
         if k == "all11":
             o4 = overall(folds, ORIG4)
             o4.to_csv(results_dir / "overall_all11_on_orig4.csv", index=False)
