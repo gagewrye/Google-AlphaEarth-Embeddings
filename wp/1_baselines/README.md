@@ -79,8 +79,8 @@ max. 1- and 10-label rows are means over 100 and 50 random draws per fold and se
    CCDC). The embeddings' advantage is that a per-pixel linear model is enough, not that they hold
    information the composite lacks. See `leads/2026-12-17-s2-fcn-matches-alphaearth.md`.
 3. **The gap opens at 10 labels per class**, where AlphaEarth leads the best alternative by 0.05
-   (kNN) to 0.09 (ridge) IoU, and closes again at 1 label per class, where every imagery feature
-   set scores 0.33-0.36 with kNN.
+   (kNN) to 0.09 (ridge) IoU, and closes again at 1 label per class, where AlphaEarth, the composites
+   and MOSAIKS all score 0.33-0.36 with kNN (CCDC, Clay and Prithvi 0.17-0.25).
 4. **Google's unregularised linear probe fails when labels ≈ dimensions.** At 10 labels per class
    (about 110 labels) AlphaEarth (64-d) scores 0.403 with least squares and 0.666 with ridge on the
    same draws. Clay (0.297 → 0.491) and Prithvi (0.301 → 0.437) are affected too. The 12-14 band
