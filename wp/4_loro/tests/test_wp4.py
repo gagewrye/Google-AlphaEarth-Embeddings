@@ -108,3 +108,21 @@ def test_region_stats(tmp_path):
     assert len(st) == 2 and (st.chips == 6).all()
     assert np.allclose(st.mangrove + st.water, 1) and np.allclose(st.masked_frac, 2 / 16)
     assert st.mix_distance_to_rest.between(0, 1).all()
+
+
+def test_chip_cache_matches_npz(tmp_path):
+    torch = pytest.importorskip("torch")
+    from mangrove_embed.seg import train as seg
+    _chips(tmp_path / "chips", regions=("a", "b"))
+    paths = list(seg.load_index(tmp_path / "chips").path)
+    want = [seg.ChipDataset(paths)[i] for i in range(len(paths))]
+    orig = seg.ChipDataset.__getitem__
+    try:
+        run_loro.use_chip_cache(tmp_path / "chips", tmp_path / "cache")
+        run_loro.use_chip_cache(tmp_path / "chips", tmp_path / "cache")   # reuses the files
+        ds = seg.ChipDataset(paths[::-1])
+        for i, (x, y) in enumerate(want[::-1]):
+            gx, gy = ds[i]
+            assert torch.equal(gx, x) and torch.equal(gy, y) and gx.dtype == x.dtype
+    finally:
+        seg.ChipDataset.__getitem__ = orig

@@ -38,10 +38,11 @@ from pathlib import Path
 
 # The PC is shared: the whole queue stays within CPU_CAP cores (BLAS/OpenMP threads, kNN n_jobs
 # and DataLoader workers all count). Set before numpy / torch are imported.
-CPU_CAP = 3
+CPU_CAP = int(os.environ.get("WP4_THREADS", 3))   # e.g. 1 for the GPU job + 2 for a CPU job
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[_v] = str(CPU_CAP)
-LOADER_WORKERS = CPU_CAP - 1     # plus the training process itself, held to one thread
+os.environ.setdefault("WANDB_INIT_TIMEOUT", "300")
+LOADER_WORKERS = 0     # chips come from an uncompressed memmap cache, read in the main process
 
 log = logging.getLogger("wp4")
 
@@ -90,6 +91,63 @@ DESCRIBE = {
 WB_PROJECT, WB_GROUP = "alphaearth-mangrove-paper", "wp4"
 TIMING_COLS = ["train_set", "model", "folder", "seed", "region", "seconds", "device", "commit",
                "date"]
+
+
+def use_chip_cache(chips_dir, cache_dir):
+    """Serve train-seg's chips from one uncompressed float16 memmap instead of 3,300 compressed
+    npz files. Decompressing those every epoch, not the GPU, set the fold time (18 min for every
+    model, MLP and SegFormer alike). Values, dtype conversion and augmentation are unchanged."""
+    import json
+    import numpy as np
+    import torch
+    from mangrove_embed.seg import train as seg
+    cache_dir = Path(cache_dir)
+    paths = list(seg.load_index(chips_dir).path)
+    meta = cache_dir / "paths.json"
+    if not meta.exists() or json.loads(meta.read_text()) != paths:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        d0 = np.load(paths[0])
+        x = np.lib.format.open_memmap(cache_dir / "x.npy", "w+", d0["x"].dtype,
+                                      (len(paths), *d0["x"].shape))
+        y = np.lib.format.open_memmap(cache_dir / "y.npy", "w+", d0["y"].dtype,
+                                      (len(paths), *d0["y"].shape))
+        for i, p in enumerate(paths):
+            d = np.load(p)
+            x[i], y[i] = d["x"], d["y"]
+        x.flush(); y.flush()
+        del x, y
+        meta.write_text(json.dumps(paths))
+        log.info("chip cache: %d chips -> %s", len(paths), cache_dir)
+    X = np.load(cache_dir / "x.npy", mmap_mode="r")
+    Y = np.load(cache_dir / "y.npy", mmap_mode="r")
+    index = {p: i for i, p in enumerate(paths)}
+
+    def getitem(self, i):   # ChipDataset.__getitem__ with the np.load swapped for the memmap
+        j = index[self.paths[i]]
+        x = torch.from_numpy(np.asarray(X[j]).astype(np.float32))
+        y = np.asarray(Y[j]).astype(np.int64)
+        y = torch.from_numpy(np.where(y == seg.IGNORE, seg.IGNORE, y - 1))
+        if self.augment:
+            k = int(torch.randint(0, 4, ()))
+            x, y = torch.rot90(x, k, (1, 2)), torch.rot90(y, k, (0, 1))
+            if torch.rand(()) < 0.5:
+                x, y = x.flip(2), y.flip(1)
+        return x.contiguous(), y.contiguous()
+    seg.ChipDataset.__getitem__ = getitem
+
+
+def _retry(fn, what, tries=3, wait_s=60, fatal=True):
+    """W&B and the shared GPU fail now and then; a fold should not take the queue down."""
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception as e:   # noqa: BLE001
+            log.warning("%s failed (%d/%d): %s", what, i + 1, tries, str(e)[:300])
+            if i + 1 == tries:
+                if fatal:
+                    raise
+                return None
+            time.sleep(wait_s)
 
 
 def pixel_folder(model, seed):
@@ -182,10 +240,11 @@ def run_queue(chips_dir, results_dir, models, seeds, train_set="all11", holdouts
                         m = {k: v for k, v in row.items() if k not in ("protocol", "region")}
                         summ = metric_summary({r: m})
                         summ.update({f"test/{k}": v for k, v in m.items()})
-                        log_run(WB_PROJECT, None, WB_GROUP, f"{train_set}/{folder}/holdout_{r}",
-                                "loro", dict(model=model, seed=seed, holdout=r, train_set=train_set,
-                                             n_train_per_region=n_train, description=note),
-                                summ, tags=["wp4", train_set, model])
+                        _retry(lambda: log_run(
+                            WB_PROJECT, None, WB_GROUP, f"{train_set}/{folder}/holdout_{r}", "loro",
+                            dict(model=model, seed=seed, holdout=r, train_set=train_set,
+                                 n_train_per_region=n_train, description=note),
+                            summ, tags=["wp4", train_set, model]), "W&B log", fatal=False)
                 else:
                     if limit_hours is not None and gpu_hours(results_dir) >= limit_hours:
                         log.warning("GPU budget of %.1f h reached; stopping before %s s%d %s",
@@ -199,7 +258,7 @@ def run_queue(chips_dir, results_dir, models, seeds, train_set="all11", holdouts
                         tc = replace(tc, wandb=True, wandb_project=WB_PROJECT, wandb_group=WB_GROUP,
                                      wandb_name=f"{train_set}/{folder}", wandb_notes=note,
                                      wandb_tags=("wp4", train_set, model))
-                    seg.run(tc, "loro", r, restrict)
+                    _retry(lambda: seg.run(tc, "loro", r, restrict), f"{folder} {r}")
                     device = str(seg._device(tc))
                     ckpt = out_dir / folder / f"holdout_{r}_best.pt"
                     if ckpt.exists():   # nothing downstream reads it; 33 folds x 8 models add up
@@ -232,6 +291,8 @@ def main(argv=None):
                     help="wait until the shared GPU has this much free memory before a GPU fold")
     ap.add_argument("--limit-hours", type=float,
                     help="stop starting GPU folds once timing.csv holds this many GPU hours")
+    ap.add_argument("--no-cache", action="store_true",
+                    help="read the npz chips directly, with DataLoader workers (slow)")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--loader-workers", type=int)
     ap.add_argument("--device")
@@ -241,7 +302,11 @@ def main(argv=None):
     from mangrove_embed import config
     apply_caps()
     cfg = config.load(a.config)
-    over = {k: v for k, v in dict(epochs=a.epochs, workers=None if a.loader_workers is None else min(a.loader_workers, LOADER_WORKERS),
+    if not a.no_cache and set(a.models) & set(SEG):
+        use_chip_cache(f"{cfg.data_dir}/chips", Path(__file__).parent / "data" / "chips_cache")
+    elif a.loader_workers is None:
+        a.loader_workers = max(CPU_CAP - 1, 0)
+    over = {k: v for k, v in dict(epochs=a.epochs, workers=None if a.loader_workers is None else min(a.loader_workers, max(CPU_CAP - 1, 0)),
                                   device=a.device).items() if v is not None}
     n = run_queue(f"{cfg.data_dir}/chips", cfg.results_dir, a.models, a.seeds, a.train_set,
                   a.holdouts, a.wandb, a.min_free_mb, limit_hours=a.limit_hours, **over)

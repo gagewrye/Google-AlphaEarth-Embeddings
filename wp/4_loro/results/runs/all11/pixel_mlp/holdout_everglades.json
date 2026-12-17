@@ -1,0 +1,43 @@
+{
+  "tag": "holdout_everglades",
+  "model_info": {
+    "model": "mlp",
+    "params": 17291,
+    "receptive_field_m": 10,
+    "train_px": 300046,
+    "val_px": 30022,
+    "test_px": 99999
+  },
+  "test": {
+    "everglades": {
+      "mangrove_iou": 0.9242762434620382,
+      "mangrove_precision": 0.9597509296895269,
+      "mangrove_recall": 0.961547125998579,
+      "mangrove_f1": 0.9606481882238882,
+      "mangrove_ap": 0.994285709685092,
+      "miou": 0.2739215285017471,
+      "overall_acc": 0.8323983239832399,
+      "mangrove_px": 57707,
+      "valid_px": 99999,
+      "per_class_iou": {
+        "mangrove": 0.9242762434620382,
+        "salt_marsh": 0.0,
+        "tidal_flat": 0.21052631578947367,
+        "water": 0.8757365227332689,
+        "seasonal_water": 0.29810118178196787,
+        "built_up": 0.0,
+        "coastal_forest": 0.10198092443140132,
+        "cropland": 0.0,
+        "herbaceous_wetland": 0.30565607827368985,
+        "other_land": 0.022938018545632016
+      },
+      "threshold": 0.64,
+      "val_mangrove_iou_tuned": 0.9538872486995642,
+      "mangrove_iou_tuned": 0.9246154368569391,
+      "mangrove_f1_tuned": 0.960831363139137,
+      "mangrove_precision_tuned": 0.9785979981670829,
+      "mangrove_recall_tuned": 0.9436983381565495,
+      "fit_seconds": 33.0
+    }
+  }
+}
