@@ -1,0 +1,43 @@
+{
+  "tag": "holdout_jamaica",
+  "model_info": {
+    "model": "knn",
+    "params": null,
+    "receptive_field_m": 10,
+    "train_px": 89998,
+    "val_px": 29983,
+    "test_px": 100012
+  },
+  "test": {
+    "jamaica": {
+      "mangrove_iou": 0.3784730818304736,
+      "mangrove_precision": 0.38547626898384313,
+      "mangrove_recall": 0.954196274246207,
+      "mangrove_f1": 0.5491192926711336,
+      "mangrove_ap": 0.43686085989625506,
+      "miou": 0.25609722931227136,
+      "overall_acc": 0.5988281406231252,
+      "mangrove_px": 20828,
+      "valid_px": 100012,
+      "per_class_iou": {
+        "mangrove": 0.3784730818304736,
+        "tidal_flat": 0.20851460534493474,
+        "water": 0.9320780446868772,
+        "seasonal_water": 0.01879194630872483,
+        "built_up": 0.5353878297205537,
+        "barren": 0.10738255033557047,
+        "coastal_forest": 0.007822833604172177,
+        "cropland": 0.16194331983805668,
+        "herbaceous_wetland": 0.19982105577095138,
+        "other_land": 0.010757025682398816
+      },
+      "threshold": 0.61,
+      "val_mangrove_iou_tuned": 0.9279381136566498,
+      "mangrove_iou_tuned": 0.39059751289050654,
+      "mangrove_f1_tuned": 0.5617693247251788,
+      "mangrove_precision_tuned": 0.4029075588186217,
+      "mangrove_recall_tuned": 0.9274534280775879,
+      "fit_seconds": 172.2
+    }
+  }
+}

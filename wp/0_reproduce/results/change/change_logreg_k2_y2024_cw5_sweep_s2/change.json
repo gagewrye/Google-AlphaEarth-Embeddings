@@ -1,0 +1,312 @@
+{
+  "config": {
+    "temporal_dir": "data/temporal",
+    "out_dir": "results/change",
+    "regions": null,
+    "methods": [
+      "classify_current",
+      "next_class",
+      "next_class_hazard"
+    ],
+    "history": 2,
+    "test_year": 2024,
+    "px_per_chip": 1000,
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.1,
+    "epochs": 10,
+    "batch_size": 8192,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "aux_weight": 1.0,
+    "pseudo": true,
+    "labels": "logreg",
+    "label_run": null,
+    "block_deg": 0.1,
+    "val_frac": 0.1,
+    "seed": 2,
+    "device": null,
+    "tag": "sweep",
+    "select": "change_ap",
+    "merge_tide": true,
+    "save_bundle": null,
+    "loss": "ce",
+    "jaccard_alpha": 0.5,
+    "change_weight": 5.0,
+    "mask_uncertain": 0.0,
+    "mask_flicker": false
+  },
+  "test_year": 2024,
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "chips": 4395,
+  "px": {
+    "train": 3064000,
+    "val": 428000,
+    "test": 903000
+  },
+  "methods": {
+    "classify_current": {
+      "test": {
+        "method": "classify_current",
+        "region": "all",
+        "px": 903000,
+        "mangrove_iou": 0.9683899515105249,
+        "miou": 0.7331270675229171,
+        "acc": 0.962376522702104,
+        "mangrove_ap": 0.9989849087451301,
+        "changed_px": 33974,
+        "changed_frac": 0.037623477297895905,
+        "changed_acc": 0.0,
+        "stable_acc": 1.0,
+        "change_iou": 0.0,
+        "change_ap": 0.41975197934164576,
+        "gain_px": 7838,
+        "loss_px": 7814,
+        "gain_iou": 0.0,
+        "loss_iou": 0.0,
+        "gain_ap": 0.3900612495878948,
+        "loss_ap": 0.358488336836041,
+        "gain_rate": 0.018855896015916127,
+        "loss_rate": 0.01603460552695246,
+        "notide_rate": 0.037623477297895905,
+        "notide_ap": 0.41975197934164576,
+        "durable_rate": 0.02214565655497256,
+        "durable_ap": 0.30514716449389867,
+        "durable_notide_rate": 0.02214565655497256,
+        "durable_notide_ap": 0.30514716449389867,
+        "durable_gain_rate": 0.01222365387223654,
+        "durable_loss_rate": 0.010282999201220255,
+        "durable_gain_ap": 0.30951922643541707,
+        "durable_loss_ap": 0.26196051804023707
+      }
+    },
+    "next_class": {
+      "selected_on": "change AP",
+      "best_val": 0.622175017184949,
+      "history": [
+        {
+          "epoch": 0,
+          "loss": 0.4255088237617408,
+          "val": 0.5748772752506713
+        },
+        {
+          "epoch": 1,
+          "loss": 0.2527147242291478,
+          "val": 0.5737504560270883
+        },
+        {
+          "epoch": 2,
+          "loss": 0.24056207880114763,
+          "val": 0.5975663440354465
+        },
+        {
+          "epoch": 3,
+          "loss": 0.23365206312124784,
+          "val": 0.6039163909291891
+        },
+        {
+          "epoch": 4,
+          "loss": 0.229080195059104,
+          "val": 0.6060412144221083
+        },
+        {
+          "epoch": 5,
+          "loss": 0.2248361087187152,
+          "val": 0.6113759033202619
+        },
+        {
+          "epoch": 6,
+          "loss": 0.22140926097510066,
+          "val": 0.6164858360617935
+        },
+        {
+          "epoch": 7,
+          "loss": 0.2189521882598145,
+          "val": 0.6185647086884718
+        },
+        {
+          "epoch": 8,
+          "loss": 0.21708786231319835,
+          "val": 0.622175017184949
+        },
+        {
+          "epoch": 9,
+          "loss": 0.2162109106098703,
+          "val": 0.6204441370074439
+        }
+      ],
+      "params": 25675,
+      "test": {
+        "method": "next_class",
+        "region": "all",
+        "px": 903000,
+        "mangrove_iou": 0.9642045787283196,
+        "miou": 0.7278345950628518,
+        "acc": 0.9595647840531562,
+        "mangrove_ap": 0.9989928559037983,
+        "changed_px": 33974,
+        "changed_frac": 0.037623477297895905,
+        "changed_acc": 0.4055454170836522,
+        "stable_acc": 0.9812238068826479,
+        "change_iou": 0.32618162295440534,
+        "change_ap": 0.518544173341821,
+        "gain_px": 7838,
+        "loss_px": 7814,
+        "gain_iou": 0.2571282662354243,
+        "loss_iou": 0.3005829770695686,
+        "gain_ap": 0.4074183366249724,
+        "loss_ap": 0.4816948097123879,
+        "gain_rate": 0.018855896015916127,
+        "loss_rate": 0.01603460552695246,
+        "notide_rate": 0.037623477297895905,
+        "notide_ap": 0.5185434753056548,
+        "durable_rate": 0.02214565655497256,
+        "durable_ap": 0.4612401168681483,
+        "durable_notide_rate": 0.02214565655497256,
+        "durable_notide_ap": 0.4612404515648653,
+        "durable_gain_rate": 0.01222365387223654,
+        "durable_loss_rate": 0.010282999201220255,
+        "durable_gain_ap": 0.364503205259606,
+        "durable_loss_ap": 0.43701637691766754
+      }
+    },
+    "next_class_hazard": {
+      "selected_on": "change AP",
+      "best_val": 0.5118030179330182,
+      "history": [
+        {
+          "epoch": 0,
+          "loss": 0.3724694857597351,
+          "val": 0.4271781023076461
+        },
+        {
+          "epoch": 1,
+          "loss": 0.2704181230849448,
+          "val": 0.45726968548674063
+        },
+        {
+          "epoch": 2,
+          "loss": 0.25741026271690587,
+          "val": 0.4679435744488942
+        },
+        {
+          "epoch": 3,
+          "loss": 0.25018429441601425,
+          "val": 0.4841468415427332
+        },
+        {
+          "epoch": 4,
+          "loss": 0.24499680135555119,
+          "val": 0.49685860052816544
+        },
+        {
+          "epoch": 5,
+          "loss": 0.24063961688096466,
+          "val": 0.49749472294288455
+        },
+        {
+          "epoch": 6,
+          "loss": 0.2374155525959503,
+          "val": 0.5032018728222567
+        },
+        {
+          "epoch": 7,
+          "loss": 0.23479984235433624,
+          "val": 0.5103000876172605
+        },
+        {
+          "epoch": 8,
+          "loss": 0.2328240070214782,
+          "val": 0.5111324293309106
+        },
+        {
+          "epoch": 9,
+          "loss": 0.23198433535790008,
+          "val": 0.5118030179330182
+        }
+      ],
+      "params": 25740,
+      "test": {
+        "method": "next_class_hazard",
+        "region": "all",
+        "px": 903000,
+        "mangrove_iou": 0.9439451333785238,
+        "miou": 0.6371989579761588,
+        "acc": 0.9401395348837209,
+        "mangrove_ap": 0.9981219354723986,
+        "changed_px": 33974,
+        "changed_frac": 0.037623477297895905,
+        "changed_acc": 0.6190910696414905,
+        "stable_acc": 0.9526907135114484,
+        "change_iou": 0.3398724146656545,
+        "change_ap": 0.42556999039336085,
+        "gain_px": 7838,
+        "loss_px": 7814,
+        "gain_iou": 0.2948491103902487,
+        "loss_iou": 0.3065572119258662,
+        "gain_ap": 0.3916468850882408,
+        "loss_ap": 0.4062717404703392,
+        "gain_rate": 0.018855896015916127,
+        "loss_rate": 0.01603460552695246,
+        "notide_rate": 0.037623477297895905,
+        "notide_ap": 0.4255700422040606,
+        "durable_rate": 0.02214565655497256,
+        "durable_ap": 0.3400582104345454,
+        "durable_notide_rate": 0.02214565655497256,
+        "durable_notide_ap": 0.34005826707075065,
+        "durable_gain_rate": 0.01222365387223654,
+        "durable_loss_rate": 0.010282999201220255,
+        "durable_gain_ap": 0.3267302544674876,
+        "durable_loss_ap": 0.34241989290718816
+      }
+    }
+  },
+  "readout": {
+    "val_mangrove_iou_gmw": 0.9372087762124214,
+    "label_model": "logreg",
+    "fit_px": 330000,
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "fit_seconds": 12.3
+  },
+  "pairs": {
+    "train": 15320000,
+    "val": 2140000,
+    "test": 903000,
+    "train_before_masks": 15320000,
+    "train_masked": {},
+    "train_change_rate": 0.048056460916996,
+    "train_gmw_targets": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "train_pseudo_targets": []
+  },
+  "cos_persist": 0.9760675430297852
+}

@@ -1,0 +1,629 @@
+{
+  "tag": "pooled",
+  "best_epoch": 13,
+  "val_mangrove_iou": 0.8651397895866381,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 2.590442952784625,
+      "val_mangrove_iou": 0.5200870328525816,
+      "val_miou": 0.047280639350234695
+    },
+    {
+      "epoch": 1,
+      "loss": 1.8628424911788015,
+      "val_mangrove_iou": 0.8182619510921184,
+      "val_miou": 0.27152318918684054
+    },
+    {
+      "epoch": 2,
+      "loss": 1.2161938945452373,
+      "val_mangrove_iou": 0.8609586971846183,
+      "val_miou": 0.37948852388439
+    },
+    {
+      "epoch": 3,
+      "loss": 1.0313603607091038,
+      "val_mangrove_iou": 0.845643325049726,
+      "val_miou": 0.4127634999103414
+    },
+    {
+      "epoch": 4,
+      "loss": 0.938636221668937,
+      "val_mangrove_iou": 0.8507298073339775,
+      "val_miou": 0.4130167500979809
+    },
+    {
+      "epoch": 5,
+      "loss": 0.888500713037722,
+      "val_mangrove_iou": 0.8410027093656179,
+      "val_miou": 0.41846621011984164
+    },
+    {
+      "epoch": 6,
+      "loss": 0.8618223432338599,
+      "val_mangrove_iou": 0.8472372068602234,
+      "val_miou": 0.4310742595230465
+    },
+    {
+      "epoch": 7,
+      "loss": 0.8444582422574362,
+      "val_mangrove_iou": 0.8440235092003233,
+      "val_miou": 0.43841928471715796
+    },
+    {
+      "epoch": 8,
+      "loss": 0.8248264816674319,
+      "val_mangrove_iou": 0.8428660442226822,
+      "val_miou": 0.45211898904432085
+    },
+    {
+      "epoch": 9,
+      "loss": 0.8154987941185633,
+      "val_mangrove_iou": 0.8400539933475973,
+      "val_miou": 0.45698342496472866
+    },
+    {
+      "epoch": 10,
+      "loss": 0.805075743433201,
+      "val_mangrove_iou": 0.8388468533745229,
+      "val_miou": 0.45386088232055305
+    },
+    {
+      "epoch": 11,
+      "loss": 0.7995332967151295,
+      "val_mangrove_iou": 0.8625388841378028,
+      "val_miou": 0.4760232940605216
+    },
+    {
+      "epoch": 12,
+      "loss": 0.7877481566234068,
+      "val_mangrove_iou": 0.8587530346587673,
+      "val_miou": 0.4749588443341634
+    },
+    {
+      "epoch": 13,
+      "loss": 0.7817492327003768,
+      "val_mangrove_iou": 0.8651397895866381,
+      "val_miou": 0.48003115008814246
+    },
+    {
+      "epoch": 14,
+      "loss": 0.77484701935089,
+      "val_mangrove_iou": 0.8626182160808912,
+      "val_miou": 0.48905419789972293
+    },
+    {
+      "epoch": 15,
+      "loss": 0.7710667902773077,
+      "val_mangrove_iou": 0.8606523967557907,
+      "val_miou": 0.49140874105816496
+    },
+    {
+      "epoch": 16,
+      "loss": 0.7682328418348775,
+      "val_mangrove_iou": 0.8523696808601554,
+      "val_miou": 0.48076365955847833
+    },
+    {
+      "epoch": 17,
+      "loss": 0.7600325655305025,
+      "val_mangrove_iou": 0.8614591929094807,
+      "val_miou": 0.49179646228334045
+    },
+    {
+      "epoch": 18,
+      "loss": 0.7590880728129185,
+      "val_mangrove_iou": 0.8579163709804158,
+      "val_miou": 0.490618223592719
+    },
+    {
+      "epoch": 19,
+      "loss": 0.7517948620247118,
+      "val_mangrove_iou": 0.8499445407346836,
+      "val_miou": 0.4867029271805592
+    },
+    {
+      "epoch": 20,
+      "loss": 0.7495132540211533,
+      "val_mangrove_iou": 0.8633903304042607,
+      "val_miou": 0.49499728265592824
+    },
+    {
+      "epoch": 21,
+      "loss": 0.7475842203606259,
+      "val_mangrove_iou": 0.8618281967852399,
+      "val_miou": 0.4936414490592225
+    },
+    {
+      "epoch": 22,
+      "loss": 0.7429758328380007,
+      "val_mangrove_iou": 0.8622314648664959,
+      "val_miou": 0.49429150022491847
+    },
+    {
+      "epoch": 23,
+      "loss": 0.7401479423949213,
+      "val_mangrove_iou": 0.8624000070234686,
+      "val_miou": 0.4976435352012842
+    },
+    {
+      "epoch": 24,
+      "loss": 0.7398134822195227,
+      "val_mangrove_iou": 0.8608586543017536,
+      "val_miou": 0.49639994987291214
+    },
+    {
+      "epoch": 25,
+      "loss": 0.7383165467869152,
+      "val_mangrove_iou": 0.8632802165275203,
+      "val_miou": 0.4980643838686957
+    },
+    {
+      "epoch": 26,
+      "loss": 0.7393735633655028,
+      "val_mangrove_iou": 0.8633725935496962,
+      "val_miou": 0.507549615429662
+    },
+    {
+      "epoch": 27,
+      "loss": 0.7368516298857603,
+      "val_mangrove_iou": 0.8624726679273278,
+      "val_miou": 0.5004174174223462
+    },
+    {
+      "epoch": 28,
+      "loss": 0.7335189416101484,
+      "val_mangrove_iou": 0.8589217190535302,
+      "val_miou": 0.4980543427375833
+    },
+    {
+      "epoch": 29,
+      "loss": 0.7369229211048647,
+      "val_mangrove_iou": 0.8624663308036332,
+      "val_miou": 0.5015757928243392
+    },
+    {
+      "epoch": 30,
+      "loss": 0.7317759390130187,
+      "val_mangrove_iou": 0.8592988291371804,
+      "val_miou": 0.5001022009699239
+    },
+    {
+      "epoch": 31,
+      "loss": 0.7320159761743112,
+      "val_mangrove_iou": 0.8637850902379599,
+      "val_miou": 0.5017847511613522
+    },
+    {
+      "epoch": 32,
+      "loss": 0.7322587930794918,
+      "val_mangrove_iou": 0.8594609290458998,
+      "val_miou": 0.4985034689775727
+    },
+    {
+      "epoch": 33,
+      "loss": 0.7303383467775403,
+      "val_mangrove_iou": 0.862216274189151,
+      "val_miou": 0.5009290683134772
+    },
+    {
+      "epoch": 34,
+      "loss": 0.7298385139667627,
+      "val_mangrove_iou": 0.8614302177058868,
+      "val_miou": 0.501030175127803
+    },
+    {
+      "epoch": 35,
+      "loss": 0.7284389716206174,
+      "val_mangrove_iou": 0.8608743604070946,
+      "val_miou": 0.5006066276481307
+    },
+    {
+      "epoch": 36,
+      "loss": 0.7310254828947963,
+      "val_mangrove_iou": 0.8605209853524729,
+      "val_miou": 0.5005891667644771
+    },
+    {
+      "epoch": 37,
+      "loss": 0.7303824664065333,
+      "val_mangrove_iou": 0.8610621230945505,
+      "val_miou": 0.5006853315440748
+    },
+    {
+      "epoch": 38,
+      "loss": 0.7298495764985229,
+      "val_mangrove_iou": 0.8609518650816889,
+      "val_miou": 0.5006146947105656
+    },
+    {
+      "epoch": 39,
+      "loss": 0.729673477284836,
+      "val_mangrove_iou": 0.8609826104438836,
+      "val_miou": 0.5006527315616949
+    }
+  ],
+  "train_chips": 2120,
+  "val_chips": 268,
+  "train_class_px": {
+    "mangrove": 15110105,
+    "salt_marsh": 79805,
+    "tidal_flat": 1396481,
+    "water": 5791281,
+    "seasonal_water": 1092123,
+    "built_up": 260448,
+    "barren": 63057,
+    "coastal_forest": 4858199,
+    "cropland": 662545,
+    "herbaceous_wetland": 455978,
+    "other_land": 1314778
+  },
+  "model_info": {
+    "mlp_hidden": [
+      128,
+      64
+    ],
+    "mlp_norm": false,
+    "mlp_dropout": 0.0,
+    "mlp_context": [],
+    "receptive_field_px": 1,
+    "receptive_field_m": 10,
+    "params": 17291,
+    "model_in_channels": 64,
+    "pretrained": false,
+    "device": "cuda",
+    "amp": true
+  },
+  "config": {
+    "chips_dir": "data/chips",
+    "out_dir": "results/model_comparison",
+    "weights": "nvidia/segformer-b0-finetuned-ade-512-512",
+    "stem_stride": 2,
+    "epochs": 40,
+    "batch_size": 16,
+    "lr_backbone": 6e-05,
+    "lr_new": 0.0006,
+    "weight_decay": 0.01,
+    "alpha": 0.5,
+    "block_deg": 0.1,
+    "val_frac": 0.1,
+    "workers": 4,
+    "seed": 2,
+    "max_chips_per_region": null,
+    "device": null,
+    "model": "mlp",
+    "pca": null,
+    "input_proj": null,
+    "fcn_width": 64,
+    "fcn_dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "mlp_hidden": [
+      128,
+      64
+    ],
+    "mlp_norm": false,
+    "mlp_dropout": 0.0,
+    "mlp_context": [],
+    "name_seed": true,
+    "from_scratch": false,
+    "amp": null,
+    "wandb": false,
+    "wandb_project": "mangrove-embed",
+    "wandb_entity": null,
+    "wandb_name": null,
+    "wandb_group": null,
+    "wandb_tags": [],
+    "wandb_notes": null
+  },
+  "test": {
+    "everglades": {
+      "mangrove_iou": 0.9039837426324253,
+      "mangrove_precision": 0.9919874918523083,
+      "mangrove_recall": 0.9106328943444507,
+      "mangrove_f1": 0.9495708628085113,
+      "mangrove_ap": 0.9962541927941557,
+      "miou": 0.29788466536253205,
+      "overall_acc": 0.8625147217934123,
+      "mangrove_px": 519755,
+      "valid_px": 814269,
+      "per_class_iou": {
+        "mangrove": 0.9039837426324253,
+        "salt_marsh": 0.28793303413847005,
+        "tidal_flat": 0.21875827960787778,
+        "water": 0.793004608997067,
+        "seasonal_water": 0.6401298428341234,
+        "built_up": 0.02425876010781671,
+        "barren": 0.023255813953488372,
+        "coastal_forest": 0.018760195758564437,
+        "cropland": 0.0,
+        "herbaceous_wetland": 0.24580216561175916,
+        "other_land": 0.12084487534626039
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9491946709087293,
+      "mangrove_f1_tuned": 0.973935220606988,
+      "mangrove_precision_tuned": 0.9785078486561493,
+      "mangrove_recall_tuned": 0.9694051301277845,
+      "chips": 57
+    },
+    "jamaica": {
+      "mangrove_iou": 0.8683810957438015,
+      "mangrove_precision": 0.9377319665122572,
+      "mangrove_recall": 0.9215185665677127,
+      "mangrove_f1": 0.9295545729101905,
+      "mangrove_ap": 0.9798111964696118,
+      "miou": 0.43765136672220273,
+      "overall_acc": 0.8838376213784841,
+      "mangrove_px": 216599,
+      "valid_px": 1033338,
+      "per_class_iou": {
+        "mangrove": 0.8683810957438015,
+        "tidal_flat": 0.10151902198704497,
+        "water": 0.924344617252681,
+        "seasonal_water": 0.045249684514151796,
+        "built_up": 0.6041748806238226,
+        "barren": 0.26022628372497825,
+        "coastal_forest": 0.8451126097202892,
+        "cropland": 0.0,
+        "herbaceous_wetland": 0.24805421718642454,
+        "other_land": 0.479451256468833
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.833434497770894,
+      "mangrove_f1_tuned": 0.9091511027900817,
+      "mangrove_precision_tuned": 0.8723245777378579,
+      "mangrove_recall_tuned": 0.9492240577844525,
+      "chips": 69
+    },
+    "mahakam": {
+      "mangrove_iou": 0.7764563281568778,
+      "mangrove_precision": 0.9584895038592021,
+      "mangrove_recall": 0.8034747404500522,
+      "mangrove_f1": 0.8741631481168721,
+      "mangrove_ap": 0.9651439159207201,
+      "miou": 0.37508585273650996,
+      "overall_acc": 0.7689184621630757,
+      "mangrove_px": 80524,
+      "valid_px": 500001,
+      "per_class_iou": {
+        "mangrove": 0.7764563281568778,
+        "tidal_flat": 0.08476994269547078,
+        "water": 0.7189408409781819,
+        "seasonal_water": 0.21426342072409488,
+        "built_up": 0.25644329896907214,
+        "barren": 0.15254237288135594,
+        "coastal_forest": 0.911763439007581,
+        "cropland": 0.2721518987341772,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.3635269852182881
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.7937969469348195,
+      "mangrove_f1_tuned": 0.8850466027286235,
+      "mangrove_precision_tuned": 0.8523358001850139,
+      "mangrove_recall_tuned": 0.9203683471203371,
+      "chips": 36
+    },
+    "matang": {
+      "mangrove_iou": 0.9697097493497836,
+      "mangrove_precision": 0.9927853600292739,
+      "mangrove_recall": 0.9765917404739693,
+      "mangrove_f1": 0.9846219725214767,
+      "mangrove_ap": 0.9987227245130885,
+      "miou": 0.40791868312890694,
+      "overall_acc": 0.9641923057101629,
+      "mangrove_px": 802879,
+      "valid_px": 1241856,
+      "per_class_iou": {
+        "mangrove": 0.9697097493497836,
+        "salt_marsh": 0.0,
+        "tidal_flat": 0.8459104712773662,
+        "water": 0.9488712749802127,
+        "seasonal_water": 0.16102668880091942,
+        "built_up": 0.556732223903177,
+        "barren": 0.0189873417721519,
+        "coastal_forest": 0.7974641800241259,
+        "cropland": 0.06020823902218198,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.12819534528805798
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9719150296452465,
+      "mangrove_f1_tuned": 0.9857575149372404,
+      "mangrove_precision_tuned": 0.9834269035572087,
+      "mangrove_recall_tuned": 0.9880991991333617,
+      "chips": 79
+    },
+    "mekong": {
+      "mangrove_iou": 0.8739686579435546,
+      "mangrove_precision": 0.9710143264371193,
+      "mangrove_recall": 0.8973802044335655,
+      "mangrove_f1": 0.9327462913948897,
+      "mangrove_ap": 0.9862828525017197,
+      "miou": 0.3480264044818646,
+      "overall_acc": 0.8093866868026184,
+      "mangrove_px": 471449,
+      "valid_px": 980005,
+      "per_class_iou": {
+        "mangrove": 0.8739686579435546,
+        "salt_marsh": 0.0,
+        "tidal_flat": 0.5111757007121853,
+        "water": 0.7624273314813965,
+        "seasonal_water": 0.33889522920953324,
+        "built_up": 0.487551070293676,
+        "barren": 0.05179454115624328,
+        "coastal_forest": 0.32492157546183337,
+        "cropland": 0.40248251506128385,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.07507382798080472
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.8847343866693824,
+      "mangrove_f1_tuned": 0.9388425158760382,
+      "mangrove_precision_tuned": 0.9305768092877109,
+      "mangrove_recall_tuned": 0.9472563761734651,
+      "chips": 72
+    },
+    "niger_delta": {
+      "mangrove_iou": 0.974894624479965,
+      "mangrove_precision": 0.9862728267039554,
+      "mangrove_recall": 0.9883047426141606,
+      "mangrove_f1": 0.9872877391994289,
+      "mangrove_ap": 0.9992006116613016,
+      "miou": 0.37453638792347854,
+      "overall_acc": 0.9499655805161373,
+      "mangrove_px": 720805,
+      "valid_px": 903558,
+      "per_class_iou": {
+        "mangrove": 0.974894624479965,
+        "tidal_flat": 0.49279204037909874,
+        "water": 0.7640567101659417,
+        "seasonal_water": 0.20571389839699056,
+        "built_up": 0.11282051282051282,
+        "barren": 0.22686945500633712,
+        "coastal_forest": 0.9135291379859393,
+        "cropland": 0.0,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.0546875
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9538592016938142,
+      "mangrove_f1_tuned": 0.976384788491317,
+      "mangrove_precision_tuned": 0.9598695002148767,
+      "mangrove_recall_tuned": 0.9934783425843555,
+      "chips": 62
+    },
+    "papua": {
+      "mangrove_iou": 0.9759100317243764,
+      "mangrove_precision": 0.9853585895436019,
+      "mangrove_recall": 0.9902699507887393,
+      "mangrove_f1": 0.9878081654079157,
+      "mangrove_ap": 0.9990691627623544,
+      "miou": 0.32297278728246714,
+      "overall_acc": 0.9563658921697571,
+      "mangrove_px": 632782,
+      "valid_px": 872093,
+      "per_class_iou": {
+        "mangrove": 0.9759100317243764,
+        "salt_marsh": 0.0,
+        "tidal_flat": 0.6965397030342156,
+        "water": 0.0,
+        "seasonal_water": 0.20686116405219176,
+        "barren": 0.0,
+        "coastal_forest": 0.9395320988193323,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.08791208791208792
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9605519029539772,
+      "mangrove_f1_tuned": 0.9798790855847346,
+      "mangrove_precision_tuned": 0.9615058661511163,
+      "mangrove_recall_tuned": 0.9989681644333159,
+      "chips": 60
+    },
+    "para": {
+      "mangrove_iou": 0.9511648906423957,
+      "mangrove_precision": 0.9846298061730395,
+      "mangrove_recall": 0.965500450480947,
+      "mangrove_f1": 0.9749713058123314,
+      "mangrove_ap": 0.9967496058818968,
+      "miou": 0.3879502412517269,
+      "overall_acc": 0.8401022207534365,
+      "mangrove_px": 384034,
+      "valid_px": 792794,
+      "per_class_iou": {
+        "mangrove": 0.9511648906423957,
+        "salt_marsh": 0.0,
+        "tidal_flat": 0.4463880882671254,
+        "water": 0.5703614753093984,
+        "seasonal_water": 0.1291074835700657,
+        "built_up": 0.14681440443213298,
+        "barren": 0.21878967414303852,
+        "coastal_forest": 0.8169624128351948,
+        "cropland": 0.0,
+        "herbaceous_wetland": 0.3967194077514879,
+        "other_land": 0.5911448168181564
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9442397739639181,
+      "mangrove_f1_tuned": 0.9713202935240864,
+      "mangrove_precision_tuned": 0.9659680516403154,
+      "mangrove_recall_tuned": 0.9767321773435644,
+      "chips": 52
+    },
+    "rufiji": {
+      "mangrove_iou": 0.9703992178359659,
+      "mangrove_precision": 0.9792594345202886,
+      "mangrove_recall": 0.9907622629224188,
+      "mangrove_f1": 0.9849772665883699,
+      "mangrove_ap": 0.9989329023004334,
+      "miou": 0.46408954112725465,
+      "overall_acc": 0.8957217808987051,
+      "mangrove_px": 417743,
+      "valid_px": 852738,
+      "per_class_iou": {
+        "mangrove": 0.9703992178359659,
+        "tidal_flat": 0.6274381591029244,
+        "water": 0.8304154368033834,
+        "seasonal_water": 0.14776181265542968,
+        "built_up": 0.10743285446595878,
+        "barren": 0.23328380386329867,
+        "coastal_forest": 0.5946791507498385,
+        "cropland": 0.0,
+        "herbaceous_wetland": 0.3747859414498899,
+        "other_land": 0.7546990343458572
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9453423620947243,
+      "mangrove_f1_tuned": 0.9719033323026901,
+      "mangrove_precision_tuned": 0.9503023210454457,
+      "mangrove_recall_tuned": 0.9945091955665326,
+      "chips": 62
+    },
+    "sundarbans": {
+      "mangrove_iou": 0.9743584856858928,
+      "mangrove_precision": 0.9957125130071394,
+      "mangrove_recall": 0.9784636668361795,
+      "mangrove_f1": 0.9870127362887701,
+      "mangrove_ap": 0.9990875173538771,
+      "miou": 0.37649075447853925,
+      "overall_acc": 0.9354582856259648,
+      "mangrove_px": 731508,
+      "valid_px": 983426,
+      "per_class_iou": {
+        "mangrove": 0.9743584856858928,
+        "tidal_flat": 0.20830188679245282,
+        "water": 0.8282309485539103,
+        "seasonal_water": 0.4134599639757655,
+        "built_up": 0.2400990099009901,
+        "barren": 0.02622950819672131,
+        "coastal_forest": 0.31590729523307876,
+        "cropland": 0.758320446446581,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.0
+      },
+      "threshold": 0.15,
+      "val_mangrove_iou_tuned": 0.8832467852481907,
+      "mangrove_iou_tuned": 0.9725191448627951,
+      "mangrove_f1_tuned": 0.9860681427560408,
+      "mangrove_precision_tuned": 0.9886402800397354,
+      "mangrove_recall_tuned": 0.9835093545589609,
+      "chips": 63
+    }
+  }
+}

@@ -213,6 +213,7 @@ stage_report() {
 # README 2.5 storm check (Sentinel-2, Earth Engine). Reads the report cache left by stage_report
 # (shipped bundle) and writes results/change_report/storm_*.csv.
 stage_storm() {
+  mkdir -p configs && cp "$REPO/configs/default.yaml" configs/   # the storm scripts read this relative path
   say "storm check"; py "$REPO/scripts/storm_check.py"
   say "storm damage by confidence"; py "$REPO/scripts/storm_damage_by_confidence.py"
 }
