@@ -34,7 +34,7 @@ north, 0.95-0.98 on Saloum, 0.78-0.93 on Qeshm, 0.67-0.87 on NZ Northland.
 - **NZ Northland fails for every model** (0.33-0.60), with seed spread up to 0.21.
 - **No model is safest everywhere.** Logistic regression and the unregularized MLP 128-64 are the
   steadiest across the four regions. The regularized MLP, the README's recommendation for a new
-  coast, has one seed at 0.27 on NZ Northland. Spatial context does not help on any unseen region.
+  coast, has one seed at 0.28 on NZ Northland. Spatial context does not help on any unseen region.
 
 ## How the regions were chosen
 
