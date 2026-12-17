@@ -72,6 +72,8 @@ def run(budget_hours, seeds=(0, 1, 2), wandb=True, out=OUT):
 def paired(df, a, b, metric="mangrove_iou"):
     """Per-region mean over the seeds both inputs have, and b - a."""
     d = df[(df.metric == metric) & df.features.isin([a, b])]
+    if not {a, b} <= set(d.features):
+        return pd.DataFrame(columns=[a, b, "diff", "seeds"])
     p = d.pivot_table(index=["region", "seed"], columns="features", values="value").dropna()
     g = p.groupby("region").agg(["mean", "count"])
     return pd.DataFrame({a: g[a]["mean"], b: g[b]["mean"], "diff": g[b]["mean"] - g[a]["mean"],
