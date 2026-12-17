@@ -206,3 +206,28 @@ def test_pipeline_end_to_end(tmp_path):
     from baselines import table
     text = table.build(out / "summary.csv", out / "table.md")
     assert "AlphaEarth (64)" in text and "XY (4)" in text and "kNN k=1 @10" in text
+
+
+def test_ridge_probe_beats_least_squares_when_labels_match_dimension(tmp_path):
+    # 3 classes x 10 labels = 30 training points in 28 dimensions: least squares nearly
+    # interpolates and overfits, ridge with a leave-one-out penalty does not
+    X, y = _blobs(n=3000, d=28, sep=0.6, seed=3)
+    i = M.few_shot_index(y[:1000], 10, np.random.default_rng(0))
+    pred, c = M.ridge_predict(X[i], y[i], X[1000:])
+    ls = M.linear_predict(X[i], y[i], X[1000:])
+    assert c in M.RIDGE_GRID
+    assert (pred == y[1000:]).mean() > (ls == y[1000:]).mean() + 0.05
+    # one label per class: fixed penalty, still a valid classifier
+    j = M.few_shot_index(y[:1000], 1, np.random.default_rng(0))
+    pred1, c1 = M.ridge_predict(X[j], y[j], X[1000:])
+    assert c1 == M.RIDGE_FIXED and (pred1 == y[1000:]).mean() > 0.4
+    # the job writes summary rows
+    shared = synthetic_chips(tmp_path / "shared")
+    own = tmp_path / "own"
+    H.build_pools("chips", [0], own=own, shared=shared, n_train=300, n_val=60, n_test=400,
+                  block_deg=0.3)
+    H.extract_features("chips", ["aef"], [0], own=own, shared=shared)
+    df = H.run_ridge_job("chips", "aef", 0, own=own, shared=shared, out=tmp_path / "r",
+                         shots={1: 2, 10: 2})
+    assert list(df.columns) == SUMMARY_COLUMNS and set(df.model) == {"ridge"}
+    assert (tmp_path / "r" / "runs" / "loro_chips_ridge__aef__s0.csv").exists()

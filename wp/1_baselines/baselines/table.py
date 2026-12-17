@@ -18,9 +18,9 @@ LABEL = dict(aef="AlphaEarth (64)", s2s1="S2 + S1 composite (14)", s2="S2 compos
              ccdc="CCDC (54)", mosaiks="MOSAIKS (1024)", clay="Clay v1.5 (1024)",
              prithvi="Prithvi-EO-1.0 (2304)", satclip="SatCLIP (256)", xyz="XYZ (5)", xy="XY (4)")
 COLS = [("knn1", "1"), ("knn1", "10"), ("knn1", "max"), ("knn3", "10"), ("knn3", "max"),
-        ("linear", "1"), ("linear", "10"), ("linear", "max"), ("logreg", "max"), ("mlp", "max"),
+        ("linear", "1"), ("ridge", "1"), ("linear", "10"), ("ridge", "10"), ("linear", "max"), ("logreg", "max"), ("mlp", "max"),
         ("fcn", "max")]
-HEAD = dict(knn1="kNN k=1", knn3="kNN k=3", linear="linear", logreg="logreg", mlp="MLP", fcn="FCN")
+HEAD = dict(knn1="kNN k=1", knn3="kNN k=3", linear="linear", ridge="ridge", logreg="logreg", mlp="MLP", fcn="FCN")
 README4 = ["everglades", "jamaica", "mekong", "sundarbans"]
 
 

@@ -131,6 +131,51 @@ def linear_predict(Xtr, ytr, Xte, device="cpu"):
     return classes[linear_scores(W, Xte, device).argmax(1)]
 
 
+RIDGE_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0)
+RIDGE_FIXED = 1.0
+
+
+@torch.no_grad()
+def ridge_predict(Xtr, ytr, Xte, device="cpu", grid=RIDGE_GRID, fixed=RIDGE_FIXED, chunk=65536):
+    """Regularised counterpart of the least-squares probe for small label counts: one-vs-rest
+    ridge regression on {-1, +1} targets, solved in the dual (n x n). The penalty is
+    lambda = c * trace(K) / n with K the centred Gram matrix. c is chosen by closed-form
+    leave-one-out error on the training labels only; when no class has two samples (1 label per
+    class) leave-one-out says nothing about a class, so c = `fixed` is used.
+    Returns (predicted class, c)."""
+    classes = np.unique(ytr)
+    X = torch.as_tensor(Xtr, dtype=torch.float64, device=device)
+    n = len(X)
+    mu = X.mean(0, keepdim=True)
+    Xc = X - mu
+    yi = torch.as_tensor(np.searchsorted(classes, ytr), device=device)
+    T = -torch.ones(n, len(classes), dtype=torch.float64, device=device)
+    T[torch.arange(n, device=device), yi] = 1.0
+    t_mean = T.mean(0, keepdim=True)
+    Tc = T - t_mean
+    K = Xc @ Xc.T
+    unit = (torch.trace(K) / n).clamp_min(1e-12)
+    eye = torch.eye(n, dtype=torch.float64, device=device)
+    c_best = fixed
+    if np.bincount(np.searchsorted(classes, ytr)).max() >= 2:
+        best = None
+        for c in grid:
+            inv = torch.linalg.inv(K + c * unit * eye)
+            loo = (inv @ Tc) / torch.diagonal(inv)[:, None]      # leave-one-out residuals
+            err = float((loo ** 2).mean())
+            if best is None or err < best:
+                best, c_best = err, c
+    alpha = torch.linalg.solve(K + c_best * unit * eye, Tc)
+    W = (Xc.T @ alpha).float()                                    # [d, classes]
+    b = (t_mean - mu @ (Xc.T @ alpha)).float()
+    out = []
+    for lo in range(0, len(Xte), chunk):
+        x = torch.as_tensor(Xte[lo:lo + chunk], dtype=torch.float32, device=device)
+        out.append((x @ W + b).argmax(1).cpu().numpy())
+    pred = np.concatenate(out) if out else np.zeros(0, int)
+    return classes[pred], c_best
+
+
 # ------------------------------------------------------------------ logistic regression
 def logreg_fit(Xtr, ytr, C=1.0, device="cpu", max_iter=300, seed=0):
     """Multinomial logistic regression minimising scikit-learn's objective

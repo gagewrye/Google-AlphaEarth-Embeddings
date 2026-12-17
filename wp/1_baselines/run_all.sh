@@ -24,6 +24,10 @@ $PY -m baselines.harness pools  --kind chips
 $PY -m baselines.harness feats  --kind chips
 $PY -m baselines.harness probe  --kind chips --wandb
 
+# 4b. Regularised linear probe at 1 and 10 labels per class (same draws as the least-squares one)
+$PY -m baselines.harness ridge --kind points --wandb
+$PY -m baselines.harness ridge --kind chips --wandb
+
 # 5. FCN on dense rasters, the README's four held-out regions
 $PY -m baselines.fcn prepare --features s2s1 ccdc
 $PY -m baselines.fcn train   --features aef s2s1 ccdc --wandb

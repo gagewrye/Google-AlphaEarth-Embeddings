@@ -193,6 +193,48 @@ def run_job(kind, name, seed, regions=None, own=DATA, shared=SHARED_DATA, out=RE
     return df
 
 
+def run_ridge_job(kind, name, seed, regions=None, own=DATA, shared=SHARED_DATA, out=RESULTS,
+                  device="cpu", wandb=False, shots=SHOTS):
+    """Regularised linear probe (probes.ridge_predict) at 1 and 10 labels per class, on the
+    same random draws as the least-squares probe in run_job. Kept as its own job so finished
+    jobs are not rerun; rows go to results/runs/<split>_ridge__<feature>__s<seed>.csv."""
+    regions = regions or regions_available(kind, shared)
+    rows, t0 = [], time.time()
+    for h in regions:
+        tr = [r for r in regions if r != h]
+        Xtr, ytr = load_split(kind, name, seed, tr, "train", own)
+        Xte, yte = load_split(kind, name, seed, [h], "test", own)
+        mu, sd = M.fit_scaler(Xtr)
+        scale = F.SCALE.get(name, True)
+        Xte = M.apply_scaler(Xte, mu, sd, scale)
+        for n, trials in shots.items():
+            ms, cs = [], []
+            for t in range(trials):
+                rng = np.random.default_rng([seed, P.zlib.crc32(h.encode()), n, t])
+                i = np.sort(M.few_shot_index(ytr, n, rng))
+                pred, c = M.ridge_predict(M.apply_scaler(Xtr[i], mu, sd, scale), ytr[i], Xte,
+                                          device)
+                ms.append(M.class_metrics(yte, pred)); cs.append(c)
+            df = pd.DataFrame(ms)
+            for k in df.columns:
+                rows.append(dict(model="ridge", region=h, n_labels=n, metric=k,
+                                 value=float(df[k].mean()),
+                                 notes=f"mean of {trials} draws; draw sd {df[k].std():.4f}; "
+                                       f"median c {np.median(cs):g}"))
+        log.info("ridge %s %s s%d holdout %s (%.0f s): %s", kind, name, seed, h, time.time() - t0,
+                 " ".join(f"@{r['n_labels']}={r['value']:.3f}" for r in rows[-6:]
+                          if r["metric"] == "mangrove_iou"))
+    df = pd.DataFrame(rows)
+    df["package"], df["features"], df["split"], df["seed"] = "wp1", name, SPLIT[kind], seed
+    df["commit"], df["date"] = commit_hash(), datetime.date.today().isoformat()
+    path = Path(out) / "runs" / f"{SPLIT[kind]}_ridge__{name}__s{seed}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df[SUMMARY_COLUMNS].to_csv(path, index=False)
+    if wandb:
+        log_wandb_safe(path, own)
+    return df[SUMMARY_COLUMNS]
+
+
 def log_wandb_safe(csv_path, own=DATA, tries=3):
     """Log one job's csv to W&B. A W&B outage must not lose a finished job: failures are
     retried, then left for `python -m baselines.harness wandb` to backfill. A marker under
@@ -202,7 +244,7 @@ def log_wandb_safe(csv_path, own=DATA, tries=3):
     if mark.exists():
         return True
     df = pd.read_csv(csv_path, dtype={"n_labels": str})
-    split, name, seed = csv_path.stem.split("__")
+    split, name, seed = csv_path.stem.split("__")          # split may carry a _ridge suffix
     for k in range(tries):
         try:
             log_wandb(df, name, split, int(seed[1:]),
@@ -244,7 +286,7 @@ def summarize(out=RESULTS):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["pools", "feats", "probe", "summarize", "wandb"])
+    ap.add_argument("stage", choices=["pools", "feats", "probe", "ridge", "summarize", "wandb"])
     ap.add_argument("--kind", choices=["chips", "points"], default="chips")
     ap.add_argument("--features", nargs="*")
     ap.add_argument("--seeds", nargs="*", type=int, default=[0, 1, 2])
@@ -271,6 +313,13 @@ def main(argv=None):
                 if path.exists() and not a.force:
                     continue
                 run_job(a.kind, name, seed, a.regions, device=device, wandb=a.wandb)
+    elif a.stage == "ridge":
+        for name in a.features or default:
+            for seed in a.seeds:
+                path = RESULTS / "runs" / f"{SPLIT[a.kind]}_ridge__{name}__s{seed}.csv"
+                if path.exists() and not a.force:
+                    continue
+                run_ridge_job(a.kind, name, seed, a.regions, device=device, wandb=a.wandb)
     elif a.stage == "wandb":                       # backfill jobs whose W&B logging failed
         todo = [f for f in sorted((RESULTS / "runs").glob("loro_*__s*.csv"))
                 if "_fcn__" not in f.name]
