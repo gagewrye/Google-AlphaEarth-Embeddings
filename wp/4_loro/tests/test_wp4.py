@@ -126,3 +126,19 @@ def test_chip_cache_matches_npz(tmp_path):
             assert torch.equal(gx, x) and torch.equal(gy, y) and gx.dtype == x.dtype
     finally:
         seg.ChipDataset.__getitem__ = orig
+
+
+def test_backfill_finds_missing_folds(tmp_path):
+    import json
+    import wandb_backfill
+    d = tmp_path / "runs" / "all11" / "pixel_logreg"
+    d.mkdir(parents=True)
+    for r in ("a", "b"):
+        (d / f"holdout_{r}.json").write_text(json.dumps(
+            dict(test={r: dict(mangrove_iou=0.5, per_class_iou={"mangrove": 0.5})})))
+    folds = wandb_backfill.fold_names(tmp_path)
+    assert set(folds) == {"all11/pixel_logreg/holdout_a", "all11/pixel_logreg/holdout_b"}
+    todo = wandb_backfill.missing(folds, ["all11/pixel_logreg/holdout_a", "other"])
+    assert list(todo) == ["all11/pixel_logreg/holdout_b"]
+    _, summ = wandb_backfill.summary_of(todo["all11/pixel_logreg/holdout_b"])
+    assert summ == {"test/b/mangrove_iou": 0.5, "test/mangrove_iou": 0.5}
