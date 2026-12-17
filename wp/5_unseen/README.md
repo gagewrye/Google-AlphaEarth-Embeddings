@@ -165,6 +165,75 @@ so the failure is one of transfer: the training set has no temperate, low Avicen
 holds more mildly for Qeshm. Not tested: whether one temperate training region closes the gap,
 and how much of the NZ error is GMW v3 label noise.
 
+### Lead followed: how many local labels repair transfer?
+
+Note: `leads/2026-12-16-local-labels.md` (closed). `fewshot.py` adds k local labelled pixels,
+drawn from 3 whole 0.1° blocks of the unseen region, to the 11-region pool, or uses them alone,
+and tests on every other block of that region. Mean of 9 repeats (seeds 0-2 × 3 block draws);
+spreads are in `results/fewshot_tables.md`, per-seed rows in `results/fewshot_summary.csv`.
+The labels are the same global products as in training, so this is agreement with the label
+source, not accuracy against ground truth.
+
+Two weightings of local against pooled pixels: **weight 1** (a local pixel counts like any of
+the 330,000 pooled pixels) and **region-equal** (the k local pixels together count as one
+training region, 30,000 / k each).
+
+Logistic regression, mangrove IoU:
+
+| region | use of local labels | k = 0 | 10 | 30 | 100 | 300 | 1,000 | 3,000 | within-region |
+|---|---|---|---|---|---|---|---|---|---|
+| NZ Northland | pool, region-equal | 0.527 | 0.613 | 0.667 | 0.768 | 0.796 | 0.797 | 0.799 | 0.840 |
+| | pool, weight 1 | | 0.529 | 0.528 | 0.532 | 0.545 | 0.714 | 0.723 | |
+| | local alone | | 0.137 | 0.286 | 0.693 | 0.793 | 0.816 | 0.819 | |
+| Qeshm | pool, region-equal | 0.815 | 0.800 | 0.869 | 0.881 | 0.904 | 0.909 | 0.910 | 0.918 |
+| | pool, weight 1 | | 0.815 | 0.815 | 0.816 | 0.843 | 0.884 | 0.898 | |
+| | local alone | | 0.544 | 0.682 | 0.827 | 0.867 | 0.877 | 0.882 | |
+| Saloum | pool, region-equal | 0.909 | 0.930 | 0.949 | 0.951 | 0.950 | 0.952 | 0.952 | 0.961 |
+| | pool, weight 1 | | 0.908 | 0.909 | 0.910 | 0.923 | 0.937 | 0.940 | |
+| | local alone | | 0.512 | 0.701 | 0.832 | 0.907 | 0.931 | 0.946 | |
+| Baja north | pool, region-equal | 0.835 | 0.845 | 0.860 | 0.861 | 0.869 | 0.868 | 0.868 | 0.881 |
+| | pool, weight 1 | | 0.835 | 0.839 | 0.840 | 0.842 | 0.851 | 0.854 | |
+| | local alone | | 0.152 | 0.443 | 0.620 | 0.732 | 0.816 | 0.844 | |
+
+Per-pixel MLP 128-64 (a pixel-sampled re-implementation, not the chip-trained model of the main
+table; its zero-shot score on NZ Northland is lower, 0.300 against 0.601):
+
+| region | use of local labels | k = 0 | 10 | 30 | 100 | 300 | 1,000 | 3,000 | within-region |
+|---|---|---|---|---|---|---|---|---|---|
+| NZ Northland | pool, region-equal | 0.300 | 0.659 | 0.753 | 0.763 | 0.783 | 0.801 | 0.804 | 0.843 |
+| | pool, weight 1 | | 0.412 | 0.501 | 0.626 | 0.679 | 0.743 | 0.782 | |
+| | local alone | | 0.513 | 0.649 | 0.739 | 0.754 | 0.768 | 0.798 | |
+| Qeshm | pool, region-equal | 0.762 | 0.787 | 0.851 | 0.855 | 0.883 | 0.898 | 0.907 | 0.925 |
+| | pool, weight 1 | | 0.790 | 0.813 | 0.853 | 0.874 | 0.889 | 0.902 | |
+| | local alone | | 0.745 | 0.815 | 0.772 | 0.857 | 0.882 | 0.901 | |
+| Saloum | pool, region-equal | 0.938 | 0.941 | 0.953 | 0.955 | 0.955 | 0.959 | 0.960 | 0.966 |
+| | pool, weight 1 | | 0.932 | 0.936 | 0.936 | 0.948 | 0.954 | 0.956 | |
+| | local alone | | 0.873 | 0.910 | 0.941 | 0.942 | 0.954 | 0.958 | |
+| Baja north | pool, region-equal | 0.863 | 0.856 | 0.863 | 0.864 | 0.865 | 0.873 | 0.874 | 0.888 |
+| | pool, weight 1 | | 0.868 | 0.864 | 0.868 | 0.871 | 0.873 | 0.875 | |
+| | local alone | | 0.390 | 0.689 | 0.777 | 0.764 | 0.791 | 0.811 | |
+
+- **A few hundred local pixels repair most of the transfer failure.** With region-equal
+  weighting, 300 local pixels (about 40 of them mangrove in NZ Northland) lift logistic
+  regression from 0.53 to 0.80 on NZ Northland and from 0.82 to 0.90 on Qeshm. More than 300
+  adds little. A gap of 0.01-0.04 to the within-region score remains at 3,000.
+- **The weighting decides whether small label sets help.** At weight 1, 300 pixels are 0.1% of
+  the pool and logistic regression barely moves (NZ Northland 0.545); it takes 1,000 or more.
+  The MLP responds to weight-1 labels sooner, but on NZ Northland region-equal is still better
+  at every k.
+- **Ten to thirty pixels are a gamble.** Region-equal weighting at k = 10 or 30 has a std of
+  0.21 on NZ Northland and 0.09-0.12 on Qeshm across draws, and at k = 10 on Qeshm the mean is
+  below zero-shot. From k = 100 the spread is 0.05 or less for logistic regression.
+- **Local labels alone need 300 to 1,000 pixels** to match pool plus local labels, and are
+  erratic below 100 (std 0.2-0.3). In NZ Northland from 1,000 pixels they are slightly ahead of
+  the pooled logistic regression (0.816 against 0.797); elsewhere the pool still helps at 3,000.
+- **Where transfer already works, local labels add little:** Saloum gains 0.04 and Baja north
+  0.03 at most.
+
+Not done: local pixels are drawn uniformly within the blocks, so mangrove is not oversampled; a
+labeller who targets mangrove edges might do better or worse. The within-region end uses 30,000
+pixels from 80% of the region's blocks.
+
 ## Reproduce
 
 From the repository root, with `PYTHONPATH=src` and the `gee` interpreter:
@@ -179,6 +248,10 @@ python wp/5_unseen/unseen.py run --models mlp_h128-64_bn_do0.1 mlp_h128-64 fcn_r
 python wp/5_unseen/unseen.py run --train-set no_mexpac --models logreg mlp_h128-64_bn_do0.1 fcn_rf1 --seeds 0 1 2 --wandb
 python wp/5_unseen/within_region.py                      # results/within_region.csv
 python wp/5_unseen/unseen.py summarize                   # summary.csv, errors.csv, tables.md
+python wp/5_unseen/fewshot.py run                         # lead: results/fewshot/<region>_s<seed>.csv
+python wp/5_unseen/fewshot.py within                      # results/fewshot/within.csv
+python wp/5_unseen/fewshot.py summarize                   # fewshot_summary.csv, fewshot_curve.csv, fewshot_tables.md
+python wp/5_unseen/fewshot_wandb.py                       # one W&B run per model with the curve
 # README's exact logistic-regression command, seeds 0 1 2 -> results/readme_protocol/
 python -m mangrove_embed.cli compare-pixel --chips A:/Desktop/AlphaEarth/repo/data/chips \
     --test-chips wp/5_unseen/data/chips --out wp/5_unseen/results/readme_protocol --models logreg \

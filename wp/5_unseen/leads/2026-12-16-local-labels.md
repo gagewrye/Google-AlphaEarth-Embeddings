@@ -1,6 +1,6 @@
 # Lead: how many local labels repair transfer?
 
-Status: open (Dec 16, 2026). Approved by the coordinator (for Gage). Budget: under 1 day and
+Status: closed Dec 16, 2026 (answered). Approved by the coordinator (for Gage). Budget: under 1 day and
 4 GPU hours, 3 cores, 8 GB. Own PR, branch `wp/5_unseen_fewshot`, base `wp/5_unseen`.
 Affects: generalization section (practical advice for mapping a new coast), limitations.
 
@@ -27,7 +27,23 @@ The labels are the same global products as everywhere else in the paper, so this
 agreement with the label source, not accuracy against ground truth.
 
 ## Result
-(pending)
+Measured (`results/fewshot_curve.csv`, `results/fewshot_tables.md`; mean over 3 seeds x 3 block
+draws; agreement with the global-product labels, not ground truth). Logistic regression,
+mangrove IoU on the region's other blocks:
+
+| region | zero-shot | pool + 30 | pool + 100 | pool + 300 | pool + 3,000 | 300 alone | 3,000 alone | within-region |
+|---|---|---|---|---|---|---|---|---|
+| NZ Northland | 0.527 | 0.667 | 0.768 | 0.796 | 0.799 | 0.793 | 0.819 | 0.840 |
+| Qeshm | 0.815 | 0.869 | 0.881 | 0.904 | 0.910 | 0.867 | 0.882 | 0.918 |
+| Saloum | 0.909 | 0.949 | 0.951 | 0.950 | 0.952 | 0.907 | 0.946 | 0.961 |
+| Baja north | 0.835 | 0.860 | 0.861 | 0.869 | 0.868 | 0.732 | 0.844 | 0.881 |
+
+"pool + k" is the region-equal weighting. A few hundred local pixels from three blocks close
+most of the gap: 300 take NZ Northland from 0.53 to 0.80 and Qeshm from 0.82 to 0.90. The
+weighting matters: at weight 1 the same 300 pixels barely move logistic regression (NZ 0.545),
+because they are 0.1% of the pool. Local labels alone need about 300 to 1,000 pixels to match,
+and below 100 they are erratic (std 0.2-0.3). The per-pixel MLP ends at the same level and
+gains from weight-1 labels sooner. Details and the MLP table are in the README.
 
 ## Proposed, not approved for now
 - Add a temperate and an Indo-Pacific arid training region and re-score. It would need fresh
