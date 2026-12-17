@@ -273,3 +273,28 @@ def test_analyze_labels_end_to_end(tmp_path, monkeypatch):
     s = pd.read_csv(tmp_path / "labels/summary_rows.csv")
     assert list(s.columns) == L.SUMMARY_COLS and {"change_precision", "change_recall", "change_ap"} <= set(s.metric)
     assert len(pd.read_csv(tmp_path / "labels/by_stratum.csv")) == len(L.STRATA)
+
+
+def test_confirmed_loss_lead_helpers(tmp_path):
+    pytest.importorskip("torch")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lead_confirmed"))
+    import analyze_confirmed as AC
+    import draw_confirmed_sample as DC
+    nd0 = np.full((16, 16), 0.8, np.float32)
+    nd1 = nd0.copy()
+    nd1[4:10, 4:10] = 0.2          # a cleared block
+    nd1[14, 14] = 0.2              # one noisy pixel: not coherent
+    nd0[0, 0] = np.nan
+    m = DC.positive_mask(nd0, nd1)
+    assert m[6, 6] and not m[14, 14] and not m[0, 0] and not m[12, 2]
+    d = AC.add_truth(pd.DataFrame(dict(changed=["yes", "yes", "no", "yes"], from_class=["woody", "herbaceous", "woody", "water"],
+                                       to_class=["bare", "water", "woody", "woody"])))
+    assert d.real.tolist() == [True, True, False, True] and d.veg_loss.tolist() == [True, True, False, False]
+    assert d.woody_loss.tolist() == [True, False, False, False]
+    g = pd.DataFrame(dict(region=["a"] * 4 + ["b"] * 4, weight=[1.0] * 4 + [9.0] * 4, hit=[True] * 4 + [False] * 4))
+    assert AC.share(g, "hit")["share"] == 0.5
+    w = AC.share(g, "hit", weighted=True, n_boot=50)
+    assert w["share"] == pytest.approx(0.1) and w["lo"] <= w["share"] <= w["hi"]
+    np.savez(tmp_path / "cl0001_2017.npz", median=np.stack([np.full((108, 108), v, np.float32) for v in (0.05, 0.05, 0.1, 0.3, 0.2)]))
+    assert AC.pixel_ndvi(tmp_path, "cl0001", 2017) == pytest.approx(0.5)
+    assert np.isnan(AC.pixel_ndvi(tmp_path, "nope", 2017))

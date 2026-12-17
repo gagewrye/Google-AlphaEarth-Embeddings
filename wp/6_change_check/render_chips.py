@@ -35,6 +35,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 log = logging.getLogger("render_chips")
 S2, CSP = "COPERNICUS/S2_SR_HARMONIZED", "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED"
+SPAN = 1                           # years per period (--span; 2 = year and the next one)
 BANDS = ["B2", "B3", "B4", "B8", "B11"]
 WIDE, ZOOM, CLEAR = 108, 27, 0.6
 C = WIDE // 2                      # target pixel index in the wide window
@@ -137,7 +138,7 @@ def compose(pid, lon, lat, years, data, info):
     grey = np.full((WIDE, WIDE, 3), 60, np.uint8)
     y = top
     for which, yr in zip(("BEFORE", "AFTER"), years):
-        d.text((gap, y + 2), f"{which} {yr}: {info[yr]}", fill=(255, 255, 0), font=f)
+        d.text((gap, y + 2), f"{which} {yr if SPAN == 1 else f'{yr}-{yr + SPAN - 1}'}: {info[yr]}", fill=(255, 255, 0), font=f)
         y += head
         v = {k: (views(a) if a is not None else None) for k, a in data[yr].items()}
         imgs = [v["median"][k] if v["median"] else grey for k in ("tc", "fc", "ndvi", "mndwi")]
@@ -174,7 +175,7 @@ def _retry(fn, tries=6):
 def year_scenes(geom, crs, year):
     """Per Sentinel-2 image over the window in `year`: date, clear share, clear-water share."""
     import ee
-    col = (ee.ImageCollection(S2).filterBounds(geom).filterDate(f"{year}-01-01", f"{year + 1}-01-01")
+    col = (ee.ImageCollection(S2).filterBounds(geom).filterDate(f"{year}-01-01", f"{year + SPAN}-01-01")
            .linkCollection(ee.ImageCollection(CSP), ["cs_cdf"]))
 
     def stat(img):
@@ -203,7 +204,7 @@ def fetch_year(crs, x0, y1, year, scenes):
     def masked(img):
         return img.select(BANDS).updateMask(img.select("cs_cdf").gte(CLEAR))
 
-    col = (ee.ImageCollection(S2).filterBounds(geom).filterDate(f"{year}-01-01", f"{year + 1}-01-01")
+    col = (ee.ImageCollection(S2).filterBounds(geom).filterDate(f"{year}-01-01", f"{year + SPAN}-01-01")
            .linkCollection(ee.ImageCollection(CSP), ["cs_cdf"]))
     parts = {"median": col.map(masked).median()}
     for k, row in (("low", lo), ("high", hi)):
@@ -260,6 +261,7 @@ def render_one(r, out, cache):
 
 
 def main():
+    global S2, SPAN
     ap = argparse.ArgumentParser()
     ap.add_argument("--sheet", default=str(HERE / "results/sample/sheet.csv"))
     ap.add_argument("--out", default=str(HERE / "data/label_chips"))
@@ -267,8 +269,11 @@ def main():
     ap.add_argument("--project", default="intricate-web-334523")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--span", type=int, default=1, help="years per period, starting at year_before / year_after")
+    ap.add_argument("--collection", default=S2, help="Sentinel-2 collection (S2_HARMONIZED = top of atmosphere, for years before 2019)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    S2, SPAN = a.collection, a.span
     import ee
     ee.Initialize(project=a.project)
     sheet = pd.read_csv(a.sheet)

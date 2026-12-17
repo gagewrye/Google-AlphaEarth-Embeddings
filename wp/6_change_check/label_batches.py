@@ -73,11 +73,14 @@ def main():
     ap.add_argument("--size", type=int, default=44)
     ap.add_argument("--dup", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=6)
+    ap.add_argument("--instructions", default=str(HERE / "labelling/INSTRUCTIONS.md"))
+    ap.add_argument("--allow-inside", action="store_true")
     a = ap.parse_args()
     dest, out = Path(a.dest), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    if HERE.parents[1] in dest.resolve().parents:
-        raise SystemExit("--dest must be outside the repository: labellers must not sit next to the key")
+    if HERE.parents[1] in dest.resolve().parents and not a.allow_inside:
+        raise SystemExit("--dest must be outside the repository: labellers must not sit next to the key "
+                         "(--allow-inside for a gitignored data folder; the labeller is still given only its batch folder)")
     if a.cmd == "make":
         sheet = pd.read_csv(a.sheet)
         p = plan(sheet.id, a.size, a.dup, a.seed)
@@ -85,8 +88,9 @@ def main():
         for b, g in p.groupby("batch"):
             d = dest / b
             (d / "chips").mkdir(parents=True, exist_ok=True)
-            sheet.set_index("id").loc[g.id, ["lon", "lat", "year_before", "year_after"]].round(5).to_csv(d / "sheet.csv")
-            shutil.copy(HERE / "labelling/INSTRUCTIONS.md", d / "INSTRUCTIONS.md")
+            keep = [c for c in sheet.columns if c not in ("id", "crs", "x", "y")]        # coordinates and periods only
+            sheet.set_index("id").loc[g.id, keep].round(5).to_csv(d / "sheet.csv")
+            shutil.copy(a.instructions, d / "INSTRUCTIONS.md")
             for i in g.id:
                 shutil.copy(Path(a.chips) / f"{i}.png", d / "chips" / f"{i}.png")
         print(p.groupby(["round", "batch"]).size().to_string())
