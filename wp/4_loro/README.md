@@ -45,8 +45,8 @@ regions) or `loro_orig4` (train on the other 3 of Everglades, Jamaica, Mekong, S
   the 4-region control with seeds 0-2 (36 folds).
 - The five GPU models: all 11 regions at **seed 0 only**, plus 5 seed-1 folds of the regularized
   MLP. The queue stopped at the 12 GPU-hour cap (12.02 h logged in `results/timing.csv`). A fold
-  took 10 to 20 minutes on the shared GPU whatever the model, so seeds 1 and 2 (105 folds) need
-  roughly 18 more GPU hours. Every GPU-model number below is therefore a single run with no seed
+  took 7 to 54 minutes (median 11) on the shared GPU whatever the model, so seeds 1 and 2 (105 folds) need
+  roughly 20 more GPU hours. Every GPU-model number below is therefore a single run with no seed
   spread, and the differences among those models are not resolved.
 - No 4-region control for the GPU models.
 
@@ -81,7 +81,7 @@ Per-region means and standard deviations for every model are in `results/per_reg
   the other models score 0.89-0.96.
 - **Ranking is not stable across regions.** The model that is best in a region leads the second
   by less than 0.03 everywhere, and by more than twice the seed std only in Mahakam. kNN is last
-  in 6 of 11 regions and first in Papua; logistic regression is first in Mahakam and last in
+  in 7 of 11 regions and first in Papua; logistic regression is first in Mahakam and last in
   Papua. A region's ordering agrees with the all-region ordering at Spearman 0.7 or more in only
   4 regions (Matang, Para, Rufiji, Sundarbans) and is negative in Everglades and Papua
   (`results/ranking.csv`). Among the three models with three seeds, logistic regression is best
@@ -114,7 +114,7 @@ Gaps over 0.03 IoU against the checked-in numbers:
   Everglades -0.076; dilated FCN Mekong +0.057.
 
 **Jamaica logreg (WP3's note).** Trained on 10 regions it scores 0.828 ± 0.008, matching WP3's
-0.828 ± 0.009; trained on the 3 other original regions it scores 0.501 ± 0.021, on the README's
+0.828 ± 0.009; trained on the 3 other original regions it scores 0.501 ± 0.039, on the README's
 side (0.575). The README's "logreg falls behind in Jamaica" comes from the 3-region training
 set, not from the model. Settings: sklearn `LogisticRegression(max_iter=3000)`, so lbfgs,
 multinomial over 11 classes, L2 with C = 1, no standardization, no class weights; 30,000 pixels

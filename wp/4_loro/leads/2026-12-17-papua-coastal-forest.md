@@ -11,7 +11,7 @@ dilated FCN (0.719) hold up; the sklearn MLP swings by seed (0.59, 0.92, 0.89).
 region: Jamaica at 26%) with 1.5% water. Only seed 0 exists for the GPU models.
 
 **Next run (not done; needs GPU hours beyond the 12 h cap).** Seeds 1 and 2 for the GPU models on
-the Papua fold alone (10 folds, about 1.7 GPU h) to see whether the regularized MLP's 0.863 is
+the Papua fold alone (10 folds, about 2 GPU h) to see whether the regularized MLP's 0.863 is
 stable, then the Papua confusion matrix per model.
 
 **Paper section affected.** 2.1 model choice and the conclusion "use a regularized per-pixel MLP
