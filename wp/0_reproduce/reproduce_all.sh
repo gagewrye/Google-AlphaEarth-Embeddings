@@ -4,6 +4,7 @@
 #   bash wp/0_reproduce/reproduce_all.sh [stage ...]        (default: every stage, in order)
 #
 # Stages: data loro pooled unseen rf context probes temporal change sweep report storm plots collect
+#         (+ lead_jamaica, not in the default list)
 #
 # Everything runs with wp/0_reproduce/ as the working directory, so the repo's relative defaults
 # (data/, results/, models/) land inside this package and the repo's own results/ is never touched.
@@ -150,6 +151,16 @@ stage_probes() {
   say "calibration probe"; py "$REPO/scripts/calibration_probe.py"
   say "kNN k sweep";       py "$REPO/scripts/knn_k_sweep.py"
   if [ -d data/processed ]; then say "point diagnostics"; mg diagnose; fi
+}
+
+# Lead (leads/2026-12-16-jamaica-logreg.md): held-out Jamaica logreg, 3 vs 10 training regions
+stage_lead_jamaica() {
+  for s in 0 1 2; do
+    say "Jamaica held out, logreg, trained on the 3 other original regions, seed $s"
+    mg compare-pixel --models logreg --holdout jamaica --regions $R4 --seed $s --out results/lead_jamaica_logreg/train3
+    say "Jamaica held out, logreg, trained on the 10 other regions, seed $s"
+    mg compare-pixel --models logreg --holdout jamaica --seed $s --out results/lead_jamaica_logreg/train10
+  done
 }
 
 stage_temporal() {
