@@ -147,8 +147,7 @@ def train(name, seeds, holdouts, own=DATA, shared=SHARED_DATA, out=RESULTS, wand
                               attempt + 1, str(e)[:300])
             if done.exists():
                 with open(Path(out) / "fcn" / "timing.csv", "a", encoding="utf-8") as fh:
-                    fh.write(f"{name},{seed},{h},{time.time() - t0:.0f}
-")
+                    fh.write(f"{name},{seed},{h},{time.time() - t0:.0f}\n")
     return True
 
 
