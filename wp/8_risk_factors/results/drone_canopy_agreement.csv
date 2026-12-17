@@ -1,0 +1,22 @@
+site,map,n,canopy_share,mapped_share,iou,precision,recall
+la_paz,GMW 2020 extent,3880,0.409,0.5781,0.5037,0.572,0.8084
+la_paz,embedding map (pooled logreg),3880,0.409,0.6611,0.6187,0.6187,1.0
+la_paz,NDVI >= threshold from the other sites,3880,0.409,0.2758,0.6472,0.9757,0.6578
+la_paz,GMW extent and NDVI >= threshold from the other sites,3880,0.409,0.2539,0.5955,0.9746,0.6049
+la_paz,embedding map and NDVI >= threshold from the other sites,3880,0.409,0.2758,0.6472,0.9757,0.6578
+la_paz,embedding map and NDVI >= this site's best threshold (optimistic),3880,0.409,0.4101,0.8423,0.9133,0.9156
+puerto_san_carlos,GMW 2020 extent,6305,0.3188,0.409,0.6074,0.6724,0.8627
+puerto_san_carlos,embedding map (pooled logreg),6305,0.3188,0.4241,0.6693,0.7023,0.9343
+puerto_san_carlos,NDVI >= threshold from the other sites,6305,0.3188,0.3205,0.8567,0.9203,0.9254
+puerto_san_carlos,GMW extent and NDVI >= threshold from the other sites,6305,0.3188,0.2814,0.7649,0.9245,0.8159
+puerto_san_carlos,embedding map and NDVI >= threshold from the other sites,6305,0.3188,0.3067,0.8293,0.9245,0.8896
+puerto_san_carlos,embedding map and NDVI >= this site's best threshold (optimistic),6305,0.3188,0.3064,0.8292,0.9249,0.8891
+jamaica,GMW 2020 extent,20249,0.3008,0.4812,0.3335,0.4064,0.6501
+jamaica,embedding map (pooled logreg),20249,0.3008,0.606,0.4791,0.4847,0.9764
+jamaica,NDVI >= threshold from the other sites,20249,0.3008,0.4089,0.708,0.7194,0.978
+jamaica,GMW extent and NDVI >= threshold from the other sites,20249,0.3008,0.2338,0.5636,0.8243,0.6406
+jamaica,embedding map and NDVI >= threshold from the other sites,20249,0.3008,0.3575,0.7768,0.805,0.9568
+jamaica,embedding map and NDVI >= this site's best threshold (optimistic),20249,0.3008,0.2873,0.8026,0.9115,0.8705
+la_paz,"Sentinel-2 open water rule (MNDWI > 0.2, NDVI < 0.1), flight month +-1",3880,0.0518,0.0232,0.3923,0.9111,0.408
+puerto_san_carlos,"Sentinel-2 open water rule (MNDWI > 0.2, NDVI < 0.1), flight month +-1",6305,0.2588,0.081,0.3131,1.0,0.3131
+jamaica,"Sentinel-2 open water rule (MNDWI > 0.2, NDVI < 0.1), flight month +-1",20249,0.3156,0.2587,0.7689,0.9649,0.7911

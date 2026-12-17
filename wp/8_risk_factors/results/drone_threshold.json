@@ -1,0 +1,19 @@
+{
+ "ndvi_baja": 0.324,
+ "ndvi_all": 0.373,
+ "per_site": {
+  "la_paz": {
+   "own": 0.252,
+   "transfer": 0.417
+  },
+  "puerto_san_carlos": {
+   "own": 0.374,
+   "transfer": 0.373
+  },
+  "jamaica": {
+   "own": 0.461,
+   "transfer": 0.324
+  }
+ },
+ "note": "NDVI (Sentinel-2 TOA, mean of the flight year) that best separates cells with >= 50% drone mangrove canopy; ndvi_baja is fitted on La Paz and Puerto San Carlos"
+}

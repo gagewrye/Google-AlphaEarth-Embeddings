@@ -70,8 +70,13 @@ def site_table(cfg, site, d, model):
         site=site, chunk=d["chunk"], x=d["pts"].x.values, y=d["pts"].y.values,
         canopy=f[:, MANGROVE], veg=f[:, [MANGROVE, OTHER_TREE, LOW_VEG]].sum(1), water=f[:, WATER],
         bare=f[:, BARE], gmw=d["pts"].gmw.values > 0,
-        ndvi=C._nanmean(d["ndvi"][:, w]), ndmi=C._nanmean(d["ndmi"][:, w]),
+        ndvi_flight=C._nanmean(d["ndvi"][:, w]), ndmi=C._nanmean(d["ndmi"][:, w]),
         mndwi=C._nanmean(d["mndwi"][:, w])))
+    yr = C.year_of(d["months"]) == s["year"]
+    t["ndvi"] = C._nanmean(d["ndvi"][:, yr], 1, 6)            # primary: flight-year mean NDVI
+    with np.errstate(all="ignore"):
+        t["ndvi_p90"] = np.nanpercentile(d["ndvi"][:, yr], 90, axis=1)
+    t["ndmi_annual"] = C._nanmean(d["ndmi"][:, yr], 1, 6)
     iy = d["emb_years"].index(s["year"])
     t["ae_prob"] = mangrove_prob(model, d["emb"][:, iy])
     # 200 m blocks for cross-validation inside a site
@@ -117,8 +122,9 @@ def fraction_errors(tabs, embs, seed=0):
 
     feats = {}
     for site, t in tabs.items():
-        ok = (t.ndvi.notna() & t.ae_prob.notna() & np.isfinite(embs[site]).all(1)).values
-        s2 = t[["ndvi", "ndmi", "mndwi"]].values
+        ok = (t.ndvi.notna() & t.ndvi_flight.notna() & t.ndmi.notna() & t.ae_prob.notna()
+              & np.isfinite(embs[site]).all(1)).values
+        s2 = t[["ndvi", "ndvi_flight", "ndmi", "mndwi"]].values
         feats[site] = dict(ok=ok, y=t.canopy.values, block=t.block.values, s2=s2, emb=embs[site],
                            both=np.hstack([s2, embs[site]]))
     for site, t in tabs.items():
@@ -151,6 +157,8 @@ def group_rows(cfg, site, d, t, model, data):
     storms = pd.read_csv(sf) if sf.exists() else None
     events = A.select_events(storms, cfg["areas"][area].get("events"), d["months"], cfg["storm_km"],
                              cfg["storm_min_kt"])
+    cf = Path(data) / area / "climate.csv"
+    clim = pd.read_csv(cf) if cf.exists() else None
     flight = f"{cfg['drone']['sites'][site]['year']}-{cfg['drone']['sites'][site]['month']:02d}"
     prob = mangrove_prob(model, d["emb"])
     years, ann = C.annual_mean(C.anomaly(d["ndvi"], d["months"]), d["months"])
@@ -163,10 +171,22 @@ def group_rows(cfg, site, d, t, model, data):
         if g.sum() < 30:
             continue
         base = dict(site=site, group=label, n=int(g.sum()))
-        rows.append(dict(base, indicator="NDVI at flight time (median)", value=float(np.nanmedian(t.ndvi.values[g]))))
+        rows.append(dict(base, indicator="NDVI, flight-year mean (median)", value=float(np.nanmedian(t.ndvi.values[g]))))
         rows.append(dict(base, indicator="NDVI trend per decade (median)", value=float(np.nanmedian(slope[g]))))
         rows.append(dict(base, indicator="embedding map calls it mangrove at flight year (%)",
                          value=float(100 * (t.ae_prob.values[g] >= .5).mean())))
+        yrs = d["emb_years"]
+        for i in range(len(yrs) - 2):                 # every two-year step, as a baseline for events
+            was = g & (prob[:, i] >= .5)
+            if was.sum() >= 30:
+                rows.append(dict(base, n=int(was.sum()),
+                                 indicator=f"embedding map: mangrove in {yrs[i]}, not in {yrs[i + 2]} (%)",
+                                 value=float(100 * (prob[was, i + 2] < .5).mean())))
+        if clim is not None:
+            ser = dict(ndvi_anom=C._nanmedian(C.anomaly(d["ndvi"][g], d["months"]).T))
+            for r in A.climate_rows(site, d, clim, ser, n_perm=1000)[:3]:
+                rows.append(dict(base, n=r["n"], indicator=r["indicator"] + " (Spearman r)", value=r["value"],
+                                 note=r["note"]))
         for e in events:
             if e["month"] <= flight:
                 continue                       # canopy cover is only known at the flight date
@@ -204,12 +224,39 @@ def series_rows(site, d, t):
     return rows
 
 
+def sensitivity(tabs):
+    """Canopy test with other Sentinel-2 summaries: IoU of (embedding map and feature >= threshold)
+    against drone canopy, threshold from this site (optimistic) or from the other sites. The
+    `_norm` variants rescale the feature by its 5th-95th percentile range inside the site's
+    mapped extent, which needs no labels."""
+    feats = {}
+    for site, t in tabs.items():
+        ext = (t.ae_prob >= .5).values
+        f = dict(ndvi_flight_year_mean=t.ndvi.values, ndvi_flight_month=t.ndvi_flight.values,
+                 ndvi_flight_year_p90=t.ndvi_p90.values, ndmi_flight_year_mean=t.ndmi_annual.values)
+        for k in list(f):
+            lo, hi = np.nanpercentile(f[k][ext], [5, 95])
+            f[k + "_norm"] = (f[k] - lo) / (hi - lo)
+        feats[site] = (f, ext, (t.canopy >= .5).values)
+    rows = []
+    for k in next(iter(feats.values()))[0]:
+        for site, (f, ext, truth) in feats.items():
+            own = C.best_threshold(f[k], truth)[0]
+            oth = [o for o in feats if o != site]
+            tr = C.best_threshold(np.concatenate([feats[o][0][k] for o in oth]),
+                                  np.concatenate([feats[o][2] for o in oth]))[0]
+            rows.append(dict(feature=k, site=site, own_threshold=own, transfer_threshold=tr,
+                             iou_own_threshold=C.binary_scores(ext & (f[k] >= own), truth)["iou"],
+                             iou_transfer_threshold=C.binary_scores(ext & (f[k] >= tr), truth)["iou"]))
+    return pd.DataFrame(rows)
+
+
 def water_check(tabs):
     """Is 'MNDWI > 0.2 and NDVI < 0.1' open water? Scored against drone water >= 50%."""
     rows = []
     for site, t in tabs.items():
-        ok = t.ndvi.notna().values
-        pred = ((t.mndwi > 0.2) & (t.ndvi < 0.1)).values[ok]
+        ok = t.ndvi_flight.notna().values
+        pred = ((t.mndwi > 0.2) & (t.ndvi_flight < 0.1)).values[ok]
         truth = (t.water >= 0.5).values[ok]
         rows.append(dict(site=site, map="Sentinel-2 open water rule (MNDWI > 0.2, NDVI < 0.1), flight month +-1",
                          n=int(ok.sum()), canopy_share=float(truth.mean()), mapped_share=float(pred.mean()),
@@ -236,11 +283,12 @@ def main():
     thr = {s: dict(own=fit([s]), transfer=fit([o for o in sites if o != s])) for s in sites}
     baja = [s for s in sites if s != "jamaica"]
     out = dict(ndvi_baja=fit(baja), ndvi_all=fit(sites), per_site=thr,
-               note="NDVI (Sentinel-2 TOA, flight month +-1) that best separates cells with >= 50% "
+               note="NDVI (Sentinel-2 TOA, mean of the flight year) that best separates cells with >= 50% "
                     "drone mangrove canopy; ndvi_baja is fitted on La Paz and Puerto San Carlos")
     json.dump(out, open(res / "drone_threshold.json", "w"), indent=1)
     agr = pd.concat([agreement(tabs, thr), water_check(tabs)], ignore_index=True)
     agr.round(4).to_csv(res / "drone_canopy_agreement.csv", index=False)
+    sensitivity(tabs).round(4).to_csv(res / "drone_threshold_sensitivity.csv", index=False)
     fraction_errors(tabs, embs).round(4).to_csv(res / "drone_canopy_fraction.csv", index=False)
     rows, ser, corr = [], [], []
     for s in sites:
@@ -249,7 +297,7 @@ def main():
         t = tabs[s]
         from scipy.stats import spearmanr
         for target in ("canopy", "veg"):
-            for feat in ("ndvi", "ndmi", "ae_prob"):
+            for feat in ("ndvi", "ndvi_flight", "ndmi", "ae_prob"):
                 ok = t[feat].notna()
                 corr.append(dict(site=s, target=f"drone {target} fraction", feature=feat, n=int(ok.sum()),
                                  spearman=float(spearmanr(t[feat][ok], t[target][ok])[0])))

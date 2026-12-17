@@ -1,0 +1,612 @@
+area,factor,indicator,value,lo,hi,n,unit,source,note
+la_paz,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+la_paz,area,GMW 2020 mangrove extent in the box,346.9,,,1500,ha,GMW,counted at 30 m
+la_paz,canopy trend,NDVI trend 2017-2026,-0.003,-0.0077,0.0024,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+la_paz,canopy trend,pixels with NDVI falling faster than 0.1 per decade,4.0667,2.2204,6.3128,1500,%,S2,
+la_paz,canopy trend,pixels with NDVI rising faster than 0.1 per decade,4.6667,2.382,7.9763,1500,%,S2,
+la_paz,canopy moisture trend,NDMI trend 2017-2026,0.0166,0.0092,0.0237,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+la_paz,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,3.8667,2.021,6.4088,1500,%,S2,
+la_paz,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,7.5333,4.7122,11.4599,1500,%,S2,
+la_paz,canopy cover,"NDVI, mean of the last 36 months",0.3753,0.3196,0.3999,1500,ndvi,S2,
+la_paz,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),43.2667,36.6383,50.686,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+la_paz,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,5.7715,3.8032,8.3021,849,%,S2,
+la_paz,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,7.0661,3.0482,11.3194,651,%,S2,
+la_paz,current condition,NDVI in the last 12 months against the pixel's earlier norm,0.0106,0.0034,0.0171,1500,ndvi,S2,
+la_paz,current condition,pixels more than 0.1 NDVI below their earlier norm,2.2667,1.1653,3.6238,1500,%,S2,
+la_paz,open water,"pixels that are open water in most clear months, first 36 months",3.4,2.2584,5.117,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+la_paz,open water,"pixels that are open water in most clear months, last 36 months",3.9333,2.6663,5.5353,1500,%,S2,
+la_paz,open water,pixels that turned from not-water to open water (first to last 36 months),1.0352,0.578,1.5339,1449,%,S2,
+la_paz,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),75.8667,66.8517,83.028,1500,%,AE,
+la_paz,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",1.8717,0.6783,3.6829,1122,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+la_paz,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0127,0.0107,0.0151,1500,cosine distance,AE,
+la_paz,extent loss,"pixels lost according to both sources, share of those lost by either",3.1746,,,63,%,AE+S2,"S2 canopy loss n=44, AE loss n=21"
+la_paz,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.5288,,,1122,R2 (5-fold by 1 km block),AE+S2,ridge regression
+la_paz,storm,Lidia 2017: NDVI change 1-4 months after,-0.0079,-0.0109,-0.0052,1500,ndvi,S2,"closest approach 42 km, 55 kt there"
+la_paz,storm,Lidia 2017: pixels with NDVI drop > 0.1 1-4 months after,1.2,0.1394,2.7476,1500,%,S2,
+la_paz,storm,Lidia 2017: NDVI change 10-13 months after,0.0281,0.0228,0.0326,1500,ndvi,S2,"closest approach 42 km, 55 kt there"
+la_paz,storm,Lidia 2017: pixels with NDVI drop > 0.1 10-13 months after,0.6,0.1686,1.262,1500,%,S2,
+la_paz,storm,"Lidia 2017: placebo years, NDVI change 1-4 months after",0.0009,-0.0301,0.0182,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Lidia 2017: placebo years, pixels with NDVI drop > 0.1",0.7333,0.5333,4.0,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,Lidia 2017: NDMI change 1-4 months after,-0.012,-0.0143,-0.0093,1500,ndmi,S2,"closest approach 42 km, 55 kt there"
+la_paz,storm,Lidia 2017: pixels with NDMI drop > 0.1 1-4 months after,2.0,0.6531,4.2403,1500,%,S2,
+la_paz,storm,Lidia 2017: NDMI change 10-13 months after,0.0172,0.0119,0.0209,1500,ndmi,S2,"closest approach 42 km, 55 kt there"
+la_paz,storm,Lidia 2017: pixels with NDMI drop > 0.1 10-13 months after,2.5333,0.8928,4.8846,1500,%,S2,
+la_paz,storm,"Lidia 2017: placebo years, NDMI change 1-4 months after",0.0001,-0.0228,0.01,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Lidia 2017: placebo years, pixels with NDMI drop > 0.1",3.7333,0.8,5.1333,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,Lorena 2019: NDVI change 1-4 months after,0.0102,0.0079,0.0137,1500,ndvi,S2,"closest approach 5 km, 70 kt there"
+la_paz,storm,Lorena 2019: pixels with NDVI drop > 0.1 1-4 months after,0.4667,0.0,1.148,1500,%,S2,
+la_paz,storm,Lorena 2019: NDVI change 10-13 months after,-0.0214,-0.0232,-0.0191,1500,ndvi,S2,"closest approach 5 km, 70 kt there"
+la_paz,storm,Lorena 2019: pixels with NDVI drop > 0.1 10-13 months after,0.8,0.0584,2.3534,1500,%,S2,
+la_paz,storm,"Lorena 2019: placebo years, NDVI change 1-4 months after",0.0009,-0.0301,0.0182,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Lorena 2019: placebo years, pixels with NDVI drop > 0.1",0.7333,0.5333,4.0,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,Lorena 2019: NDMI change 1-4 months after,0.0152,0.0121,0.0187,1500,ndmi,S2,"closest approach 5 km, 70 kt there"
+la_paz,storm,Lorena 2019: pixels with NDMI drop > 0.1 1-4 months after,1.3333,0.3792,2.5894,1500,%,S2,
+la_paz,storm,Lorena 2019: NDMI change 10-13 months after,-0.0244,-0.0274,-0.0218,1500,ndmi,S2,"closest approach 5 km, 70 kt there"
+la_paz,storm,Lorena 2019: pixels with NDMI drop > 0.1 10-13 months after,2.2667,0.6185,4.4828,1500,%,S2,
+la_paz,storm,"Lorena 2019: placebo years, NDMI change 1-4 months after",0.0001,-0.0228,0.01,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Lorena 2019: placebo years, pixels with NDMI drop > 0.1",3.7333,0.8,5.1333,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Lorena 2019: mapped mangrove before, not after (2018 to 2020)",3.3305,1.5979,5.8715,1171,%,AE,
+la_paz,storm,Lorena 2019: embedding cosine distance 2018 to 2020,0.0269,0.0243,0.0306,1500,cosine distance,AE,
+la_paz,storm,Lorena 2019: Sentinel-2 NDVI change explained by embedding change,0.0668,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+la_paz,storm,Olaf 2021: NDVI change 1-4 months after,-0.0005,-0.004,0.0022,1500,ndvi,S2,"closest approach 44 km, 75 kt there"
+la_paz,storm,Olaf 2021: pixels with NDVI drop > 0.1 1-4 months after,1.6667,0.4613,3.4748,1500,%,S2,
+la_paz,storm,Olaf 2021: NDVI change 10-13 months after,-0.0138,-0.0172,-0.0093,1500,ndvi,S2,"closest approach 44 km, 75 kt there"
+la_paz,storm,Olaf 2021: pixels with NDVI drop > 0.1 10-13 months after,1.4667,0.3171,3.1181,1500,%,S2,
+la_paz,storm,"Olaf 2021: placebo years, NDVI change 1-4 months after",0.0009,-0.0301,0.0182,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Olaf 2021: placebo years, pixels with NDVI drop > 0.1",0.7333,0.5333,4.0,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,Olaf 2021: NDMI change 1-4 months after,-0.0036,-0.0079,0.0004,1500,ndmi,S2,"closest approach 44 km, 75 kt there"
+la_paz,storm,Olaf 2021: pixels with NDMI drop > 0.1 1-4 months after,1.3333,0.2218,2.9251,1500,%,S2,
+la_paz,storm,Olaf 2021: NDMI change 10-13 months after,-0.0115,-0.0165,-0.007,1500,ndmi,S2,"closest approach 44 km, 75 kt there"
+la_paz,storm,Olaf 2021: pixels with NDMI drop > 0.1 10-13 months after,1.1333,0.2056,2.5962,1500,%,S2,
+la_paz,storm,"Olaf 2021: placebo years, NDMI change 1-4 months after",0.0001,-0.0228,0.01,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Olaf 2021: placebo years, pixels with NDMI drop > 0.1",3.7333,0.8,5.1333,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Olaf 2021: mapped mangrove before, not after (2020 to 2022)",3.0756,1.6257,5.5921,1138,%,AE,
+la_paz,storm,Olaf 2021: embedding cosine distance 2020 to 2022,0.0154,0.0132,0.0188,1500,cosine distance,AE,
+la_paz,storm,Olaf 2021: Sentinel-2 NDVI change explained by embedding change,0.162,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+la_paz,storm,Norma 2023: NDVI change 1-4 months after,0.0163,0.0108,0.022,1500,ndvi,S2,"closest approach 46 km, 60 kt there"
+la_paz,storm,Norma 2023: pixels with NDVI drop > 0.1 1-4 months after,1.8,0.6002,3.2992,1500,%,S2,
+la_paz,storm,Norma 2023: NDVI change 10-13 months after,-0.0058,-0.0088,-0.0013,1500,ndvi,S2,"closest approach 46 km, 60 kt there"
+la_paz,storm,Norma 2023: pixels with NDVI drop > 0.1 10-13 months after,1.7333,0.676,3.353,1500,%,S2,
+la_paz,storm,"Norma 2023: placebo years, NDVI change 1-4 months after",-0.0013,-0.0214,0.0094,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Norma 2023: placebo years, pixels with NDVI drop > 0.1",1.2667,0.3333,2.5333,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,Norma 2023: NDMI change 1-4 months after,0.0187,0.014,0.0239,1500,ndmi,S2,"closest approach 46 km, 60 kt there"
+la_paz,storm,Norma 2023: pixels with NDMI drop > 0.1 1-4 months after,2.6667,0.8988,5.1828,1500,%,S2,
+la_paz,storm,Norma 2023: NDMI change 10-13 months after,-0.0177,-0.0228,-0.013,1500,ndmi,S2,"closest approach 46 km, 60 kt there"
+la_paz,storm,Norma 2023: pixels with NDMI drop > 0.1 10-13 months after,7.7333,5.181,11.452,1500,%,S2,
+la_paz,storm,"Norma 2023: placebo years, NDMI change 1-4 months after",0.0005,-0.0144,0.0151,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Norma 2023: placebo years, pixels with NDMI drop > 0.1",2.9333,0.7333,4.3333,5,%,S2,"value = median, lo/hi = range over event-free years"
+la_paz,storm,"Norma 2023: mapped mangrove before, not after (2022 to 2024)",1.7857,0.7914,3.2498,1120,%,AE,
+la_paz,storm,Norma 2023: embedding cosine distance 2022 to 2024,0.023,0.0213,0.0256,1500,cosine distance,AE,
+la_paz,storm,Norma 2023: Sentinel-2 NDVI change explained by embedding change,0.0451,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+la_paz,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,0.4237,,,116,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+la_paz,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,0.4301,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+la_paz,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,0.3717,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+la_paz,drought / freshwater,"annual rainfall, median over complete years",166.4093,53.9901,219.2322,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+la_paz,freeze,coldest monthly minimum air temperature on record,10.2137,,,119,deg C,ERA5-Land,"in 2023-01; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
+magdalena_psc,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+magdalena_psc,area,GMW 2020 mangrove extent in the box,8803.7,,,1500,ha,GMW,counted at 30 m
+magdalena_psc,canopy trend,NDVI trend 2017-2026,0.042,0.039,0.0437,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+magdalena_psc,canopy trend,pixels with NDVI falling faster than 0.1 per decade,0.6667,0.2846,1.1018,1500,%,S2,
+magdalena_psc,canopy trend,pixels with NDVI rising faster than 0.1 per decade,4.5333,3.3657,5.5516,1500,%,S2,
+magdalena_psc,canopy moisture trend,NDMI trend 2017-2026,0.0444,0.0411,0.0472,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+magdalena_psc,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,0.7333,0.1974,1.3986,1500,%,S2,
+magdalena_psc,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,5.8667,4.4569,7.4476,1500,%,S2,
+magdalena_psc,canopy cover,"NDVI, mean of the last 36 months",0.5922,0.5851,0.6004,1500,ndvi,S2,
+magdalena_psc,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),15.9333,13.2899,18.0504,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+magdalena_psc,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,0.815,0.27,1.4831,1227,%,S2,
+magdalena_psc,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,16.1172,11.7537,21.3092,273,%,S2,
+magdalena_psc,current condition,NDVI in the last 12 months against the pixel's earlier norm,0.0285,0.027,0.0306,1500,ndvi,S2,
+magdalena_psc,current condition,pixels more than 0.1 NDVI below their earlier norm,0.3333,0.0705,0.6685,1500,%,S2,
+magdalena_psc,open water,"pixels that are open water in most clear months, first 36 months",2.2667,1.4331,3.1018,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+magdalena_psc,open water,"pixels that are open water in most clear months, last 36 months",2.2,1.3984,3.0952,1500,%,S2,
+magdalena_psc,open water,pixels that turned from not-water to open water (first to last 36 months),0.2046,0.0,0.4445,1466,%,S2,
+magdalena_psc,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),91.6,90.1226,93.2965,1500,%,AE,
+magdalena_psc,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",0.438,0.1408,0.8099,1370,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+magdalena_psc,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0132,0.0128,0.0136,1500,cosine distance,AE,
+magdalena_psc,extent loss,"pixels lost according to both sources, share of those lost by either",0.0,,,15,%,AE+S2,"S2 canopy loss n=9, AE loss n=6"
+magdalena_psc,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.5995,,,1370,R2 (5-fold by 1 km block),AE+S2,ridge regression
+magdalena_psc,storm,Lidia 2017: NDVI change 1-4 months after,-0.0216,-0.0236,-0.0194,1500,ndvi,S2,"closest approach 39 km, 50 kt there"
+magdalena_psc,storm,Lidia 2017: pixels with NDVI drop > 0.1 1-4 months after,0.1333,0.0,0.3577,1500,%,S2,
+magdalena_psc,storm,Lidia 2017: NDVI change 10-13 months after,-0.0149,-0.0161,-0.0134,1500,ndvi,S2,"closest approach 39 km, 50 kt there"
+magdalena_psc,storm,Lidia 2017: pixels with NDVI drop > 0.1 10-13 months after,0.1333,0.0,0.3276,1500,%,S2,
+magdalena_psc,storm,"Lidia 2017: placebo years, NDVI change 1-4 months after",0.0052,-0.0352,0.0246,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,"Lidia 2017: placebo years, pixels with NDVI drop > 0.1",0.3333,0.0,1.6,7,%,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,Lidia 2017: NDMI change 1-4 months after,-0.0176,-0.0194,-0.0157,1500,ndmi,S2,"closest approach 39 km, 50 kt there"
+magdalena_psc,storm,Lidia 2017: pixels with NDMI drop > 0.1 1-4 months after,0.2,0.0,0.4607,1500,%,S2,
+magdalena_psc,storm,Lidia 2017: NDMI change 10-13 months after,-0.0133,-0.0151,-0.0114,1500,ndmi,S2,"closest approach 39 km, 50 kt there"
+magdalena_psc,storm,Lidia 2017: pixels with NDMI drop > 0.1 10-13 months after,0.2,0.0,0.4568,1500,%,S2,
+magdalena_psc,storm,"Lidia 2017: placebo years, NDMI change 1-4 months after",0.0053,-0.0318,0.0202,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,"Lidia 2017: placebo years, pixels with NDMI drop > 0.1",0.3333,0.0,1.5333,7,%,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,Olaf 2021: NDVI change 1-4 months after,0.0086,0.0072,0.0101,1500,ndvi,S2,"closest approach 17 km, 52 kt there"
+magdalena_psc,storm,Olaf 2021: pixels with NDVI drop > 0.1 1-4 months after,0.0667,0.0,0.2221,1500,%,S2,
+magdalena_psc,storm,Olaf 2021: NDVI change 10-13 months after,0.0156,0.0142,0.0174,1500,ndvi,S2,"closest approach 17 km, 52 kt there"
+magdalena_psc,storm,Olaf 2021: pixels with NDVI drop > 0.1 10-13 months after,0.0667,0.0,0.2088,1500,%,S2,
+magdalena_psc,storm,"Olaf 2021: placebo years, NDVI change 1-4 months after",0.0052,-0.0352,0.0246,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,"Olaf 2021: placebo years, pixels with NDVI drop > 0.1",0.3333,0.0,1.6,7,%,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,Olaf 2021: NDMI change 1-4 months after,0.0055,0.0037,0.0071,1500,ndmi,S2,"closest approach 17 km, 52 kt there"
+magdalena_psc,storm,Olaf 2021: pixels with NDMI drop > 0.1 1-4 months after,0.6,0.2391,0.996,1500,%,S2,
+magdalena_psc,storm,Olaf 2021: NDMI change 10-13 months after,0.0069,0.0051,0.0087,1500,ndmi,S2,"closest approach 17 km, 52 kt there"
+magdalena_psc,storm,Olaf 2021: pixels with NDMI drop > 0.1 10-13 months after,0.1333,0.0,0.3365,1500,%,S2,
+magdalena_psc,storm,"Olaf 2021: placebo years, NDMI change 1-4 months after",0.0053,-0.0318,0.0202,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,"Olaf 2021: placebo years, pixels with NDMI drop > 0.1",0.3333,0.0,1.5333,7,%,S2,"value = median, lo/hi = range over event-free years"
+magdalena_psc,storm,"Olaf 2021: mapped mangrove before, not after (2020 to 2022)",3.0568,2.2057,4.147,1374,%,AE,
+magdalena_psc,storm,Olaf 2021: embedding cosine distance 2020 to 2022,0.0145,0.0138,0.0153,1500,cosine distance,AE,
+magdalena_psc,storm,"Olaf 2021: embedding cosine distance, event-free year pairs",0.0176,0.0113,0.0194,3,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+magdalena_psc,storm,Olaf 2021: Sentinel-2 NDVI change explained by embedding change,0.0313,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+magdalena_psc,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,0.3416,,,116,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+magdalena_psc,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,0.3344,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.010; n = months
+magdalena_psc,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,0.3517,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.021; n = months
+magdalena_psc,drought / freshwater,"annual rainfall, median over complete years",100.3673,58.8591,177.5627,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+magdalena_psc,freeze,coldest monthly minimum air temperature on record,9.2331,,,119,deg C,ERA5-Land,"in 2019-02; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
+baja_pacific,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+baja_pacific,area,GMW 2020 mangrove extent in the box,21492.5,,,1500,ha,GMW,counted at 30 m
+baja_pacific,canopy trend,NDVI trend 2017-2026,0.0336,0.0304,0.0365,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+baja_pacific,canopy trend,pixels with NDVI falling faster than 0.1 per decade,1.0,0.5391,1.5467,1500,%,S2,
+baja_pacific,canopy trend,pixels with NDVI rising faster than 0.1 per decade,4.2,3.1691,5.1571,1500,%,S2,
+baja_pacific,canopy moisture trend,NDMI trend 2017-2026,0.0345,0.0313,0.0378,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+baja_pacific,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,0.9333,0.5177,1.4481,1500,%,S2,
+baja_pacific,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,6.0667,4.7947,7.404,1500,%,S2,
+baja_pacific,canopy cover,"NDVI, mean of the last 36 months",0.5696,0.5583,0.5782,1500,ndvi,S2,
+baja_pacific,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),17.7333,15.5936,19.7839,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+baja_pacific,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,0.5042,0.1638,0.9334,1190,%,S2,
+baja_pacific,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,15.4839,10.9177,19.3983,310,%,S2,
+baja_pacific,current condition,NDVI in the last 12 months against the pixel's earlier norm,0.026,0.0248,0.0276,1500,ndvi,S2,
+baja_pacific,current condition,pixels more than 0.1 NDVI below their earlier norm,0.5333,0.1945,0.9337,1500,%,S2,
+baja_pacific,open water,"pixels that are open water in most clear months, first 36 months",2.3333,1.5447,3.143,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+baja_pacific,open water,"pixels that are open water in most clear months, last 36 months",2.2,1.4601,2.8778,1500,%,S2,
+baja_pacific,open water,pixels that turned from not-water to open water (first to last 36 months),0.2048,0.0,0.5053,1465,%,S2,
+baja_pacific,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),91.8667,90.3544,93.3164,1500,%,AE,
+baja_pacific,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",0.2177,0.0,0.506,1378,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+baja_pacific,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0121,0.0117,0.0125,1500,cosine distance,AE,
+baja_pacific,extent loss,"pixels lost according to both sources, share of those lost by either",20.0,,,5,%,AE+S2,"S2 canopy loss n=3, AE loss n=3"
+baja_pacific,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.5419,,,1378,R2 (5-fold by 1 km block),AE+S2,ridge regression
+baja_pacific,storm,Lidia 2017: NDVI change 1-4 months after,-0.0204,-0.0225,-0.0181,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+baja_pacific,storm,Lidia 2017: pixels with NDVI drop > 0.1 1-4 months after,0.2667,0.0657,0.5199,1500,%,S2,
+baja_pacific,storm,Lidia 2017: NDVI change 10-13 months after,-0.0076,-0.0091,-0.0062,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+baja_pacific,storm,Lidia 2017: pixels with NDVI drop > 0.1 10-13 months after,0.0667,0.0,0.2089,1500,%,S2,
+baja_pacific,storm,"Lidia 2017: placebo years, NDVI change 1-4 months after",-0.0057,-0.0349,0.0201,3,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Lidia 2017: placebo years, pixels with NDVI drop > 0.1",0.8,0.2,0.8,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Lidia 2017: NDMI change 1-4 months after,-0.0167,-0.0182,-0.0154,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+baja_pacific,storm,Lidia 2017: pixels with NDMI drop > 0.1 1-4 months after,0.2,0.0,0.4429,1500,%,S2,
+baja_pacific,storm,Lidia 2017: NDMI change 10-13 months after,-0.0037,-0.0055,-0.0023,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+baja_pacific,storm,Lidia 2017: pixels with NDMI drop > 0.1 10-13 months after,0.0,0.0,0.0,1500,%,S2,
+baja_pacific,storm,"Lidia 2017: placebo years, NDMI change 1-4 months after",0.0004,-0.033,0.0158,3,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Lidia 2017: placebo years, pixels with NDMI drop > 0.1",0.4667,0.2667,1.2,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Lorena 2019: NDVI change 1-4 months after,0.0166,0.0155,0.0183,1500,ndvi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Lorena 2019: pixels with NDVI drop > 0.1 1-4 months after,0.0667,0.0,0.209,1500,%,S2,
+baja_pacific,storm,Lorena 2019: NDVI change 10-13 months after,-0.0024,-0.0037,-0.0008,1500,ndvi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Lorena 2019: pixels with NDVI drop > 0.1 10-13 months after,0.1333,0.0,0.3279,1500,%,S2,
+baja_pacific,storm,"Lorena 2019: placebo years, NDVI change 1-4 months after",-0.0057,-0.0349,0.0201,3,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Lorena 2019: placebo years, pixels with NDVI drop > 0.1",0.8,0.2,0.8,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Lorena 2019: NDMI change 1-4 months after,0.0127,0.0112,0.0146,1500,ndmi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Lorena 2019: pixels with NDMI drop > 0.1 1-4 months after,0.0667,0.0,0.209,1500,%,S2,
+baja_pacific,storm,Lorena 2019: NDMI change 10-13 months after,-0.0118,-0.0132,-0.0104,1500,ndmi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Lorena 2019: pixels with NDMI drop > 0.1 10-13 months after,0.4,0.067,0.7563,1500,%,S2,
+baja_pacific,storm,"Lorena 2019: placebo years, NDMI change 1-4 months after",0.0004,-0.033,0.0158,3,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Lorena 2019: placebo years, pixels with NDMI drop > 0.1",0.4667,0.2667,1.2,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Lorena 2019: mapped mangrove before, not after (2018 to 2020)",1.513,0.8531,2.3627,1388,%,AE,
+baja_pacific,storm,Lorena 2019: embedding cosine distance 2018 to 2020,0.0196,0.0189,0.0203,1500,cosine distance,AE,
+baja_pacific,storm,Lorena 2019: Sentinel-2 NDVI change explained by embedding change,0.1918,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_pacific,storm,Genevieve 2020: NDVI change 1-4 months after,-0.0057,-0.0073,-0.0045,1500,ndvi,S2,"closest approach 73 km, 62 kt there"
+baja_pacific,storm,Genevieve 2020: pixels with NDVI drop > 0.1 1-4 months after,0.4,0.0959,0.7523,1500,%,S2,
+baja_pacific,storm,Genevieve 2020: NDVI change 10-13 months after,-0.0031,-0.0052,-0.0022,1500,ndvi,S2,"closest approach 73 km, 62 kt there"
+baja_pacific,storm,Genevieve 2020: pixels with NDVI drop > 0.1 10-13 months after,0.4,0.0,0.7869,1500,%,S2,
+baja_pacific,storm,"Genevieve 2020: placebo years, NDVI change 1-4 months after",-0.0127,-0.0293,0.021,3,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Genevieve 2020: placebo years, pixels with NDVI drop > 0.1",0.6667,0.1333,0.9333,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Genevieve 2020: NDMI change 1-4 months after,-0.0059,-0.0073,-0.0041,1500,ndmi,S2,"closest approach 73 km, 62 kt there"
+baja_pacific,storm,Genevieve 2020: pixels with NDMI drop > 0.1 1-4 months after,0.5333,0.1931,0.9046,1500,%,S2,
+baja_pacific,storm,Genevieve 2020: NDMI change 10-13 months after,0.0087,0.0067,0.0103,1500,ndmi,S2,"closest approach 73 km, 62 kt there"
+baja_pacific,storm,Genevieve 2020: pixels with NDMI drop > 0.1 10-13 months after,0.2667,0.0,0.5366,1500,%,S2,
+baja_pacific,storm,"Genevieve 2020: placebo years, NDMI change 1-4 months after",-0.0046,-0.0275,0.018,3,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Genevieve 2020: placebo years, pixels with NDMI drop > 0.1",0.4667,0.0667,1.4667,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Genevieve 2020: mapped mangrove before, not after (2019 to 2021)",0.5072,0.1393,0.9641,1380,%,AE,
+baja_pacific,storm,Genevieve 2020: embedding cosine distance 2019 to 2021,0.0144,0.0139,0.0149,1500,cosine distance,AE,
+baja_pacific,storm,Genevieve 2020: Sentinel-2 NDVI change explained by embedding change,-0.0046,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_pacific,storm,Olaf 2021: NDVI change 1-4 months after,0.007,0.0054,0.0084,1500,ndvi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Olaf 2021: pixels with NDVI drop > 0.1 1-4 months after,0.0,0.0,0.0,1500,%,S2,
+baja_pacific,storm,Olaf 2021: NDVI change 10-13 months after,0.0139,0.0122,0.0149,1500,ndvi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Olaf 2021: pixels with NDVI drop > 0.1 10-13 months after,0.2667,0.0665,0.5955,1500,%,S2,
+baja_pacific,storm,"Olaf 2021: placebo years, NDVI change 1-4 months after",-0.0057,-0.0349,0.0201,3,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Olaf 2021: placebo years, pixels with NDVI drop > 0.1",0.8,0.2,0.8,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Olaf 2021: NDMI change 1-4 months after,0.0043,0.0029,0.0059,1500,ndmi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Olaf 2021: pixels with NDMI drop > 0.1 1-4 months after,1.1333,0.5372,1.817,1500,%,S2,
+baja_pacific,storm,Olaf 2021: NDMI change 10-13 months after,0.0078,0.0064,0.0092,1500,ndmi,S2,"closest approach 0 km, 60 kt there"
+baja_pacific,storm,Olaf 2021: pixels with NDMI drop > 0.1 10-13 months after,0.2667,0.0664,0.6269,1500,%,S2,
+baja_pacific,storm,"Olaf 2021: placebo years, NDMI change 1-4 months after",0.0004,-0.033,0.0158,3,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Olaf 2021: placebo years, pixels with NDMI drop > 0.1",0.4667,0.2667,1.2,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Olaf 2021: mapped mangrove before, not after (2020 to 2022)",1.6691,1.0384,2.3332,1378,%,AE,
+baja_pacific,storm,Olaf 2021: embedding cosine distance 2020 to 2022,0.0152,0.0147,0.0158,1500,cosine distance,AE,
+baja_pacific,storm,Olaf 2021: Sentinel-2 NDVI change explained by embedding change,0.0134,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_pacific,storm,Kay 2022: NDVI change 1-4 months after,0.0109,0.0086,0.013,1500,ndvi,S2,"closest approach 97 km, 72 kt there"
+baja_pacific,storm,Kay 2022: pixels with NDVI drop > 0.1 1-4 months after,0.4667,0.132,0.8772,1500,%,S2,
+baja_pacific,storm,Kay 2022: NDVI change 10-13 months after,0.0084,0.0062,0.0103,1500,ndvi,S2,"closest approach 97 km, 72 kt there"
+baja_pacific,storm,Kay 2022: pixels with NDVI drop > 0.1 10-13 months after,1.1333,0.595,1.685,1500,%,S2,
+baja_pacific,storm,"Kay 2022: placebo years, NDVI change 1-4 months after",-0.0057,-0.0349,0.0201,3,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Kay 2022: placebo years, pixels with NDVI drop > 0.1",0.8,0.2,0.8,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Kay 2022: NDMI change 1-4 months after,0.0128,0.0101,0.0153,1500,ndmi,S2,"closest approach 97 km, 72 kt there"
+baja_pacific,storm,Kay 2022: pixels with NDMI drop > 0.1 1-4 months after,0.8,0.404,1.2899,1500,%,S2,
+baja_pacific,storm,Kay 2022: NDMI change 10-13 months after,0.0087,0.0061,0.0118,1500,ndmi,S2,"closest approach 97 km, 72 kt there"
+baja_pacific,storm,Kay 2022: pixels with NDMI drop > 0.1 10-13 months after,2.0,1.3085,2.7804,1500,%,S2,
+baja_pacific,storm,"Kay 2022: placebo years, NDMI change 1-4 months after",0.0004,-0.033,0.0158,3,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Kay 2022: placebo years, pixels with NDMI drop > 0.1",0.4667,0.2667,1.2,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Kay 2022: mapped mangrove before, not after (2021 to 2023)",0.6512,0.2511,1.0615,1382,%,AE,
+baja_pacific,storm,Kay 2022: embedding cosine distance 2021 to 2023,0.0137,0.0133,0.0141,1500,cosine distance,AE,
+baja_pacific,storm,Kay 2022: Sentinel-2 NDVI change explained by embedding change,0.311,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_pacific,storm,Norma 2023: NDVI change 1-4 months after,0.0076,0.0061,0.009,1500,ndvi,S2,"closest approach 41 km, 55 kt there"
+baja_pacific,storm,Norma 2023: pixels with NDVI drop > 0.1 1-4 months after,0.4667,0.1426,0.8723,1500,%,S2,
+baja_pacific,storm,Norma 2023: NDVI change 10-13 months after,-0.0037,-0.0055,-0.0021,1500,ndvi,S2,"closest approach 41 km, 55 kt there"
+baja_pacific,storm,Norma 2023: pixels with NDVI drop > 0.1 10-13 months after,1.1333,0.5832,1.7754,1500,%,S2,
+baja_pacific,storm,"Norma 2023: placebo years, NDVI change 1-4 months after",-0.0215,-0.0345,0.0219,3,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Norma 2023: placebo years, pixels with NDVI drop > 0.1",0.2667,0.2,2.2667,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,Norma 2023: NDMI change 1-4 months after,0.0106,0.0089,0.012,1500,ndmi,S2,"closest approach 41 km, 55 kt there"
+baja_pacific,storm,Norma 2023: pixels with NDMI drop > 0.1 1-4 months after,0.8,0.3964,1.24,1500,%,S2,
+baja_pacific,storm,Norma 2023: NDMI change 10-13 months after,0.0177,0.0153,0.0215,1500,ndmi,S2,"closest approach 41 km, 55 kt there"
+baja_pacific,storm,Norma 2023: pixels with NDMI drop > 0.1 10-13 months after,1.7333,1.0949,2.4798,1500,%,S2,
+baja_pacific,storm,"Norma 2023: placebo years, NDMI change 1-4 months after",-0.0079,-0.0295,0.0166,3,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Norma 2023: placebo years, pixels with NDMI drop > 0.1",0.4667,0.4667,0.7333,3,%,S2,"value = median, lo/hi = range over event-free years"
+baja_pacific,storm,"Norma 2023: mapped mangrove before, not after (2022 to 2024)",0.5874,0.2154,1.1124,1362,%,AE,
+baja_pacific,storm,Norma 2023: embedding cosine distance 2022 to 2024,0.0126,0.0121,0.0131,1500,cosine distance,AE,
+baja_pacific,storm,Norma 2023: Sentinel-2 NDVI change explained by embedding change,0.13,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_pacific,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,0.3822,,,116,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.026; n = months
+baja_pacific,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,0.3674,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.025; n = months
+baja_pacific,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,0.3943,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.053; n = months
+baja_pacific,drought / freshwater,"annual rainfall, median over complete years",139.6264,53.6241,172.6242,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+baja_pacific,freeze,coldest monthly minimum air temperature on record,8.4746,,,119,deg C,ERA5-Land,"in 2019-12; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
+baja_north,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+baja_north,area,GMW 2020 mangrove extent in the box,8292.2,,,1500,ha,GMW,counted at 30 m
+baja_north,canopy trend,NDVI trend 2017-2026,0.0138,0.0098,0.0175,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+baja_north,canopy trend,pixels with NDVI falling faster than 0.1 per decade,2.0,1.2924,2.8196,1500,%,S2,
+baja_north,canopy trend,pixels with NDVI rising faster than 0.1 per decade,4.2,3.1517,5.2792,1500,%,S2,
+baja_north,canopy moisture trend,NDMI trend 2017-2026,0.0295,0.0263,0.033,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+baja_north,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,1.4,0.7653,2.1121,1500,%,S2,
+baja_north,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,6.5333,5.0983,7.9353,1500,%,S2,
+baja_north,canopy cover,"NDVI, mean of the last 36 months",0.4931,0.4717,0.5077,1500,ndvi,S2,
+baja_north,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),27.4,24.4882,30.8625,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+baja_north,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,2.0522,1.2352,2.9657,1072,%,S2,
+baja_north,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,7.4766,5.2475,10.2666,428,%,S2,
+baja_north,current condition,NDVI in the last 12 months against the pixel's earlier norm,0.0239,0.0213,0.0271,1500,ndvi,S2,
+baja_north,current condition,pixels more than 0.1 NDVI below their earlier norm,1.6667,0.8442,2.7566,1500,%,S2,
+baja_north,open water,"pixels that are open water in most clear months, first 36 months",6.0667,4.7207,7.5586,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+baja_north,open water,"pixels that are open water in most clear months, last 36 months",5.5333,4.2621,6.9693,1500,%,S2,
+baja_north,open water,pixels that turned from not-water to open water (first to last 36 months),0.3549,0.0695,0.6737,1409,%,S2,
+baja_north,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),87.7333,85.0644,89.9336,1500,%,AE,
+baja_north,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",0.3861,0.0747,0.7446,1295,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+baja_north,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0181,0.0171,0.0192,1500,cosine distance,AE,
+baja_north,extent loss,"pixels lost according to both sources, share of those lost by either",4.5455,,,22,%,AE+S2,"S2 canopy loss n=18, AE loss n=5"
+baja_north,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.5378,,,1295,R2 (5-fold by 1 km block),AE+S2,ridge regression
+baja_north,storm,Lidia 2017: NDVI change 1-4 months after,-0.0093,-0.0113,-0.0072,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Lidia 2017: pixels with NDVI drop > 0.1 1-4 months after,0.5333,0.1908,0.9794,1500,%,S2,
+baja_north,storm,Lidia 2017: NDVI change 10-13 months after,0.0081,0.0064,0.01,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Lidia 2017: pixels with NDVI drop > 0.1 10-13 months after,0.1333,0.0,0.3444,1500,%,S2,
+baja_north,storm,"Lidia 2017: placebo years, NDVI change 1-4 months after",0.001,-0.0283,0.0193,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Lidia 2017: placebo years, pixels with NDVI drop > 0.1",0.8,0.0,2.6,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,Lidia 2017: NDMI change 1-4 months after,-0.01,-0.0127,-0.0077,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Lidia 2017: pixels with NDMI drop > 0.1 1-4 months after,0.7333,0.2645,1.2418,1500,%,S2,
+baja_north,storm,Lidia 2017: NDMI change 10-13 months after,0.0084,0.0059,0.0112,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Lidia 2017: pixels with NDMI drop > 0.1 10-13 months after,0.6,0.2574,1.0611,1500,%,S2,
+baja_north,storm,"Lidia 2017: placebo years, NDMI change 1-4 months after",0.0057,-0.0236,0.0145,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Lidia 2017: placebo years, pixels with NDMI drop > 0.1",1.2667,0.1333,2.1333,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,Sergio 2018: NDVI change 1-4 months after,-0.0022,-0.0063,0.0012,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Sergio 2018: pixels with NDVI drop > 0.1 1-4 months after,2.0,1.281,2.8521,1500,%,S2,
+baja_north,storm,Sergio 2018: NDVI change 10-13 months after,-0.008,-0.0092,-0.0064,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Sergio 2018: pixels with NDVI drop > 0.1 10-13 months after,0.4667,0.14,0.8361,1500,%,S2,
+baja_north,storm,"Sergio 2018: placebo years, NDVI change 1-4 months after",0.0157,-0.0314,0.0181,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Sergio 2018: placebo years, pixels with NDVI drop > 0.1",0.6667,0.2,0.8667,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,Sergio 2018: NDMI change 1-4 months after,0.0145,0.0105,0.0186,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Sergio 2018: pixels with NDMI drop > 0.1 1-4 months after,0.2,0.0,0.4346,1500,%,S2,
+baja_north,storm,Sergio 2018: NDMI change 10-13 months after,-0.0011,-0.0032,0.0014,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+baja_north,storm,Sergio 2018: pixels with NDMI drop > 0.1 10-13 months after,0.2,0.0,0.4229,1500,%,S2,
+baja_north,storm,"Sergio 2018: placebo years, NDMI change 1-4 months after",0.0093,-0.0243,0.0154,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Sergio 2018: placebo years, pixels with NDMI drop > 0.1",0.6667,0.0667,1.4,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Sergio 2018: mapped mangrove before, not after (2017 to 2019)",0.6154,0.2349,1.0558,1300,%,AE,
+baja_north,storm,Sergio 2018: embedding cosine distance 2017 to 2019,0.0192,0.0178,0.0205,1500,cosine distance,AE,
+baja_north,storm,"Sergio 2018: embedding cosine distance, event-free year pairs",0.0151,0.0151,0.0151,1,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+baja_north,storm,Sergio 2018: Sentinel-2 NDVI change explained by embedding change,0.2105,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_north,storm,Sergio 2018: dropped pixels not back to their pre-storm NDVI by the end of the record,0.0,0.0,0.0,30,%,S2,97 months of record after the event; back = within 0.05 for 3 months
+baja_north,storm,"Sergio 2018: months to recover, median over dropped pixels that recovered",7.0,,,30,months,S2,
+baja_north,storm,Olaf 2021: NDVI change 1-4 months after,-0.0016,-0.0041,0.0005,1500,ndvi,S2,"closest approach 89 km, 52 kt there"
+baja_north,storm,Olaf 2021: pixels with NDVI drop > 0.1 1-4 months after,0.3333,0.0302,0.7369,1500,%,S2,
+baja_north,storm,Olaf 2021: NDVI change 10-13 months after,0.0118,0.0088,0.014,1500,ndvi,S2,"closest approach 89 km, 52 kt there"
+baja_north,storm,Olaf 2021: pixels with NDVI drop > 0.1 10-13 months after,0.2667,0.0,0.5467,1500,%,S2,
+baja_north,storm,"Olaf 2021: placebo years, NDVI change 1-4 months after",0.001,-0.0283,0.0193,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Olaf 2021: placebo years, pixels with NDVI drop > 0.1",0.8,0.0,2.6,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,Olaf 2021: NDMI change 1-4 months after,-0.0032,-0.0061,-0.0002,1500,ndmi,S2,"closest approach 89 km, 52 kt there"
+baja_north,storm,Olaf 2021: pixels with NDMI drop > 0.1 1-4 months after,1.5333,0.956,2.2978,1500,%,S2,
+baja_north,storm,Olaf 2021: NDMI change 10-13 months after,0.0127,0.0084,0.0173,1500,ndmi,S2,"closest approach 89 km, 52 kt there"
+baja_north,storm,Olaf 2021: pixels with NDMI drop > 0.1 10-13 months after,0.2667,0.0,0.6443,1500,%,S2,
+baja_north,storm,"Olaf 2021: placebo years, NDMI change 1-4 months after",0.0057,-0.0236,0.0145,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Olaf 2021: placebo years, pixels with NDMI drop > 0.1",1.2667,0.1333,2.1333,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Olaf 2021: mapped mangrove before, not after (2020 to 2022)",1.4438,0.8496,2.3095,1316,%,AE,
+baja_north,storm,Olaf 2021: embedding cosine distance 2020 to 2022,0.0221,0.0211,0.0231,1500,cosine distance,AE,
+baja_north,storm,"Olaf 2021: embedding cosine distance, event-free year pairs",0.0151,0.0151,0.0151,1,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+baja_north,storm,Olaf 2021: Sentinel-2 NDVI change explained by embedding change,0.2506,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_north,storm,Kay 2022: NDVI change 1-4 months after,0.0128,0.0107,0.0148,1500,ndvi,S2,"closest approach 19 km, 65 kt there"
+baja_north,storm,Kay 2022: pixels with NDVI drop > 0.1 1-4 months after,0.4,0.1298,0.6522,1500,%,S2,
+baja_north,storm,Kay 2022: NDVI change 10-13 months after,0.0036,0.0008,0.0062,1500,ndvi,S2,"closest approach 19 km, 65 kt there"
+baja_north,storm,Kay 2022: pixels with NDVI drop > 0.1 10-13 months after,1.5333,0.977,2.22,1500,%,S2,
+baja_north,storm,"Kay 2022: placebo years, NDVI change 1-4 months after",0.001,-0.0283,0.0193,5,ndvi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Kay 2022: placebo years, pixels with NDVI drop > 0.1",0.8,0.0,2.6,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,Kay 2022: NDMI change 1-4 months after,0.0131,0.0111,0.0148,1500,ndmi,S2,"closest approach 19 km, 65 kt there"
+baja_north,storm,Kay 2022: pixels with NDMI drop > 0.1 1-4 months after,0.6667,0.2619,1.0251,1500,%,S2,
+baja_north,storm,Kay 2022: NDMI change 10-13 months after,0.0038,0.0008,0.0071,1500,ndmi,S2,"closest approach 19 km, 65 kt there"
+baja_north,storm,Kay 2022: pixels with NDMI drop > 0.1 10-13 months after,1.6667,0.7946,2.4728,1500,%,S2,
+baja_north,storm,"Kay 2022: placebo years, NDMI change 1-4 months after",0.0057,-0.0236,0.0145,5,ndmi,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Kay 2022: placebo years, pixels with NDMI drop > 0.1",1.2667,0.1333,2.1333,5,%,S2,"value = median, lo/hi = range over event-free years"
+baja_north,storm,"Kay 2022: mapped mangrove before, not after (2021 to 2023)",1.1398,0.6258,1.7467,1316,%,AE,
+baja_north,storm,Kay 2022: embedding cosine distance 2021 to 2023,0.0157,0.0149,0.0168,1500,cosine distance,AE,
+baja_north,storm,"Kay 2022: embedding cosine distance, event-free year pairs",0.0151,0.0151,0.0151,1,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+baja_north,storm,Kay 2022: Sentinel-2 NDVI change explained by embedding change,0.0677,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+baja_north,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,0.5008,,,116,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+baja_north,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,0.5232,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+baja_north,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,0.4569,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+baja_north,drought / freshwater,"annual rainfall, median over complete years",94.4328,58.5596,158.1271,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+baja_north,freeze,coldest monthly minimum air temperature on record,6.3541,,,119,deg C,ERA5-Land,"in 2019-02; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
+jamaica_portland,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+jamaica_portland,area,GMW 2020 mangrove extent in the box,4495.1,,,1500,ha,GMW,counted at 30 m
+jamaica_portland,canopy trend,NDVI trend 2017-2026,-0.02,-0.0298,-0.0093,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+jamaica_portland,canopy trend,pixels with NDVI falling faster than 0.1 per decade,20.7333,16.5481,25.9833,1500,%,S2,
+jamaica_portland,canopy trend,pixels with NDVI rising faster than 0.1 per decade,12.2667,9.5044,15.1167,1500,%,S2,
+jamaica_portland,canopy moisture trend,NDMI trend 2017-2026,-0.0248,-0.0367,-0.0158,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+jamaica_portland,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,22.4,17.5979,28.1356,1500,%,S2,
+jamaica_portland,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,11.4,7.8958,16.0481,1500,%,S2,
+jamaica_portland,canopy cover,"NDVI, mean of the last 36 months",0.5429,0.5054,0.5695,1500,ndvi,S2,
+jamaica_portland,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),24.7333,19.8703,30.0118,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+jamaica_portland,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,10.3215,6.8621,14.4806,1182,%,S2,
+jamaica_portland,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,15.7233,10.296,22.008,318,%,S2,
+jamaica_portland,current condition,NDVI in the last 12 months against the pixel's earlier norm,-0.0253,-0.0329,-0.0186,1500,ndvi,S2,
+jamaica_portland,current condition,pixels more than 0.1 NDVI below their earlier norm,17.2,13.3129,21.3029,1500,%,S2,
+jamaica_portland,open water,"pixels that are open water in most clear months, first 36 months",8.4667,6.7285,10.3503,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+jamaica_portland,open water,"pixels that are open water in most clear months, last 36 months",9.0,7.2474,10.9561,1500,%,S2,
+jamaica_portland,open water,pixels that turned from not-water to open water (first to last 36 months),1.6023,0.7896,2.4439,1373,%,S2,
+jamaica_portland,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),85.4667,81.3834,88.2539,1500,%,AE,
+jamaica_portland,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",3.3175,1.4487,5.6659,1266,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+jamaica_portland,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0324,0.0283,0.0397,1500,cosine distance,AE,
+jamaica_portland,extent loss,"pixels lost according to both sources, share of those lost by either",11.9718,,,142,%,AE+S2,"S2 canopy loss n=117, AE loss n=42"
+jamaica_portland,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.8685,,,1266,R2 (5-fold by 1 km block),AE+S2,ridge regression
+jamaica_portland,storm,Elsa 2021: NDVI change 1-4 months after,0.0241,0.0201,0.0302,1500,ndvi,S2,"closest approach 75 km, 52 kt there"
+jamaica_portland,storm,Elsa 2021: pixels with NDVI drop > 0.1 1-4 months after,0.8667,0.4046,1.4789,1500,%,S2,
+jamaica_portland,storm,Elsa 2021: NDVI change 10-13 months after,0.0203,0.0134,0.0259,1500,ndvi,S2,"closest approach 75 km, 52 kt there"
+jamaica_portland,storm,Elsa 2021: pixels with NDVI drop > 0.1 10-13 months after,2.5333,1.6419,3.4874,1500,%,S2,
+jamaica_portland,storm,"Elsa 2021: placebo years, NDVI change 1-4 months after",-0.0075,-0.0305,0.0388,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Elsa 2021: placebo years, pixels with NDVI drop > 0.1",3.5333,0.4,11.4667,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,Elsa 2021: NDMI change 1-4 months after,0.0139,0.0094,0.0187,1500,ndmi,S2,"closest approach 75 km, 52 kt there"
+jamaica_portland,storm,Elsa 2021: pixels with NDMI drop > 0.1 1-4 months after,1.0,0.5191,1.5432,1500,%,S2,
+jamaica_portland,storm,Elsa 2021: NDMI change 10-13 months after,0.019,0.0147,0.0236,1500,ndmi,S2,"closest approach 75 km, 52 kt there"
+jamaica_portland,storm,Elsa 2021: pixels with NDMI drop > 0.1 10-13 months after,2.0,1.3068,2.7028,1500,%,S2,
+jamaica_portland,storm,"Elsa 2021: placebo years, NDMI change 1-4 months after",-0.0018,-0.034,0.0399,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Elsa 2021: placebo years, pixels with NDMI drop > 0.1",4.5333,1.0667,8.2,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Elsa 2021: mapped mangrove before, not after (2020 to 2022)",0.78,0.3084,1.4572,1282,%,AE,
+jamaica_portland,storm,Elsa 2021: embedding cosine distance 2020 to 2022,0.0268,0.0252,0.0283,1500,cosine distance,AE,
+jamaica_portland,storm,"Elsa 2021: embedding cosine distance, event-free year pairs",0.0262,0.0262,0.0263,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_portland,storm,Elsa 2021: Sentinel-2 NDVI change explained by embedding change,0.131,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_portland,storm,Grace 2021: NDVI change 1-4 months after,-0.0042,-0.0079,0.0002,1500,ndvi,S2,"closest approach 30 km, 50 kt there"
+jamaica_portland,storm,Grace 2021: pixels with NDVI drop > 0.1 1-4 months after,2.8667,1.9264,3.771,1500,%,S2,
+jamaica_portland,storm,Grace 2021: NDVI change 10-13 months after,-0.0067,-0.0099,-0.0023,1500,ndvi,S2,"closest approach 30 km, 50 kt there"
+jamaica_portland,storm,Grace 2021: pixels with NDVI drop > 0.1 10-13 months after,2.4667,1.5962,3.5475,1500,%,S2,
+jamaica_portland,storm,"Grace 2021: placebo years, NDVI change 1-4 months after",-0.007,-0.0352,0.0296,6,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Grace 2021: placebo years, pixels with NDVI drop > 0.1",3.0333,0.8,8.2,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,Grace 2021: NDMI change 1-4 months after,0.0127,0.0084,0.0168,1500,ndmi,S2,"closest approach 30 km, 50 kt there"
+jamaica_portland,storm,Grace 2021: pixels with NDMI drop > 0.1 1-4 months after,0.7333,0.388,1.1442,1500,%,S2,
+jamaica_portland,storm,Grace 2021: NDMI change 10-13 months after,0.0121,0.0082,0.0165,1500,ndmi,S2,"closest approach 30 km, 50 kt there"
+jamaica_portland,storm,Grace 2021: pixels with NDMI drop > 0.1 10-13 months after,2.0667,1.2458,2.8947,1500,%,S2,
+jamaica_portland,storm,"Grace 2021: placebo years, NDMI change 1-4 months after",-0.0105,-0.0238,0.0339,6,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Grace 2021: placebo years, pixels with NDMI drop > 0.1",3.6,1.4667,7.3333,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Grace 2021: mapped mangrove before, not after (2020 to 2022)",0.78,0.3084,1.4572,1282,%,AE,
+jamaica_portland,storm,Grace 2021: embedding cosine distance 2020 to 2022,0.0268,0.0252,0.0283,1500,cosine distance,AE,
+jamaica_portland,storm,"Grace 2021: embedding cosine distance, event-free year pairs",0.0262,0.0262,0.0263,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_portland,storm,Grace 2021: Sentinel-2 NDVI change explained by embedding change,0.1616,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_portland,storm,Grace 2021: dropped pixels not back to their pre-storm NDVI by the end of the record,23.2558,11.3566,39.3106,43,%,S2,63 months of record after the event; back = within 0.05 for 3 months
+jamaica_portland,storm,"Grace 2021: months to recover, median over dropped pixels that recovered",12.0,,,33,months,S2,
+jamaica_portland,storm,Beryl 2024: NDVI change 1-4 months after,-0.0064,-0.0155,0.0004,1500,ndvi,S2,"Cat 4, eyewall brushed the south coast"
+jamaica_portland,storm,Beryl 2024: pixels with NDVI drop > 0.1 1-4 months after,13.5333,9.8356,17.815,1500,%,S2,
+jamaica_portland,storm,Beryl 2024: NDVI change 10-13 months after,-0.0223,-0.0276,-0.0145,1500,ndvi,S2,"Cat 4, eyewall brushed the south coast"
+jamaica_portland,storm,Beryl 2024: pixels with NDVI drop > 0.1 10-13 months after,10.2,7.7165,13.2174,1500,%,S2,
+jamaica_portland,storm,"Beryl 2024: placebo years, NDVI change 1-4 months after",-0.0075,-0.0305,0.0388,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Beryl 2024: placebo years, pixels with NDVI drop > 0.1",3.5333,0.4,11.4667,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,Beryl 2024: NDMI change 1-4 months after,-0.02,-0.0332,-0.0074,1500,ndmi,S2,"Cat 4, eyewall brushed the south coast"
+jamaica_portland,storm,Beryl 2024: pixels with NDMI drop > 0.1 1-4 months after,18.7333,14.2377,23.093,1500,%,S2,
+jamaica_portland,storm,Beryl 2024: NDMI change 10-13 months after,-0.0708,-0.0808,-0.0607,1500,ndmi,S2,"Cat 4, eyewall brushed the south coast"
+jamaica_portland,storm,Beryl 2024: pixels with NDMI drop > 0.1 10-13 months after,34.7333,29.3842,40.0171,1500,%,S2,
+jamaica_portland,storm,"Beryl 2024: placebo years, NDMI change 1-4 months after",-0.0018,-0.034,0.0399,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Beryl 2024: placebo years, pixels with NDMI drop > 0.1",4.5333,1.0667,8.2,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Beryl 2024: mapped mangrove before, not after (2023 to 2025)",9.7543,5.4841,14.6301,1343,%,AE,
+jamaica_portland,storm,Beryl 2024: embedding cosine distance 2023 to 2025,0.0458,0.0407,0.0526,1500,cosine distance,AE,
+jamaica_portland,storm,"Beryl 2024: embedding cosine distance, event-free year pairs",0.0262,0.0262,0.0263,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_portland,storm,Beryl 2024: Sentinel-2 NDVI change explained by embedding change,0.4612,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_portland,storm,Beryl 2024: dropped pixels not back to their pre-storm NDVI by the end of the record,55.1724,45.8398,64.6416,203,%,S2,28 months of record after the event; back = within 0.05 for 3 months
+jamaica_portland,storm,"Beryl 2024: months to recover, median over dropped pixels that recovered",8.0,,,91,months,S2,
+jamaica_portland,storm,Melissa 2025: NDVI change 1-4 months after,-0.0186,-0.0235,-0.0152,1500,ndvi,S2,Cat 5 landfall about 100 km to the west
+jamaica_portland,storm,Melissa 2025: pixels with NDVI drop > 0.1 1-4 months after,7.1333,5.4623,8.8595,1500,%,S2,
+jamaica_portland,storm,Melissa 2025: NDVI change 10-13 months after,0.0024,-0.0031,0.0074,1500,ndvi,S2,Cat 5 landfall about 100 km to the west
+jamaica_portland,storm,Melissa 2025: pixels with NDVI drop > 0.1 10-13 months after,8.2667,5.2462,11.8441,1500,%,S2,
+jamaica_portland,storm,"Melissa 2025: placebo years, NDVI change 1-4 months after",-0.0087,-0.0251,0.0205,6,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Melissa 2025: placebo years, pixels with NDVI drop > 0.1",2.5667,1.3333,3.6,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,Melissa 2025: NDMI change 1-4 months after,-0.0136,-0.0215,-0.006,1500,ndmi,S2,Cat 5 landfall about 100 km to the west
+jamaica_portland,storm,Melissa 2025: pixels with NDMI drop > 0.1 1-4 months after,8.1333,5.8467,10.4796,1500,%,S2,
+jamaica_portland,storm,Melissa 2025: NDMI change 10-13 months after,0.0431,0.0374,0.0497,1500,ndmi,S2,Cat 5 landfall about 100 km to the west
+jamaica_portland,storm,Melissa 2025: pixels with NDMI drop > 0.1 10-13 months after,4.1333,2.7636,5.742,1500,%,S2,
+jamaica_portland,storm,"Melissa 2025: placebo years, NDMI change 1-4 months after",-0.0037,-0.0145,0.0018,6,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Melissa 2025: placebo years, pixels with NDMI drop > 0.1",3.2667,1.4,6.4667,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_portland,storm,"Melissa 2025: mapped mangrove before, not after (2024 to 2025 (event-year map; next year not released))",4.7619,2.8594,6.9019,1260,%,AE,
+jamaica_portland,storm,Melissa 2025: embedding cosine distance 2024 to 2025 (event-year map; next year not released),0.0366,0.0327,0.0405,1500,cosine distance,AE,
+jamaica_portland,storm,"Melissa 2025: embedding cosine distance, event-free year pairs",0.0166,0.0117,0.0308,4,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_portland,storm,Melissa 2025: Sentinel-2 NDVI change explained by embedding change,0.4039,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_portland,storm,Melissa 2025: dropped pixels not back to their pre-storm NDVI by the end of the record,55.1402,42.8474,64.6777,107,%,S2,13 months of record after the event; back = within 0.05 for 3 months
+jamaica_portland,storm,"Melissa 2025: months to recover, median over dropped pixels that recovered",8.0,,,48,months,S2,
+jamaica_portland,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,-0.0127,,,115,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.870; n = months
+jamaica_portland,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,0.0149,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.958; n = months
+jamaica_portland,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,0.0056,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.984; n = months
+jamaica_portland,drought / freshwater,"annual rainfall, median over complete years",771.7419,635.0314,1171.0488,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+jamaica_portland,freeze,coldest monthly minimum air temperature on record,18.095,,,119,deg C,ERA5-Land,"in 2026-02; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
+jamaica_sw,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+jamaica_sw,area,GMW 2020 mangrove extent in the box,873.8,,,1500,ha,GMW,counted at 30 m
+jamaica_sw,canopy trend,NDVI trend 2017-2026,-0.083,-0.0986,-0.0698,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+jamaica_sw,canopy trend,pixels with NDVI falling faster than 0.1 per decade,39.2,30.6084,49.2912,1500,%,S2,
+jamaica_sw,canopy trend,pixels with NDVI rising faster than 0.1 per decade,1.6667,0.8712,2.4987,1500,%,S2,
+jamaica_sw,canopy moisture trend,NDMI trend 2017-2026,-0.0907,-0.1164,-0.0691,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+jamaica_sw,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,45.9333,34.4727,57.1787,1500,%,S2,
+jamaica_sw,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,1.9333,1.1566,2.7807,1500,%,S2,
+jamaica_sw,canopy cover,"NDVI, mean of the last 36 months",0.5191,0.501,0.5339,1500,ndvi,S2,
+jamaica_sw,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),8.3333,4.3282,12.985,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+jamaica_sw,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,4.5519,2.0317,7.3957,1406,%,S2,
+jamaica_sw,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,7.4468,2.5963,14.5635,94,%,S2,
+jamaica_sw,current condition,NDVI in the last 12 months against the pixel's earlier norm,-0.2474,-0.2957,-0.2206,1500,ndvi,S2,
+jamaica_sw,current condition,pixels more than 0.1 NDVI below their earlier norm,84.0667,78.819,88.6363,1500,%,S2,
+jamaica_sw,open water,"pixels that are open water in most clear months, first 36 months",2.8,1.0661,5.1311,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+jamaica_sw,open water,"pixels that are open water in most clear months, last 36 months",2.8,1.0405,5.284,1500,%,S2,
+jamaica_sw,open water,pixels that turned from not-water to open water (first to last 36 months),0.2743,0.0562,0.586,1458,%,S2,
+jamaica_sw,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),81.4667,75.819,85.9214,1500,%,AE,
+jamaica_sw,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",6.6561,3.8089,9.7834,1262,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+jamaica_sw,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0582,0.0529,0.0702,1500,cosine distance,AE,
+jamaica_sw,extent loss,"pixels lost according to both sources, share of those lost by either",7.8261,,,115,%,AE+S2,"S2 canopy loss n=40, AE loss n=84"
+jamaica_sw,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.7851,,,1262,R2 (5-fold by 1 km block),AE+S2,ridge regression
+jamaica_sw,storm,Grace 2021: NDVI change 1-4 months after,-0.0258,-0.0296,-0.0222,1500,ndvi,S2,"closest approach 15 km, 50 kt there"
+jamaica_sw,storm,Grace 2021: pixels with NDVI drop > 0.1 1-4 months after,0.6,0.1423,1.2424,1500,%,S2,
+jamaica_sw,storm,Grace 2021: NDVI change 10-13 months after,-0.0183,-0.0212,-0.0156,1500,ndvi,S2,"closest approach 15 km, 50 kt there"
+jamaica_sw,storm,Grace 2021: pixels with NDVI drop > 0.1 10-13 months after,1.4,0.4593,2.4219,1500,%,S2,
+jamaica_sw,storm,"Grace 2021: placebo years, NDVI change 1-4 months after",0.0073,-0.0117,0.0326,6,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Grace 2021: placebo years, pixels with NDVI drop > 0.1",0.4333,0.1333,2.3333,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,Grace 2021: NDMI change 1-4 months after,-0.007,-0.01,-0.0042,1500,ndmi,S2,"closest approach 15 km, 50 kt there"
+jamaica_sw,storm,Grace 2021: pixels with NDMI drop > 0.1 1-4 months after,0.4,0.0664,0.9338,1500,%,S2,
+jamaica_sw,storm,Grace 2021: NDMI change 10-13 months after,-0.0021,-0.0064,0.0023,1500,ndmi,S2,"closest approach 15 km, 50 kt there"
+jamaica_sw,storm,Grace 2021: pixels with NDMI drop > 0.1 10-13 months after,0.2667,0.0,0.5419,1500,%,S2,
+jamaica_sw,storm,"Grace 2021: placebo years, NDMI change 1-4 months after",-0.0028,-0.0096,0.0295,6,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Grace 2021: placebo years, pixels with NDMI drop > 0.1",0.7667,0.4,3.0,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Grace 2021: mapped mangrove before, not after (2020 to 2022)",1.2275,0.5081,2.0483,1222,%,AE,
+jamaica_sw,storm,Grace 2021: embedding cosine distance 2020 to 2022,0.0219,0.0203,0.0236,1500,cosine distance,AE,
+jamaica_sw,storm,"Grace 2021: embedding cosine distance, event-free year pairs",0.0277,0.0241,0.0312,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_sw,storm,Grace 2021: Sentinel-2 NDVI change explained by embedding change,-0.0508,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_sw,storm,Beryl 2024: NDVI change 1-4 months after,-0.0697,-0.0885,-0.0539,1500,ndvi,S2,Cat 4 passing south
+jamaica_sw,storm,Beryl 2024: pixels with NDVI drop > 0.1 1-4 months after,32.0,21.5519,42.3764,1500,%,S2,
+jamaica_sw,storm,Beryl 2024: NDVI change 10-13 months after,-0.0079,-0.0173,-0.0024,1500,ndvi,S2,Cat 4 passing south
+jamaica_sw,storm,Beryl 2024: pixels with NDVI drop > 0.1 10-13 months after,8.4,4.2179,13.8347,1500,%,S2,
+jamaica_sw,storm,"Beryl 2024: placebo years, NDVI change 1-4 months after",0.0091,-0.0115,0.0353,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Beryl 2024: placebo years, pixels with NDVI drop > 0.1",0.7333,0.2,2.2667,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,Beryl 2024: NDMI change 1-4 months after,-0.0505,-0.0749,-0.0322,1500,ndmi,S2,Cat 4 passing south
+jamaica_sw,storm,Beryl 2024: pixels with NDMI drop > 0.1 1-4 months after,27.6667,17.1367,39.4698,1500,%,S2,
+jamaica_sw,storm,Beryl 2024: NDMI change 10-13 months after,-0.028,-0.0402,-0.0175,1500,ndmi,S2,Cat 4 passing south
+jamaica_sw,storm,Beryl 2024: pixels with NDMI drop > 0.1 10-13 months after,15.0667,8.6837,22.8399,1500,%,S2,
+jamaica_sw,storm,"Beryl 2024: placebo years, NDMI change 1-4 months after",-0.0004,-0.0145,0.0357,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Beryl 2024: placebo years, pixels with NDMI drop > 0.1",1.2667,0.4,2.8667,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Beryl 2024: mapped mangrove before, not after (2023 to 2025)",25.8786,18.5113,34.7685,1252,%,AE,
+jamaica_sw,storm,Beryl 2024: embedding cosine distance 2023 to 2025,0.147,0.1315,0.1732,1500,cosine distance,AE,
+jamaica_sw,storm,"Beryl 2024: embedding cosine distance, event-free year pairs",0.0277,0.0241,0.0312,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_sw,storm,Beryl 2024: Sentinel-2 NDVI change explained by embedding change,0.6581,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_sw,storm,Beryl 2024: dropped pixels not back to their pre-storm NDVI by the end of the record,46.6667,33.4506,58.08,480,%,S2,28 months of record after the event; back = within 0.05 for 3 months
+jamaica_sw,storm,"Beryl 2024: months to recover, median over dropped pixels that recovered",8.0,,,256,months,S2,
+jamaica_sw,storm,Melissa 2025: NDVI change 1-4 months after,-0.3552,-0.3969,-0.3343,1500,ndvi,S2,Cat 5 landfall at New Hope
+jamaica_sw,storm,Melissa 2025: pixels with NDVI drop > 0.1 1-4 months after,93.0667,89.5216,95.6073,1500,%,S2,
+jamaica_sw,storm,Melissa 2025: NDVI change 10-13 months after,-0.1788,-0.2177,-0.1513,1500,ndvi,S2,Cat 5 landfall at New Hope
+jamaica_sw,storm,Melissa 2025: pixels with NDVI drop > 0.1 10-13 months after,73.4667,66.0867,80.4332,1500,%,S2,
+jamaica_sw,storm,"Melissa 2025: placebo years, NDVI change 1-4 months after",-0.0046,-0.0217,0.0177,6,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Melissa 2025: placebo years, pixels with NDVI drop > 0.1",0.9,0.0667,2.2667,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,Melissa 2025: NDMI change 1-4 months after,-0.4068,-0.454,-0.3802,1500,ndmi,S2,Cat 5 landfall at New Hope
+jamaica_sw,storm,Melissa 2025: pixels with NDMI drop > 0.1 1-4 months after,95.6,93.2359,97.0867,1500,%,S2,
+jamaica_sw,storm,Melissa 2025: NDMI change 10-13 months after,-0.18,-0.2301,-0.1455,1500,ndmi,S2,Cat 5 landfall at New Hope
+jamaica_sw,storm,Melissa 2025: pixels with NDMI drop > 0.1 10-13 months after,71.9333,64.661,78.7117,1500,%,S2,
+jamaica_sw,storm,"Melissa 2025: placebo years, NDMI change 1-4 months after",0.0007,-0.0134,0.0089,6,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Melissa 2025: placebo years, pixels with NDMI drop > 0.1",0.9333,0.2667,2.2,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_sw,storm,"Melissa 2025: mapped mangrove before, not after (2024 to 2025 (event-year map; next year not released))",22.84,15.9801,31.9715,1169,%,AE,
+jamaica_sw,storm,Melissa 2025: embedding cosine distance 2024 to 2025 (event-year map; next year not released),0.1207,0.1105,0.1326,1500,cosine distance,AE,
+jamaica_sw,storm,"Melissa 2025: embedding cosine distance, event-free year pairs",0.0203,0.0122,0.0293,4,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_sw,storm,Melissa 2025: Sentinel-2 NDVI change explained by embedding change,0.7682,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_sw,storm,Melissa 2025: dropped pixels not back to their pre-storm NDVI by the end of the record,93.8395,90.9694,95.9951,1396,%,S2,13 months of record after the event; back = within 0.05 for 3 months
+jamaica_sw,storm,"Melissa 2025: months to recover, median over dropped pixels that recovered",10.0,,,86,months,S2,
+jamaica_sw,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,-0.145,,,116,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.244; n = months
+jamaica_sw,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,-0.2014,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.147; n = months
+jamaica_sw,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,-0.222,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.000; n = months
+jamaica_sw,drought / freshwater,"annual rainfall, median over complete years",1266.7672,1041.1581,1636.5615,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+jamaica_sw,freeze,coldest monthly minimum air temperature on record,17.5636,,,119,deg C,ERA5-Land,"in 2026-02; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
+jamaica_east,area,sampled pixels inside the GMW 2020 mangrove extent,1500.0,,,1500,pixels,GMW,
+jamaica_east,area,GMW 2020 mangrove extent in the box,1549.2,,,1500,ha,GMW,counted at 30 m
+jamaica_east,canopy trend,NDVI trend 2017-2026,0.0333,0.0156,0.0513,1500,ndvi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+jamaica_east,canopy trend,pixels with NDVI falling faster than 0.1 per decade,1.4667,0.8626,2.3727,1500,%,S2,
+jamaica_east,canopy trend,pixels with NDVI rising faster than 0.1 per decade,22.5333,13.3753,31.4416,1500,%,S2,
+jamaica_east,canopy moisture trend,NDMI trend 2017-2026,0.0354,0.015,0.0649,1500,ndmi per decade,S2,Theil-Sen slope of seasonally adjusted annual means
+jamaica_east,canopy moisture trend,pixels with NDMI falling faster than 0.1 per decade,2.3333,1.2446,3.7325,1500,%,S2,
+jamaica_east,canopy moisture trend,pixels with NDMI rising faster than 0.1 per decade,27.2,15.5731,38.0585,1500,%,S2,
+jamaica_east,canopy cover,"NDVI, mean of the last 36 months",0.7007,0.69,0.7112,1500,ndvi,S2,
+jamaica_east,canopy cover,mapped mangrove extent without closed canopy (NDVI < 0.32),4.6,2.9393,6.7164,1500,%,S2,threshold fitted to drone canopy labels; GMW 2020 extent pixels
+jamaica_east,canopy loss,canopy pixels in 2017-18 that fell below the canopy threshold in the last 24 months,0.5036,0.1402,1.0954,1390,%,S2,
+jamaica_east,canopy loss,pixels below the canopy threshold in 2017-18 that rose above it in the last 24 months,41.8182,19.8521,57.2824,110,%,S2,
+jamaica_east,current condition,NDVI in the last 12 months against the pixel's earlier norm,0.0129,0.0048,0.0221,1500,ndvi,S2,
+jamaica_east,current condition,pixels more than 0.1 NDVI below their earlier norm,1.0,0.4874,1.6287,1500,%,S2,
+jamaica_east,open water,"pixels that are open water in most clear months, first 36 months",2.2667,1.2306,3.4824,1500,%,S2,"MNDWI > 0.2 and NDVI < 0.1; tide stage affects single months, not the 36-month share"
+jamaica_east,open water,"pixels that are open water in most clear months, last 36 months",2.3333,1.2698,3.3371,1500,%,S2,
+jamaica_east,open water,pixels that turned from not-water to open water (first to last 36 months),0.2729,0.0,0.6058,1466,%,S2,
+jamaica_east,extent loss,GMW 2020 extent pixels the embedding model maps as mangrove (2020),89.0,83.6471,93.6967,1500,%,AE,
+jamaica_east,extent loss,"mapped mangrove in 2017 and 2018, not mangrove in 2024 and 2025",0.6531,0.2212,1.2443,1378,%,AE,"pixel-level; no minimum patch size, so it includes edge noise"
+jamaica_east,extent loss,"embedding cosine distance, 2017-18 to 2024-25",0.0326,0.0262,0.0427,1500,cosine distance,AE,
+jamaica_east,extent loss,"pixels lost according to both sources, share of those lost by either",0.0,,,14,%,AE+S2,"S2 canopy loss n=5, AE loss n=9"
+jamaica_east,canopy trend,Sentinel-2 NDVI change (2017-18 to last 24 months) explained by embedding change,0.8884,,,1378,R2 (5-fold by 1 km block),AE+S2,ridge regression
+jamaica_east,storm,Elsa 2021: NDVI change 1-4 months after,0.0255,0.0172,0.0314,1500,ndvi,S2,"closest approach 21 km, 52 kt there"
+jamaica_east,storm,Elsa 2021: pixels with NDVI drop > 0.1 1-4 months after,0.0667,0.0,0.2213,1500,%,S2,
+jamaica_east,storm,Elsa 2021: NDVI change 10-13 months after,0.023,0.014,0.0349,1500,ndvi,S2,"closest approach 21 km, 52 kt there"
+jamaica_east,storm,Elsa 2021: pixels with NDVI drop > 0.1 10-13 months after,0.6667,0.1365,1.4848,1500,%,S2,
+jamaica_east,storm,"Elsa 2021: placebo years, NDVI change 1-4 months after",0.0056,-0.0484,0.0638,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Elsa 2021: placebo years, pixels with NDVI drop > 0.1",1.8,0.1333,10.4262,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,Elsa 2021: NDMI change 1-4 months after,0.025,0.0135,0.0356,1500,ndmi,S2,"closest approach 21 km, 52 kt there"
+jamaica_east,storm,Elsa 2021: pixels with NDMI drop > 0.1 1-4 months after,0.7333,0.1491,1.3999,1500,%,S2,
+jamaica_east,storm,Elsa 2021: NDMI change 10-13 months after,0.05,0.0363,0.0627,1500,ndmi,S2,"closest approach 21 km, 52 kt there"
+jamaica_east,storm,Elsa 2021: pixels with NDMI drop > 0.1 10-13 months after,0.4,0.0715,0.8869,1500,%,S2,
+jamaica_east,storm,"Elsa 2021: placebo years, NDMI change 1-4 months after",-0.0048,-0.0312,0.08,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Elsa 2021: placebo years, pixels with NDMI drop > 0.1",1.6,0.2667,10.8828,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Elsa 2021: mapped mangrove before, not after (2020 to 2022)",0.1498,0.0,0.582,1335,%,AE,
+jamaica_east,storm,Elsa 2021: embedding cosine distance 2020 to 2022,0.0321,0.0275,0.0387,1500,cosine distance,AE,
+jamaica_east,storm,"Elsa 2021: embedding cosine distance, event-free year pairs",0.0381,0.0372,0.0389,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_east,storm,Elsa 2021: Sentinel-2 NDVI change explained by embedding change,-0.0477,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_east,storm,Grace 2021: NDVI change 1-4 months after,0.0153,0.0064,0.0221,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+jamaica_east,storm,Grace 2021: pixels with NDVI drop > 0.1 1-4 months after,0.8667,0.3443,1.4768,1500,%,S2,
+jamaica_east,storm,Grace 2021: NDVI change 10-13 months after,0.018,0.0093,0.0274,1500,ndvi,S2,"closest approach 0 km, 50 kt there"
+jamaica_east,storm,Grace 2021: pixels with NDVI drop > 0.1 10-13 months after,0.5333,0.1807,0.9837,1500,%,S2,
+jamaica_east,storm,"Grace 2021: placebo years, NDVI change 1-4 months after",0.0056,-0.0351,0.0868,6,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Grace 2021: placebo years, pixels with NDVI drop > 0.1",2.0,0.0667,7.2096,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,Grace 2021: NDMI change 1-4 months after,0.0232,0.0135,0.0306,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+jamaica_east,storm,Grace 2021: pixels with NDMI drop > 0.1 1-4 months after,0.8,0.2707,1.398,1500,%,S2,
+jamaica_east,storm,Grace 2021: NDMI change 10-13 months after,0.0408,0.0283,0.0517,1500,ndmi,S2,"closest approach 0 km, 50 kt there"
+jamaica_east,storm,Grace 2021: pixels with NDMI drop > 0.1 10-13 months after,0.4,0.0715,0.8869,1500,%,S2,
+jamaica_east,storm,"Grace 2021: placebo years, NDMI change 1-4 months after",0.0037,-0.0187,0.0955,6,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Grace 2021: placebo years, pixels with NDMI drop > 0.1",1.2,0.2667,6.5333,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Grace 2021: mapped mangrove before, not after (2020 to 2022)",0.1498,0.0,0.582,1335,%,AE,
+jamaica_east,storm,Grace 2021: embedding cosine distance 2020 to 2022,0.0321,0.0275,0.0387,1500,cosine distance,AE,
+jamaica_east,storm,"Grace 2021: embedding cosine distance, event-free year pairs",0.0381,0.0372,0.0389,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_east,storm,Grace 2021: Sentinel-2 NDVI change explained by embedding change,-0.151,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_east,storm,Beryl 2024: NDVI change 1-4 months after,-0.0337,-0.0419,-0.0237,1500,ndvi,S2,control: far side of the island
+jamaica_east,storm,Beryl 2024: pixels with NDVI drop > 0.1 1-4 months after,5.7333,1.9654,12.3967,1500,%,S2,
+jamaica_east,storm,Beryl 2024: NDVI change 10-13 months after,0.0221,0.0148,0.031,1500,ndvi,S2,control: far side of the island
+jamaica_east,storm,Beryl 2024: pixels with NDVI drop > 0.1 10-13 months after,1.2667,0.4763,2.2912,1500,%,S2,
+jamaica_east,storm,"Beryl 2024: placebo years, NDVI change 1-4 months after",0.0056,-0.0484,0.0638,7,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Beryl 2024: placebo years, pixels with NDVI drop > 0.1",1.8,0.1333,10.4262,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,Beryl 2024: NDMI change 1-4 months after,-0.0154,-0.0216,-0.0086,1500,ndmi,S2,control: far side of the island
+jamaica_east,storm,Beryl 2024: pixels with NDMI drop > 0.1 1-4 months after,4.5333,1.2104,8.5754,1500,%,S2,
+jamaica_east,storm,Beryl 2024: NDMI change 10-13 months after,0.0119,0.0075,0.0149,1500,ndmi,S2,control: far side of the island
+jamaica_east,storm,Beryl 2024: pixels with NDMI drop > 0.1 10-13 months after,3.4667,1.3261,6.3186,1500,%,S2,
+jamaica_east,storm,"Beryl 2024: placebo years, NDMI change 1-4 months after",-0.0048,-0.0312,0.08,7,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Beryl 2024: placebo years, pixels with NDMI drop > 0.1",1.6,0.2667,10.8828,7,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Beryl 2024: mapped mangrove before, not after (2023 to 2025)",0.2209,0.0,0.616,1358,%,AE,
+jamaica_east,storm,Beryl 2024: embedding cosine distance 2023 to 2025,0.0279,0.0257,0.0307,1500,cosine distance,AE,
+jamaica_east,storm,"Beryl 2024: embedding cosine distance, event-free year pairs",0.0381,0.0372,0.0389,2,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_east,storm,Beryl 2024: Sentinel-2 NDVI change explained by embedding change,0.039,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_east,storm,Beryl 2024: dropped pixels not back to their pre-storm NDVI by the end of the record,16.2791,5.6066,25.5245,86,%,S2,28 months of record after the event; back = within 0.05 for 3 months
+jamaica_east,storm,"Beryl 2024: months to recover, median over dropped pixels that recovered",10.0,,,72,months,S2,
+jamaica_east,storm,Melissa 2025: NDVI change 1-4 months after,-0.0228,-0.0321,-0.0153,1500,ndvi,S2,control: about 200 km from landfall
+jamaica_east,storm,Melissa 2025: pixels with NDVI drop > 0.1 1-4 months after,1.5333,0.7916,2.5201,1500,%,S2,
+jamaica_east,storm,Melissa 2025: NDVI change 10-13 months after,-0.0014,-0.0117,0.0068,1500,ndvi,S2,control: about 200 km from landfall
+jamaica_east,storm,Melissa 2025: pixels with NDVI drop > 0.1 10-13 months after,1.5333,0.7009,2.7139,1500,%,S2,
+jamaica_east,storm,"Melissa 2025: placebo years, NDVI change 1-4 months after",0.0055,-0.0363,0.0429,6,ndvi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Melissa 2025: placebo years, pixels with NDVI drop > 0.1",1.3,0.3333,2.4,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,Melissa 2025: NDMI change 1-4 months after,-0.0129,-0.0246,0.0007,1500,ndmi,S2,control: about 200 km from landfall
+jamaica_east,storm,Melissa 2025: pixels with NDMI drop > 0.1 1-4 months after,2.6,1.4829,4.1635,1500,%,S2,
+jamaica_east,storm,Melissa 2025: NDMI change 10-13 months after,0.0132,0.0017,0.0237,1500,ndmi,S2,control: about 200 km from landfall
+jamaica_east,storm,Melissa 2025: pixels with NDMI drop > 0.1 10-13 months after,0.8667,0.4383,1.3442,1500,%,S2,
+jamaica_east,storm,"Melissa 2025: placebo years, NDMI change 1-4 months after",0.0116,-0.0179,0.0351,6,ndmi,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Melissa 2025: placebo years, pixels with NDMI drop > 0.1",1.1,0.2,4.4667,6,%,S2,"value = median, lo/hi = range over event-free years"
+jamaica_east,storm,"Melissa 2025: mapped mangrove before, not after (2024 to 2025 (event-year map; next year not released))",0.3628,0.0,0.9999,1378,%,AE,
+jamaica_east,storm,Melissa 2025: embedding cosine distance 2024 to 2025 (event-year map; next year not released),0.0195,0.0176,0.0219,1500,cosine distance,AE,
+jamaica_east,storm,"Melissa 2025: embedding cosine distance, event-free year pairs",0.0267,0.0136,0.0302,4,cosine distance,AE,"value = median, lo/hi = range over year pairs"
+jamaica_east,storm,Melissa 2025: Sentinel-2 NDVI change explained by embedding change,0.2371,,,1500,R2 (5-fold by 1 km block),AE+S2,ridge regression; 0 = no better than the mean
+jamaica_east,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 3 months,-0.0622,,,115,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.519; n = months
+jamaica_east,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 6 months,-0.043,,,113,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.708; n = months
+jamaica_east,drought / freshwater,correlation of monthly NDVI anomaly with rain over the previous 12 months,0.1561,,,107,Spearman r,S2+CHIRPS,association only; circular-shift p = 0.428; n = months
+jamaica_east,drought / freshwater,"annual rainfall, median over complete years",1417.6018,1205.8237,2115.9093,9,mm,CHIRPS,lo/hi = driest and wettest year; 5 km grid
+jamaica_east,freeze,coldest monthly minimum air temperature on record,16.9438,,,119,deg C,ERA5-Land,"in 2026-02; 9 km grid, land cells only; mangrove leaf damage starts near -4 to -6 C"
