@@ -1,0 +1,13 @@
+package,model,features,split,region,seed,n_labels,metric,value,commit,date,notes
+wp1,fcn,aef,loro_chips,everglades,1,max,mangrove_iou,0.9144827538944937,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 31
+wp1,fcn,aef,loro_chips,everglades,1,max,balanced_accuracy,0.9449070234970841,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 31
+wp1,fcn,aef,loro_chips,everglades,1,max,mangrove_iou_tuned,0.9029639010002565,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 31
+wp1,fcn,aef,loro_chips,jamaica,1,max,mangrove_iou,0.8283599916342792,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 29
+wp1,fcn,aef,loro_chips,jamaica,1,max,balanced_accuracy,0.9329082493920304,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 29
+wp1,fcn,aef,loro_chips,jamaica,1,max,mangrove_iou_tuned,0.8264653912436465,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 29
+wp1,fcn,aef,loro_chips,mekong,1,max,mangrove_iou,0.8166228205130742,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 39
+wp1,fcn,aef,loro_chips,mekong,1,max,balanced_accuracy,0.9134348798071785,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 39
+wp1,fcn,aef,loro_chips,mekong,1,max,mangrove_iou_tuned,0.8123413557671387,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 39
+wp1,fcn,aef,loro_chips,sundarbans,1,max,mangrove_iou,0.9659202877995712,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 23
+wp1,fcn,aef,loro_chips,sundarbans,1,max,balanced_accuracy,0.9683949852182031,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 23
+wp1,fcn,aef,loro_chips,sundarbans,1,max,mangrove_iou_tuned,0.9648689939105299,568d1b6,2026-12-17,all chip pixels; dilated TinyFCN 630 m; best val epoch 23
