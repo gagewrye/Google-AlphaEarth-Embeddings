@@ -1,0 +1,78 @@
+# WP9 drone fusion. Paths are overridable on every script's command line.
+
+# Private E4E drone data: read-only, never copied into git, W&B or logs.
+drone_dirs: ["A:/Drone_Data/0_1m", "A:/Drone_Data/0_1m_relabelled"]   # first wins a name clash
+# Masks rebuilt by ml-mangrove's fix_masks.py (Chunk 10, Chunk 3 0-0, Chunk 12, ...); used when present.
+label_fixes: "A:/Machine/GitHub/ml-mangrove/DroneClassification/experiments/label_fixes"
+# Hand 8-class relabels, used only to break errors down by class. First match wins.
+hand_labels: ["labels_merged.tif", "labels_final-oldmangrove.tif", "labels_final_v2.tif", "labels_final.tif"]
+
+data_dir: data          # gitignored: tiles, 10 m rasters, checkpoints
+results_dir: results    # committed: aggregate metric tables only
+project: intricate-web-334523
+
+# A chunk belongs to the site whose lon range holds its centre (same rule as train_multisite.site_of).
+sites:
+  jamaica:
+    lon: [-90, 0]
+    crs: "EPSG:32618"
+    year: 2022                       # AlphaEarth annual embedding year (flown March 2022)
+    s2_window: ["02-01", "05-01"]      # flight month +- 1, taken in each year of `years`
+    s2_offseason: ["2022-08-01", "2022-11-01"]
+    years: [2020, 2021, 2022, 2023, 2024]
+  la_paz:
+    lon: [-111, -90]
+    crs: "EPSG:32612"
+    year: 2018                       # flown July 2018
+    s2_window: ["06-01", "09-01"]
+    s2_offseason: ["2018-01-01", "2018-04-01"]
+    years: [2017, 2018, 2019, 2020]  # the embedding collection starts in 2017, so no 2016
+  puerto_san_carlos:
+    lon: [-180, -111]
+    crs: "EPSG:32612"
+    year: 2018                       # May 2018, from E4E's mask file names; unconfirmed
+    s2_window: ["04-01", "07-01"]
+    s2_offseason: ["2018-10-01", "2019-01-01"]
+    years: [2017, 2018, 2019, 2020]
+
+# Sentinel-2: L1C top-of-atmosphere (surface reflectance does not exist for Baja in mid 2018),
+# Cloud Score+ cs_cdf >= cs_min, median over the window.
+s2_collection: "COPERNICUS/S2_HARMONIZED"
+s2_bands: ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"]
+cs_min: 0.6
+cell_m: 10
+pad_px: 6               # 10 m pixels fetched around each chunk (shift control and registration search)
+
+# Tiles
+tile: 512               # px at 0.1 m, cut without overlap
+crop: 448               # training crop; evaluation uses the whole tile
+min_labelled: 0.1       # share of a tile that must carry a label
+max_tiles_per_chunk: 300   # fixed random subset of larger chunks (seed 0)
+eval_tiles_per_chunk: {jamaica: 50, la_paz: 300, puerto_san_carlos: 300}   # fixed random subset scored per held-out chunk (300 = all)
+edge_px: 10             # a pixel within this many px (1 m) of the mangrove boundary counts as edge
+
+# `within` split: these chunks (whole spatial clusters, at least 100 m from any training chunk) are
+# held out of all three sites at once; the rest of every site trains.
+within_holdout:
+  jamaica: ["Chunk 12 0-2", "Chunk 12 0-3", "Chunk 12 0-4", "Chunk 12 0-5", "Chunk 12 0-6", "Chunk 12 0-7", "Chunk 13", "Chunk 16", "Chunk 2 2-2", "Chunk 2 3-1", "Chunk 2 3-2", "Chunk 2 4-2"]
+  la_paz: ["Chunk 4", "Chunk 6"]
+  puerto_san_carlos: ["Chunk 10 0-0", "Chunk 13 0-0"]
+
+# Training (identical for every arm)
+arms:
+  drone: []
+  drone_s2: [s2]
+  drone_ae: [ae]
+  drone_both: [s2, ae]
+fusion: bottleneck      # bottleneck | film | early
+pretrained: true
+seeds: [0, 1, 2]
+epochs: 5
+crops_per_epoch: 6000
+batch: 16
+lr: 1.0e-4
+weight_decay: 0.01
+workers: 4
+shift_px: [1, 2]        # test-time shift of the satellite inputs, in 10 m pixels (east and north)
+wandb_project: alphaearth-mangrove-paper
+wandb_group: wp9
