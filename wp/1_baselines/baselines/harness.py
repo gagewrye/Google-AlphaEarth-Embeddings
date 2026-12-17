@@ -189,9 +189,33 @@ def run_job(kind, name, seed, regions=None, own=DATA, shared=SHARED_DATA, out=RE
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
     if wandb:
-        log_wandb(df, name, SPLIT[kind], seed, dict(regions=regions, dim=int(Xte.shape[1]),
-                                                    scaled=F.SCALE.get(name, True)))
+        log_wandb_safe(path, own)
     return df
+
+
+def log_wandb_safe(csv_path, own=DATA, tries=3):
+    """Log one job's csv to W&B. A W&B outage must not lose a finished job: failures are
+    retried, then left for `python -m baselines.harness wandb` to backfill. A marker under
+    data/wandb_logged records what has been logged."""
+    csv_path = Path(csv_path)
+    mark = Path(own) / "wandb_logged" / (csv_path.stem + ".ok")
+    if mark.exists():
+        return True
+    df = pd.read_csv(csv_path, dtype={"n_labels": str})
+    split, name, seed = csv_path.stem.split("__")
+    for k in range(tries):
+        try:
+            log_wandb(df, name, split, int(seed[1:]),
+                      dict(regions=sorted(df.region.unique()), dim=F.DIMS.get(name),
+                           scaled=F.SCALE.get(name, True), commit=str(df.commit.iloc[0])))
+            mark.parent.mkdir(parents=True, exist_ok=True)
+            mark.write_text(datetime.datetime.now().isoformat())
+            return True
+        except Exception as e:
+            log.warning("wandb logging of %s failed (%d/%d): %s", csv_path.name, k + 1, tries,
+                        str(e)[:200])
+            time.sleep(30 * (k + 1))
+    return False
 
 
 def log_wandb(df, name, split, seed, config):
@@ -220,7 +244,7 @@ def summarize(out=RESULTS):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["pools", "feats", "probe", "summarize"])
+    ap.add_argument("stage", choices=["pools", "feats", "probe", "summarize", "wandb"])
     ap.add_argument("--kind", choices=["chips", "points"], default="chips")
     ap.add_argument("--features", nargs="*")
     ap.add_argument("--seeds", nargs="*", type=int, default=[0, 1, 2])
@@ -247,6 +271,10 @@ def main(argv=None):
                 if path.exists() and not a.force:
                     continue
                 run_job(a.kind, name, seed, a.regions, device=device, wandb=a.wandb)
+    elif a.stage == "wandb":                       # backfill jobs whose W&B logging failed
+        todo = [f for f in sorted((RESULTS / "runs").glob("loro_*__s*.csv"))
+                if "_fcn__" not in f.name]
+        print(sum(log_wandb_safe(f) for f in todo), "of", len(todo), "probe jobs are in W&B")
     else:
         summarize()
 

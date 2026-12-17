@@ -28,6 +28,7 @@ $PY -m baselines.harness probe  --kind chips --wandb
 $PY -m baselines.fcn prepare --features s2s1 ccdc
 $PY -m baselines.fcn train   --features aef s2s1 ccdc --wandb
 $PY -m baselines.fcn rows
+$PY -m baselines.harness wandb          # backfill probe jobs whose W&B logging failed
 
 # 6. summary.csv and table.md
 $PY -m baselines.harness summarize
