@@ -1,6 +1,6 @@
 # Lead: temperate mangrove in New Zealand is missed (and Qeshm's sparse mangrove partly)
 
-Status: open (Dec 16, 2026). Budget: CPU only, under 1 hour. Affects: generalization section
+Status: closed Dec 16, 2026 (answered: transfer failure, not a missing signal). Budget: CPU only, under 1 hour. Affects: generalization section
 (unseen regions), limitations.
 
 ## Finding
@@ -23,4 +23,22 @@ is transfer. This is a diagnostic only: it trains on unseen-region labels, so it
 never reported as unseen-region scores, and nothing in the main runs is changed because of it.
 
 ## Result
-(pending)
+Measured (`results/within_region.csv`, logistic regression, 5-fold block CV inside the region,
+mean of seeds 0-2; these train on the region's own labels and are not unseen-region scores):
+
+| region | within-region IoU | recall | precision |
+|---|---|---|---|
+| nz_northland | 0.839 | 0.912 | 0.914 |
+| qeshm | 0.918 | 0.959 | 0.955 |
+| saloum | 0.961 | 0.985 | 0.976 |
+| baja_north | 0.881 | 0.933 | 0.940 |
+
+The embeddings do separate New Zealand's mangrove from its neighbours when the model has seen
+them (0.84, against about 0.55 for the same model trained on the 11 regions; see the README for
+the final all-seed transfer numbers). So the failure is one of transfer: the training set has no
+temperate, low-stature Avicennia next to pasture, scrub and salt marsh. The same holds, more
+mildly, for Qeshm's sparse Avicennia on bare flats (0.92 within the region).
+
+Not tested, proposed in the README: whether adding one temperate region (for example southeast
+Australia) to training closes the gap, and whether part of the residual error in New Zealand is
+label noise in GMW v3, which no within-region number can show.

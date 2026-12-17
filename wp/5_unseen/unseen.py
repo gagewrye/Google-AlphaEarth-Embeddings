@@ -318,8 +318,13 @@ def run_queue(chips_dir, test_chips, results_dir, models, seeds, train_set="all1
             if wandb:
                 summ = {f"test/{r}/{k}": v for r, s in scored.items() for k, v in s.items()
                         if k in METRICS and v is not None}
-                if model in PIXEL or not update_summary(WB_PROJECT, None, WB_GROUP,
-                                                        f"{name}/pooled", summ):
+                try:   # train-seg runs: add the unseen scores to the training run
+                    hit = model in SEG and update_summary(WB_PROJECT, None, WB_GROUP,
+                                                          f"{name}/pooled", summ)
+                except Exception as e:   # W&B outage: fall back to a separate run
+                    log.warning("W&B summary update failed (%s)", e)
+                    hit = False
+                if not hit:
                     log_run(WB_PROJECT, None, WB_GROUP, name, "unseen",
                             dict(model=model, seed=seed, train_set=train_set, description=note,
                                  **info), summ, tags=["wp5", train_set, model])
