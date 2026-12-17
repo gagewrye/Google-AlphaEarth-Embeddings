@@ -3,7 +3,7 @@ worker seeding).
 
   python capped.py -m mangrove_embed.cli <args>     or     python capped.py <script.py> <args>
 
-Caps come from the environment: CPU_THREADS (BLAS / torch threads and sklearn n_jobs) and
+Caps come from the environment: CPU_THREADS (BLAS / torch threads and joblib's CPU count) and
 LOADER_WORKERS (train-seg DataLoader workers; the repo default is 4). Unset = the repo's defaults.
 LOW_PRIORITY=1 runs the command at below-normal priority on Windows.
 """
@@ -27,16 +27,7 @@ if __name__ == "__main__":
             torch.set_num_threads(int(threads))
         except ImportError:
             pass
-        from sklearn import neighbors
-        for name in ("KNeighborsClassifier", "NearestNeighbors"):
-            cls = getattr(neighbors, name)
-            init = cls.__init__
-
-            def capped(self, *a, _init=init, **kw):
-                if kw.get("n_jobs") is not None:
-                    kw["n_jobs"] = int(threads)
-                _init(self, *a, **kw)
-            cls.__init__ = capped
+        os.environ["LOKY_MAX_CPU_COUNT"] = threads   # joblib: n_jobs=-1 resolves to this many
     if workers is not None:
         from mangrove_embed.seg import train
         loader = train._loader
