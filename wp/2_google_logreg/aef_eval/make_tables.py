@@ -182,9 +182,7 @@ def main():
     tl.to_csv(out / "table_lowshot.csv", index=False)
     (out / "table_max.md").write_text(md_max(tm) + "\n", encoding="utf8")
     (out / "table_lowshot.md").write_text(md_lowshot(tl) + "\n", encoding="utf8")
-    print(md_max(tm))
-    print()
-    print(md_lowshot(tl))
+    print(f"wrote {len(trials)} trial rows and the tables to {out}")
 
 
 if __name__ == "__main__":
