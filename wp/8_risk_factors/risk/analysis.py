@@ -31,9 +31,13 @@ def select_events(storms, extra, months, km=100, min_kt=34):
                        source="config", note=e.get("note", "")))
     seen, out = set(), []
     for e in sorted(ev, key=lambda e: e["date"]):
-        if e["month"] not in seen:                   # two storms in one month count once
+        if e["month"] not in seen:                   # two storms in one month are one event
             seen.add(e["month"])
             out.append(e)
+        else:
+            first = next(o for o in out if o["month"] == e["month"])
+            first["name"] = first["name"][:-5] + "+" + e["name"]
+            first["note"] = first["note"] + "; " + e["name"][:-5] + ": " + e["note"]
     return out
 
 

@@ -33,14 +33,14 @@ areas:
     label: "Jamaica, Portland Bight (E4E drone site)"
     bbox: [-77.35, 17.70, -76.95, 17.98]
     events:
-      - {name: Beryl, date: "2024-07-03", note: "Cat 4, eyewall brushed the south coast"}
+      - {name: Beryl, date: "2024-07-03", note: "120 kt, centre 15-20 n mi south of the coast, no landfall (NHC report)"}
       - {name: Melissa, date: "2025-10-28", note: "Cat 5 landfall about 100 km to the west"}
   jamaica_sw:
     label: "Jamaica, Black River (Melissa landfall)"
     bbox: [-78.05, 17.95, -77.70, 18.15]
     events:
-      - {name: Beryl, date: "2024-07-03", note: "Cat 4 passing south"}
-      - {name: Melissa, date: "2025-10-28", note: "Cat 5 landfall at New Hope"}
+      - {name: Beryl, date: "2024-07-03", note: "120 kt, centre 15-20 n mi south of the coast (NHC report)"}
+      - {name: Melissa, date: "2025-10-28", note: "160 kt landfall near New Hope, 1725 UTC (NHC report)"}
   jamaica_east:
     label: "Jamaica, east coast (control)"
     bbox: [-76.70, 17.85, -76.20, 18.25]
@@ -56,3 +56,15 @@ drone:
     la_paz: {year: 2018, month: 7, label: "La Paz"}
     puerto_san_carlos: {year: 2018, month: 5, label: "Puerto San Carlos"}
     jamaica: {year: 2022, month: 3, label: "Jamaica"}
+
+# ---- lead follow-ups (risk.lead_pull, risk.lead_analysis, risk.lead_patch) ----
+leads:
+  sr_start: "2019-01"       # Sentinel-2 surface reflectance is global in Earth Engine from 2019
+  landsat_start: "2013-04"  # first Landsat 8 scenes
+  landsat_areas: [la_paz, magdalena_psc, baja_pacific, los_cabos, jamaica_sw]
+  extra_areas:
+    los_cabos:
+      label: "Los Cabos and the East Cape"
+      bbox: [-110.15, 22.85, -109.35, 23.80]
+  patch_pad_px: 64          # margin around the drone chunks so loss patches are not cut
+  bundle: "../../models/change_logreg_k2.pt"   # the change report's classifier

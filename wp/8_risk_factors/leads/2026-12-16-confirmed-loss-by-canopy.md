@@ -1,6 +1,6 @@
 # Lead 1: does the change report's patch rule keep "loss" off no-canopy cells?
 
-Opened 2026-12-16 (WP8), approved by the coordinator. Status: **open** (see Result).
+Opened 2026-12-16 (WP8), approved by the coordinator. Status: **closed** (see Result).
 
 ## Finding so far
 Pixel-level map "loss" at the drone sites sits in mapped-mangrove cells with no canopy
@@ -23,4 +23,11 @@ A few minutes of Earth Engine, CPU only.
 Change detection (README 2.4-2.5, `results/change_report`).
 
 ## Result
-RESULT_1
+**Closed 2026-12-16.** `results/leads/confirmed_loss_by_canopy.csv`, README section 6.1.
+Confirmed loss on drone cells: La Paz 55 cells in one patch, all on cells with under 5% canopy
+(bare soil in the drone labels, NDVI -0.02 in 2017-18); Puerto San Carlos none; Jamaica 117
+cells in one patch, 13% on no-canopy cells and 73% on cells with at least 50% canopy, NDVI
+0.77 falling to 0.59. Edge loss is 100%, 57% and 90% on no-canopy cells. The patch rule
+removes most of the problem in Jamaica and passes one false loss on a flat at La Paz. Two
+patches only; canopy is known at the flight date, and the Sentinel-2 2017-18 split covers the
+gap for loss but not for gain.

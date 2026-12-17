@@ -165,3 +165,44 @@ def test_load_area_roundtrip(tmp_path):
     assert d["ndvi"].shape == (2, 15) and d["ndvi"][0, 0] == pytest.approx(0.5)
     assert np.isnan(d["ndvi"][1]).all() and np.isnan(d["ndvi"][0, 1:]).all()
     assert d["emb"].shape == (2, 1, 64) and d["n"][0, 0] == 3
+
+
+def test_loss_by_group_shares_and_rates():
+    from risk.lead_patch import canopy_group, loss_by_group
+    canopy = np.array([0.0] * 50 + [0.95] * 50)
+    t = pd.DataFrame(dict(before=True, loss=[True] * 20 + [False] * 30 + [True] * 5 + [False] * 45,
+                          loss_conf=[True] * 10 + [False] * 90))
+    t["g"] = canopy_group(canopy)
+    r = pd.DataFrame(loss_by_group(t, "g", ["canopy < 5%", "canopy > 90%"])).set_index(["definition", "group"])
+    assert r.loc[("all pixel-level loss", "canopy < 5%"), "share_of_loss_pct"] == pytest.approx(80)
+    assert r.loc[("all pixel-level loss", "canopy > 90%"), "loss_rate_pct"] == pytest.approx(10)
+    assert r.loc[("confirmed loss (patch >= 0.5 ha)", "canopy < 5%"), "share_of_loss_pct"] == pytest.approx(100)
+    assert r.loc[("edge loss (smaller patches)", "canopy > 90%"), "cells_lost"] == 5
+
+
+def test_change_report_rule_on_a_synthetic_window():
+    """The report's rule, called as lead_patch calls it: a 60-pixel block is confirmed, a 9-pixel one is edge."""
+    pytest.importorskip("scipy")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
+    from mangrove_embed.report import change_maps
+    cls = np.zeros((1, 4, 40, 40), np.uint8)          # class 0 = mangrove in every year
+    cls[0, 2:, 5:11, 5:15] = 3                        # 60 px lost in both end years
+    cls[0, 2:, 30:33, 30:33] = 3                      # 9 px lost
+    cls[0, 3, 20, 20] = 3                             # lost in one end year only: not loss
+    cm = change_maps(cls)
+    assert cm["loss"].sum() == 69 and cm["loss_conf"].sum() == 60
+
+
+def test_looks_counts_clear_observations():
+    from risk.lead_analysis import looks
+    x = synth(n=50)
+    n = np.where(np.isfinite(x), 2, 0)
+    out = looks(dict(months=MONTHS, ndvi=x, n=n), "2024-07")
+    assert out["pixels_usable_pct"] > 95 and 4 <= out["looks_pre"] <= 6 and 6 <= out["looks_post"] <= 8
+
+
+def test_select_events_joins_storms_in_one_month():
+    storms = pd.DataFrame(dict(name=["Norbert", "Odile"], date=["2014-09-06", "2014-09-15"],
+                               wind_kt=[60., 90.], max_wind_kt=[110., 110.], min_dist_km=[78., 20.]))
+    ev = A.select_events(storms, None, C.month_list("2013-04", "2026-11"), 100, 50)
+    assert len(ev) == 1 and ev[0]["name"] == "Norbert+Odile 2014" and ev[0]["month"] == "2014-09"

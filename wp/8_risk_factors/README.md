@@ -8,6 +8,9 @@ Priority, confirmed by Gage on Dec 16: Baja California Sur first (La Paz and Pue
 in Magdalena Bay are the drone-checked sites, then the wider coast). Jamaica is used where it
 supplies a check Baja cannot: dated hurricane damage.
 
+Sections 1 to 5 are the package result; section 6 holds four follow-ups approved by the
+coordinator (the patch rule, Hurricane Odile with Landsat, surface reflectance, sourcing).
+
 All numbers below are measured by the scripts in this folder (commit af231c2, 2026-12-16),
 from Sentinel-2 monthly series for January 2017 to November 2026 and the AlphaEarth annual
 embeddings for 2017 to 2025. Intervals in brackets are 95% intervals from resampling 1 km
@@ -29,7 +32,10 @@ spatial blocks. Nothing here establishes a cause; the rainfall result is an asso
    Genevieve 2020, Kay 2022). After each, 0 to 2% of
    mangrove pixels lost more than 0.1 NDVI, the same as in storm-free years (0 to 4%). The same
    method finds Hurricane Melissa in southwest Jamaica in 93% [90, 96] of pixels against at
-   most 2% in storm-free years, so the null in Baja is not a blind method.
+   most 2% in storm-free years, so the null in Baja is not a blind method. Going back to
+   Landsat, Hurricane Odile (September 2014, 90 kt as it passed La Paz) does show: 13.5%
+   [8.9, 18.5] of La Paz mangrove pixels dropped, against at most 6.9% in six storm-free
+   years, and they were back within a year (section 6.2).
 3. **Storm damage is in the embeddings but not in the map made from them.** After Melissa the
    embedding map calls 23% [16, 32] of southwest Jamaica mangrove pixels lost, while Sentinel-2
    shows a drop in 93%. The embeddings themselves moved six times further than in storm-free
@@ -44,7 +50,10 @@ spatial blocks. Nothing here establishes a cause; the rainfall result is an asso
 5. **Pixel-level "loss" in the annual maps is mostly not canopy loss.** At the drone sites,
    mapped-mangrove cells with under 5% canopy flip to not-mangrove two years later in 2.5 to
    56% of cases, cells with over 90% canopy in 0 to 2%, storm or no storm
-   (`leads/2026-12-16-map-loss-in-no-canopy-cells.md`).
+   (`leads/2026-12-16-map-loss-in-no-canopy-cells.md`). The change report's 0.5 ha patch rule
+   removes most of this in Jamaica (13% of confirmed-loss cells have no canopy, against 90% of
+   edge-loss cells) but not at La Paz, where the one confirmed-loss patch on the drone chunk
+   is bare ground that never had canopy (section 6.1).
 
 ![Which data source sees a storm](results/figures/storms.png)
 
@@ -117,6 +126,10 @@ change is below -0.1. The same calculation in the same calendar months of storm-
 the placebo. Baja storms are taken from IBTrACS (within 100 km at 50 kt or more at closest
 approach); Beryl and Melissa are entered by hand because the Earth Engine copy of IBTrACS ends
 in May 2024. Source: `results/storm_table.csv`.
+Beryl's centre passed 15 to 20 nautical miles south of Jamaica's south coast on 3 July 2024
+without landfall, at 120 kt in the best track [23]; Melissa made landfall near New Hope,
+Westmoreland, at about 1725 UTC on 28 October 2025 at 160 kt [24]. Both are final National
+Hurricane Center values.
 
 | Area | Storm | Pixels dropped, Sentinel-2 | Most in any storm-free year | Mapped as lost, embeddings |
 |---|---|---|---|---|
@@ -223,6 +236,127 @@ How to read it:
 - The embedding change explains 53 to 60% of the pixel-level NDVI change in Baja and 79 to 89%
   in Jamaica, so the annual embeddings do track canopy change.
 
+## 6. Follow-ups
+
+Lead notes with the question and result of each are in `leads/`. Tables: `results/leads/`.
+
+### 6.1 The change report's confirmed loss at the drone sites, by canopy
+
+The change report's classifier (`models/change_logreg_k2.pt`) and rule, called unchanged
+(`mangrove_embed.report.change_maps`): mangrove in both 2017 and 2018, not mangrove in both
+2024 and 2025, confirmed when the lost pixels form a patch of at least 0.5 ha. Run on a window
+around each site's drone chunks, padded by 640 m so patches are not cut.
+Source: `results/leads/confirmed_loss_by_canopy.csv`, `confirmed_loss_patches.csv`.
+
+| Drone cells | La Paz | Puerto San Carlos | Jamaica |
+|---|---|---|---|
+| Mapped mangrove in 2017 and 2018 | 2,799 | 2,815 | 12,995 |
+| ... of which drone canopy under 5% | 28% | 19% | 41% |
+| Confirmed loss (cells; patches) | 55; 1 | 0 | 117; 1 |
+| ... on cells with canopy under 5% | 55 of 55 | none | 15 of 117 (13%) |
+| ... on cells with canopy of 50% or more | 0 | none | 85 of 117 (73%) |
+| Edge loss (cells) | 43 | 46 | 105 |
+| ... on cells with canopy under 5% | 43 of 43 | 26 of 46 (57%) | 95 of 105 (90%) |
+
+- **Share of confirmed-loss area on no-canopy cells:** all of it at La Paz, 13% in Jamaica,
+  and there is no confirmed loss on the Puerto San Carlos chunks. Pooled, 70 of 172 cells
+  (41%), but that pools two patches and should not be quoted as a rate.
+- **Jamaica: the patch rule works.** The confirmed patch (3.3 ha in the window) lies mostly on
+  closed canopy, and Sentinel-2 agrees that it changed: median NDVI 0.77 in 2017-18 and 0.59
+  in the last 24 months. Edge loss is the part that sits on no-canopy cells.
+- **La Paz: it does not.** The one confirmed patch (0.58 ha) is entirely on cells the drone
+  labellers called bare soil or mud in July 2018, with NDVI of -0.02 in 2017-18 and -0.06 now.
+  Nothing was lost there; the map changed its mind about a flat. The change report counts 11 ha
+  of confirmed loss across its Baja sample, so a case like this is not negligible at that scale.
+- **The report's rule is far more conservative than a year-pair comparison.** Its pixel-level
+  loss rate on these cells is 1.6 to 3.5%, against the 2.5 to 56% two-year flips of answer 5,
+  because both end years must agree and the model differs.
+- **Canopy-date limitation.** Canopy is known only at the flight (July and May 2018 in Baja,
+  at the start of the period; March 2022 in Jamaica, in the middle). A Jamaican cell with no
+  canopy in 2022 could have lost it between 2018 and 2022; the Sentinel-2 split covers that
+  gap, and it puts all 117 confirmed-loss cells among those that were green in 2017-18.
+  Confirmed gain in Jamaica (484 cells) cannot be judged, because the gain years come after
+  the flight.
+- This is two patches at two sites. It shows that the patch rule can pass a false loss on a
+  tidal flat and can pass a real one; it does not give the false share of the report's total.
+
+### 6.2 Hurricane Odile, September 2014, with Landsat
+
+Odile made landfall just east of Cabo San Lucas at 0445 UTC on 15 September 2014 at 110 kt
+(category 3) and moved up the peninsula: 90 kt at 1200 UTC about 60 km west of La Paz, 75 kt
+at 1800 UTC near Ciudad Constitución, a tropical storm by 0600 UTC on the 16th [22]. The
+distances to towns are estimated from the report's best-track points, not stated in it. The
+report says nothing about mangroves.
+
+Same placebo design as section 3, with Landsat 8 and 9 surface-reflectance NDVI (30 m, monthly
+medians, April 2013 to November 2026) at the same sampled pixels. Hurricane Norbert passed
+offshore nine days earlier, so the Magdalena Bay rows cover both storms.
+Source: `results/leads/landsat_storms.csv`.
+
+| Area | Storm | Pixels dropped | Most in a storm-free year (years) | Dense canopy only | Most in a storm-free year | Dropped 10-13 months later | Clear looks before, after |
+|---|---|---|---|---|---|---|---|
+| La Paz | Odile 2014 | 13.5% [8.9, 18.5] | 6.9% (6) | 12.2% [7.7, 19.0] | 2.6% | 3.3% | 4, 4 |
+| La Paz | Newton 2016 (75 kt) | 4.5% [1.4, 8.5] | 6.9% (6) | 2.6% | 2.6% | 5.0% | 4, 5 |
+| Puerto San Carlos | Norbert and Odile 2014 | 4.4% [3.0, 6.0] | 3.1% (8) | 3.6% [2.3, 5.2] | 1.6% | 3.1% | 5, 4 |
+| Magdalena Bay to La Paz | Norbert and Odile 2014 | 4.7% [3.7, 6.0] | 3.3% (4) | 2.9% [1.8, 3.9] | 1.1% | 3.3% | 5, 5 |
+| Jamaica, Black River | Melissa 2025 (control) | 93.7% [90.3, 96.3] | 3.6% (10) | 94.9% | 2.8% | 72.1% | 16, 24 |
+
+- **Detectable at La Paz, and modest.** About one mangrove pixel in eight lost more than 0.1
+  NDVI after Odile, twice the worst storm-free year and nearly five times it in dense canopy
+  (pixels whose median NDVI over the record is 0.4 or more). The median change was -0.05. A
+  year later the share was back to 3.3%, so this was damage with recovery, not loss.
+- **Marginal in Magdalena Bay**: 4.4% against 3.1%, with intervals that reach the placebo range.
+- **Los Cabos is not testable**: Global Mangrove Watch 2020 has no mangrove in the box from
+  Cabo San Lucas to the East Cape (22.85 to 23.80 N), where Odile was strongest.
+- **The Landsat version of the method works**: it gives 93.7% for Melissa at Black River, where
+  Sentinel-2 gives 93.1%. No other Baja storm from 2013 to 2023 exceeds its placebo range in
+  dense canopy at La Paz.
+- **Limits.** Four clear looks before and four after, from one satellite on a 16-day cycle.
+  Only 17 months of record precede the storm, so each pixel's seasonal norm comes almost
+  entirely from later years. "Dense canopy" is defined from the Landsat record itself, not
+  from labels. No field or drone record of mangrove damage from Odile was found; a Landsat
+  study of the San José del Cabo estuary reports vegetation loss after Odile but concerns
+  riparian vegetation and was read only as a search summary [25].
+
+### 6.3 Surface reflectance beside top-of-atmosphere
+
+Sentinel-2 surface reflectance (`COPERNICUS/S2_SR_HARMONIZED`) with the same cloud mask, same
+pixels, both products over January 2019 to November 2026. Source: `results/leads/sr_vs_toa.csv`.
+
+| Pixels with NDVI drop > 0.1, 1-4 months after | Top-of-atmosphere | Surface reflectance | Pixel-level correlation of the change |
+|---|---|---|---|
+| Melissa, Black River | 93.6% [90.3, 96.0] | 93.2% [90.0, 95.7] | 0.99 |
+| Beryl, Black River | 31.1% [20.9, 41.3] | 30.6% [21.5, 40.7] | 0.98 |
+| Beryl, Portland Bight | 13.6% [9.9, 17.9] | 13.9% [10.3, 18.7] | 0.96 |
+| Melissa, Portland Bight | 7.5% [5.7, 9.5] | 6.8% [5.0, 9.0] | 0.94 |
+| Beryl, east coast (control) | 5.1% [1.7, 12.2] | 10.3% [5.5, 17.9] | 0.91 |
+| Melissa, east coast (control) | 1.8% [1.0, 2.8] | 1.2% [0.4, 2.3] | 0.87 |
+
+| Rain association, Spearman r (3, 6, 12 months) | Top-of-atmosphere | Surface reflectance | p, surface reflectance |
+|---|---|---|---|
+| La Paz | 0.42, 0.41, 0.34 | 0.45, 0.46, 0.44 | all < 0.001 |
+| Puerto San Carlos | 0.47, 0.44, 0.44 | 0.27, 0.18, 0.28 | 0.034, 0.376, < 0.001 |
+| Magdalena Bay to La Paz | 0.55, 0.51, 0.57 | 0.38, 0.30, 0.41 | all < 0.001 |
+| Baja north | 0.57, 0.56, 0.49 | 0.57, 0.59, 0.57 | all < 0.001 |
+
+- **Storm damage shares do not depend on atmospheric correction** where there is damage: they
+  move by under one point and the same pixels drop. The east-coast control after Beryl doubles
+  (5% to 10%), above its storm-free range of up to 7.5% under surface reflectance, so small
+  shares near the placebo range are not robust to the product.
+- **The rain association survives at La Paz and in the north and weakens around Magdalena
+  Bay.** At Puerto San Carlos the 6-month correlation falls to 0.18 and is not distinguishable
+  from chance. Part of the top-of-atmosphere association there comes from the atmosphere, not
+  the canopy. The association is positive in every Baja area under both products, and the
+  Jamaica correlations stay at or below 0.14 under both.
+- Surface-reflectance NDVI is about 0.14 to 0.16 higher than top-of-atmosphere, so thresholds
+  (section 2) must be refitted if the product changes.
+
+### 6.4 Sourcing
+
+Beryl, Melissa and Odile facts now come from the National Hurricane Center's final Tropical
+Cyclone Reports [22-24]; none is preliminary. The Beryl report disagrees with itself on
+intensity near Jamaica (see [23]).
+
 ## Recompute for a new area
 
 Needs the repo's Python environment and Earth Engine access. About 2 to 10 minutes per box.
@@ -246,6 +380,10 @@ Everything, from the repo root (about 40 minutes of Earth Engine requests, cache
 ```bash
 bash wp/8_risk_factors/run_all.sh
 pytest wp/8_risk_factors        # synthetic data only, no Earth Engine
+
+# follow-ups of section 6, from wp/8_risk_factors (about 30 more minutes of Earth Engine requests)
+python -m risk.lead_pull all && python -m risk.lead_patch
+python -m risk.lead_analysis landsat && python -m risk.lead_analysis sr
 ```
 
 ## Files
@@ -274,24 +412,29 @@ scores). The 10 m rasters and per-pixel tables stay in the gitignored `data/`.
   and every "extent" share inherits GMW's errors.
 - **Top-of-atmosphere reflectance** with Cloud Score+ masking, monthly medians. Haze, sun angle
   and tide stage add noise; subtracting each pixel's seasonal norm removes the repeatable part.
+  With surface reflectance the storm shares are unchanged and the rain association weakens in
+  Magdalena Bay (section 6.3).
 - **The embedding map** is the repo's logistic regression fitted on the shared 2020 labelled
   points of all 11 regions, so `mexico_pacific` and `jamaica` are in its training data. Its
   leave-one-region-out IoU on those balanced labelled points is 0.67, which is not the chip
   metric of the main README and should not be compared with it.
 - **Storm-free years are few in Baja** (five to seven per storm month), and most years have a
   storm somewhere on the coast, so embedding distances there mostly lack a storm-free baseline.
-- **No Baja site has a documented, dated disturbance in this package.** Every Baja result is
-  either a null (storms), a cross-section checked by drone (canopy) or an association (rain).
-  The Jamaica hurricanes carry the proof that the method detects damage.
+- **Baja has one dated disturbance with a detectable signal, Odile 2014, and it is modest**
+  (section 6.2). Every other Baja result is a null (storms since 2017), a cross-section
+  checked by drone (canopy) or an association (rain). The Jamaica hurricanes carry the proof
+  that the method detects heavy damage.
 - Encroachment, hydrological alteration, erosion and sea-level effects were scoped but not
   demonstrated.
 
 ## Sources
 
 Verification: [V] paper or publisher page opened and read; [M] bibliographic record only, the
-finding comes from a search snippet; [S] search-result abstract only. Storm dates and
-intensities for Beryl and Melissa are from Wikipedia and news pages, not checked against the
-National Hurricane Center's final reports.
+finding comes from a search snippet; [S] search-result abstract only. The literature and the
+hurricane reports were read by search subagents, not by the author of the analysis. Storm
+facts for Odile, Beryl and Melissa are from the National Hurricane Center's final Tropical
+Cyclone Reports [22-24]; none is preliminary. Baja storms other than Odile are taken from
+IBTrACS as distributed in Earth Engine.
 
 1. Ávila-Flores G. et al. 2020. Sustainability 12:858. doi:10.3390/su12030858 [V]
 2. Hsu A.J. et al. 2020. Remote Sensing 12:3986. doi:10.3390/rs12233986 [V]
@@ -308,7 +451,12 @@ National Hurricane Center's final reports.
 15. Ezcurra E. et al. 2016. PNAS 113:4404 [S]
 19. Lovelock C.E. et al. 2017. Scientific Reports. doi:10.1038/s41598-017-01927-6 [S]
 21. Vázquez-Lule A. et al. 2019. Environmental Research Letters; data doi:10.3334/ORNLDAAC/1853 [S]
+22. Cangialosi J.P., Kimberlain T.B. Hurricane Odile (EP152014). National Hurricane Center Tropical Cyclone Report, 19 Dec 2014, revised 4 Mar 2015. https://www.nhc.noaa.gov/data/tcr/EP152014_Odile.pdf [V]
+23. Beven J.L., Fritz C., Alaka L. Hurricane Beryl (AL022024). NHC Tropical Cyclone Report, 23 Jan 2025, revised 1 May 2025. https://www.nhc.noaa.gov/data/tcr/AL022024_Beryl.pdf [V]. Its narrative gives 90 to 95 kt near Jamaica while its best-track table gives 120 kt at 1800 UTC 3 July; the table agrees with the operational advisories and is used here.
+24. Kelly L., Álamo N., Mahoney A. Hurricane Melissa (AL132025). NHC Tropical Cyclone Report, 25 Feb 2026, revised 19 May 2026. https://www.nhc.noaa.gov/data/tcr/AL132025_Melissa.pdf [V]
+25. Shiba-Reyes M. et al. 2020. Revista Chapingo Serie Ciencias Forestales y del Ambiente. doi:10.5154/r.rchscfa.2020.03.011 [S; DOI inferred from the URL]
 
-Data: Sentinel-2 harmonized TOA and Cloud Score+ (Copernicus, Google); AlphaEarth annual
+Data: Landsat 8 and 9 Collection 2 Level 2 (USGS); Sentinel-2 surface reflectance (Copernicus);
+Sentinel-2 harmonized TOA and Cloud Score+ (Copernicus, Google); AlphaEarth annual
 embeddings (Google); Global Mangrove Watch v3 (2020); ESA WorldCover v200; JRC Global Surface
 Water; CHIRPS daily; ERA5-Land monthly; IBTrACS v4, all read through Earth Engine.

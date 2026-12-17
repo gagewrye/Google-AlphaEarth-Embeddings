@@ -54,10 +54,44 @@ def retry(fn, tries=7):
             time.sleep(min(120, 3 * 2 ** k + np.random.rand() * 3))
 
 
-def s2_year_image(ee, geom, year, clear=0.6):
+S2_SR = "COPERNICUS/S2_SR_HARMONIZED"
+
+
+def _monthly(ee, col):
+    """Collection of images with bands ndvi, ndmi, mndwi (masked where not clear) and n ->
+    48-band int16 image of monthly medians x 10000 and clear-look counts."""
+    empty = ee.Image.constant([0, 0, 0, 0]).rename(list(INDICES) + ["n"]).toFloat().updateMask(0)
+    out = []
+    for m in range(1, 13):
+        c = ee.ImageCollection([empty]).merge(col.filter(ee.Filter.calendarRange(m, m, "month")))
+        idx = c.select(list(INDICES)).median().multiply(10000).round().unmask(NODATA)
+        n = c.select("n").count().unmask(0)
+        out.append(idx.addBands(n).rename([f"m{m:02d}_{k}" for k in INDICES + ("n",)]))
+    return ee.Image.cat(out).toInt16()
+
+
+def landsat_year_image(ee, geom, year):
+    """Same layout as s2_year_image from Landsat 8 and 9 Collection 2 Level 2 surface
+    reflectance (30 m). Clear = QA_PIXEL has no fill, dilated cloud, cirrus, cloud or shadow."""
+    col = (ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").merge(ee.ImageCollection("LANDSAT/LC09/C02/T1_L2"))
+           .filterBounds(geom).filterDate(f"{year}-01-01", f"{year + 1}-01-01"))
+
+    def prep(img):
+        ok = img.select("QA_PIXEL").bitwiseAnd(0b11111).eq(0)
+        r = img.select(["SR_B3", "SR_B4", "SR_B5", "SR_B6"]).multiply(0.0000275).add(-0.2).max(0.001)
+        idx = ee.Image.cat([r.normalizedDifference(["SR_B5", "SR_B4"]),
+                            r.normalizedDifference(["SR_B5", "SR_B6"]),
+                            r.normalizedDifference(["SR_B3", "SR_B6"])]).rename(list(INDICES))
+        return (idx.updateMask(ok).addBands(ok.selfMask().rename("n")).toFloat()
+                .copyProperties(img, ["system:time_start"]))
+
+    return _monthly(ee, col.map(prep))
+
+
+def s2_year_image(ee, geom, year, clear=0.6, collection=S2):
     """48-band int16 image: for each month, median NDVI/NDMI/MNDWI x 10000 over clear looks and
     the count of clear looks."""
-    col = (ee.ImageCollection(S2).filterBounds(geom)
+    col = (ee.ImageCollection(collection).filterBounds(geom)
            .filterDate(f"{year}-01-01", f"{year + 1}-01-01")
            .linkCollection(ee.ImageCollection(CSP), ["cs_cdf"]))
 
@@ -69,15 +103,7 @@ def s2_year_image(ee, geom, year, clear=0.6):
         return (idx.updateMask(ok).addBands(ok.selfMask().rename("n")).toFloat()
                 .copyProperties(img, ["system:time_start"]))
 
-    col = col.map(prep)
-    empty = ee.Image.constant([0, 0, 0, 0]).rename(list(INDICES) + ["n"]).toFloat().updateMask(0)
-    out = []
-    for m in range(1, 13):
-        c = ee.ImageCollection([empty]).merge(col.filter(ee.Filter.calendarRange(m, m, "month")))
-        idx = c.select(list(INDICES)).median().multiply(10000).round().unmask(NODATA)
-        n = c.select("n").count().unmask(0)
-        out.append(idx.addBands(n).rename([f"m{m:02d}_{k}" for k in INDICES + ("n",)]))
-    return ee.Image.cat(out).toInt16()
+    return _monthly(ee, col.map(prep))
 
 
 def emb_year_image(ee, geom, year):
@@ -214,7 +240,7 @@ def climate_monthly(ee, bbox, start="2017-01", end="2026-11"):
     return df[["month", "rain_mm", "t_mean_c", "t_min_c"]]
 
 
-def storms_near(ee, bbox, km=150, since=2017):
+def storms_near(ee, bbox, km=150, since=2017):  # noqa: D401
     """Tropical cyclones whose IBTrACS track passed within km of the box: closest-approach time
     wind_kt (strongest wind, knots, USA agency, on the track points within 50 km of the closest
     one) and max_wind_kt (strongest anywhere inside km). The Earth Engine copy
@@ -239,7 +265,7 @@ def storms_near(ee, bbox, km=150, since=2017):
     return pd.DataFrame(out).sort_values("date").reset_index(drop=True)
 
 
-def pull_area(ee, out, pts, years_s2, years_emb, grid=None, workers=3):
+def pull_area(ee, out, pts, years_s2, years_emb, grid=None, workers=3, series="s2"):
     """Fetch and cache the Sentinel-2 monthly indices and the embeddings for one area.
     `grid` = (crs, x0, y1, w, h) switches from point sampling to a dense window."""
     out = Path(out)
@@ -252,14 +278,18 @@ def pull_area(ee, out, pts, years_s2, years_emb, grid=None, workers=3):
         path = out / f"{kind}_{year}.npz"
         if path.exists():
             return
-        img = s2_year_image(ee, geom, year) if kind == "s2" else emb_year_image(ee, geom, year)
-        bands = S2_BANDS if kind == "s2" else EMB_BANDS
+        img = {"s2": lambda: s2_year_image(ee, geom, year),
+               "sr": lambda: s2_year_image(ee, geom, year, collection=S2_SR),
+               "ls": lambda: landsat_year_image(ee, geom, year),
+               "emb": lambda: emb_year_image(ee, geom, year)}[kind]()
+        bands = EMB_BANDS if kind == "emb" else S2_BANDS
         if grid is None:
-            v = reduce_points(ee, img, lon, lat, bands, batch=500 if kind == "s2" else 1000)
+            v = reduce_points(ee, img, lon, lat, bands, scale=30 if kind == "ls" else 10,
+                              batch=1000 if kind == "emb" else 500)
         else:
             v = compute_grid(ee, img, *grid, bands)
         tmp = out / f"{kind}_{year}.tmp.npz"
-        if kind == "s2":
+        if kind != "emb":
             v = np.where(np.isfinite(v), v, NODATA).reshape(len(lon), 12, 4)
             np.savez_compressed(tmp, v=v.astype(np.int16))
         else:
@@ -267,7 +297,7 @@ def pull_area(ee, out, pts, years_s2, years_emb, grid=None, workers=3):
         tmp.replace(path)
         log.info("%s %s %s", out.name, kind, year)
 
-    jobs = [("s2", y) for y in years_s2] + [("emb", y) for y in years_emb]
+    jobs = [(series, y) for y in years_s2] + [("emb", y) for y in years_emb]
     failed = []
     with ThreadPoolExecutor(workers) as ex:
         futs = {ex.submit(job, *j): j for j in jobs}
@@ -280,7 +310,7 @@ def pull_area(ee, out, pts, years_s2, years_emb, grid=None, workers=3):
     return failed
 
 
-def load_area(path, start="2017-01", end="2026-11"):
+def load_area(path, start="2017-01", end="2026-11", series="s2"):
     """Read an area's cache -> dict(pts, months, ndvi/ndmi/mndwi [N, T] float32 with NaN,
     n [N, T], emb [N, Y, 64], emb_years)."""
     from .core import month_list
@@ -290,7 +320,7 @@ def load_area(path, start="2017-01", end="2026-11"):
     years = sorted({int(m[:4]) for m in months})
     stack = []
     for y in years:
-        f = path / f"s2_{y}.npz"
+        f = path / f"{series}_{y}.npz"
         stack.append(np.load(f)["v"] if f.exists() else np.full((len(pts), 12, 4), NODATA, np.int16))
     v = np.concatenate(stack, 1)
     all_m = [f"{y}-{m:02d}" for y in years for m in range(1, 13)]

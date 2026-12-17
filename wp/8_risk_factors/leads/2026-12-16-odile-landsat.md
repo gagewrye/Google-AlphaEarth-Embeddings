@@ -1,6 +1,6 @@
 # Lead 2: a positive storm test in Baja with Landsat (Hurricane Odile, September 2014)
 
-Opened 2026-12-16 (WP8), approved by the coordinator. Status: **open** (see Result).
+Opened 2026-12-16 (WP8), approved by the coordinator. Status: **closed** (see Result).
 
 ## Finding so far
 No storm since 2017 left a detectable canopy drop in Baja mangroves (Sentinel-2). Odile, a major
@@ -21,4 +21,9 @@ About 200 Earth Engine requests, CPU only.
 The storm result in WP8's README; no main-paper claim.
 
 ## Result
-RESULT_2
+**Closed 2026-12-16.** `results/leads/landsat_storms.csv`, README section 6.2.
+Detectable and modest at La Paz: 13.5% [8.9, 18.5] of pixels dropped after Odile against at
+most 6.9% in six storm-free years (dense canopy 12.2% against 2.6%), back to 3.3% a year later.
+Marginal in Magdalena Bay (4.4% against 3.1%, Norbert and Odile in the same month). Los Cabos
+not testable: no GMW mangrove in the box. Landsat reproduces Melissa at Black River (93.7%;
+Sentinel-2 93.1%). Four clear looks before and after; 17 months of record before the storm.
