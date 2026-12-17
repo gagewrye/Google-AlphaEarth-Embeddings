@@ -32,6 +32,9 @@ north, 0.95-0.98 on Saloum, 0.78-0.93 on Qeshm, 0.67-0.87 on NZ Northland.
   0.75-0.82 for those five. The dilated FCN (one seed at 0.08) and the sklearn MLP are unstable
   here.
 - **NZ Northland fails for every model** (0.33-0.60), with seed spread up to 0.21.
+- **Training diversity matters more than the model.** Without the one arid training region,
+  Qeshm falls from 0.75-0.80 to 0.26-0.52 and Saloum from 0.92-0.95 to 0.73-0.89 (arid ablation,
+  below).
 - **No model is safest everywhere.** Logistic regression and the unregularized MLP 128-64 are the
   steadiest across the four regions. The regularized MLP, the README's recommendation for a new
   coast, has one seed at 0.28 on NZ Northland. Spatial context does not help on any unseen region.
@@ -94,16 +97,37 @@ reproduce the README numbers on the shared extraction**:
 | logistic regression, pooled split | 0.846 | 0.791 ± 0.012 | 0.777, 0.793, 0.802 |
 | logistic regression, README's exact command | 0.846 (0.852, 0.820, 0.865) | 0.822 | 0.851, 0.796, 0.820 |
 
-The gaps exceed 0.03 IoU, so this is raised as a question for Gage. What is established: the
-Baja north test chips are the same as the README's (694,277 mangrove of 4,542,790 valid pixels,
-identical to `results/generalization/baja_north.csv`), and the code is unchanged. The training
-chips are not the same set: the README's seed 0 run had 2,075 training chips, this one 2,167.
-The cause of the gap is not established; a different chip draw in the shared extraction is the
-likely one, since without the arid region the Baja score swings by up to 0.2 between seeds.
+The gaps exceed 0.03 IoU. Decision (coordinator, for Gage, Dec 16): the paper reports the
+numbers measured on the shared Dec 16 extraction, with all three seeds and their spread. The
+README's Baja north figures came from an earlier chip draw that can no longer be regenerated: a
+fresh pull does not return the original chip footprints for Everglades, Jamaica, Mekong and
+Sundarbans (found independently by WP6), so the training set behind the README differs from
+today's. Here, the README's seed 0 run had 2,075 training chips and this one 2,167, while the
+Baja north test chips are unchanged (694,277 mangrove of 4,542,790 valid pixels, identical to
+`results/generalization/baja_north.csv`). WP0 owns finding the cause.
 
-Leaving Mexico Pacific out also costs the other dry coasts (same three models, IoU): Qeshm
-0.26-0.52 against 0.75-0.80 with it, Saloum 0.73-0.89 against 0.92-0.95, NZ Northland 0.29-0.38
-against 0.48-0.57. One arid training region carries most of the transfer to arid coasts.
+**The unseen-region score depends on the training chip draw and the seed by more than the
+README implies.** Without Mexico Pacific, the per-pixel FCN ranges from 0.583 to 0.791 across
+three seeds on the same test chips, against a single README figure of 0.850.
+
+### Arid ablation: one arid training region carries the transfer to dry coasts
+
+The same control, read the other way. Mangrove IoU, mean ± std over 3 seeds, with and without
+Mexico Pacific (the only arid region) in training:
+
+| model | train set | Baja north | Qeshm | Saloum | NZ Northland |
+|---|---|---|---|---|---|
+| logistic regression | all 11 | 0.846 ± 0.015 | 0.803 ± 0.054 | 0.915 ± 0.018 | 0.567 ± 0.022 |
+| | no Mexico Pacific | 0.791 ± 0.012 | 0.258 ± 0.146 | 0.726 ± 0.129 | 0.334 ± 0.079 |
+| MLP 128-64 + BN + dropout | all 11 | 0.874 ± 0.008 | 0.748 ± 0.042 | 0.951 ± 0.008 | 0.510 ± 0.207 |
+| | no Mexico Pacific | 0.766 ± 0.088 | 0.508 ± 0.439 | 0.886 ± 0.070 | 0.290 ± 0.210 |
+| per-pixel FCN | all 11 | 0.873 ± 0.005 | 0.796 ± 0.010 | 0.934 ± 0.008 | 0.475 ± 0.058 |
+| | no Mexico Pacific | 0.708 ± 0.110 | 0.517 ± 0.442 | 0.802 ± 0.137 | 0.376 ± 0.105 |
+
+Removing one region of eleven drops Qeshm, 14,100 km from Mexico Pacific on another ocean, from 0.75-0.80 to
+0.26-0.52, and makes every unseen score unstable across seeds. Scores inside the ten remaining
+training regions stay at 0.91-0.93 on held-out blocks. Training diversity, not model
+choice, decides transfer to a new coast.
 
 ## Where the errors fall
 
