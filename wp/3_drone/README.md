@@ -271,6 +271,122 @@ python -m drone_val.canopy run         # results/canopy/canopy_detail.csv, exten
 python -m drone_val.canopy report > results/canopy/tables.md
 ```
 
+## Addendum (2026-12-18): GMW v4.0 and a 30 m canopy-cover product on the same cells
+
+Lead note: `leads/2026-12-18-gmw-v4-and-canopy-cover.md`. Code: `drone_val/products.py`. Tables:
+`results/products/tables.md`. All numbers measured; nothing was trained, so there is no W&B run.
+
+**Reading.** GMW v4.0 is far closer to the drone canopy than GMW v3.0 at all three sites (IoU
+0.70 against 0.33 in Jamaica, 0.81 against 0.50 at La Paz, 0.78 against 0.61 at Puerto San
+Carlos), because it marks far fewer cells without canopy (precision 0.77-0.84 against 0.41-0.67)
+and also finds more of the canopy (recall 0.89-0.96 against 0.65-0.86). It beats the embedding
+maps trained on v3-based labels at every site (0.40-0.68), is level with the Sentinel-2 NDVI rule
+in Jamaica, above it at La Paz and below it at Puerto San Carlos, and the NDVI rule inside v4.0
+scores within 0.02 of the NDVI rule inside the embedding map (0.65-0.85 against 0.65-0.86).
+
+**What was scored before.** Every "GMW" or "2020 extent label" number above and in WP8 is GMW
+**v3.0, 2020 epoch, about 25 m** (0.000222°, L-band radar and Landsat), read from the Earth
+Engine community copy `projects/sat-io/open-datasets/GMW/extent/GMW_V3`, image `gmw_v3_2020`,
+and put on the 10 m grid by nearest neighbour. No 10 m GMW had been scored.
+
+**Mangrove IoU against drone canopy ≥ 0.5: all fully covered cells / `stable` cells.** The same
+cells for every row of a site (20,249 / 19,137 Jamaica, 3,880 / 3,450 La Paz, 6,305 / 5,943
+Puerto San Carlos). Embedding rows are the mean over seeds 0-2; the others have no seed.
+
+| map | Jamaica | La Paz | Puerto San Carlos |
+|---|---|---|---|
+| GMW v3.0 2020 extent, 25 m | 0.334 / 0.341 | 0.504 / 0.538 | 0.607 / 0.630 |
+| **GMW v4.0 2020 extent, 10 m** | **0.701 / 0.710** | **0.810 / 0.811** | **0.778 / 0.789** |
+| AlphaEarth logreg, region held out | 0.404 / 0.425 | 0.629 / 0.674 | 0.676 / 0.694 |
+| AlphaEarth logreg, pooled | 0.410 / 0.428 | 0.540 / 0.614 | 0.607 / 0.660 |
+| Sentinel-2 NDVI rule alone | 0.708 / 0.728 | 0.647 / 0.648 | 0.857 / 0.868 |
+| GMW v3.0 and NDVI rule | 0.564 / 0.571 | 0.596 / 0.596 | 0.765 / 0.775 |
+| GMW v4.0 and NDVI rule | 0.773 / 0.784 | 0.647 / 0.648 | 0.846 / 0.858 |
+| AlphaEarth logreg held out and NDVI rule | 0.770 / 0.792 | 0.646 / 0.647 | 0.828 / 0.842 |
+| AlphaEarth logreg pooled and NDVI rule | 0.777 / 0.795 | 0.647 / 0.648 | 0.856 / 0.868 |
+| Canopy cover ≥ 50%, flight year, 30 m | 0.621 / 0.633 | 0.599 / 0.600 | 0.715 / 0.727 |
+| Canopy cover ≥ 50%, flight year, inside GMW v4.0 | 0.698 / 0.708 | 0.609 / 0.609 | 0.731 / 0.742 |
+| Canopy cover ≥ 50%, 2020, 30 m | 0.634 / 0.640 | 0.548 / 0.550 | 0.730 / 0.742 |
+
+Precision / recall / balanced accuracy on all cells (`results/products/product_scores.csv` has
+every row, the 0.3 and 0.7 thresholds and the cells where the training label is defined):
+
+| map | Jamaica | La Paz | Puerto San Carlos |
+|---|---|---|---|
+| GMW v3.0 2020 | 0.41 / 0.65 / 0.62 | 0.57 / 0.81 / 0.70 | 0.67 / 0.86 / 0.83 |
+| GMW v4.0 2020 | 0.77 / 0.89 / 0.89 | 0.84 / 0.96 / 0.92 | 0.82 / 0.94 / 0.92 |
+| AlphaEarth logreg, region held out | 0.41 / 0.97 / 0.68 | 0.63 / 1.00 / 0.80 | 0.71 / 0.93 / 0.88 |
+| Sentinel-2 NDVI rule alone | 0.72 / 0.98 / 0.91 | 0.98 / 0.66 / 0.82 | 0.92 / 0.93 / 0.94 |
+| Canopy cover ≥ 50%, flight year | 0.69 / 0.86 / 0.85 | 0.91 / 0.63 / 0.80 | 0.88 / 0.79 / 0.87 |
+
+**Extent against canopy, both ways** (all cells, `results/products/extent_agreement.csv`):
+
+| site | map | IoU vs canopy | IoU vs GMW v3.0 extent | mapped, canopy < 0.5 | canopy ≥ 0.5, not mapped |
+|---|---|---|---|---|---|
+| Jamaica | GMW v3.0 | 0.334 | | 5,783 | 2,131 |
+| Jamaica | GMW v4.0 | 0.701 | 0.404 | 1,593 | 703 |
+| Jamaica | AlphaEarth logreg, held out | 0.404 | 0.613 | 8,600 | 163 |
+| La Paz | GMW v3.0 | 0.504 | | 960 | 304 |
+| La Paz | GMW v4.0 | 0.810 | 0.593 | 300 | 58 |
+| La Paz | AlphaEarth logreg, held out | 0.629 | 0.623 | 928 | 6 |
+| Puerto San Carlos | GMW v3.0 | 0.607 | | 845 | 276 |
+| Puerto San Carlos | GMW v4.0 | 0.778 | 0.708 | 421 | 118 |
+| Puerto San Carlos | AlphaEarth logreg, held out | 0.676 | 0.723 | 755 | 142 |
+
+- **The two GMW versions disagree with each other** (IoU 0.40 in Jamaica, 0.59 at La Paz, 0.71
+  at Puerto San Carlos), and v4.0 is the one that follows the canopy. Both are extent products,
+  so the gap between v3.0 and the drone labels reported above is not only extent against canopy:
+  much of it is v3.0 itself. The caveat still holds for what is left: v4.0 marks 300 to 1,593
+  cells per site that are under half canopy.
+- **Canopy-fraction error** (mean absolute error against the drone mangrove fraction, all
+  cells): GMW v4.0 as 0/1 0.123 / 0.109 / 0.092 (Jamaica / La Paz / Puerto San Carlos), GMW
+  v3.0 0.394 / 0.327 / 0.182, the canopy-cover product of the flight year 0.213 / 0.206 / 0.143,
+  and 0.114 / 0.174 / 0.120 when set to zero outside GMW v4.0.
+- **The 30 m canopy-cover product** (Zhang et al. 2026, CGMD-AFCC30) sits between the two GMW
+  versions: above v3.0 everywhere, below v4.0 everywhere, below the NDVI rule at every site. It
+  is conservative in Baja (precision 0.88-0.91, recall 0.63-0.79).
+
+**Data and grid.**
+- GMW v4.0: Bunting et al. (2024), "Global Mangrove Watch: Annual Mangrove Extent", Zenodo
+  doi:10.5281/zenodo.12756047, version 4.0.19, published 2024-07-17, CC BY 4.0. One layer,
+  2020, from Sentinel-2. Tiles are 1° GeoTIFFs in EPSG:4326 with 0.0001° pixels (about 11 m
+  north-south and 10.1-10.6 m east-west at these sites); 1 = mangrove.
+- Canopy cover: Zhang et al. (2026), CGMD-AFCC30, Zenodo doi:10.5281/zenodo.18732598 (the
+  2012-2023 part of doi:10.5281/zenodo.18496588), CC BY 4.0. Annual, from Landsat, 1° GeoTIFFs
+  in EPSG:4326 with 0.00026949° pixels (30 m), percent canopy. Scored for the flight year
+  (2022 Jamaica, 2018 Mexico) and for 2020.
+- Both were read from Zenodo with HTTP range requests, so only the 1° tiles over the sites (three
+  for GMW v4.0, six for canopy cover) were downloaded, about 34 MB read in all, into the gitignored
+  `data/products/`. Earth Engine was not used for either product.
+- **Grid difference, handled by nearest neighbour.** The drone cells are on the embeddings' UTM
+  10 m grid and both products are in geographic coordinates. Each cell takes the value of the
+  product pixel that contains the cell's centre; nothing is averaged or resampled. This is how
+  GMW v3.0 was put on the grid. A 30 m canopy pixel answers for about nine cells.
+- Registration: moving GMW v4.0 by one cell changes IoU by 0.002 in Jamaica, 0.000 at La Paz
+  and 0.013 at Puerto San Carlos (east and north, the same direction as the embedding maps
+  there), `results/products/shift_check.csv`.
+- The NDVI rule is WP8's: mean Sentinel-2 NDVI of the flight year at or above the threshold
+  fitted on the other drone sites (0.324 Jamaica, 0.417 La Paz, 0.373 Puerto San Carlos; read
+  from WP8's cache and `drone_threshold.json`). It uses drone labels from other sites, so it is
+  not label-free. The embedding rows are this package's logreg models, unchanged.
+
+**Caveats.**
+- GMW v4.0 is a 2020 map; the flights were in 2018 and 2022. The embedding rows use the flight
+  year.
+- The canopy-cover record advises masking with the authors' annual extent. That layer is a
+  0.5 GB global shapefile per year and was not downloaded; GMW v4.0 was used as the mask.
+- Whether any E4E label reached GMW v4.0's reference samples was not checked.
+- Three sites, 13 chunks; La Paz is one chunk. The `stable` cells come from an embedding map.
+- Not done: retraining the embedding models on v4.0-based labels.
+
+Reproduce (after the main steps; the NDVI rows need WP8's cache, paths in `config.yaml`):
+
+```bash
+python -m drone_val.products fetch     # data/products/ (Zenodo tiles), results/products/sources.json
+python -m drone_val.products score     # results/products/*.csv
+python -m drone_val.products report > results/products/tables.md
+```
+
 ## What was scored
 
 **Truth.** E4E's hand-relabelled 0.1 m drone orthomosaic labels (private, read from
@@ -391,6 +507,9 @@ with `--labels-dir`, `--label-key`, `--chips-dir`, `--data-dir`. `run_all.sh` ru
 | `results/label_inventory.csv` | value counts and key check per label file |
 | `results/train_metrics.csv` | each fitted model's score on the 2020 labels |
 | `results/lead_label_disagreement.csv` | lead: label vs drone disagreement checked on the drone image |
+| `results/products/product_scores.csv`, `product_detail.csv` | addendum: GMW v3.0, GMW v4.0, canopy cover, embedding maps and NDVI rule on the same cells (mean over seeds, and per seed) |
+| `results/products/extent_agreement.csv`, `shift_check.csv` | addendum: each map against canopy and against the v3.0 extent; registration check |
+| `results/products/summary.csv`, `tables.md`, `sources.json` | addendum: team-format rows, generated tables, Zenodo records and tiles used |
 
 Nothing derived from the drone data is committed except these aggregate tables. The 10 m
 fraction rasters, embeddings and models stay in the gitignored `data/`.
