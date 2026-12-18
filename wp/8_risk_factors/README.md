@@ -98,7 +98,7 @@ Source: `results/drone_canopy_agreement.csv`.
 - **What it means.** Where a map says mangrove, 30 to 50% of cells have no closed canopy. A
   greenness test removes most of them. For Baja, the share of GMW extent with NDVI under 0.32
   (the threshold fitted on both Baja drone sites) is 43% [37, 51] around La Paz, 16% [13, 18]
-  at Puerto San Carlos, 18% [16, 20] from Magdalena Bay to La Paz and 27% [25, 31] in the
+  at Puerto San Carlos, 18% [16, 20] from Magdalena Bay to La Paz and 27% [24, 31] in the
   north. Hsu et al. [2] reported the same direction from their own drone surveys.
 - **What it does not mean.** NDVI cannot tell mangrove from other green vegetation, so it is
   used only inside a mangrove map. A cell without canopy is not degraded mangrove: mud, channels
@@ -206,7 +206,7 @@ note). 1,500 random pixels inside the GMW 2020 extent per area.
 |---|---|---|---|---|---|
 | GMW 2020 extent in the box (ha) | 347 | 8,804 | 21,500 | 8,290 | 874 |
 | NDVI, last 36 months (median) | 0.38 [0.32, 0.40] | 0.59 [0.59, 0.60] | 0.57 [0.56, 0.58] | 0.49 [0.47, 0.51] | 0.52 [0.50, 0.53] |
-| Extent without closed canopy (NDVI < 0.32) | 43% [37, 51] | 16% [13, 18] | 18% [16, 20] | 27% [25, 31] | 8% [4, 13] |
+| Extent without closed canopy (NDVI < 0.32) | 43% [37, 51] | 16% [13, 18] | 18% [16, 20] | 27% [24, 31] | 8% [4, 13] |
 | NDVI trend per decade (median) | -0.003 [-0.008, 0.002] | +0.042 [0.039, 0.044] | +0.034 [0.030, 0.037] | +0.014 [0.010, 0.018] | -0.083 [-0.099, -0.070] |
 | Pixels falling faster than 0.1 NDVI per decade | 4.1% [2.2, 6.3] | 0.7% [0.3, 1.1] | 1.0% [0.5, 1.6] | 2.0% [1.3, 2.8] | 39% [31, 49] |
 | Pixels rising faster than 0.1 per decade | 4.7% [2.4, 8.0] | 4.5% [3.4, 5.6] | 4.2% [3.2, 5.2] | 4.2% [3.2, 5.3] | 1.7% [0.9, 2.5] |
