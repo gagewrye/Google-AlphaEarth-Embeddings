@@ -32,7 +32,8 @@ MODEL = {"resnet18": "resnet18_unet", "segformer": "segformer_b2"}
 
 def features_name(r):
     return (r["arm"] + (f":{r['fusion']}" if r["fusion"] != "none" else "") + (":shuffled_training" if r["shuffle_train"] else "")
-            + (f":fusion_lr_x{r['fusion_lr_mult']:g}" if r.get("fusion_lr_mult", 1) != 1 else ""))
+            + (f":fusion_lr_x{r['fusion_lr_mult']:g}" if r.get("fusion_lr_mult", 1) != 1 else "")
+            + (f":input_dropout_{r['aux_dropout']:g}" if r.get("aux_dropout") else ""))
 
 
 def load_runs(folder):

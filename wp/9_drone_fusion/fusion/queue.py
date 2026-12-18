@@ -34,6 +34,12 @@ def stage(name, cfg, a):
     if name == "headline_fuselr":      # follow-up: the fused SegFormer again with the fusion block at 10x the learning rate
         base = ["--arch", "segformer", "--bce-weight", "0", "--batch", "8", "--lr", "6e-5", "--fusion-lr-mult", "10"]
         return [base + ["--split", sp, "--arm", a.arm, "--seed", str(s), "--fusion", a.fusion] for sp in (a.splits or SPLITS) for s in seeds]
+    if name == "dropout":              # ResNet18 bottleneck, drone + AlphaEarth, satellite input dropped in training
+        return [["--split", sp, "--arm", "drone_ae", "--seed", str(s), "--aux-dropout", str(p)]
+                for p in (0.3, 0.5) for sp in SPLITS[:3] for s in seeds]
+    if name == "headline_multi":       # second SegFormer attempt: inject at every decode-head input
+        base = ["--arch", "segformer", "--bce-weight", "0", "--batch", "8", "--lr", "6e-5", "--fusion", "multi"]
+        return [base + ["--split", sp, "--arm", "drone_ae", "--seed", str(s)] for sp in SPLITS[:3] for s in seeds]
     raise SystemExit(f"unknown stage {name}")
 
 

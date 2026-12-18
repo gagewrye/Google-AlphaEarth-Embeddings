@@ -147,6 +147,8 @@ def main(argv=None):
     ap.add_argument("--lr", type=float)
     ap.add_argument("--bce-weight", type=float, default=1.0, help="0 = Jaccard loss only")
     ap.add_argument("--fusion-lr-mult", type=float, default=1.0, help="learning rate of the fusion block as a multiple of --lr")
+    ap.add_argument("--aux-dropout", type=float, default=0.0,
+                    help="share of training crops whose satellite input is replaced by its mean (zeros after standardising)")
     ap.add_argument("--name")
     ap.add_argument("--note", default="")
     ap.add_argument("--no-wandb", action="store_true")
@@ -159,7 +161,8 @@ def main(argv=None):
     fusion = a.fusion or cfg["fusion"]
     inputs = cfg["arms"][a.arm]
     name = a.name or "_".join([a.arch, a.arm] + ([fusion] if inputs else []) + (["shuftrain"] if a.shuffle_train else [])
-                              + ([f"fuselr{a.fusion_lr_mult:g}"] if a.fusion_lr_mult != 1 else []) + [a.split, f"s{a.seed}"])
+                              + ([f"fuselr{a.fusion_lr_mult:g}"] if a.fusion_lr_mult != 1 else [])
+                              + ([f"drop{a.aux_dropout:g}"] if a.aux_dropout else []) + [a.split, f"s{a.seed}"])
     out = Path(cfg["results_dir"]) / "runs" / f"{name}.json"
     if out.exists() and not a.force:
         print(f"{name}: done already")
@@ -208,7 +211,8 @@ def main(argv=None):
     notes = (f"WP9: {what}{', ' + fusion + ' fusion' if inputs else ''}"
              f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}; "
              f"{a.arch}, split {a.split}, seed {a.seed}."
-             f"{' Fusion block at ' + format(a.fusion_lr_mult, 'g') + 'x the learning rate.' if a.fusion_lr_mult != 1 else ''} {a.note}").strip()
+             f"{' Fusion block at ' + format(a.fusion_lr_mult, 'g') + 'x the learning rate.' if a.fusion_lr_mult != 1 else ''}"
+             f"{' Satellite input dropped (set to its mean) for ' + format(a.aux_dropout, 'g') + ' of training crops.' if a.aux_dropout else ''} {a.note}").strip()
     run = None
     if not a.no_wandb:
         import wandb
@@ -226,6 +230,8 @@ def main(argv=None):
         t0, tot = time.time(), 0.0
         for x, y, aux in loader:
             x, y, aux = finish(x.to(device, non_blocking=True), True), y.to(device).long(), aux.to(device)
+            if a.aux_dropout and aux.shape[1]:
+                aux = aux * (torch.rand(aux.shape[0], 1, 1, 1, device=device) >= a.aux_dropout)
             with torch.autocast("cuda", enabled=device.type == "cuda"):
                 logits = model(x, aux)
             loss = jaccard_bce(logits, y, bce_weight=a.bce_weight)
@@ -249,7 +255,7 @@ def main(argv=None):
                available=available, epoch_s=epoch_s, eval_s=time.time() - t0, train_peak_gb=train_mem,
                n_params=sum(p.numel() for p in model.parameters()), commit=git_commit(),
                date=time.strftime("%Y-%m-%d"), config={k: cfg[k] for k in ("epochs", "crops_per_epoch", "batch", "lr", "crop", "tile")},
-               bce_weight=a.bce_weight, fusion_lr_mult=a.fusion_lr_mult)
+               bce_weight=a.bce_weight, fusion_lr_mult=a.fusion_lr_mult, aux_dropout=a.aux_dropout)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     for s, r in res["sites"].items():

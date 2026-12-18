@@ -1,4 +1,76 @@
 package,model,features,split,region,seed,n_labels,metric,value,commit,date,notes
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,0,,mangrove_iou,0.77411,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,0,,precision,0.83491,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,0,,recall,0.91401,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,0,,balanced_accuracy,0.90705,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,1,,mangrove_iou,0.80368,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,1,,precision,0.87591,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,1,,recall,0.90694,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,1,,balanced_accuracy,0.91795,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,2,,mangrove_iou,0.76785,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,2,,precision,0.81166,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,2,,recall,0.93433,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_jamaica,jamaica,2,,balanced_accuracy,0.90723,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,0,,mangrove_iou,0.83291,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,0,,precision,0.96162,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,0,,recall,0.86155,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,0,,balanced_accuracy,0.92265,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,1,,mangrove_iou,0.80384,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,1,,precision,0.95308,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,1,,recall,0.83696,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,1,,balanced_accuracy,0.90875,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,2,,mangrove_iou,0.80768,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,2,,precision,0.93759,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,2,,recall,0.85357,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_la_paz,la_paz,2,,balanced_accuracy,0.91336,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.75474,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.9709,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.77221,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.87595,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,1,,mangrove_iou,0.75503,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,1,,precision,0.97422,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,1,,recall,0.77042,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,1,,balanced_accuracy,0.87627,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,2,,mangrove_iou,0.83551,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,2,,precision,0.96208,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,2,,recall,0.86396,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.3,loso_puerto_san_carlos,puerto_san_carlos,2,,balanced_accuracy,0.91704,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,0,,mangrove_iou,0.76188,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,0,,precision,0.8152,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,0,,recall,0.92094,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,0,,balanced_accuracy,0.90276,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,1,,mangrove_iou,0.77369,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,1,,precision,0.83046,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,1,,recall,0.91883,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,1,,balanced_accuracy,0.90756,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,2,,mangrove_iou,0.76085,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,2,,precision,0.79909,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,2,,recall,0.94083,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_jamaica,jamaica,2,,balanced_accuracy,0.90503,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,0,,mangrove_iou,0.83161,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,0,,precision,0.95597,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,0,,recall,0.86473,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,0,,balanced_accuracy,0.92295,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,1,,mangrove_iou,0.78895,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,1,,precision,0.93188,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,1,,recall,0.83724,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,1,,balanced_accuracy,0.90416,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,2,,mangrove_iou,0.78934,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,2,,precision,0.91425,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,2,,recall,0.85245,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_la_paz,la_paz,2,,balanced_accuracy,0.90733,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.7796,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.97053,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.79851,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.88861,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,1,,mangrove_iou,0.72456,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,1,,precision,0.97387,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,1,,recall,0.73893,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,1,,balanced_accuracy,0.86077,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,2,,mangrove_iou,0.81222,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,2,,precision,0.96156,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,2,,recall,0.83948,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,resnet18_unet,drone_ae:bottleneck:input_dropout_0.5,loso_puerto_san_carlos,puerto_san_carlos,2,,balanced_accuracy,0.90501,e32852b,2026-12-18,0.1 m drone tiles; base inputs
 wp9,resnet18_unet,drone_ae:bottleneck,loso_jamaica,jamaica,0,,mangrove_iou,0.79224,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,resnet18_unet,drone_ae:bottleneck,loso_jamaica,jamaica,0,,precision,0.92429,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,resnet18_unet,drone_ae:bottleneck,loso_jamaica,jamaica,0,,recall,0.84721,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
@@ -827,6 +899,42 @@ wp9,segformer_b2,drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,2,
 wp9,segformer_b2,drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,2,,precision,0.98098,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,2,,recall,0.65262,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,2,,balanced_accuracy,0.82076,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,0,,mangrove_iou,0.73578,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,0,,precision,0.7809,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,0,,recall,0.92719,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,0,,balanced_accuracy,0.89168,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,1,,mangrove_iou,0.74935,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,1,,precision,0.79638,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,1,,recall,0.92696,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,1,,balanced_accuracy,0.89796,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,2,,mangrove_iou,0.75638,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,2,,precision,0.81828,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,2,,recall,0.90907,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_jamaica,jamaica,2,,balanced_accuracy,0.89873,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,0,,mangrove_iou,0.82329,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,0,,precision,0.94168,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,0,,recall,0.86752,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,0,,balanced_accuracy,0.92106,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,1,,mangrove_iou,0.81042,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,1,,precision,0.93657,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,1,,recall,0.85748,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,1,,balanced_accuracy,0.91502,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,2,,mangrove_iou,0.81728,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,2,,precision,0.93195,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,2,,recall,0.86914,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_la_paz,la_paz,2,,balanced_accuracy,0.91957,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.73141,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.97758,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.74389,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.86446,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,1,,mangrove_iou,0.67615,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,1,,precision,0.97722,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,1,,recall,0.68698,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,1,,balanced_accuracy,0.83646,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,2,,mangrove_iou,0.55757,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,2,,precision,0.96921,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,2,,recall,0.56763,e32852b,2026-12-18,0.1 m drone tiles; base inputs
+wp9,segformer_b2,drone_ae:multi,loso_puerto_san_carlos,puerto_san_carlos,2,,balanced_accuracy,0.7759,e32852b,2026-12-18,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone,loso_jamaica,jamaica,0,,mangrove_iou,0.7182,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone,loso_jamaica,jamaica,0,,precision,0.75656,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone,loso_jamaica,jamaica,0,,recall,0.93406,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
@@ -863,87 +971,87 @@ wp9,segformer_b2,drone,loso_puerto_san_carlos,puerto_san_carlos,2,,mangrove_iou,
 wp9,segformer_b2,drone,loso_puerto_san_carlos,puerto_san_carlos,2,,precision,0.96947,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone,loso_puerto_san_carlos,puerto_san_carlos,2,,recall,0.5688,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
 wp9,segformer_b2,drone,loso_puerto_san_carlos,puerto_san_carlos,2,,balanced_accuracy,0.77654,d7dd5a3,2026-12-17,0.1 m drone tiles; base inputs
-wp9,logreg,s2,loso_jamaica,jamaica,0,,mangrove_iou,0.5015,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_jamaica,jamaica,0,,precision,0.5132,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_jamaica,jamaica,0,,recall,0.9566,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_jamaica,jamaica,0,,balanced_accuracy,0.7521,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_jamaica,jamaica,0,,mangrove_iou,0.543,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_jamaica,jamaica,0,,precision,0.7162,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_jamaica,jamaica,0,,recall,0.6919,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_jamaica,jamaica,0,,balanced_accuracy,0.7776,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_jamaica,jamaica,0,,mangrove_iou,0.6164,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_jamaica,jamaica,0,,precision,0.7354,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_jamaica,jamaica,0,,recall,0.792,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_jamaica,jamaica,0,,balanced_accuracy,0.825,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_la_paz,la_paz,0,,mangrove_iou,0.641,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_la_paz,la_paz,0,,precision,0.8856,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_la_paz,la_paz,0,,recall,0.6989,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_la_paz,la_paz,0,,balanced_accuracy,0.8293,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_la_paz,la_paz,0,,mangrove_iou,0.6967,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_la_paz,la_paz,0,,precision,0.8532,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_la_paz,la_paz,0,,recall,0.7915,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_la_paz,la_paz,0,,balanced_accuracy,0.8655,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_la_paz,la_paz,0,,mangrove_iou,0.5979,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_la_paz,la_paz,0,,precision,0.9229,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_la_paz,la_paz,0,,recall,0.6294,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_la_paz,la_paz,0,,balanced_accuracy,0.803,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.793,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.8494,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.9228,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.8894,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.787,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.8579,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.905,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.8865,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.788,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.8399,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.9272,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.8858,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,jamaica,0,,mangrove_iou,0.548,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,jamaica,0,,precision,0.7903,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,jamaica,0,,recall,0.6413,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,jamaica,0,,balanced_accuracy,0.7939,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,la_paz,0,,mangrove_iou,0.6145,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,la_paz,0,,precision,0.7215,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,la_paz,0,,recall,0.8056,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,la_paz,0,,balanced_accuracy,0.8624,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,puerto_san_carlos,0,,mangrove_iou,0.7353,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,puerto_san_carlos,0,,precision,0.843,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,puerto_san_carlos,0,,recall,0.852,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,puerto_san_carlos,0,,balanced_accuracy,0.8859,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,overall,0,,mangrove_iou,0.5773,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,overall,0,,precision,0.7959,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,overall,0,,recall,0.6776,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,s2,within,overall,0,,balanced_accuracy,0.8102,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,jamaica,0,,mangrove_iou,0.5028,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,jamaica,0,,precision,0.8267,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,jamaica,0,,recall,0.562,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,jamaica,0,,balanced_accuracy,0.7625,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,la_paz,0,,mangrove_iou,0.5962,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,la_paz,0,,precision,0.7064,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,la_paz,0,,recall,0.7926,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,la_paz,0,,balanced_accuracy,0.8535,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,puerto_san_carlos,0,,mangrove_iou,0.7495,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,puerto_san_carlos,0,,precision,0.8402,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,puerto_san_carlos,0,,recall,0.874,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,puerto_san_carlos,0,,balanced_accuracy,0.895,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,overall,0,,mangrove_iou,0.5433,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,overall,0,,precision,0.8228,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,overall,0,,recall,0.6153,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,ae,within,overall,0,,balanced_accuracy,0.7858,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,jamaica,0,,mangrove_iou,0.5259,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,jamaica,0,,precision,0.8461,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,jamaica,0,,recall,0.5815,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,jamaica,0,,balanced_accuracy,0.7741,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,la_paz,0,,mangrove_iou,0.6145,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,la_paz,0,,precision,0.6962,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,la_paz,0,,recall,0.8396,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,la_paz,0,,balanced_accuracy,0.8722,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,puerto_san_carlos,0,,mangrove_iou,0.7547,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,puerto_san_carlos,0,,precision,0.8349,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,puerto_san_carlos,0,,recall,0.8872,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,puerto_san_carlos,0,,balanced_accuracy,0.8993,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,overall,0,,mangrove_iou,0.5642,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,overall,0,,precision,0.8351,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,overall,0,,recall,0.6349,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
-wp9,logreg,both,within,overall,0,,balanced_accuracy,0.7968,d7dd5a3,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_jamaica,jamaica,0,,mangrove_iou,0.5015,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_jamaica,jamaica,0,,precision,0.5132,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_jamaica,jamaica,0,,recall,0.9566,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_jamaica,jamaica,0,,balanced_accuracy,0.7521,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_jamaica,jamaica,0,,mangrove_iou,0.543,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_jamaica,jamaica,0,,precision,0.7162,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_jamaica,jamaica,0,,recall,0.6919,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_jamaica,jamaica,0,,balanced_accuracy,0.7776,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_jamaica,jamaica,0,,mangrove_iou,0.6164,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_jamaica,jamaica,0,,precision,0.7354,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_jamaica,jamaica,0,,recall,0.792,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_jamaica,jamaica,0,,balanced_accuracy,0.825,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_la_paz,la_paz,0,,mangrove_iou,0.641,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_la_paz,la_paz,0,,precision,0.8856,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_la_paz,la_paz,0,,recall,0.6989,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_la_paz,la_paz,0,,balanced_accuracy,0.8293,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_la_paz,la_paz,0,,mangrove_iou,0.6967,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_la_paz,la_paz,0,,precision,0.8532,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_la_paz,la_paz,0,,recall,0.7915,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_la_paz,la_paz,0,,balanced_accuracy,0.8655,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_la_paz,la_paz,0,,mangrove_iou,0.5979,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_la_paz,la_paz,0,,precision,0.9229,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_la_paz,la_paz,0,,recall,0.6294,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_la_paz,la_paz,0,,balanced_accuracy,0.803,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.793,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.8494,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.9228,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.8894,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.787,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.8579,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.905,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.8865,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,mangrove_iou,0.788,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,precision,0.8399,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,recall,0.9272,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,loso_puerto_san_carlos,puerto_san_carlos,0,,balanced_accuracy,0.8858,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,jamaica,0,,mangrove_iou,0.548,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,jamaica,0,,precision,0.7903,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,jamaica,0,,recall,0.6413,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,jamaica,0,,balanced_accuracy,0.7939,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,la_paz,0,,mangrove_iou,0.6145,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,la_paz,0,,precision,0.7215,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,la_paz,0,,recall,0.8056,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,la_paz,0,,balanced_accuracy,0.8624,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,puerto_san_carlos,0,,mangrove_iou,0.7353,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,puerto_san_carlos,0,,precision,0.843,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,puerto_san_carlos,0,,recall,0.852,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,puerto_san_carlos,0,,balanced_accuracy,0.8859,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,overall,0,,mangrove_iou,0.5773,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,overall,0,,precision,0.7959,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,overall,0,,recall,0.6776,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,s2,within,overall,0,,balanced_accuracy,0.8102,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,jamaica,0,,mangrove_iou,0.5028,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,jamaica,0,,precision,0.8267,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,jamaica,0,,recall,0.562,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,jamaica,0,,balanced_accuracy,0.7625,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,la_paz,0,,mangrove_iou,0.5962,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,la_paz,0,,precision,0.7064,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,la_paz,0,,recall,0.7926,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,la_paz,0,,balanced_accuracy,0.8535,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,puerto_san_carlos,0,,mangrove_iou,0.7495,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,puerto_san_carlos,0,,precision,0.8402,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,puerto_san_carlos,0,,recall,0.874,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,puerto_san_carlos,0,,balanced_accuracy,0.895,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,overall,0,,mangrove_iou,0.5433,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,overall,0,,precision,0.8228,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,overall,0,,recall,0.6153,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,ae,within,overall,0,,balanced_accuracy,0.7858,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,jamaica,0,,mangrove_iou,0.5259,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,jamaica,0,,precision,0.8461,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,jamaica,0,,recall,0.5815,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,jamaica,0,,balanced_accuracy,0.7741,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,la_paz,0,,mangrove_iou,0.6145,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,la_paz,0,,precision,0.6962,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,la_paz,0,,recall,0.8396,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,la_paz,0,,balanced_accuracy,0.8722,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,puerto_san_carlos,0,,mangrove_iou,0.7547,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,puerto_san_carlos,0,,precision,0.8349,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,puerto_san_carlos,0,,recall,0.8872,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,puerto_san_carlos,0,,balanced_accuracy,0.8993,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,overall,0,,mangrove_iou,0.5642,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,overall,0,,precision,0.8351,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,overall,0,,recall,0.6349,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"
+wp9,logreg,both,within,overall,0,,balanced_accuracy,0.7968,e32852b,2026-12-18,"no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"

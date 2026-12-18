@@ -19,3 +19,10 @@ all-MLP decode head, so a change there can be outvoted by the three finer stages
 decoder starts from the stride-32 map, so everything downstream sees the injection. Injecting
 after the decode head's fusion layer (or at every stage) is the test. Paper section affected:
 the drone-fusion result should be stated for the U-Net, with SegFormer as an open item.
+
+**Second attempt, 2026-12-18 (coordinator approved, capped at 3 GPU hours; used 1.3).** Injection
+at every decode-head input (`--fusion multi`): gains +0.027 ± 0.010 (clear), +0.015 ± 0.013,
++0.005 ± 0.057; shuffled-input loss 0.002, 0.010, 0.058. Still not reading the embedding.
+Stopped. Remaining untested ideas: a longer schedule or a frozen image path for the first
+epochs, since the pretrained decode head may start from too good an image-only solution;
+injection as tokens inside the encoder.

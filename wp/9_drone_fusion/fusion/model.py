@@ -145,7 +145,9 @@ class FusionUNet(nn.Module):
 
 
 class FusionSegFormer(nn.Module):
-    """SegFormer with the same bottleneck / film fusion on its last (stride 32) stage."""
+    """SegFormer with the same bottleneck / film fusion on its last (stride 32) stage, or `multi`:
+    a bottleneck-style block on every stage output, i.e. on each of the four inputs of the decode head
+    (the satellite map is interpolated to each stage's grid)."""
 
     def __init__(self, aux_ch=0, fusion="bottleneck", name="nvidia/segformer-b2-finetuned-ade-512-512", pretrained=True):
         super().__init__()
@@ -157,14 +159,19 @@ class FusionSegFormer(nn.Module):
                 num_labels=1, depths=[3, 4, 6, 3], hidden_sizes=[64, 128, 320, 512], decoder_hidden_size=768))
         self.aux_ch, self.fusion = aux_ch, fusion
         assert fusion != "early", "early fusion is only implemented for the U-Net"
-        self.fuse = Fuse(self.net.config.hidden_sizes[-1], aux_ch, fusion) if aux_ch else None
+        if aux_ch and fusion == "multi":       # one bottleneck-style block on each of the four decode-head inputs
+            self.fuse = nn.ModuleList([Fuse(h, aux_ch, "bottleneck", hidden=64) for h in self.net.config.hidden_sizes])
+        else:
+            self.fuse = Fuse(self.net.config.hidden_sizes[-1], aux_ch, fusion) if aux_ch else None
 
     def encode(self, x, aux=None):
         return list(self.net.segformer(x, output_hidden_states=True).hidden_states) + [x.shape[-2:]]
 
     def decode(self, feats, aux=None):
         *hs, size = feats
-        if self.fuse is not None:
+        if isinstance(self.fuse, nn.ModuleList):
+            hs = [f(h, aux) for f, h in zip(self.fuse, hs)]
+        elif self.fuse is not None:
             hs = hs[:-1] + [self.fuse(hs[-1], aux)]
         return F.interpolate(self.net.decode_head(hs), size, mode="bilinear", align_corners=False)
 

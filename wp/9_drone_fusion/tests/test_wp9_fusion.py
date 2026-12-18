@@ -289,3 +289,21 @@ def test_queue_stages():
     h = stage("headline", cfg, a)
     assert len(h) == 6 and sum("--fusion" in r for r in h) == 3 and all("segformer" in r for r in h)
     assert all("--fusion-lr-mult" in r for r in stage("headline_fuselr", cfg, a))
+
+
+def test_segformer_multi_injection_and_round2_stages():
+    pytest.importorskip("transformers")
+    from types import SimpleNamespace
+    from fusion.model import FusionSegFormer
+    from fusion.queue import stage
+    torch.manual_seed(0)
+    m = FusionSegFormer(5, "multi", pretrained=False).eval()
+    x, a = torch.randn(1, 3, 64, 64), torch.randn(1, 5, 2, 2)
+    out = m(x, a)
+    assert out.shape == (1, 1, 64, 64) and len(m.fuse) == 4
+    assert torch.allclose(out, m.decode(m.encode(x), a), atol=1e-5) and not torch.allclose(out, m(x, -a), atol=1e-4)
+    cfg = dict(seeds=[0, 1, 2], arms={}, splits8={})
+    ns = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=None)
+    d = stage("dropout", cfg, ns)
+    assert len(d) == 18 and {r[r.index("--aux-dropout") + 1] for r in d} == {"0.3", "0.5"} and not any("within" in r for r in d)
+    assert len(stage("headline_multi", cfg, ns)) == 9

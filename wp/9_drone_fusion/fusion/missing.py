@@ -22,6 +22,7 @@ from .train import AUX_CH, evaluate, make_splits
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config")
+    ap.add_argument("--only", nargs="*", help="score only runs whose name contains one of these; rows are added to missing.csv")
     a = ap.parse_args()
     cfg = load_config(a.config)
     torch.set_num_threads(1)
@@ -31,7 +32,12 @@ def main():
     splits = make_splits(chunks, cfg)
     device = torch.device("cuda")
     rows, stores = [], {}
+    if a.only and (res / "missing.csv").exists():
+        old = pd.read_csv(res / "missing.csv")
+        rows = old[~old.run.apply(lambda n: any(k in n for k in a.only))].to_dict("records")
     for f in sorted((res / "runs").glob("*.json")):
+        if a.only and not any(k in f.stem for k in a.only):
+            continue
         r = json.loads(f.read_text())
         ckpt = data / "ckpt" / f"{r['name']}.pt"
         if not r["inputs"] or r["shuffle_train"] or not ckpt.exists():
@@ -56,7 +62,7 @@ def main():
             if site == "overall" and len(out["sites"]) == 2:
                 continue
             for v, d in s["variants"].items():
-                rows.append(dict(arch=r["arch"], arm=r["arm"], fusion=r["fusion"], split=r["split"], seed=r["seed"], site=site,
+                rows.append(dict(run=r["name"], arch=r["arch"], arm=r["arm"], fusion=r["fusion"], split=r["split"], seed=r["seed"], site=site,
                                  variant=v, mangrove_iou=d["mangrove_iou"], precision=d["precision"], recall=d["recall"]))
         b = out["sites"]["overall"]["variants"]
         print(r["name"], {v: round(b[v]["mangrove_iou"], 4) for v in b}, flush=True)

@@ -23,11 +23,12 @@ The literature review and the design choice are in `LIT_REVIEW.md`.
    gets wrong when it has never seen the region.
 4. **String one: it did not carry over to SegFormer as trained here.** The SegFormer-B2 pair with
    Jaccard loss gained +0.02, +0.01, +0.03 (only Jamaica clear), and its shuffle control shows it
-   hardly used the embedding (0.00 to 0.07 IoU lost). Raising the fusion block's learning rate
-   did not change that. See "Headline pair".
+   hardly used the embedding (0.00 to 0.07 IoU lost). Neither a higher learning rate for the
+   fusion block nor injecting at every decode-head input changed that. See "Headline pair".
 5. **String two: a fused model depends on its satellite input.** With the input replaced by its
    training mean, the AlphaEarth model falls below drone only (0.23 against 0.67 at Puerto San
-   Carlos). And with a single training region the 8-class fused model got *worse* at mangrove on
+   Carlos). Dropping the input for 30% of training crops mostly repairs that (0.61) at the price
+   of part of the gain. And with a single training region the 8-class fused model got *worse* at mangrove on
    an unseen site (Puerto San Carlos, -0.23). See "8 classes" and "What a deliverable needs".
 6. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
    inference time, and keeps all of the gain of stacking 64 full-resolution channels at the
@@ -285,8 +286,27 @@ batch 8, learning rate 6e-5, otherwise the same schedule.
   (0.720 / 0.802 / 0.650 against 0.735 / 0.764 / 0.670), and the fused U-Net (0.795 / 0.839 /
   0.866) is the best model of the package at every site. Seed sd at Puerto San Carlos is 0.08
   for the SegFormer, the size of noise reported from earlier work.
-- So the headline is the ResNet18 U-Net pair. A SegFormer headline needs a different injection
-  point first.
+- **Second attempt, approved by the coordinator: inject at every decode-head input** (`multi`:
+  one bottleneck-style block on each of the four stage outputs, the satellite map interpolated
+  to each grid; +4.1 M parameters; same schedule; drone-only runs reused).
+
+  | site | drone only | + AlphaEarth, every stage | diff | clear | IoU lost when the input is shuffled | IoU with the input missing |
+  |---|---|---|---|---|---|---|
+  | Jamaica | 0.720 ± 0.002 | 0.747 ± 0.010 | +0.027 ± 0.010 | yes | 0.002 ± 0.002 | 0.745 |
+  | La Paz | 0.802 ± 0.016 | 0.817 ± 0.006 | +0.015 ± 0.013 | no | 0.010 ± 0.004 | 0.803 |
+  | Puerto San Carlos | 0.650 ± 0.084 | 0.655 ± 0.089 | +0.005 ± 0.057 | no | 0.058 ± 0.020 | 0.585 |
+
+  **It still does not read the embedding.** Shuffling the input costs 0.00 to 0.06 IoU, the same
+  as before, and the gains are no larger. The small Jamaica gain survives a shuffled or missing
+  input (0.745), so it is not coming from the embedding's content. We stopped here as agreed.
+- **What is established and what is not.** Three SegFormer variants (last stage, last stage with
+  a fast fusion block, every stage) all train to a model that leans on the image alone, with
+  the same data and schedule on which the U-Net learns to use the embedding within five epochs.
+  Not tested: the ADE20K-pretrained decode head starting from a much stronger image-only
+  solution than the U-Net's random decoder (a longer schedule, or freezing the image path for
+  the first epochs, would test it), and injection as extra tokens inside the encoder.
+- So the headline is the ResNet18 U-Net pair, and SegFormer fusion is an open item for the
+  deliverable, whose final model is a SegFormer.
 
 ## 8 classes (hand relabels only)
 
@@ -383,9 +403,27 @@ the binary runs, with 73 chunks and two regions in training, say it does.
   | La Paz | 0.764 | 0.839 | 0.651 | 0.727 | 0.662 |
   | Puerto San Carlos | 0.670 | 0.866 | 0.225 | 0.329 | 0.221 |
 
-  The fused model falls **below** the drone-only score, far below at Puerto San Carlos. Ship a
-  drone-only model beside the fused one and switch on whether the embedding was fetched. Training
-  with the input randomly dropped should close this gap; that was not tested.
+  The fused model falls **below** the drone-only score, far below at Puerto San Carlos.
+- **Input dropout mostly fixes that, for a price** (approved follow-up; ResNet18 bottleneck,
+  drone + AlphaEarth, site held out, seeds 0-2; the input is replaced by its mean for a share of
+  training crops; `python -m fusion.queue dropout`):
+
+  | site | drone only | no dropout: present / missing | dropout 0.3: present / missing | dropout 0.5: present / missing |
+  |---|---|---|---|---|
+  | Jamaica | 0.735 ± 0.009 | 0.795 / 0.692 | 0.782 ± 0.019 / 0.747 ± 0.005 | 0.766 ± 0.007 / 0.746 ± 0.004 |
+  | La Paz | 0.764 ± 0.020 | 0.839 / 0.651 | 0.815 ± 0.016 / 0.756 ± 0.005 | 0.803 ± 0.024 / 0.746 ± 0.002 |
+  | Puerto San Carlos | 0.670 ± 0.015 | 0.866 / 0.225 | 0.782 ± 0.046 / 0.606 ± 0.061 | 0.772 ± 0.044 / 0.629 ± 0.064 |
+
+  - With 30% dropout a missing embedding gives the drone-only score at Jamaica and La Paz (0.747
+    and 0.756 against 0.735 and 0.764) and 0.61 against 0.67 at Puerto San Carlos, up from 0.23.
+  - The price is part of the gain with the embedding present: +0.047, +0.051, +0.112 against
+    drone only (all still clear), down from +0.059, +0.075, +0.196. 50% dropout costs more
+    (+0.030, +0.039, +0.102) and buys almost nothing further when the input is missing.
+  - The dropout models also lean on the embedding less: a shuffled input costs 0.04 / 0.12 / 0.21
+    at 30% against 0.20 / 0.20 / 0.42 without dropout.
+  - **Recommendation:** if one model must serve both cases, train with about 30% dropout. If two
+    models can be shipped, the no-dropout fused model plus a drone-only fallback is better in
+    both cases at every site (0.795 / 0.839 / 0.866 with, 0.735 / 0.764 / 0.670 without).
 - **Train on more than one region.** The one clear failure here (8-class, Jamaica only, tested
   at Puerto San Carlos) came from a fused model that had seen a single region.
 - **Registration** needs no special care at the sizes measured: a 10 m error costs under 0.01 IoU.
@@ -393,17 +431,66 @@ the binary runs, with 73 chunks and two regions in training, say it does.
   sites; the embedding needs none of those, costs a third of the fetch time and gave about twice
   the gain on a new site.
 
+## Open label question: "0 No data instead of 255" (Jamaica Chunk 12 0-2 to 0-7)
+
+`_info.txt` lists these six chunks under that heading without saying which file it means.
+Checked without Gage and without training (`fusion/labelcheck.py`, `results/label_question_*.csv`):
+
+**What the files hold.** The note fits the *imagery*, not the labels.
+
+| | the six chunks | five ordinary Jamaica chunks |
+|---|---|---|
+| mean RGB of image no-data pixels (alpha = 0) | 0.00 (black) | 180 to 240 (white) |
+| label files contain 255 | yes, 37% to 70% of pixels | yes, 8% to 42% |
+| image no-data pixels labelled 255 | 99.8% to 100% | 99.2% to 100% |
+| label-0 pixels lying on image no-data | 0.0% to 0.2% | 0.0% to 0.8% |
+| image-data pixels labelled 255 | 0.1% to 0.2% | 0.0% to 0.1% |
+| label no-data tag | 255 | 255 |
+
+- In these six orthomosaics the area outside the footprint is filled with 0 where the other
+  chunks are filled with 255. Their label files follow the same convention as every other
+  chunk: 255 outside the footprint, 0 = not mangrove inside it.
+- The tiling here never relied on the fill colour: a pixel with alpha = 0 is set to unlabelled
+  whatever its RGB and label, so those pixels were already dropped. Code that detects no-data by
+  "RGB = 255" would miss it in these six chunks; code that uses "RGB = 0" would miss it in the others.
+- This is an inference from the files. If Gage meant something else by the note (for example that
+  the *label* 0 inside the footprint is untrustworthy there), the sensitivity below is what would matter.
+
+**Whether results depend on them.** Jamaica rows recomputed from the stored per-chunk counts
+with the six chunks left out of scoring (mangrove IoU gain against drone only):
+
+| split | arm | gain, all chunks | gain, without the six | seed sd of the gain | still clear |
+|---|---|---|---|---|---|
+| site held out (62 to 56 chunks) | + Sentinel-2 | +0.028 | +0.020 | 0.002 | yes |
+| site held out | + AlphaEarth | +0.059 | +0.046 | 0.004 | yes |
+| site held out | + both | +0.039 | +0.025 | 0.023 | yes |
+| site held out | both, shuffled in training | -0.001 | -0.005 | 0.011 | no (as before) |
+| chunks held out (12 to 6 chunks) | + Sentinel-2 | +0.021 | +0.022 | 0.016 | yes |
+| chunks held out | + AlphaEarth | +0.007 | +0.011 | 0.007 | yes (was no) |
+| chunks held out | + both | +0.010 | +0.015 | 0.012 | yes |
+
+- No gain changes sign in any arm or design (`label_question_scores.csv` has all nine).
+- Two site-held-out gains move by more than their seed sd (AlphaEarth by 0.014, Sentinel-2 by
+  0.008), because those seed sds are tiny; both stay positive and clear. The six chunks are 1%
+  to 10% mangrove, so they are where a drone-only model over-calls mangrove most and the
+  satellite input helps precision most. Without them every arm scores higher (drone only 0.735
+  to 0.761) and the gap narrows a little.
+- As training data, when La Paz or Puerto San Carlos is held out, the six chunks are 797 of
+  8,512 Jamaica tiles: 9.4% of Jamaica and 4.7% of the crops drawn.
+- Nothing was retrained: the labels look ordinary and no conclusion moves.
+
 ## What was cut, and what is not verified
 
 - **Not run:** late fusion (the alternative named in the review); drone + both with FiLM or
   full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
-  a tide-height covariate; training with the satellite input dropped at random.
+  a tide-height covariate; input dropout with FiLM or on the 8-class models.
 - **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
   whatever tides were imaged, and the embedding a summary of a year.
-- **Puerto San Carlos's flight date** (May 2018) comes from E4E's mask file names and is unconfirmed.
-- **`_info.txt` lists Chunk 12 0-2 to 0-7 under "0 No data instead of 255".** We could not tell
-  what that refers to: in those label files 0 and 255 both occur, and under 0.2% of the 0-valued
-  pixels lie on empty image. They were used as labelled (0 = not mangrove) like every other chunk.
+- **Puerto San Carlos's flight date.** May 2018 is the working date. It comes from E4E's file
+  and folder names, not from flight logs; Gage has said it sounds right.
+- **`_info.txt` lists Chunk 12 0-2 to 0-7 under "0 No data instead of 255".** See "Open label
+  question" below: it describes the imagery's fill colour, the labels are ordinary, and no result
+  depends on those chunks.
 - **Three seeds.** The site-held-out gains are far outside seed noise; the within-site ones are not.
 - **Jamaica is scored on 50 tiles per chunk** (689 M pixels), the same tiles for every arm.
 - **Logistic regression has no seed** (one deterministic fit per split) and is scored on every
@@ -411,7 +498,7 @@ the binary runs, with 73 chunks and two regions in training, say it does.
 - **Multiply-adds** count convolution and linear layers; SegFormer's attention products are not
   counted, so its figure is a lower bound.
 - The lit review's citations were each opened; which ones rest on the abstract alone is marked there.
-- GPU time used: about 13.8 hours of the 18 allowed (12 + 6 for the 8-class addition).
+- GPU time used: about 16.1 hours of the 23 allowed (12, + 6 for the 8-class addition, + 5 for the dropout and second SegFormer follow-ups, which took 2.3).
 
 ## Reproduce
 
@@ -429,9 +516,11 @@ python -m fusion.missing               # missing.csv
 python -m fusion.bench --fetch         # cost_models.csv, cost_data.csv
 python -m fusion.queue headline --arm drone_ae --fusion bottleneck --splits loso_la_paz loso_puerto_san_carlos loso_jamaica
 python -m fusion.queue headline_fuselr --arm drone_ae --fusion bottleneck --splits loso_la_paz loso_puerto_san_carlos loso_jamaica
+python -m fusion.queue dropout headline_multi && python -m fusion.missing --only drop0 multi
+python -m fusion.labelcheck            # label_question_*.csv
 python -m fusion.report && python -m fusion.report8    # summary.csv, arms.csv, tables.md, tables8.md, ...
 python -m fusion.wandb_clean
-pytest wp/9_drone_fusion/tests         # 14 tests on synthetic data
+pytest wp/9_drone_fusion/tests         # 15 tests on synthetic data
 ```
 
 W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.

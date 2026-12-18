@@ -1,6 +1,8 @@
 arch,split,site,features,n,mean,sd,base_mean,base_sd,diff_mean,diff_sd,diff_min,diff_max,clear,class,px
 resnet18,loso_jamaica,jamaica,drone,3,0.0163,0.0015,0.0163,0.0015,0.0,0.0,0.0,0.0,False,bare soil / mud,25369174
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0066,0.0029,0.0163,0.0015,-0.0097,0.0015,-0.0114,-0.0084,True,bare soil / mud,25369174
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.0098,0.0013,0.0163,0.0015,-0.0065,0.0009,-0.0071,-0.0055,True,bare soil / mud,25369174
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.0119,0.0032,0.0163,0.0015,-0.0044,0.0018,-0.006,-0.0025,True,bare soil / mud,25369174
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.0029,0.0011,0.0163,0.0015,-0.0134,0.0006,-0.014,-0.0128,True,bare soil / mud,25369174
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.0082,0.001,0.0163,0.0015,-0.0081,0.0008,-0.0088,-0.0072,True,bare soil / mud,25369174
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.0062,0.0039,0.0163,0.0015,-0.0101,0.0024,-0.0116,-0.0074,True,bare soil / mud,25369174
@@ -10,6 +12,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.013,0.0016,0.0163,0.0015,-0.003
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.0142,0.0017,0.0163,0.0015,-0.0021,0.0032,-0.0056,0.0004,False,bare soil / mud,25369174
 resnet18,loso_jamaica,jamaica,drone,3,0.003,0.0007,0.003,0.0007,0.0,0.0,0.0,0.0,False,building,573992
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0016,0.0004,0.003,0.0007,-0.0013,0.0008,-0.0023,-0.0008,True,building,573992
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.0026,0.0008,0.003,0.0007,-0.0004,0.0015,-0.0021,0.0009,False,building,573992
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.0027,0.0007,0.003,0.0007,-0.0003,0.0014,-0.0018,0.0009,False,building,573992
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.0048,0.0059,0.003,0.0007,0.0018,0.0065,-0.0024,0.0093,False,building,573992
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.0018,0.0002,0.003,0.0007,-0.0012,0.0006,-0.0017,-0.0006,True,building,573992
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.0018,0.0007,0.003,0.0007,-0.0012,0.0011,-0.0024,-0.0003,True,building,573992
@@ -19,6 +23,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.0023,0.0001,0.003,0.0007,-0.000
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.002,0.0002,0.003,0.0007,-0.001,0.0005,-0.0015,-0.0004,True,building,573992
 resnet18,loso_jamaica,jamaica,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
@@ -28,6 +34,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,F
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 resnet18,loso_jamaica,jamaica,drone,3,0.3348,0.0056,0.3348,0.0056,0.0,0.0,0.0,0.0,False,low vegetation,5630056
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.1166,0.0423,0.3348,0.0056,-0.2183,0.039,-0.2503,-0.1749,True,low vegetation,5630056
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.2092,0.0375,0.3348,0.0056,-0.1256,0.0366,-0.1661,-0.095,True,low vegetation,5630056
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.2336,0.0308,0.3348,0.0056,-0.1012,0.0291,-0.1321,-0.0743,True,low vegetation,5630056
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.0702,0.0244,0.3348,0.0056,-0.2647,0.0216,-0.2851,-0.2421,True,low vegetation,5630056
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.1686,0.0304,0.3348,0.0056,-0.1663,0.0295,-0.1993,-0.1423,True,low vegetation,5630056
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.0987,0.0537,0.3348,0.0056,-0.2362,0.0494,-0.2661,-0.1791,True,low vegetation,5630056
@@ -37,6 +45,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.2284,0.0134,0.3348,0.0056,-0.10
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.27,0.0241,0.3348,0.0056,-0.0648,0.0286,-0.0976,-0.0449,True,low vegetation,5630056
 resnet18,loso_jamaica,jamaica,drone,3,0.6041,0.0175,0.6041,0.0175,0.0,0.0,0.0,0.0,False,other tree,5545160
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.2601,0.1585,0.6041,0.0175,-0.344,0.1646,-0.4452,-0.154,True,other tree,5545160
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.4426,0.1246,0.6041,0.0175,-0.1615,0.1245,-0.2676,-0.0245,True,other tree,5545160
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.5098,0.0735,0.6041,0.0175,-0.0943,0.0784,-0.1416,-0.0037,True,other tree,5545160
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.1874,0.0923,0.6041,0.0175,-0.4167,0.1072,-0.5329,-0.3217,True,other tree,5545160
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.3466,0.0941,0.6041,0.0175,-0.2575,0.0934,-0.3379,-0.155,True,other tree,5545160
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.1929,0.1359,0.6041,0.0175,-0.4112,0.1434,-0.5118,-0.247,True,other tree,5545160
@@ -46,6 +56,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.4582,0.0368,0.6041,0.0175,-0.14
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.5207,0.0385,0.6041,0.0175,-0.0834,0.0236,-0.1076,-0.0605,True,other tree,5545160
 resnet18,loso_jamaica,jamaica,drone,3,0.0022,0.0002,0.0022,0.0002,0.0,0.0,0.0,0.0,False,road / impervious,1319644
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0012,0.0008,0.0022,0.0002,-0.001,0.0009,-0.0018,0.0,False,road / impervious,1319644
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.0016,0.0004,0.0022,0.0002,-0.0007,0.0003,-0.0011,-0.0005,True,road / impervious,1319644
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.002,0.0007,0.0022,0.0002,-0.0002,0.0008,-0.001,0.0006,False,road / impervious,1319644
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.0002,0.0001,0.0022,0.0002,-0.002,0.0002,-0.0022,-0.0018,True,road / impervious,1319644
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.0008,0.0002,0.0022,0.0002,-0.0015,0.0003,-0.0018,-0.0011,True,road / impervious,1319644
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.0008,0.0005,0.0022,0.0002,-0.0014,0.0006,-0.0019,-0.0007,True,road / impervious,1319644
@@ -55,6 +67,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.001,0.0002,0.0022,0.0002,-0.001
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.0016,0.0004,0.0022,0.0002,-0.0006,0.0003,-0.0009,-0.0003,True,road / impervious,1319644
 resnet18,loso_jamaica,jamaica,drone,3,0.0122,0.0033,0.0122,0.0033,0.0,0.0,0.0,0.0,False,water,15352048
 resnet18,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0055,0.0007,0.0122,0.0033,-0.0067,0.0026,-0.0096,-0.0049,True,water,15352048
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.3,3,0.0071,0.002,0.0122,0.0033,-0.0051,0.0013,-0.0067,-0.0043,True,water,15352048
+resnet18,loso_jamaica,jamaica,drone_ae:bottleneck:input_dropout_0.5,3,0.008,0.0033,0.0122,0.0033,-0.0042,0.0002,-0.0044,-0.004,True,water,15352048
 resnet18,loso_jamaica,jamaica,drone_ae:early,3,0.003,0.0007,0.0122,0.0033,-0.0092,0.0036,-0.0133,-0.0066,True,water,15352048
 resnet18,loso_jamaica,jamaica,drone_ae:film,3,0.0063,0.0003,0.0122,0.0033,-0.0059,0.0032,-0.0095,-0.0036,True,water,15352048
 resnet18,loso_jamaica,jamaica,drone_both:bottleneck,3,0.0048,0.001,0.0122,0.0033,-0.0074,0.0023,-0.01,-0.006,True,water,15352048
@@ -64,6 +78,8 @@ resnet18,loso_jamaica,jamaica,drone_s2:early,3,0.0057,0.0009,0.0122,0.0033,-0.00
 resnet18,loso_jamaica,jamaica,drone_s2:film,3,0.0085,0.0023,0.0122,0.0033,-0.0037,0.0045,-0.0082,0.0008,False,water,15352048
 resnet18,loso_la_paz,la_paz,drone,3,0.0067,0.0012,0.0067,0.0012,0.0,0.0,0.0,0.0,False,bare soil / mud,18077185
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0079,0.0019,0.0067,0.0012,0.0012,0.0025,-0.0016,0.0026,False,bare soil / mud,18077185
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.0063,0.0012,0.0067,0.0012,-0.0004,0.0018,-0.0024,0.0008,False,bare soil / mud,18077185
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.0068,0.0014,0.0067,0.0012,0.0001,0.002,-0.0023,0.0013,False,bare soil / mud,18077185
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.0095,0.0011,0.0067,0.0012,0.0028,0.0011,0.0015,0.0036,True,bare soil / mud,18077185
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.007,0.0002,0.0067,0.0012,0.0003,0.001,-0.0005,0.0014,False,bare soil / mud,18077185
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.008,0.0017,0.0067,0.0012,0.0013,0.0028,-0.0006,0.0046,False,bare soil / mud,18077185
@@ -73,6 +89,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.0092,0.0005,0.0067,0.0012,0.0025,
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.008,0.0024,0.0067,0.0012,0.0013,0.0012,-0.0001,0.0021,False,bare soil / mud,18077185
 resnet18,loso_la_paz,la_paz,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
@@ -82,6 +100,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Fal
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 resnet18,loso_la_paz,la_paz,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.0462,0.08,0.0,0.0,0.0462,0.08,0.0,0.1386,False,car,440
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
@@ -91,6 +111,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.0689,0.061,0.0,0.0,0.0689,0.061,0
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.1152,0.1994,0.0,0.0,0.1152,0.1994,0.0,0.3455,False,car,440
 resnet18,loso_la_paz,la_paz,drone,3,0.0538,0.0077,0.0538,0.0077,0.0,0.0,0.0,0.0,False,low vegetation,3380781
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0591,0.0204,0.0538,0.0077,0.0052,0.0127,-0.0042,0.0197,False,low vegetation,3380781
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.0458,0.0134,0.0538,0.0077,-0.0081,0.0066,-0.0155,-0.0027,False,low vegetation,3380781
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.0521,0.0124,0.0538,0.0077,-0.0017,0.0048,-0.0054,0.0036,False,low vegetation,3380781
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.0804,0.0074,0.0538,0.0077,0.0265,0.0083,0.0217,0.0361,True,low vegetation,3380781
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.0532,0.0133,0.0538,0.0077,-0.0007,0.0206,-0.023,0.0176,False,low vegetation,3380781
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.0806,0.0053,0.0538,0.0077,0.0268,0.0088,0.0181,0.0358,True,low vegetation,3380781
@@ -100,6 +122,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.1117,0.0353,0.0538,0.0077,0.0579,
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.0714,0.0212,0.0538,0.0077,0.0176,0.0246,0.0032,0.0459,False,low vegetation,3380781
 resnet18,loso_la_paz,la_paz,drone,3,0.5912,0.0594,0.5912,0.0594,0.0,0.0,0.0,0.0,False,other tree,16410
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.6168,0.0668,0.5912,0.0594,0.0256,0.0577,-0.0244,0.0887,False,other tree,16410
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.5953,0.0832,0.5912,0.0594,0.0041,0.0613,-0.0607,0.0612,False,other tree,16410
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.6518,0.0521,0.5912,0.0594,0.0607,0.0123,0.0531,0.0749,True,other tree,16410
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.7423,0.0423,0.5912,0.0594,0.1511,0.0172,0.1313,0.162,True,other tree,16410
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.6442,0.0648,0.5912,0.0594,0.053,0.1236,-0.0895,0.1316,False,other tree,16410
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.696,0.0584,0.5912,0.0594,0.1048,0.1137,-0.0152,0.211,False,other tree,16410
@@ -109,6 +133,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.7195,0.0571,0.5912,0.0594,0.1284,
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.6637,0.1017,0.5912,0.0594,0.0726,0.1019,0.0072,0.19,False,other tree,16410
 resnet18,loso_la_paz,la_paz,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,road / impervious,2643
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,road / impervious,2643
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,road / impervious,2643
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,road / impervious,2643
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,road / impervious,2643
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.0011,0.002,0.0,0.0,0.0011,0.002,0.0,0.0034,False,road / impervious,2643
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,road / impervious,2643
@@ -118,6 +144,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.019,0.0255,0.0,0.0,0.019,0.0255,0
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.014,0.0162,0.0,0.0,0.014,0.0162,0.0,0.0318,False,road / impervious,2643
 resnet18,loso_la_paz,la_paz,drone,3,0.0103,0.0014,0.0103,0.0014,0.0,0.0,0.0,0.0,False,water,2008901
 resnet18,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.011,0.0008,0.0103,0.0014,0.0007,0.0015,-0.0004,0.0024,False,water,2008901
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.3,3,0.0102,0.0016,0.0103,0.0014,-0.0001,0.0018,-0.002,0.0015,False,water,2008901
+resnet18,loso_la_paz,la_paz,drone_ae:bottleneck:input_dropout_0.5,3,0.0109,0.0022,0.0103,0.0014,0.0006,0.0017,-0.0014,0.0017,False,water,2008901
 resnet18,loso_la_paz,la_paz,drone_ae:early,3,0.0158,0.0032,0.0103,0.0014,0.0055,0.0021,0.0036,0.0078,True,water,2008901
 resnet18,loso_la_paz,la_paz,drone_ae:film,3,0.0114,0.0004,0.0103,0.0014,0.0011,0.0018,-0.0007,0.003,False,water,2008901
 resnet18,loso_la_paz,la_paz,drone_both:bottleneck,3,0.0119,0.0015,0.0103,0.0014,0.0016,0.003,-0.0011,0.0048,False,water,2008901
@@ -127,6 +155,8 @@ resnet18,loso_la_paz,la_paz,drone_s2:early,3,0.0146,0.0019,0.0103,0.0014,0.0043,
 resnet18,loso_la_paz,la_paz,drone_s2:film,3,0.0129,0.0048,0.0103,0.0014,0.0026,0.004,-0.0008,0.007,False,water,2008901
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0143,0.0025,0.0143,0.0025,0.0,0.0,0.0,0.0,False,bare soil / mud,12703068
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0208,0.0085,0.0143,0.0025,0.0065,0.01,0.0007,0.018,False,bare soil / mud,12703068
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.0144,0.0031,0.0143,0.0025,0.0,0.0053,-0.0051,0.0055,False,bare soil / mud,12703068
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.0152,0.0049,0.0143,0.0025,0.0009,0.007,-0.0053,0.0085,False,bare soil / mud,12703068
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.007,0.0011,0.0143,0.0025,-0.0073,0.0034,-0.0108,-0.0041,True,bare soil / mud,12703068
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.0241,0.0064,0.0143,0.0025,0.0098,0.0088,-0.0004,0.015,False,bare soil / mud,12703068
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.0184,0.0046,0.0143,0.0025,0.0041,0.0041,0.0008,0.0087,False,bare soil / mud,12703068
@@ -136,6 +166,8 @@ resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:early,3,0.0092,0.0014
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:film,3,0.0074,0.0015,0.0143,0.0025,-0.0069,0.0023,-0.0093,-0.0048,True,bare soil / mud,12703068
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,1305076
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0,0.0001,0.0,0.0,0.0,0.0001,-0.0,0.0001,False,building,1305076
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.0,0.0001,0.0,0.0,0.0,0.0001,0.0,0.0001,False,building,1305076
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.0,0.0,0.0,0.0,-0.0,0.0,-0.0,0.0,False,building,1305076
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.004,0.0069,0.0,0.0,0.004,0.0069,-0.0,0.0119,False,building,1305076
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.0002,0.0001,0.0,0.0,0.0002,0.0001,0.0002,0.0003,True,building,1305076
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.0001,0.0001,0.0,0.0,0.0001,0.0001,-0.0,0.0002,False,building,1305076
@@ -145,6 +177,8 @@ resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:early,3,0.0001,0.0001
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:film,3,0.0,0.0,0.0,0.0,-0.0,0.0,-0.0,0.0,False,building,1305076
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,166427
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,False,car,166427
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,False,car,166427
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.0001,0.0002,0.0,0.0,0.0001,0.0002,0.0,0.0004,False,car,166427
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.0,0.0,0.0,0.0,-0.0,0.0,-0.0,0.0,False,car,166427
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.0002,0.0002,0.0,0.0,0.0001,0.0002,-0.0,0.0003,False,car,166427
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.0002,0.0003,0.0,0.0,0.0002,0.0003,-0.0,0.0006,False,car,166427
@@ -154,6 +188,8 @@ resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:early,3,0.0,0.0,0.0,0
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:film,3,0.0001,0.0002,0.0,0.0,0.0001,0.0001,-0.0,0.0002,False,car,166427
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.1549,0.0386,0.1549,0.0386,0.0,0.0,0.0,0.0,False,low vegetation,4231241
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.1731,0.0605,0.1549,0.0386,0.0181,0.0833,-0.0396,0.1136,False,low vegetation,4231241
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.1393,0.0143,0.1549,0.0386,-0.0156,0.0508,-0.0641,0.0372,False,low vegetation,4231241
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.1523,0.0243,0.1549,0.0386,-0.0026,0.0618,-0.0622,0.0611,False,low vegetation,4231241
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.0333,0.012,0.1549,0.0386,-0.1216,0.0497,-0.1709,-0.0716,True,low vegetation,4231241
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.1909,0.0336,0.1549,0.0386,0.036,0.0607,-0.0338,0.0767,False,low vegetation,4231241
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.1532,0.0493,0.1549,0.0386,-0.0017,0.0279,-0.0222,0.0301,False,low vegetation,4231241
@@ -163,6 +199,8 @@ resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:early,3,0.059,0.0184,
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:film,3,0.0496,0.0199,0.1549,0.0386,-0.1053,0.0367,-0.1475,-0.0806,True,low vegetation,4231241
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.2728,0.0314,0.2728,0.0314,0.0,0.0,0.0,0.0,False,other tree,602581
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.2429,0.0089,0.2728,0.0314,-0.0299,0.036,-0.0605,0.0097,False,other tree,602581
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.243,0.0015,0.2728,0.0314,-0.0299,0.0299,-0.0492,0.0045,False,other tree,602581
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.2543,0.0066,0.2728,0.0314,-0.0185,0.0359,-0.0466,0.0219,False,other tree,602581
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.1727,0.0098,0.2728,0.0314,-0.1001,0.0406,-0.1301,-0.054,True,other tree,602581
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.2467,0.0256,0.2728,0.0314,-0.0261,0.0215,-0.0505,-0.01,False,other tree,602581
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.2332,0.038,0.2728,0.0314,-0.0396,0.0102,-0.0457,-0.0278,True,other tree,602581
@@ -172,6 +210,8 @@ resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:early,3,0.182,0.0282,
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:film,3,0.168,0.0104,0.2728,0.0314,-0.1048,0.023,-0.1243,-0.0795,True,other tree,602581
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0013,0.0002,0.0013,0.0002,0.0,0.0,0.0,0.0,False,road / impervious,4101318
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0016,0.0006,0.0013,0.0002,0.0003,0.0004,0.0,0.0008,False,road / impervious,4101318
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.0011,0.0001,0.0013,0.0002,-0.0002,0.0003,-0.0004,0.0001,False,road / impervious,4101318
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.0011,0.0001,0.0013,0.0002,-0.0002,0.0002,-0.0004,-0.0,True,road / impervious,4101318
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.0003,0.0,0.0013,0.0002,-0.001,0.0002,-0.0012,-0.0008,True,road / impervious,4101318
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.0018,0.0006,0.0013,0.0002,0.0005,0.0007,-0.0003,0.001,False,road / impervious,4101318
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.002,0.0016,0.0013,0.0002,0.0007,0.0019,-0.0005,0.0029,False,road / impervious,4101318
@@ -181,6 +221,8 @@ resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:early,3,0.0007,0.0003
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_s2:film,3,0.0009,0.0009,0.0013,0.0002,-0.0004,0.0008,-0.0012,0.0005,False,road / impervious,4101318
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0049,0.0001,0.0049,0.0001,0.0,0.0,0.0,0.0,False,water,10882404
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0072,0.0017,0.0049,0.0001,0.0023,0.0018,0.0004,0.0039,True,water,10882404
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.3,3,0.0062,0.0004,0.0049,0.0001,0.0013,0.0005,0.0009,0.0019,True,water,10882404
+resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:input_dropout_0.5,3,0.0068,0.0016,0.0049,0.0001,0.0019,0.0017,0.0007,0.0038,True,water,10882404
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:early,3,0.0047,0.0017,0.0049,0.0001,-0.0002,0.0018,-0.0021,0.0014,False,water,10882404
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:film,3,0.0056,0.0022,0.0049,0.0001,0.0007,0.0022,-0.0011,0.0032,False,water,10882404
 resnet18,loso_puerto_san_carlos,puerto_san_carlos,drone_both:bottleneck,3,0.0071,0.0021,0.0049,0.0001,0.0022,0.002,0.0001,0.004,True,water,10882404
@@ -317,63 +359,84 @@ resnet18,within,puerto_san_carlos,drone_s2:film,3,0.0062,0.0004,0.0056,0.0017,0.
 segformer,loso_jamaica,jamaica,drone,3,0.0084,0.0021,0.0084,0.0021,0.0,0.0,0.0,0.0,False,bare soil / mud,25369174
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0081,0.0007,0.0084,0.0021,-0.0003,0.0026,-0.0026,0.0025,False,bare soil / mud,25369174
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.0078,0.0003,0.0084,0.0021,-0.0006,0.0021,-0.0024,0.0016,False,bare soil / mud,25369174
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.0081,0.0009,0.0084,0.0021,-0.0003,0.0026,-0.0032,0.0017,False,bare soil / mud,25369174
 segformer,loso_jamaica,jamaica,drone,3,0.0012,0.0003,0.0012,0.0003,0.0,0.0,0.0,0.0,False,building,573992
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0007,0.0001,0.0012,0.0003,-0.0005,0.0002,-0.0007,-0.0003,True,building,573992
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.0007,0.0001,0.0012,0.0003,-0.0005,0.0002,-0.0007,-0.0003,True,building,573992
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.0007,0.0004,0.0012,0.0003,-0.0005,0.0006,-0.0011,0.0001,False,building,573992
 segformer,loso_jamaica,jamaica,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,1204
 segformer,loso_jamaica,jamaica,drone,3,0.3104,0.0501,0.3104,0.0501,0.0,0.0,0.0,0.0,False,low vegetation,5630056
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.2692,0.0491,0.3104,0.0501,-0.0413,0.0985,-0.129,0.0652,False,low vegetation,5630056
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.2297,0.0384,0.3104,0.0501,-0.0807,0.084,-0.1449,0.0143,False,low vegetation,5630056
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.2496,0.0181,0.3104,0.0501,-0.0608,0.0563,-0.1239,-0.0154,True,low vegetation,5630056
 segformer,loso_jamaica,jamaica,drone,3,0.5817,0.0933,0.5817,0.0933,0.0,0.0,0.0,0.0,False,other tree,5545160
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.5341,0.0581,0.5817,0.0933,-0.0476,0.1504,-0.179,0.1165,False,other tree,5545160
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.5225,0.0204,0.5817,0.0933,-0.0592,0.0981,-0.1531,0.0426,False,other tree,5545160
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.5491,0.0752,0.5817,0.0933,-0.0326,0.0658,-0.108,0.0132,False,other tree,5545160
 segformer,loso_jamaica,jamaica,drone,3,0.0015,0.0008,0.0015,0.0008,0.0,0.0,0.0,0.0,False,road / impervious,1319644
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0008,0.0001,0.0015,0.0008,-0.0007,0.0009,-0.0016,0.0003,False,road / impervious,1319644
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.0008,0.0002,0.0015,0.0008,-0.0006,0.001,-0.0017,0.0004,False,road / impervious,1319644
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.0009,0.0004,0.0015,0.0008,-0.0006,0.0008,-0.0016,-0.0001,False,road / impervious,1319644
 segformer,loso_jamaica,jamaica,drone,3,0.0044,0.0005,0.0044,0.0005,0.0,0.0,0.0,0.0,False,water,15352048
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck,3,0.0042,0.0003,0.0044,0.0005,-0.0002,0.0003,-0.0006,0.0001,False,water,15352048
 segformer,loso_jamaica,jamaica,drone_ae:bottleneck:fusion_lr_x10,3,0.0042,0.0002,0.0044,0.0005,-0.0002,0.0003,-0.0004,0.0001,False,water,15352048
+segformer,loso_jamaica,jamaica,drone_ae:multi,3,0.0038,0.0007,0.0044,0.0005,-0.0006,0.0003,-0.0009,-0.0003,False,water,15352048
 segformer,loso_la_paz,la_paz,drone,3,0.0099,0.0008,0.0099,0.0008,0.0,0.0,0.0,0.0,False,bare soil / mud,18077185
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0096,0.0003,0.0099,0.0008,-0.0003,0.0007,-0.0012,0.0001,False,bare soil / mud,18077185
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.0109,0.0021,0.0099,0.0008,0.001,0.0022,-0.0006,0.0036,False,bare soil / mud,18077185
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.0089,0.0014,0.0099,0.0008,-0.001,0.0008,-0.0019,-0.0005,False,bare soil / mud,18077185
 segformer,loso_la_paz,la_paz,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,building,156
 segformer,loso_la_paz,la_paz,drone,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,car,440
 segformer,loso_la_paz,la_paz,drone,3,0.041,0.011,0.041,0.011,0.0,0.0,0.0,0.0,False,low vegetation,3380781
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0367,0.0069,0.041,0.011,-0.0043,0.0082,-0.0093,0.0051,False,low vegetation,3380781
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.0362,0.0112,0.041,0.011,-0.0048,0.003,-0.0082,-0.0024,False,low vegetation,3380781
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.0331,0.0049,0.041,0.011,-0.0079,0.0146,-0.0248,0.0017,False,low vegetation,3380781
 segformer,loso_la_paz,la_paz,drone,3,0.766,0.07,0.766,0.07,0.0,0.0,0.0,0.0,False,other tree,16410
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.6839,0.0593,0.766,0.07,-0.0821,0.0614,-0.1271,-0.0122,True,other tree,16410
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.682,0.0811,0.766,0.07,-0.084,0.042,-0.1246,-0.0406,True,other tree,16410
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.6047,0.0221,0.766,0.07,-0.1613,0.0848,-0.2559,-0.0923,True,other tree,16410
 segformer,loso_la_paz,la_paz,drone,3,0.0048,0.0042,0.0048,0.0042,0.0,0.0,0.0,0.0,False,road / impervious,2643
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0006,0.0011,0.0048,0.0042,-0.0042,0.0053,-0.0079,0.0019,False,road / impervious,2643
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.0053,0.0046,0.0048,0.0042,0.0005,0.0072,-0.0064,0.0079,False,road / impervious,2643
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.0011,0.001,0.0048,0.0042,-0.0037,0.0032,-0.0061,0.0,False,road / impervious,2643
 segformer,loso_la_paz,la_paz,drone,3,0.0184,0.0031,0.0184,0.0031,0.0,0.0,0.0,0.0,False,water,2008901
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck,3,0.0141,0.0026,0.0184,0.0031,-0.0042,0.0026,-0.0068,-0.0016,True,water,2008901
 segformer,loso_la_paz,la_paz,drone_ae:bottleneck:fusion_lr_x10,3,0.0136,0.0036,0.0184,0.0031,-0.0048,0.0027,-0.0067,-0.0016,True,water,2008901
+segformer,loso_la_paz,la_paz,drone_ae:multi,3,0.0129,0.0008,0.0184,0.0031,-0.0055,0.0037,-0.009,-0.0017,True,water,2008901
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0086,0.001,0.0086,0.001,0.0,0.0,0.0,0.0,False,bare soil / mud,12703068
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0076,0.0004,0.0086,0.001,-0.0011,0.001,-0.0023,-0.0004,True,bare soil / mud,12703068
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.0088,0.0007,0.0086,0.001,0.0002,0.0016,-0.0017,0.0014,False,bare soil / mud,12703068
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.0094,0.0026,0.0086,0.001,0.0007,0.0035,-0.0024,0.0046,False,bare soil / mud,12703068
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,False,building,1305076
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0,0.0001,0.0001,0.0001,-0.0001,0.0001,-0.0001,0.0001,False,building,1305076
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.0001,0.0001,0.0001,0.0001,-0.0,0.0001,-0.0001,0.0001,False,building,1305076
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.0001,0.0001,0.0001,0.0001,0.0,0.0002,-0.0001,0.0002,False,building,1305076
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,False,car,166427
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0,0.0,0.0001,0.0001,-0.0001,0.0001,-0.0001,0.0,False,car,166427
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.0,0.0,0.0001,0.0001,-0.0,0.0,-0.0,0.0,False,car,166427
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.0002,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,True,car,166427
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.08,0.0121,0.08,0.0121,0.0,0.0,0.0,0.0,False,low vegetation,4231241
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0576,0.008,0.08,0.0121,-0.0224,0.0167,-0.0416,-0.0113,True,low vegetation,4231241
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.0769,0.0135,0.08,0.0121,-0.0031,0.0244,-0.0304,0.0165,False,low vegetation,4231241
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.0899,0.0483,0.08,0.0121,0.0099,0.0598,-0.036,0.0776,False,low vegetation,4231241
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.3023,0.0612,0.3023,0.0612,0.0,0.0,0.0,0.0,False,other tree,602581
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.2498,0.0517,0.3023,0.0612,-0.0525,0.1128,-0.1505,0.0707,False,other tree,602581
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.2827,0.0305,0.3023,0.0612,-0.0195,0.0823,-0.0714,0.0754,False,other tree,602581
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.2651,0.0452,0.3023,0.0612,-0.0372,0.088,-0.1371,0.0289,False,other tree,602581
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0008,0.0001,0.0008,0.0001,0.0,0.0,0.0,0.0,False,road / impervious,4101318
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0005,0.0001,0.0008,0.0001,-0.0003,0.0002,-0.0005,-0.0002,True,road / impervious,4101318
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.0007,0.0002,0.0008,0.0001,-0.0001,0.0003,-0.0004,0.0,False,road / impervious,4101318
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.0008,0.0004,0.0008,0.0001,-0.0,0.0005,-0.0004,0.0005,False,road / impervious,4101318
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone,3,0.0021,0.0001,0.0021,0.0001,0.0,0.0,0.0,0.0,False,water,10882404
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck,3,0.0022,0.0002,0.0021,0.0001,0.0001,0.0001,0.0,0.0002,False,water,10882404
 segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:bottleneck:fusion_lr_x10,3,0.0024,0.0003,0.0021,0.0001,0.0003,0.0003,-0.0001,0.0005,False,water,10882404
+segformer,loso_puerto_san_carlos,puerto_san_carlos,drone_ae:multi,3,0.0028,0.0003,0.0021,0.0001,0.0007,0.0004,0.0002,0.001,True,water,10882404
