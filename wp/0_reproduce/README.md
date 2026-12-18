@@ -241,8 +241,10 @@ What still differs on the original chips:
 
 So the model-choice table, the pooled column, the Baja table and the matched receptive-field
 comparison reproduce on the original chips; the SegFormer row does not. The Dec 16 column shows
-how far the same numbers move with a different draw of 300 chips in four regions: up to 0.11 on
-a LORO mean, 0.08 on the Baja score of one model, and 0.15 on a single region.
+how far the same numbers move with a different draw of 300 chips in four regions: up to 0.08 on
+a three-seed LORO mean (0.19 on a single seed), 0.08 on the Baja score of the regularised MLP (0.13
+for the unregularised sklearn MLP), and up to 0.21 on a single held-out region (pixel MLP, Jamaica).
+These are differences between `regenerated` and `original_chips` in `results/comparison.csv`.
 
 The Dec 16 pull itself is regenerable: `chip_indexes_dec16/` holds its indexes and
 `chips_from_index.py` pulls chips at the footprints of any index.
