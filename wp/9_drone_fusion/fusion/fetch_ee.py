@@ -76,6 +76,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config")
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--chunks", default="chunks.json", help="chunk list in data/ (chunks8.json for the hand-labelled set)")
     a = ap.parse_args()
     cfg = load_config(a.config)
     import ee
@@ -83,7 +84,7 @@ def main():
     from mangrove_embed.extract import _with_retry
     ee.Initialize(project=cfg["project"])
     data = Path(cfg["data_dir"])
-    chunks = json.loads((data / "chunks.json").read_text())
+    chunks = json.loads((data / a.chunks).read_text())
     jobs = []
     for c in chunks:
         s = cfg["sites"][c["site"]]

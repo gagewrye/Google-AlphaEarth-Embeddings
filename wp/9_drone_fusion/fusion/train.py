@@ -146,6 +146,7 @@ def main(argv=None):
     ap.add_argument("--batch", type=int)
     ap.add_argument("--lr", type=float)
     ap.add_argument("--bce-weight", type=float, default=1.0, help="0 = Jaccard loss only")
+    ap.add_argument("--fusion-lr-mult", type=float, default=1.0, help="learning rate of the fusion block as a multiple of --lr")
     ap.add_argument("--name")
     ap.add_argument("--note", default="")
     ap.add_argument("--no-wandb", action="store_true")
@@ -158,7 +159,7 @@ def main(argv=None):
     fusion = a.fusion or cfg["fusion"]
     inputs = cfg["arms"][a.arm]
     name = a.name or "_".join([a.arch, a.arm] + ([fusion] if inputs else []) + (["shuftrain"] if a.shuffle_train else [])
-                              + [a.split, f"s{a.seed}"])
+                              + ([f"fuselr{a.fusion_lr_mult:g}"] if a.fusion_lr_mult != 1 else []) + [a.split, f"s{a.seed}"])
     out = Path(cfg["results_dir"]) / "runs" / f"{name}.json"
     if out.exists() and not a.force:
         print(f"{name}: done already")
@@ -194,16 +195,20 @@ def main(argv=None):
                         pin_memory=True, persistent_workers=workers > 0, worker_init_fn=partial(seed_worker, a.seed))
     aux_ch = sum(AUX_CH[i] for i in inputs)
     model = build(a.arch, aux_ch, fusion, cfg.get("pretrained", True)).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    fuse = [p for n, p in model.named_parameters() if n.startswith("fuse.")]
+    rest = [p for n, p in model.named_parameters() if not n.startswith("fuse.")]
+    groups = [dict(params=rest, lr=cfg["lr"])] + ([dict(params=fuse, lr=cfg["lr"] * a.fusion_lr_mult)] if fuse else [])
+    opt = torch.optim.AdamW(groups, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     steps = cfg["epochs"] * len(loader)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, cfg["lr"], total_steps=steps, pct_start=0.05, anneal_strategy="cos")
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, [g["lr"] for g in groups], total_steps=steps, pct_start=0.05, anneal_strategy="cos")
     scaler = torch.amp.GradScaler(enabled=device.type == "cuda")
 
     what = {"drone": "drone RGB only (baseline)", "drone_s2": "drone + Sentinel-2", "drone_ae": "drone + AlphaEarth",
             "drone_both": "drone + Sentinel-2 + AlphaEarth"}.get(a.arm, a.arm)
     notes = (f"WP9: {what}{', ' + fusion + ' fusion' if inputs else ''}"
              f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}; "
-             f"{a.arch}, split {a.split}, seed {a.seed}. {a.note}").strip()
+             f"{a.arch}, split {a.split}, seed {a.seed}."
+             f"{' Fusion block at ' + format(a.fusion_lr_mult, 'g') + 'x the learning rate.' if a.fusion_lr_mult != 1 else ''} {a.note}").strip()
     run = None
     if not a.no_wandb:
         import wandb
@@ -244,7 +249,7 @@ def main(argv=None):
                available=available, epoch_s=epoch_s, eval_s=time.time() - t0, train_peak_gb=train_mem,
                n_params=sum(p.numel() for p in model.parameters()), commit=git_commit(),
                date=time.strftime("%Y-%m-%d"), config={k: cfg[k] for k in ("epochs", "crops_per_epoch", "batch", "lr", "crop", "tile")},
-               bce_weight=a.bce_weight)
+               bce_weight=a.bce_weight, fusion_lr_mult=a.fusion_lr_mult)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     for s, r in res["sites"].items():

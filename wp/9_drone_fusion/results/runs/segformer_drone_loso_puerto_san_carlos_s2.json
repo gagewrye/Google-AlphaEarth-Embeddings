@@ -1,0 +1,305 @@
+{
+ "sites": {
+  "puerto_san_carlos": {
+   "variants": {
+    "base": {
+     "counts": [
+      78252725,
+      2464635,
+      59322585,
+      154294606
+     ],
+     "mangrove_iou": 0.5587886013522785,
+     "precision": 0.96946586211442,
+     "recall": 0.5687991907850326,
+     "balanced_accuracy": 0.7765383841992317
+    }
+   },
+   "strata": {
+    "edge": {
+     "counts": [
+      5927412,
+      1378912,
+      8908459,
+      10590387
+     ],
+     "mangrove_iou": 0.36555604845282236,
+     "precision": 0.8112714410146608,
+     "recall": 0.3995324575146279,
+     "balanced_accuracy": 0.642164192079978
+    },
+    "interior": {
+     "counts": [
+      72325313,
+      1085723,
+      50414126,
+      143704219
+     ],
+     "mangrove_iou": 0.5840922138264596,
+     "precision": 0.9852103572002444,
+     "recall": 0.5892589504177219,
+     "balanced_accuracy": 0.7908801712689506
+    },
+    "none": {
+     "counts": [
+      0,
+      189654,
+      0,
+      70258707
+     ],
+     "mangrove_iou": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "balanced_accuracy": 0.49865395023171655
+    },
+    "sparse": {
+     "counts": [
+      1384220,
+      307073,
+      1611677,
+      39902485
+     ],
+     "mangrove_iou": 0.4190834309727306,
+     "precision": 0.818438910348473,
+     "recall": 0.4620385814332068,
+     "balanced_accuracy": 0.7272008826654629
+    },
+    "mixed": {
+     "counts": [
+      25098777,
+      1390726,
+      20185876,
+      39844498
+     ],
+     "mangrove_iou": 0.5377305452624177,
+     "precision": 0.9474989772363792,
+     "recall": 0.5542446576768514,
+     "balanced_accuracy": 0.7602590034445829
+    },
+    "dense": {
+     "counts": [
+      51769728,
+      577182,
+      37525032,
+      4288916
+     ],
+     "mangrove_iou": 0.5760388264448542,
+     "precision": 0.9889739050499828,
+     "recall": 0.5797622167302986,
+     "balanced_accuracy": 0.7305746578990879
+    }
+   },
+   "class_fp": {
+    "0": [
+     1866810,
+     122767126
+    ],
+    "2": [
+     188956,
+     602581
+    ],
+    "3": [
+     285961,
+     4231241
+    ],
+    "4": [
+     22207,
+     10882404
+    ],
+    "5": [
+     97544,
+     12703068
+    ],
+    "6": [
+     190,
+     1305076
+    ],
+    "7": [
+     2958,
+     4101318
+    ],
+    "8": [
+     9,
+     166427
+    ]
+   }
+  },
+  "overall": {
+   "variants": {
+    "base": {
+     "counts": [
+      78252725,
+      2464635,
+      59322585,
+      154294606
+     ],
+     "mangrove_iou": 0.5587886013522785,
+     "precision": 0.96946586211442,
+     "recall": 0.5687991907850326,
+     "balanced_accuracy": 0.7765383841992317
+    }
+   }
+  }
+ },
+ "chunks": {
+  "Chunk 10 0-0": [
+   1866082,
+   32226,
+   5418382,
+   11992688
+  ],
+  "Chunk 11 0-0": [
+   9116621,
+   264802,
+   10753945,
+   30000821
+  ],
+  "Chunk 12": [
+   3705407,
+   441353,
+   594778,
+   18710788
+  ],
+  "Chunk 13 0-0": [
+   14167414,
+   597825,
+   2019598,
+   33394290
+  ],
+  "Chunk 8": [
+   22530771,
+   413729,
+   18617853,
+   24456191
+  ],
+  "Chunk 8 2-2": [
+   24194582,
+   633785,
+   19684921,
+   27091727
+  ],
+  "Chunk 9 0-0": [
+   2671848,
+   80915,
+   2233108,
+   8648101
+  ]
+ },
+ "name": "segformer_drone_loso_puerto_san_carlos_s2",
+ "arm": "drone",
+ "inputs": [],
+ "fusion": "none",
+ "arch": "segformer",
+ "split": "loso_puerto_san_carlos",
+ "seed": 2,
+ "shuffle_train": false,
+ "train_chunks": [
+  "Chunk 1",
+  "Chunk 1 0-0",
+  "Chunk 1 0-1",
+  "Chunk 1 0-2",
+  "Chunk 1 1-0",
+  "Chunk 1 1-1",
+  "Chunk 1 1-2",
+  "Chunk 1 2-1",
+  "Chunk 1 2-2",
+  "Chunk 10",
+  "Chunk 11",
+  "Chunk 12 0-2",
+  "Chunk 12 0-3",
+  "Chunk 12 0-4",
+  "Chunk 12 0-5",
+  "Chunk 12 0-6",
+  "Chunk 12 0-7",
+  "Chunk 13",
+  "Chunk 14",
+  "Chunk 15",
+  "Chunk 16",
+  "Chunk 17",
+  "Chunk 18",
+  "Chunk 19",
+  "Chunk 2 0-0",
+  "Chunk 2 0-1",
+  "Chunk 2 1-0",
+  "Chunk 2 2-2",
+  "Chunk 2 3-1",
+  "Chunk 2 3-2",
+  "Chunk 2 4-2",
+  "Chunk 21",
+  "Chunk 22",
+  "Chunk 23",
+  "Chunk 3 0-0",
+  "Chunk 3 0-1",
+  "Chunk 3 1-0",
+  "Chunk 3 1-1",
+  "Chunk 3 1-2",
+  "Chunk 3 2-0",
+  "Chunk 3 2-2",
+  "Chunk 4",
+  "Chunk 4 0-0",
+  "Chunk 4 0-1",
+  "Chunk 4 1-0",
+  "Chunk 4 1-1",
+  "Chunk 4 2-1",
+  "Chunk 4 3-0",
+  "Chunk 4 3-1",
+  "Chunk 5",
+  "Chunk 5 0-0",
+  "Chunk 6",
+  "Chunk 6 0-1",
+  "Chunk 6 1-0",
+  "Chunk 6 1-1",
+  "Chunk 6 2-0",
+  "Chunk 6 2-1",
+  "Chunk 7 0-2",
+  "Chunk 7 1-1",
+  "Chunk 7 1-2",
+  "Chunk 7 2-1",
+  "Chunk 7 2-2",
+  "Chunk 7 3-0",
+  "Chunk 7 3-1",
+  "Chunk 7 4-1",
+  "Chunk 9"
+ ],
+ "test_chunks": [
+  "Chunk 10 0-0",
+  "Chunk 11 0-0",
+  "Chunk 12",
+  "Chunk 13 0-0",
+  "Chunk 8",
+  "Chunk 8 2-2",
+  "Chunk 9 0-0"
+ ],
+ "available": {
+  "jamaica": {
+   "base": true
+  },
+  "la_paz": {
+   "base": true
+  },
+  "puerto_san_carlos": {
+   "base": true
+  }
+ },
+ "epoch_s": [
+  76.92334747314453,
+  64.75775170326233,
+  65.1164231300354,
+  64.66830325126648,
+  65.91186714172363
+ ],
+ "eval_s": 29.59520697593689,
+ "train_peak_gb": 6.5098371505737305,
+ "n_params": 27347393,
+ "commit": "d7dd5a3",
+ "date": "2026-12-17",
+ "config": {
+  "epochs": 5,
+  "crops_per_epoch": 6000,
+  "batch": 8,
+  "lr": 6e-05,
+  "crop": 448,
+  "tile": 512
+ },
+ "bce_weight": 0.0
+}

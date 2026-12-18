@@ -106,7 +106,7 @@ class Up(nn.Module):
 
 
 class FusionUNet(nn.Module):
-    def __init__(self, aux_ch=0, fusion="bottleneck", pretrained=True):
+    def __init__(self, aux_ch=0, fusion="bottleneck", pretrained=True, n_out=1):
         super().__init__()
         r = resnet18(pretrained)
         self.aux_ch, self.fusion = aux_ch, fusion
@@ -119,7 +119,7 @@ class FusionUNet(nn.Module):
         self.pool, self.l1, self.l2, self.l3, self.l4 = r.maxpool, r.layer1, r.layer2, r.layer3, r.layer4
         self.fuse = Fuse(512, aux_ch, fusion) if aux_ch and fusion != "early" else None
         self.up = nn.ModuleList([Up(512, 256, 256), Up(256, 128, 128), Up(128, 64, 64), Up(64, 64, 32), Up(32, 0, 16)])
-        self.head = nn.Conv2d(16, 1, 3, padding=1)
+        self.head = nn.Conv2d(16, n_out, 3, padding=1)
 
     def encode(self, x, aux=None):
         if self.aux_ch and self.fusion == "early":
@@ -153,7 +153,8 @@ class FusionSegFormer(nn.Module):
         if pretrained:
             self.net = SegformerForSemanticSegmentation.from_pretrained(name, num_labels=1, ignore_mismatched_sizes=True)
         else:
-            self.net = SegformerForSemanticSegmentation(SegformerConfig(num_labels=1))
+            self.net = SegformerForSemanticSegmentation(SegformerConfig(      # MiT-B2
+                num_labels=1, depths=[3, 4, 6, 3], hidden_sizes=[64, 128, 320, 512], decoder_hidden_size=768))
         self.aux_ch, self.fusion = aux_ch, fusion
         assert fusion != "early", "early fusion is only implemented for the U-Net"
         self.fuse = Fuse(self.net.config.hidden_sizes[-1], aux_ch, fusion) if aux_ch else None
@@ -171,9 +172,10 @@ class FusionSegFormer(nn.Module):
         return self.decode(self.encode(x, aux), aux)
 
 
-def build(arch, aux_ch, fusion, pretrained=True):
+def build(arch, aux_ch, fusion, pretrained=True, n_out=1):
     if arch == "resnet18":
-        return FusionUNet(aux_ch, fusion, pretrained)
+        return FusionUNet(aux_ch, fusion, pretrained, n_out)
+    assert n_out == 1, "the multi-class head is only implemented for the U-Net"
     if arch == "segformer":
         return FusionSegFormer(aux_ch, fusion, pretrained=pretrained)
     raise ValueError(arch)
@@ -191,3 +193,16 @@ def jaccard_bce(logits, y, ignore=255, bce_weight=1.0):
         bce = F.binary_cross_entropy_with_logits(logits.float()[:, 0], t, reduction="none")
         loss = loss + bce_weight * (bce * valid).sum() / valid.sum().clamp_min(1)
     return loss
+
+
+def multiclass_loss(logits, y, weight=None, ignore=255):
+    """Class-weighted cross-entropy plus soft Jaccard averaged over the classes present in the batch."""
+    logits = logits.float()
+    ce = F.cross_entropy(logits, y, weight=weight, ignore_index=ignore)
+    valid = (y != ignore)[:, None]
+    p = logits.softmax(1) * valid
+    t = F.one_hot(y.clamp(max=logits.shape[1] - 1), logits.shape[1]).permute(0, 3, 1, 2).float() * valid
+    inter, total = (p * t).sum((0, 2, 3)), (p + t).sum((0, 2, 3))
+    present = t.sum((0, 2, 3)) > 0
+    jac = 1 - (inter + 1) / (total - inter + 1)
+    return ce + (jac[present].mean() if present.any() else 0)

@@ -1,0 +1,667 @@
+model,split,site,input,kind,seeds,base_iou,drop_mean,drop_sd
+logreg (no drone) ae,loso_jamaica,jamaica,all,shift 1 px,1,0.543,0.013,
+logreg (no drone) ae,loso_jamaica,jamaica,all,shift 2 px,1,0.543,0.0429,
+logreg (no drone) ae,loso_jamaica,jamaica,all,shuffled,1,0.543,0.3485,
+logreg (no drone) ae,loso_jamaica,jamaica,all,year +1,1,0.543,-0.0411,
+logreg (no drone) ae,loso_jamaica,jamaica,all,year +2,1,0.543,-0.0368,
+logreg (no drone) ae,loso_jamaica,jamaica,all,year -1,1,0.543,0.0435,
+logreg (no drone) ae,loso_jamaica,jamaica,all,year -2,1,0.543,0.0143,
+logreg (no drone) ae,loso_la_paz,la_paz,all,shift 1 px,1,0.6967,0.0276,
+logreg (no drone) ae,loso_la_paz,la_paz,all,shift 2 px,1,0.6967,0.0861,
+logreg (no drone) ae,loso_la_paz,la_paz,all,shuffled,1,0.6967,0.5256,
+logreg (no drone) ae,loso_la_paz,la_paz,all,year +1,1,0.6967,0.0006,
+logreg (no drone) ae,loso_la_paz,la_paz,all,year +2,1,0.6967,0.0259,
+logreg (no drone) ae,loso_la_paz,la_paz,all,year -1,1,0.6967,-0.0163,
+logreg (no drone) ae,loso_puerto_san_carlos,puerto_san_carlos,all,shift 1 px,1,0.787,0.0195,
+logreg (no drone) ae,loso_puerto_san_carlos,puerto_san_carlos,all,shift 2 px,1,0.787,0.0625,
+logreg (no drone) ae,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,1,0.787,0.4746,
+logreg (no drone) ae,loso_puerto_san_carlos,puerto_san_carlos,all,year +1,1,0.787,0.0097,
+logreg (no drone) ae,loso_puerto_san_carlos,puerto_san_carlos,all,year +2,1,0.787,0.0064,
+logreg (no drone) ae,loso_puerto_san_carlos,puerto_san_carlos,all,year -1,1,0.787,-0.0005,
+logreg (no drone) ae,within,jamaica,all,shift 1 px,1,0.5028,0.0182,
+logreg (no drone) ae,within,jamaica,all,shift 2 px,1,0.5028,0.059,
+logreg (no drone) ae,within,jamaica,all,shuffled,1,0.5028,0.3942,
+logreg (no drone) ae,within,jamaica,all,year +1,1,0.5028,-0.0045,
+logreg (no drone) ae,within,jamaica,all,year +2,1,0.5028,-0.0301,
+logreg (no drone) ae,within,jamaica,all,year -1,1,0.5028,-0.0046,
+logreg (no drone) ae,within,jamaica,all,year -2,1,0.5028,-0.0215,
+logreg (no drone) ae,within,la_paz,all,shift 1 px,1,0.5962,0.0356,
+logreg (no drone) ae,within,la_paz,all,shift 2 px,1,0.5962,0.1069,
+logreg (no drone) ae,within,la_paz,all,shuffled,1,0.5962,0.4843,
+logreg (no drone) ae,within,la_paz,all,year +1,1,0.5962,0.0064,
+logreg (no drone) ae,within,la_paz,all,year +2,1,0.5962,0.021,
+logreg (no drone) ae,within,la_paz,all,year -1,1,0.5962,-0.0025,
+logreg (no drone) ae,within,overall,all,shuffled,1,0.5433,0.4202,
+logreg (no drone) ae,within,puerto_san_carlos,all,shift 1 px,1,0.7495,0.0318,
+logreg (no drone) ae,within,puerto_san_carlos,all,shift 2 px,1,0.7495,0.0986,
+logreg (no drone) ae,within,puerto_san_carlos,all,shuffled,1,0.7495,0.5495,
+logreg (no drone) ae,within,puerto_san_carlos,all,year +1,1,0.7495,0.0172,
+logreg (no drone) ae,within,puerto_san_carlos,all,year +2,1,0.7495,0.0104,
+logreg (no drone) ae,within,puerto_san_carlos,all,year -1,1,0.7495,0.0083,
+logreg (no drone) both,loso_jamaica,jamaica,all,off season,1,0.6164,-0.0025,
+logreg (no drone) both,loso_jamaica,jamaica,all,shift 1 px,1,0.6164,0.0285,
+logreg (no drone) both,loso_jamaica,jamaica,all,shift 2 px,1,0.6164,0.0714,
+logreg (no drone) both,loso_jamaica,jamaica,all,shuffled,1,0.6164,0.4084,
+logreg (no drone) both,loso_jamaica,jamaica,all,year +1,1,0.6164,-0.0297,
+logreg (no drone) both,loso_jamaica,jamaica,all,year +2,1,0.6164,-0.0081,
+logreg (no drone) both,loso_jamaica,jamaica,all,year -1,1,0.6164,0.0398,
+logreg (no drone) both,loso_jamaica,jamaica,all,year -2,1,0.6164,0.0705,
+logreg (no drone) both,loso_la_paz,la_paz,all,off season,1,0.5979,-0.114,
+logreg (no drone) both,loso_la_paz,la_paz,all,shift 1 px,1,0.5979,0.0267,
+logreg (no drone) both,loso_la_paz,la_paz,all,shift 2 px,1,0.5979,0.0741,
+logreg (no drone) both,loso_la_paz,la_paz,all,shuffled,1,0.5979,0.4594,
+logreg (no drone) both,loso_la_paz,la_paz,all,year +1,1,0.5979,-0.0886,
+logreg (no drone) both,loso_la_paz,la_paz,all,year +2,1,0.5979,-0.1311,
+logreg (no drone) both,loso_la_paz,la_paz,all,year -1,1,0.5979,0.0265,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,off season,1,0.788,-0.0093,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,shift 1 px,1,0.788,0.0226,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,shift 2 px,1,0.788,0.0685,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,1,0.788,0.4661,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,year +1,1,0.788,0.0298,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,year +2,1,0.788,0.0074,
+logreg (no drone) both,loso_puerto_san_carlos,puerto_san_carlos,all,year -1,1,0.788,0.0116,
+logreg (no drone) both,within,jamaica,all,off season,1,0.5259,-0.0068,
+logreg (no drone) both,within,jamaica,all,shift 1 px,1,0.5259,0.0341,
+logreg (no drone) both,within,jamaica,all,shift 2 px,1,0.5259,0.0861,
+logreg (no drone) both,within,jamaica,all,shuffled,1,0.5259,0.4175,
+logreg (no drone) both,within,jamaica,all,year +1,1,0.5259,-0.0018,
+logreg (no drone) both,within,jamaica,all,year +2,1,0.5259,-0.0277,
+logreg (no drone) both,within,jamaica,all,year -1,1,0.5259,-0.0177,
+logreg (no drone) both,within,jamaica,all,year -2,1,0.5259,-0.01,
+logreg (no drone) both,within,la_paz,all,off season,1,0.6145,0.0089,
+logreg (no drone) both,within,la_paz,all,shift 1 px,1,0.6145,0.0552,
+logreg (no drone) both,within,la_paz,all,shift 2 px,1,0.6145,0.1392,
+logreg (no drone) both,within,la_paz,all,shuffled,1,0.6145,0.5041,
+logreg (no drone) both,within,la_paz,all,year +1,1,0.6145,0.0205,
+logreg (no drone) both,within,la_paz,all,year +2,1,0.6145,0.0486,
+logreg (no drone) both,within,la_paz,all,year -1,1,0.6145,-0.0112,
+logreg (no drone) both,within,overall,all,shuffled,1,0.5642,0.4412,
+logreg (no drone) both,within,puerto_san_carlos,all,off season,1,0.7547,0.0063,
+logreg (no drone) both,within,puerto_san_carlos,all,shift 1 px,1,0.7547,0.0365,
+logreg (no drone) both,within,puerto_san_carlos,all,shift 2 px,1,0.7547,0.1075,
+logreg (no drone) both,within,puerto_san_carlos,all,shuffled,1,0.7547,0.5535,
+logreg (no drone) both,within,puerto_san_carlos,all,year +1,1,0.7547,0.0199,
+logreg (no drone) both,within,puerto_san_carlos,all,year +2,1,0.7547,0.0136,
+logreg (no drone) both,within,puerto_san_carlos,all,year -1,1,0.7547,0.0086,
+logreg (no drone) s2,loso_jamaica,jamaica,all,off season,1,0.5015,0.0135,
+logreg (no drone) s2,loso_jamaica,jamaica,all,shift 1 px,1,0.5015,0.0151,
+logreg (no drone) s2,loso_jamaica,jamaica,all,shift 2 px,1,0.5015,0.0395,
+logreg (no drone) s2,loso_jamaica,jamaica,all,shuffled,1,0.5015,0.2258,
+logreg (no drone) s2,loso_jamaica,jamaica,all,year +1,1,0.5015,-0.0041,
+logreg (no drone) s2,loso_jamaica,jamaica,all,year +2,1,0.5015,0.0073,
+logreg (no drone) s2,loso_jamaica,jamaica,all,year -1,1,0.5015,0.0119,
+logreg (no drone) s2,loso_jamaica,jamaica,all,year -2,1,0.5015,0.0107,
+logreg (no drone) s2,loso_la_paz,la_paz,all,off season,1,0.641,-0.0952,
+logreg (no drone) s2,loso_la_paz,la_paz,all,shift 1 px,1,0.641,0.0316,
+logreg (no drone) s2,loso_la_paz,la_paz,all,shift 2 px,1,0.641,0.0905,
+logreg (no drone) s2,loso_la_paz,la_paz,all,shuffled,1,0.641,0.4868,
+logreg (no drone) s2,loso_la_paz,la_paz,all,year +1,1,0.641,-0.0177,
+logreg (no drone) s2,loso_la_paz,la_paz,all,year +2,1,0.641,0.0114,
+logreg (no drone) s2,loso_la_paz,la_paz,all,year -1,1,0.641,0.0164,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,off season,1,0.793,0.0369,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,shift 1 px,1,0.793,0.0242,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,shift 2 px,1,0.793,0.0711,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,1,0.793,0.4754,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,year +1,1,0.793,-0.0007,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,year +2,1,0.793,0.0094,
+logreg (no drone) s2,loso_puerto_san_carlos,puerto_san_carlos,all,year -1,1,0.793,0.0154,
+logreg (no drone) s2,within,jamaica,all,off season,1,0.548,0.0059,
+logreg (no drone) s2,within,jamaica,all,shift 1 px,1,0.548,0.0374,
+logreg (no drone) s2,within,jamaica,all,shift 2 px,1,0.548,0.0913,
+logreg (no drone) s2,within,jamaica,all,shuffled,1,0.548,0.4263,
+logreg (no drone) s2,within,jamaica,all,year +1,1,0.548,0.0093,
+logreg (no drone) s2,within,jamaica,all,year +2,1,0.548,0.0098,
+logreg (no drone) s2,within,jamaica,all,year -1,1,0.548,-0.001,
+logreg (no drone) s2,within,jamaica,all,year -2,1,0.548,0.0254,
+logreg (no drone) s2,within,la_paz,all,off season,1,0.6145,0.0399,
+logreg (no drone) s2,within,la_paz,all,shift 1 px,1,0.6145,0.0518,
+logreg (no drone) s2,within,la_paz,all,shift 2 px,1,0.6145,0.1418,
+logreg (no drone) s2,within,la_paz,all,shuffled,1,0.6145,0.5015,
+logreg (no drone) s2,within,la_paz,all,year +1,1,0.6145,-0.0132,
+logreg (no drone) s2,within,la_paz,all,year +2,1,0.6145,0.0197,
+logreg (no drone) s2,within,la_paz,all,year -1,1,0.6145,0.0013,
+logreg (no drone) s2,within,overall,all,shuffled,1,0.5773,0.4448,
+logreg (no drone) s2,within,puerto_san_carlos,all,off season,1,0.7353,0.0769,
+logreg (no drone) s2,within,puerto_san_carlos,all,shift 1 px,1,0.7353,0.0347,
+logreg (no drone) s2,within,puerto_san_carlos,all,shift 2 px,1,0.7353,0.1004,
+logreg (no drone) s2,within,puerto_san_carlos,all,shuffled,1,0.7353,0.5377,
+logreg (no drone) s2,within,puerto_san_carlos,all,year +1,1,0.7353,0.0108,
+logreg (no drone) s2,within,puerto_san_carlos,all,year +2,1,0.7353,-0.0004,
+logreg (no drone) s2,within,puerto_san_carlos,all,year -1,1,0.7353,0.0098,
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,ae,shift 1 px,3,0.7946,0.0012,0.0006
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,ae,shift 2 px,3,0.7946,0.0047,0.0022
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,ae,year +1,3,0.7946,-0.0099,0.0067
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,ae,year +2,3,0.7946,0.0112,0.0156
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,ae,year -1,3,0.7946,-0.0058,0.0054
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,ae,year -2,3,0.7946,-0.006,0.0106
+resnet18_unet drone_ae:bottleneck,loso_jamaica,jamaica,all,shuffled,3,0.7946,0.2009,0.0781
+resnet18_unet drone_ae:bottleneck,loso_la_paz,la_paz,ae,shift 1 px,3,0.8393,0.0025,0.0006
+resnet18_unet drone_ae:bottleneck,loso_la_paz,la_paz,ae,shift 2 px,3,0.8393,0.0087,0.0034
+resnet18_unet drone_ae:bottleneck,loso_la_paz,la_paz,ae,year +1,3,0.8393,-0.0026,0.002
+resnet18_unet drone_ae:bottleneck,loso_la_paz,la_paz,ae,year +2,3,0.8393,0.0012,0.0047
+resnet18_unet drone_ae:bottleneck,loso_la_paz,la_paz,ae,year -1,3,0.8393,0.0009,0.0033
+resnet18_unet drone_ae:bottleneck,loso_la_paz,la_paz,all,shuffled,3,0.8393,0.2021,0.0423
+resnet18_unet drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.8657,0.0079,0.0012
+resnet18_unet drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.8657,0.0284,0.0032
+resnet18_unet drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.8657,-0.0102,0.0093
+resnet18_unet drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.8657,0.0015,0.0018
+resnet18_unet drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.8657,-0.0031,0.0029
+resnet18_unet drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.8657,0.423,0.0119
+resnet18_unet drone_ae:bottleneck,within,jamaica,ae,shift 1 px,3,0.7352,0.0008,0.0003
+resnet18_unet drone_ae:bottleneck,within,jamaica,ae,shift 2 px,3,0.7352,0.0035,0.0001
+resnet18_unet drone_ae:bottleneck,within,jamaica,ae,year +1,3,0.7352,-0.007,0.0029
+resnet18_unet drone_ae:bottleneck,within,jamaica,ae,year +2,3,0.7352,0.0015,0.0058
+resnet18_unet drone_ae:bottleneck,within,jamaica,ae,year -1,3,0.7352,-0.0046,0.0005
+resnet18_unet drone_ae:bottleneck,within,jamaica,ae,year -2,3,0.7352,0.0063,0.0023
+resnet18_unet drone_ae:bottleneck,within,jamaica,all,shuffled,3,0.7352,0.1911,0.0126
+resnet18_unet drone_ae:bottleneck,within,la_paz,ae,shift 1 px,3,0.716,0.0057,0.002
+resnet18_unet drone_ae:bottleneck,within,la_paz,ae,shift 2 px,3,0.716,0.0209,0.005
+resnet18_unet drone_ae:bottleneck,within,la_paz,ae,year +1,3,0.716,-0.005,0.0008
+resnet18_unet drone_ae:bottleneck,within,la_paz,ae,year +2,3,0.716,0.0019,0.0062
+resnet18_unet drone_ae:bottleneck,within,la_paz,ae,year -1,3,0.716,0.0137,0.0058
+resnet18_unet drone_ae:bottleneck,within,la_paz,all,shuffled,3,0.716,0.4017,0.0348
+resnet18_unet drone_ae:bottleneck,within,overall,ae,shift 1 px,3,0.7892,0.0015,0.0001
+resnet18_unet drone_ae:bottleneck,within,overall,ae,shift 2 px,3,0.7892,0.0062,0.0005
+resnet18_unet drone_ae:bottleneck,within,overall,ae,year +1,3,0.7892,-0.004,0.0023
+resnet18_unet drone_ae:bottleneck,within,overall,ae,year +2,3,0.7892,0.002,0.0044
+resnet18_unet drone_ae:bottleneck,within,overall,ae,year -1,3,0.7892,-0.0004,0.0006
+resnet18_unet drone_ae:bottleneck,within,overall,ae,year -2,3,0.7892,0.0042,0.0012
+resnet18_unet drone_ae:bottleneck,within,overall,all,shuffled,3,0.7892,0.2487,0.0229
+resnet18_unet drone_ae:bottleneck,within,puerto_san_carlos,ae,shift 1 px,3,0.8735,0.0015,0.0005
+resnet18_unet drone_ae:bottleneck,within,puerto_san_carlos,ae,shift 2 px,3,0.8735,0.0063,0.0022
+resnet18_unet drone_ae:bottleneck,within,puerto_san_carlos,ae,year +1,3,0.8735,-0.0009,0.0022
+resnet18_unet drone_ae:bottleneck,within,puerto_san_carlos,ae,year +2,3,0.8735,-0.0001,0.0012
+resnet18_unet drone_ae:bottleneck,within,puerto_san_carlos,ae,year -1,3,0.8735,0.0016,0.0008
+resnet18_unet drone_ae:bottleneck,within,puerto_san_carlos,all,shuffled,3,0.8735,0.2794,0.0386
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,ae,shift 1 px,3,0.7898,0.0009,0.0004
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,ae,shift 2 px,3,0.7898,0.0033,0.0011
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,ae,year +1,3,0.7898,-0.0128,0.0048
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,ae,year +2,3,0.7898,0.0037,0.0126
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,ae,year -1,3,0.7898,-0.0039,0.0032
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,ae,year -2,3,0.7898,-0.0085,0.0222
+resnet18_unet drone_ae:early,loso_jamaica,jamaica,all,shuffled,3,0.7898,0.2376,0.0155
+resnet18_unet drone_ae:early,loso_la_paz,la_paz,ae,shift 1 px,3,0.8398,0.0021,0.0009
+resnet18_unet drone_ae:early,loso_la_paz,la_paz,ae,shift 2 px,3,0.8398,0.0085,0.0032
+resnet18_unet drone_ae:early,loso_la_paz,la_paz,ae,year +1,3,0.8398,-0.0088,0.0044
+resnet18_unet drone_ae:early,loso_la_paz,la_paz,ae,year +2,3,0.8398,-0.013,0.0043
+resnet18_unet drone_ae:early,loso_la_paz,la_paz,ae,year -1,3,0.8398,-0.007,0.0012
+resnet18_unet drone_ae:early,loso_la_paz,la_paz,all,shuffled,3,0.8398,0.213,0.0314
+resnet18_unet drone_ae:early,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.805,0.0069,0.0007
+resnet18_unet drone_ae:early,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.805,0.027,0.0012
+resnet18_unet drone_ae:early,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.805,-0.0434,0.021
+resnet18_unet drone_ae:early,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.805,-0.0342,0.0156
+resnet18_unet drone_ae:early,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.805,-0.0215,0.0083
+resnet18_unet drone_ae:early,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.805,0.4278,0.0131
+resnet18_unet drone_ae:early,within,jamaica,ae,shift 1 px,3,0.7284,0.001,0.0003
+resnet18_unet drone_ae:early,within,jamaica,ae,shift 2 px,3,0.7284,0.0038,0.0014
+resnet18_unet drone_ae:early,within,jamaica,ae,year +1,3,0.7284,-0.0123,0.0017
+resnet18_unet drone_ae:early,within,jamaica,ae,year +2,3,0.7284,-0.0097,0.0023
+resnet18_unet drone_ae:early,within,jamaica,ae,year -1,3,0.7284,-0.0092,0.0046
+resnet18_unet drone_ae:early,within,jamaica,ae,year -2,3,0.7284,0.0012,0.0051
+resnet18_unet drone_ae:early,within,jamaica,all,shuffled,3,0.7284,0.2794,0.0199
+resnet18_unet drone_ae:early,within,la_paz,ae,shift 1 px,3,0.7096,0.0091,0.003
+resnet18_unet drone_ae:early,within,la_paz,ae,shift 2 px,3,0.7096,0.035,0.0094
+resnet18_unet drone_ae:early,within,la_paz,ae,year +1,3,0.7096,-0.0215,0.0182
+resnet18_unet drone_ae:early,within,la_paz,ae,year +2,3,0.7096,-0.0506,0.0309
+resnet18_unet drone_ae:early,within,la_paz,ae,year -1,3,0.7096,-0.0022,0.009
+resnet18_unet drone_ae:early,within,la_paz,all,shuffled,3,0.7096,0.4371,0.0344
+resnet18_unet drone_ae:early,within,overall,ae,shift 1 px,3,0.7737,0.0025,0.0007
+resnet18_unet drone_ae:early,within,overall,ae,shift 2 px,3,0.7737,0.0098,0.0023
+resnet18_unet drone_ae:early,within,overall,ae,year +1,3,0.7737,-0.0037,0.0041
+resnet18_unet drone_ae:early,within,overall,ae,year +2,3,0.7737,-0.0057,0.0018
+resnet18_unet drone_ae:early,within,overall,ae,year -1,3,0.7737,-0.0032,0.0016
+resnet18_unet drone_ae:early,within,overall,ae,year -2,3,0.7737,0.0008,0.0027
+resnet18_unet drone_ae:early,within,overall,all,shuffled,3,0.7737,0.3472,0.0367
+resnet18_unet drone_ae:early,within,puerto_san_carlos,ae,shift 1 px,3,0.8475,0.0028,0.0013
+resnet18_unet drone_ae:early,within,puerto_san_carlos,ae,shift 2 px,3,0.8475,0.0114,0.0032
+resnet18_unet drone_ae:early,within,puerto_san_carlos,ae,year +1,3,0.8475,0.0127,0.0127
+resnet18_unet drone_ae:early,within,puerto_san_carlos,ae,year +2,3,0.8475,0.0109,0.0093
+resnet18_unet drone_ae:early,within,puerto_san_carlos,ae,year -1,3,0.8475,0.0057,0.0104
+resnet18_unet drone_ae:early,within,puerto_san_carlos,all,shuffled,3,0.8475,0.4134,0.0669
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,ae,shift 1 px,3,0.7787,0.0002,0.0001
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,ae,shift 2 px,3,0.7787,0.0009,0.0004
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,ae,year +1,3,0.7787,-0.0003,0.0017
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,ae,year +2,3,0.7787,0.0089,0.0049
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,ae,year -1,3,0.7787,-0.0058,0.0028
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,ae,year -2,3,0.7787,0.004,0.0043
+resnet18_unet drone_ae:film,loso_jamaica,jamaica,all,shuffled,3,0.7787,0.078,0.0369
+resnet18_unet drone_ae:film,loso_la_paz,la_paz,ae,shift 1 px,3,0.8204,0.0005,0.0001
+resnet18_unet drone_ae:film,loso_la_paz,la_paz,ae,shift 2 px,3,0.8204,0.0021,0.0002
+resnet18_unet drone_ae:film,loso_la_paz,la_paz,ae,year +1,3,0.8204,-0.0026,0.0019
+resnet18_unet drone_ae:film,loso_la_paz,la_paz,ae,year +2,3,0.8204,0.0009,0.0007
+resnet18_unet drone_ae:film,loso_la_paz,la_paz,ae,year -1,3,0.8204,0.0011,0.0023
+resnet18_unet drone_ae:film,loso_la_paz,la_paz,all,shuffled,3,0.8204,0.1037,0.0171
+resnet18_unet drone_ae:film,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.8629,0.0034,0.0006
+resnet18_unet drone_ae:film,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.8629,0.0132,0.0027
+resnet18_unet drone_ae:film,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.8629,-0.0073,0.004
+resnet18_unet drone_ae:film,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.8629,0.004,0.0032
+resnet18_unet drone_ae:film,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.8629,0.0017,0.0026
+resnet18_unet drone_ae:film,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.8629,0.3426,0.0218
+resnet18_unet drone_ae:film,within,jamaica,ae,shift 1 px,3,0.7285,-0.0004,0.0007
+resnet18_unet drone_ae:film,within,jamaica,ae,shift 2 px,3,0.7285,-0.0008,0.0016
+resnet18_unet drone_ae:film,within,jamaica,ae,year +1,3,0.7285,-0.0065,0.0014
+resnet18_unet drone_ae:film,within,jamaica,ae,year +2,3,0.7285,-0.0042,0.0033
+resnet18_unet drone_ae:film,within,jamaica,ae,year -1,3,0.7285,-0.0045,0.0043
+resnet18_unet drone_ae:film,within,jamaica,ae,year -2,3,0.7285,-0.0001,0.0024
+resnet18_unet drone_ae:film,within,jamaica,all,shuffled,3,0.7285,0.1018,0.0122
+resnet18_unet drone_ae:film,within,la_paz,ae,shift 1 px,3,0.7103,0.0013,0.0003
+resnet18_unet drone_ae:film,within,la_paz,ae,shift 2 px,3,0.7103,0.0056,0.0012
+resnet18_unet drone_ae:film,within,la_paz,ae,year +1,3,0.7103,-0.0017,0.0014
+resnet18_unet drone_ae:film,within,la_paz,ae,year +2,3,0.7103,0.001,0.0032
+resnet18_unet drone_ae:film,within,la_paz,ae,year -1,3,0.7103,0.0094,0.0018
+resnet18_unet drone_ae:film,within,la_paz,all,shuffled,3,0.7103,0.2204,0.0439
+resnet18_unet drone_ae:film,within,overall,ae,shift 1 px,3,0.7831,0.0002,0.0004
+resnet18_unet drone_ae:film,within,overall,ae,shift 2 px,3,0.7831,0.0011,0.001
+resnet18_unet drone_ae:film,within,overall,ae,year +1,3,0.7831,-0.003,0.0012
+resnet18_unet drone_ae:film,within,overall,ae,year +2,3,0.7831,-0.0014,0.0011
+resnet18_unet drone_ae:film,within,overall,ae,year -1,3,0.7831,-0.0009,0.0018
+resnet18_unet drone_ae:film,within,overall,ae,year -2,3,0.7831,0.0006,0.0013
+resnet18_unet drone_ae:film,within,overall,all,shuffled,3,0.7831,0.1471,0.0151
+resnet18_unet drone_ae:film,within,puerto_san_carlos,ae,shift 1 px,3,0.8693,0.0006,0.0002
+resnet18_unet drone_ae:film,within,puerto_san_carlos,ae,shift 2 px,3,0.8693,0.0026,0.0009
+resnet18_unet drone_ae:film,within,puerto_san_carlos,ae,year +1,3,0.8693,0.0001,0.0019
+resnet18_unet drone_ae:film,within,puerto_san_carlos,ae,year +2,3,0.8693,0.0002,0.001
+resnet18_unet drone_ae:film,within,puerto_san_carlos,ae,year -1,3,0.8693,0.0016,0.0011
+resnet18_unet drone_ae:film,within,puerto_san_carlos,all,shuffled,3,0.8693,0.1821,0.0122
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,shift 1 px,3,0.7738,0.0008,0.0003
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,shift 2 px,3,0.7738,0.003,0.0014
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,shuffled,3,0.7738,0.1649,0.0764
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,year +1,3,0.7738,-0.0147,0.0101
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,year +2,3,0.7738,0.0027,0.0196
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,year -1,3,0.7738,0.0005,0.0102
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,ae,year -2,3,0.7738,-0.0159,0.0256
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,all,shuffled,3,0.7738,0.273,0.0613
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,off season,3,0.7738,0.0026,0.0083
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,shift 1 px,3,0.7738,0.0005,0.0004
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,shift 2 px,3,0.7738,0.0017,0.0014
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,shuffled,3,0.7738,0.0515,0.0377
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,year +1,3,0.7738,-0.0006,0.0018
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,year +2,3,0.7738,0.0028,0.0052
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,year -1,3,0.7738,-0.0024,0.0014
+resnet18_unet drone_both:bottleneck,loso_jamaica,jamaica,s2,year -2,3,0.7738,-0.0009,0.0027
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,ae,shift 1 px,3,0.8478,0.0018,0.0003
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,ae,shift 2 px,3,0.8478,0.0069,0.0012
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,ae,shuffled,3,0.8478,0.1617,0.045
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,ae,year +1,3,0.8478,-0.004,0.004
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,ae,year +2,3,0.8478,0.0026,0.0038
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,ae,year -1,3,0.8478,0.0017,0.0032
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,all,shuffled,3,0.8478,0.2037,0.0465
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,off season,3,0.8478,-0.0015,0.0005
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,shift 1 px,3,0.8478,0.0003,0.0001
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,shift 2 px,3,0.8478,0.001,0.0003
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,shuffled,3,0.8478,0.0101,0.0026
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,year +1,3,0.8478,0.0004,0.0001
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,year +2,3,0.8478,0.001,0.0009
+resnet18_unet drone_both:bottleneck,loso_la_paz,la_paz,s2,year -1,3,0.8478,0.0,0.001
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.8728,0.0069,0.0008
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.8728,0.0254,0.0036
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shuffled,3,0.8728,0.3962,0.0274
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.8728,-0.004,0.0062
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.8728,0.0136,0.01
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.8728,-0.0005,0.0054
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.8728,0.4397,0.0183
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,off season,3,0.8728,-0.0024,0.0045
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 1 px,3,0.8728,0.0004,0.0006
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 2 px,3,0.8728,0.0013,0.002
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,shuffled,3,0.8728,0.0147,0.0207
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,year +1,3,0.8728,-0.0005,0.0008
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,year +2,3,0.8728,-0.0016,0.0019
+resnet18_unet drone_both:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,year -1,3,0.8728,0.0005,0.0007
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,shift 1 px,3,0.7382,0.0006,0.0003
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,shift 2 px,3,0.7382,0.0022,0.001
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,shuffled,3,0.7382,0.1427,0.0077
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,year +1,3,0.7382,-0.008,0.0025
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,year +2,3,0.7382,-0.0029,0.0053
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,year -1,3,0.7382,-0.0032,0.0025
+resnet18_unet drone_both:bottleneck,within,jamaica,ae,year -2,3,0.7382,0.0064,0.0048
+resnet18_unet drone_both:bottleneck,within,jamaica,all,shuffled,3,0.7382,0.1774,0.0009
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,off season,3,0.7382,0.0001,0.0013
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,shift 1 px,3,0.7382,0.0,0.0
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,shift 2 px,3,0.7382,0.0001,0.0001
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,shuffled,3,0.7382,0.0006,0.0018
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,year +1,3,0.7382,-0.0013,0.0013
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,year +2,3,0.7382,-0.0022,0.0008
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,year -1,3,0.7382,-0.0012,0.0006
+resnet18_unet drone_both:bottleneck,within,jamaica,s2,year -2,3,0.7382,0.0009,0.0005
+resnet18_unet drone_both:bottleneck,within,la_paz,ae,shift 1 px,3,0.7292,0.0038,0.0013
+resnet18_unet drone_both:bottleneck,within,la_paz,ae,shift 2 px,3,0.7292,0.0139,0.0032
+resnet18_unet drone_both:bottleneck,within,la_paz,ae,shuffled,3,0.7292,0.3243,0.0498
+resnet18_unet drone_both:bottleneck,within,la_paz,ae,year +1,3,0.7292,-0.0027,0.0024
+resnet18_unet drone_both:bottleneck,within,la_paz,ae,year +2,3,0.7292,0.0089,0.0057
+resnet18_unet drone_both:bottleneck,within,la_paz,ae,year -1,3,0.7292,0.0148,0.0074
+resnet18_unet drone_both:bottleneck,within,la_paz,all,shuffled,3,0.7292,0.3758,0.0357
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,off season,3,0.7292,-0.0024,0.0021
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,shift 1 px,3,0.7292,0.0007,0.0003
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,shift 2 px,3,0.7292,0.0016,0.0009
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,shuffled,3,0.7292,0.0087,0.0073
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,year +1,3,0.7292,0.0004,0.0003
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,year +2,3,0.7292,0.0009,0.0004
+resnet18_unet drone_both:bottleneck,within,la_paz,s2,year -1,3,0.7292,0.0013,0.0002
+resnet18_unet drone_both:bottleneck,within,overall,ae,shift 1 px,3,0.7897,0.0014,0.0006
+resnet18_unet drone_both:bottleneck,within,overall,ae,shift 2 px,3,0.7897,0.0056,0.0021
+resnet18_unet drone_both:bottleneck,within,overall,ae,shuffled,3,0.7897,0.2045,0.0272
+resnet18_unet drone_both:bottleneck,within,overall,ae,year +1,3,0.7897,-0.0025,0.0033
+resnet18_unet drone_both:bottleneck,within,overall,ae,year +2,3,0.7897,0.0018,0.004
+resnet18_unet drone_both:bottleneck,within,overall,ae,year -1,3,0.7897,0.0012,0.002
+resnet18_unet drone_both:bottleneck,within,overall,ae,year -2,3,0.7897,0.0042,0.0026
+resnet18_unet drone_both:bottleneck,within,overall,all,shuffled,3,0.7897,0.2497,0.0231
+resnet18_unet drone_both:bottleneck,within,overall,s2,off season,3,0.7897,-0.0002,0.0014
+resnet18_unet drone_both:bottleneck,within,overall,s2,shift 1 px,3,0.7897,0.0001,0.0
+resnet18_unet drone_both:bottleneck,within,overall,s2,shift 2 px,3,0.7897,0.0003,0.0001
+resnet18_unet drone_both:bottleneck,within,overall,s2,shuffled,3,0.7897,0.0021,0.0019
+resnet18_unet drone_both:bottleneck,within,overall,s2,year +1,3,0.7897,-0.0005,0.0007
+resnet18_unet drone_both:bottleneck,within,overall,s2,year +2,3,0.7897,-0.0011,0.0005
+resnet18_unet drone_both:bottleneck,within,overall,s2,year -1,3,0.7897,-0.0003,0.0003
+resnet18_unet drone_both:bottleneck,within,overall,s2,year -2,3,0.7897,0.0005,0.0002
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,ae,shift 1 px,3,0.8685,0.0018,0.0008
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,ae,shift 2 px,3,0.8685,0.0079,0.0033
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,ae,shuffled,3,0.8685,0.252,0.0599
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,ae,year +1,3,0.8685,0.0036,0.005
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,ae,year +2,3,0.8685,0.004,0.0055
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,ae,year -1,3,0.8685,0.0035,0.0042
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,all,shuffled,3,0.8685,0.311,0.0557
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,off season,3,0.8685,-0.0003,0.0016
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,shift 1 px,3,0.8685,0.0001,0.0001
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,shift 2 px,3,0.8685,0.0003,0.0003
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,shuffled,3,0.8685,0.0021,0.001
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,year +1,3,0.8685,0.0001,0.0
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,year +2,3,0.8685,-0.0001,0.0003
+resnet18_unet drone_both:bottleneck,within,puerto_san_carlos,s2,year -1,3,0.8685,0.0003,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,shift 1 px,3,0.7346,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,shift 2 px,3,0.7346,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,shuffled,3,0.7346,-0.0006,0.0007
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,year +1,3,0.7346,-0.0,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,year +2,3,0.7346,0.0004,0.0006
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,year -1,3,0.7346,-0.0001,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,ae,year -2,3,0.7346,-0.0002,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,all,shuffled,3,0.7346,-0.0007,0.0008
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,off season,3,0.7346,0.0002,0.0006
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,shift 1 px,3,0.7346,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,shift 2 px,3,0.7346,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,shuffled,3,0.7346,-0.0002,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,year +1,3,0.7346,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,year +2,3,0.7346,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,year -1,3,0.7346,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_jamaica,jamaica,s2,year -2,3,0.7346,0.0,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,ae,shift 1 px,3,0.7634,0.0001,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,ae,shift 2 px,3,0.7634,0.0002,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,ae,shuffled,3,0.7634,0.002,0.0008
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,ae,year +1,3,0.7634,0.0003,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,ae,year +2,3,0.7634,0.0005,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,ae,year -1,3,0.7634,0.0003,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,all,shuffled,3,0.7634,0.0018,0.0015
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,off season,3,0.7634,-0.0,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,shift 1 px,3,0.7634,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,shift 2 px,3,0.7634,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,shuffled,3,0.7634,-0.0003,0.0015
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,year +1,3,0.7634,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,year +2,3,0.7634,-0.0001,0.0004
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_la_paz,la_paz,s2,year -1,3,0.7634,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.6451,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.6451,-0.0001,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,ae,shuffled,3,0.6451,-0.0016,0.005
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.6451,0.0017,0.0011
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.6451,0.0017,0.0013
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.6451,0.0015,0.0019
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.6451,-0.0006,0.0034
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,off season,3,0.6451,-0.0004,0.0016
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 1 px,3,0.6451,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 2 px,3,0.6451,0.0001,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,shuffled,3,0.6451,0.0008,0.0026
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,year +1,3,0.6451,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,year +2,3,0.6451,-0.0001,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,loso_puerto_san_carlos,puerto_san_carlos,s2,year -1,3,0.6451,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,shift 1 px,3,0.733,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,shift 2 px,3,0.733,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,shuffled,3,0.733,0.0002,0.0004
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,year +1,3,0.733,-0.0,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,year +2,3,0.733,-0.0005,0.0004
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,year -1,3,0.733,-0.0001,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,ae,year -2,3,0.733,0.0002,0.0004
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,all,shuffled,3,0.733,-0.0001,0.0008
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,off season,3,0.733,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,shift 1 px,3,0.733,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,shift 2 px,3,0.733,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,shuffled,3,0.733,-0.0002,0.0004
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,year +1,3,0.733,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,year +2,3,0.733,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,year -1,3,0.733,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,jamaica,s2,year -2,3,0.733,0.0001,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,ae,shift 1 px,3,0.6844,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,ae,shift 2 px,3,0.6844,-0.0001,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,ae,shuffled,3,0.6844,-0.001,0.001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,ae,year +1,3,0.6844,0.0002,0.0009
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,ae,year +2,3,0.6844,0.0002,0.0014
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,ae,year -1,3,0.6844,-0.0004,0.0012
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,all,shuffled,3,0.6844,-0.0012,0.0021
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,off season,3,0.6844,0.0,0.0005
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,shift 1 px,3,0.6844,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,shift 2 px,3,0.6844,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,shuffled,3,0.6844,-0.0003,0.0017
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,year +1,3,0.6844,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,year +2,3,0.6844,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,la_paz,s2,year -1,3,0.6844,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,shift 1 px,3,0.7748,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,shift 2 px,3,0.7748,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,shuffled,3,0.7748,0.0001,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,year +1,3,0.7748,0.0001,0.0003
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,year +2,3,0.7748,-0.0001,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,year -1,3,0.7748,-0.0001,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,ae,year -2,3,0.7748,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,all,shuffled,3,0.7748,-0.0002,0.0006
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,off season,3,0.7748,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,shift 1 px,3,0.7748,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,shift 2 px,3,0.7748,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,shuffled,3,0.7748,-0.0002,0.0006
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,year +1,3,0.7748,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,year +2,3,0.7748,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,year -1,3,0.7748,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,overall,s2,year -2,3,0.7748,0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,ae,shift 1 px,3,0.8504,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,ae,shift 2 px,3,0.8504,-0.0,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,ae,shuffled,3,0.8504,0.0004,0.0013
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,ae,year +1,3,0.8504,0.0003,0.0005
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,ae,year +2,3,0.8504,0.0004,0.0004
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,ae,year -1,3,0.8504,-0.0001,0.0002
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,all,shuffled,3,0.8504,0.0003,0.0012
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,off season,3,0.8504,-0.0001,0.0001
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,shift 1 px,3,0.8504,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,shift 2 px,3,0.8504,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,shuffled,3,0.8504,-0.0001,0.0007
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,year +1,3,0.8504,0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,year +2,3,0.8504,-0.0,0.0
+resnet18_unet drone_both:bottleneck:shuffled_training,within,puerto_san_carlos,s2,year -1,3,0.8504,-0.0,0.0001
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,all,shuffled,3,0.7632,0.126,0.0224
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,off season,3,0.7632,0.0175,0.0092
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,shift 1 px,3,0.7632,0.0008,0.0001
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,shift 2 px,3,0.7632,0.0029,0.0003
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,year +1,3,0.7632,0.007,0.0002
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,year +2,3,0.7632,-0.0085,0.002
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,year -1,3,0.7632,0.0039,0.0012
+resnet18_unet drone_s2:bottleneck,loso_jamaica,jamaica,s2,year -2,3,0.7632,0.0091,0.0016
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,all,shuffled,3,0.8142,0.1673,0.0108
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,s2,off season,3,0.8142,-0.0207,0.0085
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,s2,shift 1 px,3,0.8142,0.0037,0.0005
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,s2,shift 2 px,3,0.8142,0.0136,0.0018
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,s2,year +1,3,0.8142,0.0007,0.0006
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,s2,year +2,3,0.8142,0.0028,0.0009
+resnet18_unet drone_s2:bottleneck,loso_la_paz,la_paz,s2,year -1,3,0.8142,0.0041,0.0014
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.7683,0.3212,0.012
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,off season,3,0.7683,-0.0648,0.0162
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 1 px,3,0.7683,0.0048,0.0005
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 2 px,3,0.7683,0.018,0.0016
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,year +1,3,0.7683,0.0051,0.0025
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,year +2,3,0.7683,0.0173,0.0169
+resnet18_unet drone_s2:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,s2,year -1,3,0.7683,0.004,0.0013
+resnet18_unet drone_s2:bottleneck,within,jamaica,all,shuffled,3,0.7492,0.0991,0.0017
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,off season,3,0.7492,0.0012,0.0037
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,shift 1 px,3,0.7492,0.0011,0.0003
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,shift 2 px,3,0.7492,0.0046,0.0012
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,year +1,3,0.7492,-0.0042,0.0021
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,year +2,3,0.7492,-0.0021,0.0028
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,year -1,3,0.7492,-0.0053,0.002
+resnet18_unet drone_s2:bottleneck,within,jamaica,s2,year -2,3,0.7492,0.0038,0.001
+resnet18_unet drone_s2:bottleneck,within,la_paz,all,shuffled,3,0.7357,0.2693,0.0121
+resnet18_unet drone_s2:bottleneck,within,la_paz,s2,off season,3,0.7357,-0.0205,0.0059
+resnet18_unet drone_s2:bottleneck,within,la_paz,s2,shift 1 px,3,0.7357,0.0049,0.0005
+resnet18_unet drone_s2:bottleneck,within,la_paz,s2,shift 2 px,3,0.7357,0.0183,0.0026
+resnet18_unet drone_s2:bottleneck,within,la_paz,s2,year +1,3,0.7357,0.0013,0.0016
+resnet18_unet drone_s2:bottleneck,within,la_paz,s2,year +2,3,0.7357,0.0047,0.0024
+resnet18_unet drone_s2:bottleneck,within,la_paz,s2,year -1,3,0.7357,0.0046,0.0021
+resnet18_unet drone_s2:bottleneck,within,overall,all,shuffled,3,0.797,0.1242,0.007
+resnet18_unet drone_s2:bottleneck,within,overall,s2,off season,3,0.797,0.0012,0.0026
+resnet18_unet drone_s2:bottleneck,within,overall,s2,shift 1 px,3,0.797,0.0013,0.0002
+resnet18_unet drone_s2:bottleneck,within,overall,s2,shift 2 px,3,0.797,0.0051,0.0006
+resnet18_unet drone_s2:bottleneck,within,overall,s2,year +1,3,0.797,-0.0009,0.001
+resnet18_unet drone_s2:bottleneck,within,overall,s2,year +2,3,0.797,-0.0003,0.0013
+resnet18_unet drone_s2:bottleneck,within,overall,s2,year -1,3,0.797,-0.0012,0.0013
+resnet18_unet drone_s2:bottleneck,within,overall,s2,year -2,3,0.797,0.002,0.0005
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,all,shuffled,3,0.8706,0.1137,0.0129
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,s2,off season,3,0.8706,0.0063,0.0046
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,s2,shift 1 px,3,0.8706,0.0006,0.0001
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,s2,shift 2 px,3,0.8706,0.0023,0.0002
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,s2,year +1,3,0.8706,0.001,0.0001
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,s2,year +2,3,0.8706,0.0003,0.0009
+resnet18_unet drone_s2:bottleneck,within,puerto_san_carlos,s2,year -1,3,0.8706,0.0025,0.0007
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,all,shuffled,3,0.7609,0.09,0.0196
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,off season,3,0.7609,0.0052,0.013
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,shift 1 px,3,0.7609,0.0006,0.0002
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,shift 2 px,3,0.7609,0.0021,0.0004
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,year +1,3,0.7609,0.0053,0.002
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,year +2,3,0.7609,-0.0074,0.0004
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,year -1,3,0.7609,0.002,0.0017
+resnet18_unet drone_s2:early,loso_jamaica,jamaica,s2,year -2,3,0.7609,0.003,0.0013
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,all,shuffled,3,0.8187,0.1241,0.0272
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,s2,off season,3,0.8187,-0.0132,0.0012
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,s2,shift 1 px,3,0.8187,0.0023,0.0005
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,s2,shift 2 px,3,0.8187,0.0088,0.0029
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,s2,year +1,3,0.8187,-0.0024,0.0004
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,s2,year +2,3,0.8187,0.0003,0.0007
+resnet18_unet drone_s2:early,loso_la_paz,la_paz,s2,year -1,3,0.8187,0.002,0.0006
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.7576,0.3466,0.0256
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,s2,off season,3,0.7576,-0.1009,0.0343
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 1 px,3,0.7576,0.0066,0.0009
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 2 px,3,0.7576,0.0229,0.0033
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,s2,year +1,3,0.7576,0.0061,0.0011
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,s2,year +2,3,0.7576,0.0107,0.0036
+resnet18_unet drone_s2:early,loso_puerto_san_carlos,puerto_san_carlos,s2,year -1,3,0.7576,0.0124,0.0018
+resnet18_unet drone_s2:early,within,jamaica,all,shuffled,3,0.7522,0.1713,0.0135
+resnet18_unet drone_s2:early,within,jamaica,s2,off season,3,0.7522,0.0152,0.0027
+resnet18_unet drone_s2:early,within,jamaica,s2,shift 1 px,3,0.7522,0.0007,0.0002
+resnet18_unet drone_s2:early,within,jamaica,s2,shift 2 px,3,0.7522,0.0036,0.0011
+resnet18_unet drone_s2:early,within,jamaica,s2,year +1,3,0.7522,0.009,0.0033
+resnet18_unet drone_s2:early,within,jamaica,s2,year +2,3,0.7522,0.0022,0.002
+resnet18_unet drone_s2:early,within,jamaica,s2,year -1,3,0.7522,-0.0003,0.0016
+resnet18_unet drone_s2:early,within,jamaica,s2,year -2,3,0.7522,0.009,0.0024
+resnet18_unet drone_s2:early,within,la_paz,all,shuffled,3,0.7352,0.3635,0.0039
+resnet18_unet drone_s2:early,within,la_paz,s2,off season,3,0.7352,-0.0282,0.0054
+resnet18_unet drone_s2:early,within,la_paz,s2,shift 1 px,3,0.7352,0.0073,0.001
+resnet18_unet drone_s2:early,within,la_paz,s2,shift 2 px,3,0.7352,0.0249,0.0033
+resnet18_unet drone_s2:early,within,la_paz,s2,year +1,3,0.7352,0.0005,0.001
+resnet18_unet drone_s2:early,within,la_paz,s2,year +2,3,0.7352,0.0038,0.0005
+resnet18_unet drone_s2:early,within,la_paz,s2,year -1,3,0.7352,0.0048,0.0008
+resnet18_unet drone_s2:early,within,overall,all,shuffled,3,0.8012,0.1881,0.0173
+resnet18_unet drone_s2:early,within,overall,s2,off season,3,0.8012,0.0091,0.0016
+resnet18_unet drone_s2:early,within,overall,s2,shift 1 px,3,0.8012,0.0016,0.0002
+resnet18_unet drone_s2:early,within,overall,s2,shift 2 px,3,0.8012,0.0062,0.0006
+resnet18_unet drone_s2:early,within,overall,s2,year +1,3,0.8012,0.0062,0.0018
+resnet18_unet drone_s2:early,within,overall,s2,year +2,3,0.8012,0.0015,0.001
+resnet18_unet drone_s2:early,within,overall,s2,year -1,3,0.8012,0.0006,0.0008
+resnet18_unet drone_s2:early,within,overall,s2,year -2,3,0.8012,0.0046,0.0012
+resnet18_unet drone_s2:early,within,puerto_san_carlos,all,shuffled,3,0.8783,0.1546,0.0243
+resnet18_unet drone_s2:early,within,puerto_san_carlos,s2,off season,3,0.8783,0.0108,0.0026
+resnet18_unet drone_s2:early,within,puerto_san_carlos,s2,shift 1 px,3,0.8783,0.0014,0.0007
+resnet18_unet drone_s2:early,within,puerto_san_carlos,s2,shift 2 px,3,0.8783,0.0049,0.0026
+resnet18_unet drone_s2:early,within,puerto_san_carlos,s2,year +1,3,0.8783,0.0014,0.0005
+resnet18_unet drone_s2:early,within,puerto_san_carlos,s2,year +2,3,0.8783,-0.0006,0.0006
+resnet18_unet drone_s2:early,within,puerto_san_carlos,s2,year -1,3,0.8783,0.0005,0.0005
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,all,shuffled,3,0.7552,0.037,0.0081
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,off season,3,0.7552,0.012,0.0027
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,shift 1 px,3,0.7552,0.0002,0.0
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,shift 2 px,3,0.7552,0.0005,0.0001
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,year +1,3,0.7552,0.0028,0.001
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,year +2,3,0.7552,-0.0066,0.0006
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,year -1,3,0.7552,0.001,0.0007
+resnet18_unet drone_s2:film,loso_jamaica,jamaica,s2,year -2,3,0.7552,0.0043,0.0002
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,all,shuffled,3,0.816,0.0897,0.0104
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,s2,off season,3,0.816,-0.01,0.0033
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,s2,shift 1 px,3,0.816,0.001,0.0005
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,s2,shift 2 px,3,0.816,0.0044,0.0021
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,s2,year +1,3,0.816,0.0004,0.0004
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,s2,year +2,3,0.816,0.0018,0.0007
+resnet18_unet drone_s2:film,loso_la_paz,la_paz,s2,year -1,3,0.816,0.0026,0.0002
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.6974,0.2221,0.0003
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,s2,off season,3,0.6974,-0.1105,0.0306
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 1 px,3,0.6974,0.0026,0.0008
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,s2,shift 2 px,3,0.6974,0.0081,0.0018
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,s2,year +1,3,0.6974,0.0058,0.0021
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,s2,year +2,3,0.6974,0.034,0.0165
+resnet18_unet drone_s2:film,loso_puerto_san_carlos,puerto_san_carlos,s2,year -1,3,0.6974,-0.0042,0.0021
+resnet18_unet drone_s2:film,within,jamaica,all,shuffled,3,0.7467,0.0752,0.0123
+resnet18_unet drone_s2:film,within,jamaica,s2,off season,3,0.7467,-0.0001,0.0036
+resnet18_unet drone_s2:film,within,jamaica,s2,shift 1 px,3,0.7467,0.0004,0.0002
+resnet18_unet drone_s2:film,within,jamaica,s2,shift 2 px,3,0.7467,0.002,0.0004
+resnet18_unet drone_s2:film,within,jamaica,s2,year +1,3,0.7467,-0.0039,0.0053
+resnet18_unet drone_s2:film,within,jamaica,s2,year +2,3,0.7467,-0.0021,0.0027
+resnet18_unet drone_s2:film,within,jamaica,s2,year -1,3,0.7467,-0.004,0.0016
+resnet18_unet drone_s2:film,within,jamaica,s2,year -2,3,0.7467,0.0005,0.0012
+resnet18_unet drone_s2:film,within,la_paz,all,shuffled,3,0.7185,0.2334,0.0175
+resnet18_unet drone_s2:film,within,la_paz,s2,off season,3,0.7185,-0.0104,0.0031
+resnet18_unet drone_s2:film,within,la_paz,s2,shift 1 px,3,0.7185,0.001,0.0003
+resnet18_unet drone_s2:film,within,la_paz,s2,shift 2 px,3,0.7185,0.0055,0.0007
+resnet18_unet drone_s2:film,within,la_paz,s2,year +1,3,0.7185,0.0007,0.0007
+resnet18_unet drone_s2:film,within,la_paz,s2,year +2,3,0.7185,0.002,0.0008
+resnet18_unet drone_s2:film,within,la_paz,s2,year -1,3,0.7185,0.0033,0.0003
+resnet18_unet drone_s2:film,within,overall,all,shuffled,3,0.7934,0.0843,0.0105
+resnet18_unet drone_s2:film,within,overall,s2,off season,3,0.7934,-0.001,0.0023
+resnet18_unet drone_s2:film,within,overall,s2,shift 1 px,3,0.7934,0.0005,0.0001
+resnet18_unet drone_s2:film,within,overall,s2,shift 2 px,3,0.7934,0.0023,0.0002
+resnet18_unet drone_s2:film,within,overall,s2,year +1,3,0.7934,-0.0013,0.0027
+resnet18_unet drone_s2:film,within,overall,s2,year +2,3,0.7934,-0.0009,0.0015
+resnet18_unet drone_s2:film,within,overall,s2,year -1,3,0.7934,-0.0017,0.0007
+resnet18_unet drone_s2:film,within,overall,s2,year -2,3,0.7934,0.0003,0.0005
+resnet18_unet drone_s2:film,within,puerto_san_carlos,all,shuffled,3,0.8702,0.0542,0.0157
+resnet18_unet drone_s2:film,within,puerto_san_carlos,s2,off season,3,0.8702,-0.0005,0.0026
+resnet18_unet drone_s2:film,within,puerto_san_carlos,s2,shift 1 px,3,0.8702,0.0006,0.0001
+resnet18_unet drone_s2:film,within,puerto_san_carlos,s2,shift 2 px,3,0.8702,0.0018,0.0004
+resnet18_unet drone_s2:film,within,puerto_san_carlos,s2,year +1,3,0.8702,0.0,0.0001
+resnet18_unet drone_s2:film,within,puerto_san_carlos,s2,year +2,3,0.8702,-0.0006,0.0004
+resnet18_unet drone_s2:film,within,puerto_san_carlos,s2,year -1,3,0.8702,-0.0002,0.0003
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,ae,shift 1 px,3,0.7362,0.0,0.0
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,ae,shift 2 px,3,0.7362,0.0,0.0
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,ae,year +1,3,0.7362,-0.0,0.0
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,ae,year +2,3,0.7362,0.0002,0.0001
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,ae,year -1,3,0.7362,-0.0,0.0001
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,ae,year -2,3,0.7362,0.0001,0.0001
+segformer_b2 drone_ae:bottleneck,loso_jamaica,jamaica,all,shuffled,3,0.7362,0.001,0.0006
+segformer_b2 drone_ae:bottleneck,loso_la_paz,la_paz,ae,shift 1 px,3,0.8154,0.0,0.0
+segformer_b2 drone_ae:bottleneck,loso_la_paz,la_paz,ae,shift 2 px,3,0.8154,0.0002,0.0
+segformer_b2 drone_ae:bottleneck,loso_la_paz,la_paz,ae,year +1,3,0.8154,-0.0005,0.0004
+segformer_b2 drone_ae:bottleneck,loso_la_paz,la_paz,ae,year +2,3,0.8154,-0.0004,0.0002
+segformer_b2 drone_ae:bottleneck,loso_la_paz,la_paz,ae,year -1,3,0.8154,0.0002,0.0006
+segformer_b2 drone_ae:bottleneck,loso_la_paz,la_paz,all,shuffled,3,0.8154,0.0053,0.0024
+segformer_b2 drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.6845,0.0007,0.0001
+segformer_b2 drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.6845,0.0026,0.0005
+segformer_b2 drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.6845,0.0019,0.0044
+segformer_b2 drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.6845,0.0063,0.0078
+segformer_b2 drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.6845,0.0037,0.0051
+segformer_b2 drone_ae:bottleneck,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.6845,0.0716,0.0226
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,ae,shift 1 px,3,0.7342,0.0,0.0
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,ae,shift 2 px,3,0.7342,0.0,0.0
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,ae,year +1,3,0.7342,-0.0001,0.0001
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,ae,year +2,3,0.7342,0.0001,0.0001
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,ae,year -1,3,0.7342,0.0,0.0001
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,ae,year -2,3,0.7342,0.0001,0.0001
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_jamaica,jamaica,all,shuffled,3,0.7342,0.0009,0.0002
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_la_paz,la_paz,ae,shift 1 px,3,0.8105,0.0002,0.0001
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_la_paz,la_paz,ae,shift 2 px,3,0.8105,0.0008,0.0005
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_la_paz,la_paz,ae,year +1,3,0.8105,0.0008,0.0033
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_la_paz,la_paz,ae,year +2,3,0.8105,0.0008,0.0038
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_la_paz,la_paz,ae,year -1,3,0.8105,0.0008,0.0024
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_la_paz,la_paz,all,shuffled,3,0.8105,0.0275,0.0104
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 1 px,3,0.6884,0.0007,0.0002
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_puerto_san_carlos,puerto_san_carlos,ae,shift 2 px,3,0.6884,0.0024,0.0006
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_puerto_san_carlos,puerto_san_carlos,ae,year +1,3,0.6884,-0.002,0.002
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_puerto_san_carlos,puerto_san_carlos,ae,year +2,3,0.6884,0.0007,0.0043
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_puerto_san_carlos,puerto_san_carlos,ae,year -1,3,0.6884,0.0015,0.0038
+segformer_b2 drone_ae:bottleneck:fusion_lr_x10,loso_puerto_san_carlos,puerto_san_carlos,all,shuffled,3,0.6884,0.0871,0.0236

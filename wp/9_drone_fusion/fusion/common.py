@@ -68,6 +68,37 @@ def list_chunks(cfg):
     return rows
 
 
+def list_hand_chunks(cfg):
+    """Chunks with a readable hand 8-class relabel on the image grid (config `hand_labels`, first match).
+
+    A folder is looked up in the relabelled directory first. mask = the hand label file."""
+    import rasterio
+    from rasterio.warp import transform_bounds
+    folders = {}
+    for d in [Path(p) for p in cfg["drone_dirs"]]:                 # later (relabelled) dir wins
+        if d.is_dir():
+            folders.update({p.name: p for p in d.iterdir() if p.is_dir()
+                            if any((p / h).exists() for h in cfg["hand_labels"])})
+    rows = []
+    for name in sorted(folders):
+        f = folders[name]
+        images = [t for t in f.glob("*.tif") if not t.name.startswith("labels")]
+        hand = next(f / h for h in cfg["hand_labels"] if (f / h).exists())
+        if len(images) != 1:
+            continue
+        try:
+            with rasterio.open(images[0]) as im, rasterio.open(hand) as lb:
+                if im.transform != lb.transform or im.shape != lb.shape:
+                    continue
+                w, s, e, n = transform_bounds(im.crs, "EPSG:4326", *im.bounds)
+                rows.append(dict(name=name, image=str(images[0]), mask=str(hand), hand=str(hand), fixed=False, lut="hand",
+                                 crs=im.crs.to_string(), bounds=tuple(im.bounds), res=abs(im.transform.a),
+                                 shape=im.shape, site=site_of((w + e) / 2, cfg["sites"])))
+        except rasterio.errors.RasterioIOError:
+            continue
+    return rows
+
+
 def clusters(chunks, gap_m=100.0):
     """Label chunks of one site by spatial cluster: footprints closer than gap_m share a cluster."""
     n = len(chunks)

@@ -2,6 +2,7 @@
 
     python -m fusion.queue main        # 4 arms + shuffled-training control, 4 splits, seeds 0-2
     python -m fusion.queue designs     # AlphaEarth then Sentinel-2 with film and early (full-channel) fusion
+    python -m fusion.queue eight       # 8-class runs on the hand relabels (train8.py)
     python -m fusion.queue headline --arm drone_ae --fusion bottleneck   # SegFormer pair, Jaccard loss
 """
 import argparse
@@ -23,10 +24,16 @@ def stage(name, cfg, a):
     if name == "designs":
         return [["--split", sp, "--arm", arm, "--seed", str(s), "--fusion", f]
                 for arm in ("drone_ae", "drone_s2") for sp in SPLITS for s in seeds for f in ("film", "early")]
+    if name == "eight":
+        runs = [["--split", sp, "--arm", arm, "--seed", str(s)] for sp in cfg["splits8"] for s in seeds for arm in cfg["arms"]]
+        return [["@train8"] + r for r in runs]
     if name == "headline":
         base = ["--arch", "segformer", "--bce-weight", "0", "--batch", "8", "--lr", "6e-5"]
         return [base + ["--split", sp, "--arm", arm, "--seed", str(s)] + (["--fusion", a.fusion] if arm != "drone" else [])
                 for sp in (a.splits or SPLITS) for s in seeds for arm in ("drone", a.arm)]
+    if name == "headline_fuselr":      # follow-up: the fused SegFormer again with the fusion block at 10x the learning rate
+        base = ["--arch", "segformer", "--bce-weight", "0", "--batch", "8", "--lr", "6e-5", "--fusion-lr-mult", "10"]
+        return [base + ["--split", sp, "--arm", a.arm, "--seed", str(s), "--fusion", a.fusion] for sp in (a.splits or SPLITS) for s in seeds]
     raise SystemExit(f"unknown stage {name}")
 
 
@@ -42,7 +49,9 @@ def main():
     t0 = time.time()
     for st in a.stages:
         for args in stage(st, cfg, a):
-            cmd = [sys.executable, "-m", "fusion.train", *args] + (["--config", a.config] if a.config else [])
+            module = "fusion.train8" if args[0] == "@train8" else "fusion.train"
+            args = [x for x in args if x != "@train8"]
+            cmd = [sys.executable, "-m", module, *args] + (["--config", a.config] if a.config else [])
             t = time.time()
             code = subprocess.call(cmd, cwd=HERE)
             print(f"[queue] {' '.join(args)} -> exit {code}, {time.time() - t:.0f} s (total {(time.time() - t0) / 3600:.2f} h)", flush=True)

@@ -7,6 +7,7 @@ satellite pixels. Control variants change only that map:
   shift (dx, dy)   the raster is read dx, dy satellite pixels to the east / north of the truth
   tag              another year's raster (or the off-season Sentinel-2 composite)
   shuffle          the map of a different tile (a fixed permutation at evaluation; random in training)
+  mean             tag "mean": the input replaced by its training mean (what a missing input looks like)
 """
 import json
 from pathlib import Path
@@ -99,14 +100,14 @@ class Tiles(Dataset):
     """
 
     def __init__(self, data_dir, chunks, inputs, store, norm, train, crop=448, variants=None,
-                 max_per_chunk=None, shuffle_aux=False, seed=0):
+                 max_per_chunk=None, shuffle_aux=False, seed=0, sub="tiles"):
         self.inputs, self.store, self.norm, self.train, self.crop = list(inputs), store, norm, train, crop
         self.variants = variants or [{}]
         self.shuffle_aux = shuffle_aux
         self.roots, self.meta, self.index = {}, {}, []
         rng = np.random.default_rng(seed)
         for c in chunks:
-            root = Path(data_dir) / "tiles" / c
+            root = Path(data_dir) / sub / c
             if not (root / "meta.json").exists():
                 continue
             self.roots[c] = root
@@ -140,6 +141,9 @@ class Tiles(Dataset):
         out = []
         for inp in self.inputs:
             tag, shift, shuffle = (spec or {}).get(inp, ("flight", (0, 0), False))
+            if tag == "mean":                    # input missing: the training mean, which is zero after standardising
+                out.append(np.zeros((len(self.norm[inp][0]), n, n), np.float32))
+                continue
             c, t = self.index[self.perm[i]] if shuffle else self.index[i]
             if not self.store.has(c, inp, tag):
                 tag = "flight"                       # a year the site does not have: fall back, flagged by the caller

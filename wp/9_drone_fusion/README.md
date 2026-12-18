@@ -1,0 +1,439 @@
+# WP9: drone fusion
+
+**Question (Gage):** does a 0.1 m drone mangrove segmenter get better when it is also given coarse
+satellite context: Sentinel-2, the AlphaEarth annual embedding (64-d, 10 m), or both?
+
+Branch `wp/9_drone_fusion`, runs of 2026-12-17. Every number below is measured by the scripts in
+this folder (commands at the end); tables are in `results/` (`tables.md`, `tables8.md` and the CSVs).
+The literature review and the design choice are in `LIT_REVIEW.md`.
+
+## Answer
+
+**Yes for a new site, barely within a site, and with two strings attached.**
+
+1. **Site held out (the case that matters for a new flight area):** with a ResNet18 U-Net,
+   adding AlphaEarth raises mangrove IoU by +0.06 (Jamaica), +0.08 (La Paz) and +0.20 (Puerto San
+   Carlos), all clear of seed noise. Sentinel-2 gives about half of that (+0.03, +0.05, +0.10).
+   Both together is no better than AlphaEarth alone, and that model ignores its Sentinel-2 input.
+2. **It is signal, not capacity.** A model trained with the satellite input of a random other
+   tile scores the same as drone only (-0.001, -0.001, -0.024). Shuffling the input of a trained
+   fused model at test time costs 0.13 to 0.42 IoU.
+3. **Chunks held out within a site:** the gain is +0.01 to +0.02 IoU pooled, and Sentinel-2 is as
+   good as AlphaEarth or slightly better. The satellite input mostly fixes what a drone model
+   gets wrong when it has never seen the region.
+4. **String one: it did not carry over to SegFormer as trained here.** The SegFormer-B2 pair with
+   Jaccard loss gained +0.02, +0.01, +0.03 (only Jamaica clear), and its shuffle control shows it
+   hardly used the embedding (0.00 to 0.07 IoU lost). Raising the fusion block's learning rate
+   did not change that. See "Headline pair".
+5. **String two: a fused model depends on its satellite input.** With the input replaced by its
+   training mean, the AlphaEarth model falls below drone only (0.23 against 0.67 at Puerto San
+   Carlos). And with a single training region the 8-class fused model got *worse* at mangrove on
+   an unseen site (Puerto San Carlos, -0.23). See "8 classes" and "What a deliverable needs".
+6. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
+   inference time, and keeps all of the gain of stacking 64 full-resolution channels at the
+   input, which costs 61% more multiply-adds and 63% more inference time.
+
+## Setup
+
+- **Drone data.** 73 chunks at 0.1 m with a mangrove mask on the image grid: 62 Jamaica, 7 Puerto
+  San Carlos, 4 La Paz. The chunk list, site rule and masks follow ml-mangrove's
+  `train_multisite.py` (`mask_chunks`, `site_of`); `fix_masks.py`'s rebuilt masks are used for
+  Chunk 10, Chunk 3 0-0, Chunk 12 and Chunk 1 0-2. Label: mangrove canopy / not mangrove /
+  unlabelled. Imagery is never resampled.
+- **Tiles.** 512 px, no overlap, at least 10% labelled, at most 300 per chunk (fixed random
+  subset): 8,512 Jamaica, 1,247 Puerto San Carlos, 342 La Paz. Training uses 448 px crops.
+- **Satellite inputs** (Earth Engine, UTM 10 m grid snapped to the native grid, so no resampling):
+  - AlphaEarth `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`, flight year: 2022 for Jamaica, 2018 for
+    both Baja sites. The collection holds 2017 to 2025 at all three sites (checked).
+  - Sentinel-2 L1C top-of-atmosphere (`COPERNICUS/S2_HARMONIZED`; surface reflectance does not
+    exist for Baja in mid 2018), Cloud Score+ `cs_cdf >= 0.6`, median over the flight month +- 1:
+    Feb-Apr 2022 (Jamaica), Jun-Aug 2018 (La Paz), Apr-Jun 2018 (Puerto San Carlos). Bands B2,
+    B3, B4, B5, B6, B7, B8, B8A, B11, B12, plus NDVI, NDWI and MNDWI: 13 channels. Median 14 to 31
+    clear observations per pixel; no empty pixels.
+- **Model.** ResNet18 encoder (ImageNet) with a U-Net decoder, 14.3 M parameters. The satellite
+  map is sampled bilinearly at the encoder's stride-32 cells (3.2 m; a tile gets a 16 x 16 map
+  covering about 5 x 5 satellite pixels) and injected at that feature map: 1 x 1 convolution,
+  concatenate, 3 x 3 convolution, residual add (`bottleneck`). Compared with FiLM on the same
+  feature map from the tile-averaged input (`film`) and with upsampling to 0.1 m and stacking at
+  the input (`early`).
+- **Training, identical for every arm.** 5 epochs of 6,000 crops, batch 16, AdamW 1e-4 with
+  one-cycle schedule, soft Jaccard + BCE loss, flips, 90 degree turns and colour jitter, each
+  training site sampled equally. The final epoch is scored; nothing is selected on test data.
+  Seeds 0, 1, 2. Starts from ImageNet weights (not the drone project's FloodNet pretrain).
+- **Splits.**
+  - `loso_<site>`: every chunk of the site held out, the other two sites train.
+  - `within`: whole spatial clusters held out of all three sites at once, each at least 100 m
+    from any training chunk. Jamaica: Chunk 12 0-2 to 0-7, 13, 16, 2 2-2, 2 3-1, 2 3-2, 2 4-2.
+    La Paz: Chunk 4, Chunk 6. Puerto San Carlos: Chunk 10 0-0, Chunk 13 0-0. The other 57 chunks train.
+- **Scoring.** Whole 512 px tiles at 0.1 m: all tiles of the Baja chunks, a fixed 50 per chunk
+  in Jamaica. Labelled pixels scored: 689 M (Jamaica), 294 M (Puerto San Carlos), 81 M (La Paz).
+
+## Arms by site (mangrove IoU, mean ± sd over seeds; diff = paired difference against drone only)
+
+ResNet18 U-Net, bottleneck fusion. `*` = all three seeds agree in sign and the mean difference
+is larger than the seed sd of both arms.
+
+| split | site | drone only | + Sentinel-2 | diff | + AlphaEarth | diff | + both | diff | both, shuffled in training | diff |
+|---|---|---|---|---|---|---|---|---|---|---|
+| site held out | Jamaica | 0.735 ± 0.009 | 0.763 ± 0.008 | +0.028 ± 0.002 * | 0.795 ± 0.005 | +0.059 ± 0.004 * | 0.774 ± 0.022 | +0.038 ± 0.023 * | 0.735 ± 0.004 | -0.001 ± 0.011 |
+| site held out | La Paz | 0.764 ± 0.020 | 0.814 ± 0.009 | +0.050 ± 0.028 * | 0.839 ± 0.010 | +0.075 ± 0.014 * | 0.848 ± 0.004 | +0.084 ± 0.020 * | 0.763 ± 0.024 | -0.001 ± 0.044 |
+| site held out | Puerto San Carlos | 0.670 ± 0.015 | 0.768 ± 0.021 | +0.099 ± 0.033 * | 0.866 ± 0.021 | +0.196 ± 0.020 * | 0.873 ± 0.011 | +0.203 ± 0.026 * | 0.645 ± 0.072 | -0.024 ± 0.088 |
+| chunks held out | Jamaica | 0.728 ± 0.009 | 0.749 ± 0.006 | +0.021 ± 0.016 * | 0.735 ± 0.002 | +0.007 ± 0.007 | 0.738 ± 0.003 | +0.010 ± 0.012 * | 0.733 ± 0.011 | +0.005 ± 0.015 |
+| chunks held out | La Paz | 0.709 ± 0.007 | 0.736 ± 0.015 | +0.027 ± 0.010 * | 0.716 ± 0.014 | +0.007 ± 0.013 | 0.729 ± 0.016 | +0.020 ± 0.016 * | 0.684 ± 0.023 | -0.024 ± 0.021 * |
+| chunks held out | Puerto San Carlos | 0.856 ± 0.002 | 0.871 ± 0.006 | +0.015 ± 0.007 * | 0.874 ± 0.010 | +0.018 ± 0.012 * | 0.868 ± 0.017 | +0.013 ± 0.018 | 0.850 ± 0.010 | -0.006 ± 0.011 |
+| chunks held out | all three pooled | 0.777 ± 0.003 | 0.797 ± 0.004 | +0.020 ± 0.007 * | 0.789 ± 0.005 | +0.012 ± 0.002 * | 0.790 ± 0.004 | +0.013 ± 0.004 * | 0.775 ± 0.008 | -0.002 ± 0.009 |
+
+- Seed sd of the drone-only model is 0.01 to 0.02 here, not the 0.09 seen earlier at Puerto San
+  Carlos with the 8-class multi-site setup. The site-held-out gains are 3 to 13 times that.
+- The within-site gains are real by the rule above but small (0.01 to 0.03), and with three seeds
+  a difference of 0.01 should not be leaned on.
+- Precision, recall and balanced accuracy for every row: `results/tables.md`, `results/arms.csv`.
+
+**No-drone reference** (logistic regression on the 10 m inputs alone, each predicted cell painted
+onto its 0.1 m pixels and scored the same way; `results/noref.csv`):
+
+| split | site | Sentinel-2 | AlphaEarth | both |
+|---|---|---|---|---|
+| site held out | Jamaica | 0.501 | 0.543 | 0.616 |
+| site held out | La Paz | 0.641 | 0.697 | 0.598 |
+| site held out | Puerto San Carlos | 0.793 | 0.787 | 0.788 |
+| chunks held out | pooled | 0.577 | 0.543 | 0.564 |
+
+At Puerto San Carlos the 10 m inputs alone (0.79) beat the drone-only model that has never seen
+the site (0.67); the fused model (0.87) beats both. That is the mechanism: the drone model
+transfers badly to a new site and the satellite input transfers well.
+
+### Where the gain falls
+
+Site held out, AlphaEarth against drone only (`results/strata.csv`, `class_fp.csv`):
+
+- **Jamaica: precision.** 0.77 to 0.91, recall 0.94 to 0.86. On the hand-labelled chunks the
+  share of "other tree" pixels called mangrove falls from 0.60 to 0.26 and of "low vegetation"
+  from 0.33 to 0.12. The cost is at edges and in dense stands: IoU of pixels within 1 m of the
+  canopy boundary falls by 0.07, interior pixels gain 0.08.
+- **Puerto San Carlos: recall.** 0.69 to 0.91 at the same precision (0.96 to 0.95). The drone
+  model trained elsewhere misses mangrove here; interior pixels gain 0.21, edge pixels 0.14.
+- **La Paz: recall,** 0.81 to 0.88; all strata gain 0.05 to 0.09.
+- A 10 m input cannot sharpen an edge, and it does not: where edges improve, it is because whole
+  patches were being missed.
+
+## Controls
+
+**Shuffled input.** In the table above: training with a random tile's input gives no gain, so
+the extra parameters are not the reason. At test time, giving a trained model another tile's
+input costs (IoU, site held out): AlphaEarth 0.20 / 0.20 / 0.42, Sentinel-2 0.13 / 0.17 / 0.32
+(Jamaica / La Paz / Puerto San Carlos). In the "both" model, shuffling only AlphaEarth costs
+0.17 / 0.16 / 0.40 and only Sentinel-2 0.05 / 0.01 / 0.02: it leans on the embedding.
+
+**Measured registration** (`fusion/align.py`, `results/registration*.csv`). The drone image,
+averaged to 10 m at every offset on a 2 m grid, is regressed on each satellite input; the offset
+with the best fit is the estimate. + = the orthomosaic fits best when moved east / north.
+
+| site | best offset, Sentinel-2 (brightness, greenness) | best offset, AlphaEarth | per-chunk spread |
+|---|---|---|---|
+| Jamaica | (+2, 0) m, (+2, 0) m | (+4, +2) m, (0, 0) m | quartiles within ±4 m, 58 chunks |
+| La Paz | (+6, -6) m, (+4, -4) m | (+4, -6) m, (+2, -4) m | 4 chunks, medians +3 to +7 east, -2 to -6 north |
+| Puerto San Carlos | (0, -8) m, (-2, -8) m | (+2, -10) m, (+8, -14) m | 7 chunks, north offset quartiles -3 to -24 m |
+
+- Jamaica is registered to within about 2 m. La Paz sits about half a satellite pixel off, and
+  Puerto San Carlos about one pixel (drone image north of where it should be), with chunks that
+  disagree by more than a pixel. WP3 saw the same at Puerto San Carlos with a whole-pixel test.
+- The fit is flat near the peak (R2 falls by 0.01 to 0.09 ten metres away), so these estimates
+  are good to a few metres at best. No correction was applied in any run.
+
+**Shift test.** See the next section.
+
+## Gage's hypothesis: AlphaEarth is less sensitive to date and alignment than Sentinel-2
+
+Tested on the trained models without retraining, and on the satellite-only logistic regression
+where the input is the whole signal. Full table: `results/sensitivity.csv`.
+
+**Alignment: not supported. Both inputs tolerate a one-pixel shift, about equally.**
+
+IoU lost when the input is read 1 or 2 satellite pixels off (mean of four directions; site held out):
+
+| model | input | Jamaica 1 px / 2 px | La Paz 1 px / 2 px | Puerto San Carlos 1 px / 2 px |
+|---|---|---|---|---|
+| drone + one input (U-Net) | Sentinel-2 | 0.001 / 0.003 | 0.004 / 0.014 | 0.005 / 0.018 |
+| drone + one input (U-Net) | AlphaEarth | 0.001 / 0.005 | 0.003 / 0.009 | 0.008 / 0.028 |
+| logistic regression, no drone | Sentinel-2 | 0.015 / 0.040 | 0.032 / 0.090 | 0.024 / 0.071 |
+| logistic regression, no drone | AlphaEarth | 0.013 / 0.043 | 0.028 / 0.086 | 0.019 / 0.062 |
+
+- Seed sd of these drops is 0.001 to 0.003, so the differences between inputs are resolvable in
+  the fused models, and they go both ways: AlphaEarth loses less at La Paz and more at Puerto San
+  Carlos, where it also carries twice the gain. In the satellite-only model the two are within 0.01.
+- A one-pixel error costs a fused model under 0.01 IoU and two pixels under 0.03, against gains
+  of 0.06 to 0.20. Misregistration of the size measured above is not what limits the result.
+- **Smoothness does not separate them either.** The correlation between a pixel and its
+  neighbour 10 / 20 / 30 m away, averaged over channels, is 0.96-0.97 / 0.91-0.93 / 0.85-0.88 for Sentinel-2 and
+  0.97 / 0.92-0.94 / 0.85-0.88 for AlphaEarth within chunks (`results/autocorrelation.csv`); the drone
+  mangrove fraction at 10 m has 0.91-0.94 / 0.82-0.85 / 0.75-0.78. Both inputs are smoother than the thing they
+  help predict, which is why a shift costs little. One measure does favour AlphaEarth: as a
+  linear predictor of drone greenness its fit falls by 0.01 to 0.02 R2 ten metres off the best
+  offset, where Sentinel-2's falls by 0.05 to 0.09. That did not turn into a smaller IoU loss.
+
+**Date: supported for season, not supported for year.**
+
+IoU lost when the input comes from another date (site held out; negative = better):
+
+| model | input | site | year -2 | year -1 | year +1 | year +2 | off season |
+|---|---|---|---|---|---|---|---|
+| drone + one input | Sentinel-2 | Jamaica | 0.009 | 0.004 | 0.007 | -0.009 | 0.018 |
+| drone + one input | AlphaEarth | Jamaica | -0.006 | -0.006 | -0.010 | 0.011 | n/a |
+| drone + one input | Sentinel-2 | La Paz | no data | 0.004 | 0.001 | 0.003 | -0.021 |
+| drone + one input | AlphaEarth | La Paz | no data | 0.001 | -0.003 | 0.001 | n/a |
+| drone + one input | Sentinel-2 | Puerto San Carlos | no data | 0.004 | 0.005 | 0.017 | -0.065 |
+| drone + one input | AlphaEarth | Puerto San Carlos | no data | -0.003 | -0.010 | 0.002 | n/a |
+| logistic regression | Sentinel-2 | Jamaica | 0.011 | 0.012 | -0.004 | 0.007 | 0.013 |
+| logistic regression | AlphaEarth | Jamaica | 0.014 | 0.043 | -0.041 | -0.037 | n/a |
+| logistic regression | Sentinel-2 | La Paz | no data | 0.016 | -0.018 | 0.011 | -0.095 |
+| logistic regression | AlphaEarth | La Paz | no data | -0.016 | 0.001 | 0.026 | n/a |
+| logistic regression | Sentinel-2 | Puerto San Carlos | no data | 0.015 | -0.001 | 0.009 | 0.037 |
+| logistic regression | AlphaEarth | Puerto San Carlos | no data | -0.001 | 0.010 | 0.006 | n/a |
+
+- **"Year -2" for the Baja sites does not exist.** The flights were in 2018 and the embedding
+  collection starts in 2017, so there is no 2016 embedding. `train.py` fell back to the
+  flight-year raster for that variant; the fallback is flagged in each run file, dropped from
+  every table here, and removed from the W&B summaries (`fusion/wandb_clean.py`). Baja has -1,
+  +1, +2 (2017, 2019, 2020); Jamaica has all four (2020, 2021, 2023, 2024).
+- **Year:** in the fused models a swap of one or two years moves IoU by at most 0.02 for either
+  input, with seed sd of 0.002 to 0.02: no difference between inputs can be claimed. In the
+  satellite-only model AlphaEarth moves *more* than Sentinel-2 in Jamaica (±0.04 against ±0.01).
+- **Season:** the Sentinel-2 composite's window moves IoU by 0.02 to 0.10 in either direction.
+  An annual embedding has no window to choose, and in that sense it is the less date-sensitive input.
+
+**Why the off-season Sentinel-2 composite scores higher in Baja** (`fusion/season.py`,
+`results/season.csv`). It is a domain-shift effect, not a date-match effect:
+
+| site | window | clear obs (median) | water-like cells (MNDWI > 0) | mangrove NDVI | distance from the training sites' feature means (sd units) |
+|---|---|---|---|---|---|
+| La Paz | flight, Jun-Aug 2018 | 16 | 0.39 | 0.44 | 0.45 |
+| La Paz | off, Jan-Mar 2018 | 13 | 0.46 | 0.52 | 0.39 |
+| Puerto San Carlos | flight, Apr-Jun 2018 | 14 | 0.27 | 0.52 | 0.67 |
+| Puerto San Carlos | off, Oct-Dec 2018 | 12 | 0.53 | 0.60 | 0.15 |
+| Jamaica | flight, Feb-Apr 2022 | 31 | 0.41 | 0.61 | 0.52 |
+| Jamaica | off, Aug-Oct 2022 | 26 | 0.48 | 0.63 | 0.66 |
+
+- The models scored here were trained on *other* sites. At Puerto San Carlos the autumn
+  composite looks far more like the training sites' composites (0.15 sd away against 0.67) than
+  the flight-season one does, so the model reads it better. In Jamaica the off-season composite
+  is further from training and scores worse. The ranking of the three sites by this distance
+  matches the ranking of the IoU change.
+- What differs between the windows: top-of-atmosphere reflectance is not corrected for sun
+  angle or atmosphere, so the bright desert and mud around the Baja stands are brighter in the
+  high-sun window (non-mangrove SWIR 0.23 against 0.16 at Puerto San Carlos) and mangrove NDVI
+  is lower (0.52 against 0.60). The share of water-like cells is also higher in the off-season
+  window (0.53 against 0.27), which is consistent with more high-tide scenes or wetter flats in
+  the median; we did not pull tide heights, so tide is not separated from sun angle here.
+- Cloud is not the reason: both windows have 12 to 16 clear observations per pixel.
+- With chunks of the site in training (`within` split) the effect mostly goes away at Puerto San
+  Carlos (0.006 worse off-season) and stays at La Paz (0.020 better), which has only two
+  training chunks.
+
+## Cost of each design
+
+512 px tile, batch 16, mixed precision, RTX 5090 (`fusion/bench.py`, `results/cost.csv`).
+Gain = mean over the three site-held-out splits of the paired IoU difference.
+
+| design | parameters | G multiply-adds per tile | inference ms per tile | inference peak GB | train ms per crop | train peak GB | IoU gain |
+|---|---|---|---|---|---|---|---|
+| drone only | 14.33 M | 21.59 | 0.84 | 1.72 | 3.07 | 2.75 | |
+| + AlphaEarth, bottleneck | 17.29 M (+2.96 M) | 22.35 (+3.5%) | 0.85 | 1.74 | 3.12 | 2.81 | +0.110 |
+| + AlphaEarth, FiLM | 14.47 M (+0.14 M) | 21.59 (+0.0%) | 0.85 | 1.79 | 3.12 | 2.82 | +0.098 |
+| + AlphaEarth, full channels at input | 14.53 M (+0.20 M) | 34.75 (+61%) | 1.38 (+63%) | 2.58 (+50%) | 3.70 (+20%) | 3.20 | +0.088 |
+| + Sentinel-2, bottleneck | 17.28 M | 22.35 (+3.5%) | 0.87 | 1.74 | 3.13 | 2.81 | +0.059 |
+| + Sentinel-2, FiLM | 14.46 M | 21.59 (+0.0%) | 0.85 | 1.75 | 3.10 | 2.81 | +0.033 |
+| + Sentinel-2, full channels at input | 14.37 M | 24.26 (+12%) | 1.00 (+18%) | 1.78 | 3.21 | 2.89 | +0.056 |
+| + both, bottleneck | 17.29 M | 22.35 (+3.5%) | 0.87 | 1.74 | 3.14 | 2.81 | +0.108 |
+
+- **The light injection keeps all of the gain.** For AlphaEarth, bottleneck injection scores
+  the same as full channels in Jamaica and La Paz (+0.059 against +0.054, +0.075 against +0.076)
+  and higher at Puerto San Carlos (+0.196 against +0.135), for 3.5% more multiply-adds instead
+  of 61%. Within sites, full-channel AlphaEarth is the one design with no gain (-0.003 pooled).
+- **FiLM is nearly free and keeps most of it** for AlphaEarth (+0.044, +0.056, +0.193): one
+  vector per tile already carries most of the signal. For Sentinel-2 FiLM loses the gain at
+  Puerto San Carlos (+0.028, not clear). FiLM is also the design that degrades least when the
+  input is missing (below).
+- Measured epoch times in the real runs are 21 to 25 s for every ResNet18 design: data loading,
+  not the model, sets the pace at this size.
+- 8-class head: 7 more output channels, +1,015 parameters; nothing else changes.
+- **Satellite data** (`results/cost_data.csv`): one flight-year layer for all 73 chunks (6,220 ha
+  of footprint, 7,926 ha fetched with the 60 m margin) is 34 MB for AlphaEarth (5.5 kB per
+  footprint hectare, float16, compressed) and 9 MB for Sentinel-2 (1.5 kB per hectare). A fresh
+  request takes 0.9 s for AlphaEarth (1.5 s per 100 ha) and 3.0 s for the Sentinel-2 composite
+  (5.2 s per 100 ha), measured on 8 chunks. The embedding is a lookup; the composite is computed.
+
+## Headline pair: SegFormer-B2 with Jaccard loss
+
+Drone only against drone + AlphaEarth (bottleneck), site held out, seeds 0-2, Jaccard loss only,
+batch 8, learning rate 6e-5, otherwise the same schedule.
+
+| site | drone only | + AlphaEarth | diff | clear | IoU lost when the input is shuffled |
+|---|---|---|---|---|---|
+| Jamaica | 0.720 ± 0.002 | 0.736 ± 0.010 | +0.016 ± 0.010 | yes | 0.001 |
+| La Paz | 0.802 ± 0.016 | 0.815 ± 0.012 | +0.014 ± 0.015 | no | 0.005 |
+| Puerto San Carlos | 0.650 ± 0.084 | 0.684 ± 0.040 | +0.035 ± 0.045 | no | 0.072 |
+
+- **The gain does not carry over, and the reason is that this model does not read the input.**
+  Shuffling the embedding costs the U-Net 0.20 to 0.42 IoU and this SegFormer 0.00 to 0.07.
+- **Follow-up (lead note `leads/2026-12-17-segformer-fusion-lr.md`): not a learning-rate
+  problem.** With the fusion block at 10 times the learning rate the gains are +0.014 ± 0.017,
+  +0.009 ± 0.014 and +0.039 ± 0.037, none clear, and the shuffle losses 0.001, 0.028, 0.087.
+- **Likely cause, not tested:** the injection is at the stride-32 stage, which in SegFormer is
+  one of four inputs to an MLP decode head; in the U-Net the decoder starts from that map.
+- **The drone-only SegFormer is not ahead of the drone-only U-Net** on this 30,000-crop schedule
+  (0.720 / 0.802 / 0.650 against 0.735 / 0.764 / 0.670), and the fused U-Net (0.795 / 0.839 /
+  0.866) is the best model of the package at every site. Seed sd at Puerto San Carlos is 0.08
+  for the SegFormer, the size of noise reported from earlier work.
+- So the headline is the ResNet18 U-Net pair. A SegFormer headline needs a different injection
+  point first.
+
+## 8 classes (hand relabels only)
+
+Asked for after the binary results. Trained and scored on the hand 8-class relabels only; no
+pseudo-label is read. Tables: `results/tables8.md`, `eight_*.csv`.
+
+**Inventory** (millions of hand-labelled 0.1 m pixels; `results/eight_inventory.csv`):
+
+| site | chunks | mangrove | other tree | low vegetation | water | bare soil / mud | building | road / impervious | car |
+|---|---|---|---|---|---|---|---|---|---|
+| Jamaica | 10 | 66.6 | 8.6 | 9.7 | 68.2 | 61.8 | 0.73 | 3.5 | 0.001 |
+| La Paz | 1 | 16.0 | 0.02 | 3.4 | 2.4 | 18.8 | 0 | 0.01 | 0 |
+| Puerto San Carlos | 2 | 20.2 | 0.6 | 4.9 | 17.8 | 16.0 | 1.35 | 5.2 | 0.17 |
+
+- 13 chunks. Label file per chunk: `labels_merged.tif`, else `labels_final-oldmangrove.tif`,
+  else `labels_final_v2.tif`, else `labels_final.tif`. Chunk 3 3-2 has only a file that will not
+  open and is left out.
+- **Too rare to score:** car everywhere (0.17 M pixels at one site, none to train on);
+  building and road at La Paz; other tree at La Paz. A class is scored at a site only with at
+  least 100,000 test pixels, and mIoU is the mean over those classes (listed per split in
+  `tables8.md`). Building rests on about 1 M pixels per site and should be read loosely.
+- **Loss, same for all arms:** cross-entropy with class weights proportional to (training pixel
+  share)^-0.5, share floored at 0.1%, plus soft Jaccard averaged over the classes present in the batch.
+- **Splits.** La Paz has one chunk and Puerto San Carlos two, so the strictest hold-out the
+  data supports is by region: `to_baja` trains on the 10 Jamaica chunks and tests on the 3 Baja
+  chunks; `to_jamaica` is the reverse; `within8` holds out Jamaica Chunk 2 3-1, 2 3-2, 4 0-0 and
+  Puerto San Carlos Chunk 1 3-0 (each at least 100 m from a training chunk; La Paz's one chunk trains).
+
+**Results** (mean ± sd over seeds; diff against drone only; `*` clear of seed noise):
+
+| split | site | metric | drone only | + Sentinel-2 | + AlphaEarth | + both |
+|---|---|---|---|---|---|---|
+| Jamaica to Baja | La Paz | mIoU (4 classes) | 0.391 ± 0.002 | 0.521 (+0.130 *) | 0.563 (+0.172 *) | 0.525 (+0.134 *) |
+| Jamaica to Baja | La Paz | mangrove IoU | 0.720 ± 0.078 | 0.678 (-0.041) | 0.823 (+0.104 *) | 0.739 (+0.020) |
+| Jamaica to Baja | Puerto San Carlos | mIoU (8 classes) | 0.345 ± 0.018 | 0.375 (+0.030) | 0.346 (+0.001) | 0.358 (+0.013) |
+| Jamaica to Baja | Puerto San Carlos | mangrove IoU | 0.567 ± 0.134 | 0.430 (-0.138) | 0.340 (-0.227 *) | 0.261 (-0.306 *) |
+| Baja to Jamaica | Jamaica | mIoU (7 classes) | 0.460 ± 0.012 | 0.483 (+0.023 *) | 0.476 (+0.016 *) | 0.478 (+0.017) |
+| Baja to Jamaica | Jamaica | mangrove IoU | 0.804 ± 0.007 | 0.838 (+0.033 *) | 0.820 (+0.015 *) | 0.821 (+0.017 *) |
+| chunks held out | Jamaica | mIoU (7 classes) | 0.493 ± 0.009 | 0.531 (+0.038 *) | 0.510 (+0.017) | 0.511 (+0.018 *) |
+| chunks held out | Jamaica | mangrove IoU | 0.745 ± 0.011 | 0.801 (+0.056 *) | 0.784 (+0.039 *) | 0.772 (+0.028 *) |
+| chunks held out | Puerto San Carlos | mIoU (5 classes) | 0.624 ± 0.003 | 0.624 (-0.000) | 0.668 (+0.044 *) | 0.677 (+0.053 *) |
+| chunks held out | Puerto San Carlos | mangrove IoU | 0.859 ± 0.011 | 0.834 (-0.025 *) | 0.834 (-0.025 *) | 0.858 (-0.001) |
+
+**Which classes it helps and hurts** (per-class IoU and confusion pairs in `tables8.md`):
+
+- **Water and bare soil / mud: helped everywhere.** Water IoU rises by 0.05 to 0.30 in every
+  split and site, clear in all of them. The pair behind it is bare soil / mud called water: 0.40
+  to 0.10 at La Paz, 0.23 to 0.03 at Puerto San Carlos, 0.12 to 0.01 in Jamaica. Dark wet mud and
+  shallow water look alike in RGB and not in near-infrared or in the embedding.
+- **Low vegetation called mangrove: reduced** (0.30 to 0.17 at La Paz, 0.15 to 0.02 at Puerto
+  San Carlos), and other tree called mangrove (0.44 to 0.31 within Jamaica).
+- **Road / impervious: helped** where it is scored (+0.10 to +0.18 site held out), mostly by no
+  longer being called water or bare soil.
+- **Mangrove at Puerto San Carlos: hurt, badly, when only Jamaica trains.** The share of
+  mangrove pixels called "other tree" goes from 0.15 to 0.55 with AlphaEarth. Jamaica has 8.6 M
+  pixels of other tree and the Baja sites almost none; a model that has seen one region learns
+  which embeddings mean "tree that is not mangrove" there and applies it to a desert lagoon. La
+  Paz, under the same model, gains. This is the location-shortcut risk from the literature
+  review showing up across regions.
+- **Building: hurt** when Baja trains and Jamaica tests (0.43 to 0.19 with AlphaEarth), on few pixels.
+
+**Controls** (mIoU lost; `eight_controls.csv`): shuffled input 0.13 to 0.34; input replaced by
+its mean 0.06 to 0.22; a one-pixel shift 0.000 to 0.004 and two pixels 0.004 to 0.013; a year
+swap within ±0.03 with seed sd of 0.01 to 0.02 (Baja again has no year -2); off-season Sentinel-2
+0.04 to 0.05 *better* in Baja when Jamaica trains, as in the binary runs. In the "both" model
+shuffling AlphaEarth costs 0.06 to 0.22 and shuffling Sentinel-2 0.01 to 0.03.
+
+**How far this generalises.** Not far. 13 chunks, one annotator, three sites, of which one has a
+single chunk; every site-level number rests on one to three chunks at the Baja end. The
+direction for water, mud and low vegetation is consistent across all splits and is the part to
+trust. The mangrove result flips sign between La Paz and Puerto San Carlos under the same
+models, so the 8-class runs do not say whether the satellite input helps mangrove on a new site;
+the binary runs, with 73 chunks and two regions in training, say it does.
+
+## What a deliverable needs
+
+- **Fetching the embedding for a new flight.** `fusion/fetch_ee.py` is the recipe: take the
+  orthomosaic's bounds, snap outward to multiples of 10 m in its UTM zone, add a margin, and call
+  `ee.data.computePixels` on `ee.ImageCollection("GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL")
+  .filterDate(year).mosaic()` with that grid. About a second and 5.5 kB per hectare. It needs an
+  Earth Engine account; nothing but the footprint's coordinates leaves the machine. The model
+  reads the raster at 3.2 m cell centres with bilinear interpolation (`fusion/data.py`).
+- **Which year when the flight year is not released.** Use the most recent year available. In
+  these runs an embedding one or two years off changed mangrove IoU by at most 0.02, inside seed
+  noise, at all three sites. That is for stands that did not change much in those years; after a
+  storm or clearing the previous year's embedding describes a different place, and we have no
+  such site to test on. The collection currently ends at 2025.
+- **If the embedding is missing, do not feed the fused model a blank.** With the input replaced
+  by its training mean (zeros after standardising), site held out (`results/missing.csv`):
+
+  | site | drone only | fused, AlphaEarth present | bottleneck, input missing | FiLM, input missing | full channels, input missing |
+  |---|---|---|---|---|---|
+  | Jamaica | 0.735 | 0.795 | 0.692 | 0.752 | 0.572 |
+  | La Paz | 0.764 | 0.839 | 0.651 | 0.727 | 0.662 |
+  | Puerto San Carlos | 0.670 | 0.866 | 0.225 | 0.329 | 0.221 |
+
+  The fused model falls **below** the drone-only score, far below at Puerto San Carlos. Ship a
+  drone-only model beside the fused one and switch on whether the embedding was fetched. Training
+  with the input randomly dropped should close this gap; that was not tested.
+- **Train on more than one region.** The one clear failure here (8-class, Jamaica only, tested
+  at Puerto San Carlos) came from a fused model that had seen a single region.
+- **Registration** needs no special care at the sizes measured: a 10 m error costs under 0.01 IoU.
+- **Sentinel-2 instead** needs a season rule, cloud masking and atmospheric consistency between
+  sites; the embedding needs none of those, costs a third of the fetch time and gave about twice
+  the gain on a new site.
+
+## What was cut, and what is not verified
+
+- **Not run:** late fusion (the alternative named in the review); drone + both with FiLM or
+  full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
+  a tide-height covariate; training with the satellite input dropped at random.
+- **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
+  whatever tides were imaged, and the embedding a summary of a year.
+- **Puerto San Carlos's flight date** (May 2018) comes from E4E's mask file names and is unconfirmed.
+- **`_info.txt` lists Chunk 12 0-2 to 0-7 under "0 No data instead of 255".** We could not tell
+  what that refers to: in those label files 0 and 255 both occur, and under 0.2% of the 0-valued
+  pixels lie on empty image. They were used as labelled (0 = not mangrove) like every other chunk.
+- **Three seeds.** The site-held-out gains are far outside seed noise; the within-site ones are not.
+- **Jamaica is scored on 50 tiles per chunk** (689 M pixels), the same tiles for every arm.
+- **Logistic regression has no seed** (one deterministic fit per split) and is scored on every
+  labelled pixel of the held-out chunks, not the tile subset.
+- **Multiply-adds** count convolution and linear layers; SegFormer's attention products are not
+  counted, so its figure is a lower bound.
+- The lit review's citations were each opened; which ones rest on the abstract alone is marked there.
+- GPU time used: about 13.8 hours of the 18 allowed (12 + 6 for the 8-class addition).
+
+## Reproduce
+
+```
+cd wp/9_drone_fusion         # PYTHONPATH=../../src, interpreter A:\anaconda3\envs\gee\python.exe
+python -m fusion.tiles                 # 0.1 m tiles and 1 m aggregates (data/, never committed)
+python -m fusion.fetch_ee              # AlphaEarth and Sentinel-2 per chunk, flight year and others
+python -m fusion.align                 # registration.csv, registration_spread.csv, autocorrelation.csv
+python -m fusion.noref                 # noref.csv
+python -m fusion.season                # season.csv
+python -m fusion.queue main designs    # 108 ResNet18 runs -> results/runs/*.json
+python -m fusion.tiles --hand && python -m fusion.fetch_ee --chunks chunks8.json
+python -m fusion.queue eight           # 36 8-class runs -> results/runs8/*.json
+python -m fusion.missing               # missing.csv
+python -m fusion.bench --fetch         # cost_models.csv, cost_data.csv
+python -m fusion.queue headline --arm drone_ae --fusion bottleneck --splits loso_la_paz loso_puerto_san_carlos loso_jamaica
+python -m fusion.queue headline_fuselr --arm drone_ae --fusion bottleneck --splits loso_la_paz loso_puerto_san_carlos loso_jamaica
+python -m fusion.report && python -m fusion.report8    # summary.csv, arms.csv, tables.md, tables8.md, ...
+python -m fusion.wandb_clean
+pytest wp/9_drone_fusion/tests         # 14 tests on synthetic data
+```
+
+W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.
+`results/summary.csv` uses the shared columns (binary runs and the no-drone reference);
+`results/summary8.csv` the same columns for the 8-class runs.

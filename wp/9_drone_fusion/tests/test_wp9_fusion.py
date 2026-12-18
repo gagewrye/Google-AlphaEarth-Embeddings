@@ -173,3 +173,119 @@ def test_train_end_to_end(tmp_path):
     assert iou["drone_ae"]["base"] > iou["drone"]["base"] + 0.1
     assert iou["drone_ae"]["shuffle"] < iou["drone_ae"]["base"] - 0.1
     assert iou["drone_ae"]["shift:ae:2,0"] < iou["drone_ae"]["base"]
+
+
+def test_registration_recovers_a_known_offset():
+    from fusion.align import Chunk10, lag_correlation, peak, ridge_r2, surface
+    rng = np.random.default_rng(0)
+    coarse = rng.random((3, 22, 22))
+    F = np.repeat(np.repeat(coarse, 20, 1), 20, 2)[:, :400, :400]           # 1 m world, 20 m patches
+    sat = F.reshape(3, 40, 10, 40, 10).mean((2, 4)).astype(np.float32)      # 10 m satellite raster
+    A = np.roll(F, (4, -6), (1, 2))            # drone image: fits when moved 6 m east and 4 m north
+    agg = dict(rgb=A.astype(np.float32), valid=np.ones((400, 400)), man=np.zeros((400, 400)), non=np.ones((400, 400)),
+               left=0.0, top=400.0)
+    ch = Chunk10(agg, dict(x0=0.0, y1=400.0, cell=10.0), (40, 40))
+    assert ch.at("non").max() == 100 and ch.at("non", 5, 0)[5, 0] == 50      # half of the first column falls outside
+    steps = list(range(-20, 21, 2))
+    offsets = [(ox, oy) for oy in steps for ox in steps]
+    r2, n = surface([ch], [sat], offsets, "brightness")
+    p = peak(r2, offsets)
+    assert (p["dx_m"], p["dy_m"]) == (6, 4) and p["r2_peak"] > 0.99 > p["r2_zero"] and p["r2_10m_from_peak"] < p["r2_peak"]
+    smooth, rough = np.repeat(np.repeat(rng.random((1, 5, 5)), 8, 1), 8, 2), rng.random((1, 40, 40))
+    assert lag_correlation([smooth])[1] > 0.7 > 0.2 > abs(lag_correlation([rough])[1])
+    assert lag_correlation([smooth, smooth + 5], within=True)[1] == pytest.approx(lag_correlation([smooth], within=True)[1])
+    assert lag_correlation([smooth, smooth + 5])[1] > 0.95
+    X = rng.normal(size=(200, 3))
+    assert ridge_r2(X, X[:, :1] * 2 + 1, 1e-6)[0] > 0.999
+
+
+def test_noref_helpers():
+    from fusion.noref import design, shifted, variants
+    r = np.arange(12, dtype=np.float32).reshape(1, 3, 4)
+    assert shifted(r, 1, 0)[0, 0].tolist() == [1, 2, 3, 3]                   # read one pixel east
+    assert shifted(r, 0, 1)[0, :, 0].tolist() == [0, 0, 4]                   # read one pixel north (row above)
+    tab = dict(rasters={("ae", "flight"): r, ("s2", "flight"): r * 2, ("s2", "off"): r * 3}, keep=np.ones((3, 4), bool))
+    assert design(tab, ["s2", "ae"]).shape == (12, 2)
+    assert design(tab, ["ae"], {"ae": (-1, (0, 0))}) is None
+    v = dict(variants(["s2", "ae"], [1, 2]))
+    assert v["date:off"] == {"s2": ("off", (0, 0))} and v["shift:-2,0"]["ae"] == ("flight", (-2, 0)) and len(v) == 1 + 8 + 5
+    assert design(tab, ["s2"], v["date:off"])[5, 0] == 15
+
+
+def test_cost_counter():
+    from fusion.bench import count_macs
+    m = torch.nn.Sequential(torch.nn.Conv2d(3, 4, 3, padding=1, bias=False), torch.nn.Flatten(), torch.nn.Linear(4 * 8 * 8, 2))
+    assert count_macs(m, torch.zeros(1, 3, 8, 8)) == 4 * 8 * 8 * 3 * 9 + 2 * 4 * 8 * 8
+    a = count_macs(FusionUNet(0, pretrained=False), torch.zeros(1, 3, 64, 64), torch.zeros(1, 0, 2, 2))
+    e = count_macs(FusionUNet(64, "early", pretrained=False), torch.zeros(1, 3, 64, 64), torch.zeros(1, 64, 2, 2))
+    f = count_macs(FusionUNet(64, "film", pretrained=False), torch.zeros(1, 3, 64, 64), torch.zeros(1, 64, 2, 2))
+    assert e > 1.3 * a and a < f < 1.001 * a
+
+
+def test_report_helpers():
+    import pandas as pd
+    from fusion.report import kind_of, paired, sensitivity
+    assert kind_of("shift:ae:-2,0") == ("ae", "shift 2 px") and kind_of("date:s2:off") == ("s2", "off season")
+    assert kind_of("date:-1") == ("all", "year -1") and kind_of("shuffle") == ("all", "shuffled") and kind_of("shuffle:s2") == ("s2", "shuffled")
+    rows = []
+    for seed, (b, good, noisy) in enumerate([(0.50, 0.60, 0.52), (0.52, 0.61, 0.50), (0.48, 0.59, 0.49)]):
+        for f, v in (("drone", b), ("drone_ae:bottleneck", good), ("drone_s2:bottleneck", noisy)):
+            rows.append(dict(arch="resnet18", split="loso_x", site="x", features=f, seed=seed, mangrove_iou=v))
+    p = paired(pd.DataFrame(rows), "mangrove_iou", ["arch", "split", "site"]).set_index("features")
+    assert p.loc["drone_ae:bottleneck", "clear"] and not p.loc["drone_s2:bottleneck", "clear"] and not p.loc["drone", "clear"]
+    assert p.loc["drone_ae:bottleneck", "diff_mean"] == pytest.approx(0.10)
+    var = pd.DataFrame([dict(arch="resnet18", features="drone_ae:bottleneck", split="loso_x", site="x", seed=0, variant=v, mangrove_iou=i)
+                        for v, i in (("base", 0.6), ("shift:ae:1,0", 0.58), ("shift:ae:-1,0", 0.56), ("date:ae:1", 0.59))])
+    s = sensitivity(var, None).set_index("kind")
+    assert s.loc["shift 1 px", "drop_mean"] == pytest.approx(0.03) and s.loc["year +1", "drop_mean"] == pytest.approx(0.01)
+
+
+def test_train8_end_to_end(tmp_path):
+    """8-class path: class 0 / class 3 follow the satellite field, so the fused arm must win and the
+    mean-input variant must fall back towards the drone-only score."""
+    from fusion import train8
+    from fusion.model import multiclass_loss
+    chunks = make_world(tmp_path, n_tiles=24)
+    (tmp_path / "chunks8.json").write_text(json.dumps(chunks))
+    for c in chunks:
+        src, dst = tmp_path / "tiles" / c["name"], tmp_path / "tiles8" / c["name"]
+        dst.mkdir(parents=True)
+        lab = np.load(src / "labels.npy")
+        lab8 = np.where(lab == 1, 0, np.where(lab == 0, 3, 255)).astype(np.uint8)
+        np.save(dst / "labels.npy", lab8)
+        for f in ("images.npy", "cls.npy", "pos.npy"):
+            np.save(dst / f, np.load(src / f))
+        meta = json.loads((src / "meta.json").read_text())
+        meta["tile_class_px"] = np.bincount(lab8[lab8 != 255], minlength=8).tolist()
+        (dst / "meta.json").write_text(json.dumps(meta))
+    cfg = dict(data_dir=str(tmp_path), results_dir=str(tmp_path / "results"), sites=SITES, tile=64, crop=64,
+               arms=dict(drone=[], drone_ae=["ae"]), fusion="bottleneck", pretrained=False, epochs=4, crops_per_epoch=480,
+               batch=8, lr=1e-3, weight_decay=0.0, workers=0, shift_px=[1], splits8=dict(x=dict(test=["Chunk 1", "Chunk 3"])))
+    (tmp_path / "cfg.yaml").write_text(yaml.safe_dump(cfg))
+    miou = {}
+    for arm in ("drone", "drone_ae"):
+        train8.main(["--config", str(tmp_path / "cfg.yaml"), "--split", "x", "--arm", arm, "--no-wandb"])
+        r = json.loads(next((tmp_path / "results" / "runs8").glob(f"*{arm}_*x_s0.json")).read_text())
+        cm = sum(np.array(c) for c in r["confusion"].values())
+        assert cm.shape[1:] == (8, 8) and cm[0].sum() > 0 and cm[0][[1, 2, 4, 5, 6, 7]].sum() == 0
+        miou[arm] = {v: np.nanmean(train8.iou_from(cm[k], 1)) for k, v in enumerate(r["variants"])}
+    assert miou["drone_ae"]["base"] > miou["drone"]["base"] + 0.1
+    assert miou["drone_ae"]["mean"] < miou["drone_ae"]["base"] - 0.1 and miou["drone_ae"]["shuffle"] < miou["drone_ae"]["base"] - 0.1
+    y = torch.tensor([[[0, 3], [255, 3]]])
+    good = torch.full((1, 8, 2, 2), -9.0)
+    good[0, 0, 0, 0] = good[0, 3, 0, 1] = good[0, 3, 1, 1] = 9.0
+    assert multiclass_loss(good, y) < 0.01 < multiclass_loss(-good, y)
+    assert np.isnan(train8.iou_from(np.diag([5, 0, 3, 0, 0, 0, 0, 0]), 1)[1])
+
+
+def test_queue_stages():
+    from types import SimpleNamespace
+    from fusion.queue import stage
+    cfg = dict(seeds=[0, 1, 2], arms=dict(drone=[], drone_s2=["s2"], drone_ae=["ae"], drone_both=["s2", "ae"]),
+               splits8=dict(a={}, b={}))
+    a = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=["loso_la_paz"])
+    assert len(stage("main", cfg, a)) == 4 * 3 * 4 + 4 * 3 and len(stage("designs", cfg, a)) == 2 * 4 * 3 * 2
+    assert len(stage("eight", cfg, a)) == 2 * 3 * 4 and all(r[0] == "@train8" for r in stage("eight", cfg, a))
+    h = stage("headline", cfg, a)
+    assert len(h) == 6 and sum("--fusion" in r for r in h) == 3 and all("segformer" in r for r in h)
+    assert all("--fusion-lr-mult" in r for r in stage("headline_fuselr", cfg, a))

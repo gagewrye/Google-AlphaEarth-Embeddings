@@ -76,3 +76,14 @@ workers: 4
 shift_px: [1, 2]        # test-time shift of the satellite inputs, in 10 m pixels (east and north)
 wandb_project: alphaearth-mangrove-paper
 wandb_group: wp9
+
+# 8-class runs on the hand-relabelled chunks (data/chunks8.json): 10 Jamaica, 2 Puerto San Carlos, 1 La Paz.
+# train: omitted = every hand-labelled chunk that is not in test.
+min_class_px: 100000    # a class is scored at a site only with at least this many hand-labelled test pixels
+splits8:
+  to_baja:              # site hold-out: train on Jamaica only, test on both Baja sites
+    test: ["Chunk 1", "Chunk 1 3-0", "Chunk 13 0-0"]
+  to_jamaica:           # site hold-out the other way: train on the three Baja chunks, test on Jamaica
+    test: ["Chunk 1 0-0", "Chunk 1 0-2", "Chunk 1 1-0", "Chunk 2 0-1", "Chunk 2 1-1", "Chunk 2 1-2", "Chunk 2 3-1", "Chunk 2 3-2", "Chunk 3 2-0", "Chunk 4 0-0"]
+  within8:              # chunk hold-out within site: whole spatial clusters, at least 100 m from any training chunk
+    test: ["Chunk 2 3-1", "Chunk 2 3-2", "Chunk 4 0-0", "Chunk 1 3-0"]
