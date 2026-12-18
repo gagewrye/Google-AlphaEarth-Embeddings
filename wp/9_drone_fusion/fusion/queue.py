@@ -40,6 +40,9 @@ def stage(name, cfg, a):
     if name == "headline_multi":       # second SegFormer attempt: inject at every decode-head input
         base = ["--arch", "segformer", "--bce-weight", "0", "--batch", "8", "--lr", "6e-5", "--fusion", "multi"]
         return [base + ["--split", sp, "--arm", "drone_ae", "--seed", str(s)] for sp in SPLITS[:3] for s in seeds]
+    if name == "long":                 # baseline strength: drone only and drone + AlphaEarth at twice the schedule
+        return [["--split", sp, "--arm", arm, "--seed", str(s), "--epochs", str(2 * cfg["epochs"])]
+                for sp in SPLITS[:3] for s in seeds for arm in ("drone", "drone_ae")]
     raise SystemExit(f"unknown stage {name}")
 
 

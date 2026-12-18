@@ -307,3 +307,13 @@ def test_segformer_multi_injection_and_round2_stages():
     d = stage("dropout", cfg, ns)
     assert len(d) == 18 and {r[r.index("--aux-dropout") + 1] for r in d} == {"0.3", "0.5"} and not any("within" in r for r in d)
     assert len(stage("headline_multi", cfg, ns)) == 9
+
+
+def test_posthoc_rules_and_cells():
+    from fusion.posthoc import cell_of, combine
+    iy, ix = cell_of(dict(left=1000.0, top=2000.0, res=0.1), dict(x0=990.0, y1=2010.0, cell=10.0), 0, 0, 512)
+    assert ix[0] == 1 and ix[-1] == 6 and iy[0] == 1 and iy[99] == 1 and iy[100] == 2
+    zd, zs = torch.tensor([2.0, -1.0, -3.0]), torch.tensor([-1.0, 2.0, 1.0])
+    p = combine(zd, zs, (1.0, 0.0, 0.5))
+    assert p["drone"].tolist() == [True, False, False] and p["satellite"].tolist() == [False, True, True]
+    assert p["product"].tolist() == [True, True, False] and p["fitted"].tolist() == [True, False, False]

@@ -239,7 +239,9 @@ and added back as a residual. Reasons:
 All three share the encoder, decoder, schedule and loss. The cost of each (parameters,
 multiply-adds, time, memory) is measured in the README.
 
-**Alternative we would test second (not run): late fusion.** Train the satellite-only classifier
+**Alternative we would test second: late fusion.** (Its post hoc form, with no joint training,
+was run later at a reviewer's request; see the README, "Does the network need to be fused at all?".
+The end-to-end form below was not.) Train the satellite-only classifier
 separately, upsample its mangrove logit and add it to the drone logit with a learned weight (or
 feed it as one extra input channel). It is the design most robust to a bad auxiliary input
 (Audebert et al.), it costs one channel instead of 64, and it lets the satellite branch be trained

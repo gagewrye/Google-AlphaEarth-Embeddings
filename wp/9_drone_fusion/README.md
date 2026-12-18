@@ -30,7 +30,12 @@ The literature review and the design choice are in `LIT_REVIEW.md`.
    Carlos). Dropping the input for 30% of training crops mostly repairs that (0.61) at the price
    of part of the gain. And with a single training region the 8-class fused model got *worse* at mangrove on
    an unseen site (Puerto San Carlos, -0.23). See "8 classes" and "What a deliverable needs".
-6. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
+6. **A reviewer's three checks (round three) leave the result standing.** The gain is the same
+   at twice the training schedule (+0.055, +0.083, +0.186). Combining the drone-only model with
+   a satellite-only map after the fact gets a quarter to 70% of the gain; the fused network is
+   0.04 to 0.06 IoU better. A shifted AlphaEarth input loses a smaller share of its gain than
+   Sentinel-2 at every site, though not less IoU.
+7. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
    inference time, and keeps all of the gain of stacking 64 full-resolution channels at the
    input, which costs 61% more multiply-adds and 63% more inference time.
 
@@ -118,6 +123,65 @@ Site held out, AlphaEarth against drone only (`results/strata.csv`, `class_fp.cs
 - A 10 m input cannot sharpen an edge, and it does not: where edges improve, it is because whole
   patches were being missed.
 
+## Does the network need to be fused at all? Post hoc fusion
+
+Asked by a reviewer; this is the late-fusion alternative named in the literature review, in its
+simplest form. No fused network is trained: the drone-only U-Net's mangrove logit is combined per
+0.1 m pixel with the logit of the satellite-only logistic regression for the 10 m cell the pixel
+falls in (`fusion/posthoc.py`, `results/posthoc.csv`; site held out, the three drone-only
+checkpoints, same test tiles as the fused runs).
+
+- `product`: predict mangrove where logit_drone + logit_satellite > 0 (the product of the two
+  odds). Nothing is fitted.
+- `fitted`: a logistic regression on the two logits, fitted on pixels of the training sites only.
+
+Mangrove IoU, mean over seeds; in brackets the paired difference against drone only (sd 0.000 to 0.013):
+
+| site | input | drone only | satellite only, same tiles | post hoc, product | post hoc, fitted | fused U-Net (bottleneck) |
+|---|---|---|---|---|---|---|
+| Jamaica | AlphaEarth | 0.735 | 0.588 | 0.750 (+0.015) | 0.748 (+0.013) | 0.795 (+0.059) |
+| La Paz | AlphaEarth | 0.764 | 0.701 | 0.800 (+0.036) | 0.788 (+0.024) | 0.839 (+0.075) |
+| Puerto San Carlos | AlphaEarth | 0.670 | 0.785 | 0.809 (+0.140) | 0.711 (+0.041) | 0.866 (+0.196) |
+| Jamaica | Sentinel-2 | 0.735 | 0.578 | 0.692 (-0.043) | 0.742 (+0.007) | 0.763 (+0.028) |
+| La Paz | Sentinel-2 | 0.764 | 0.643 | 0.769 (+0.005) | 0.770 (+0.006) | 0.814 (+0.050) |
+| Puerto San Carlos | Sentinel-2 | 0.670 | 0.790 | 0.790 (+0.121) | 0.706 (+0.036) | 0.768 (+0.099) |
+
+- **Part of the gain needs no fused network.** Multiplying the two models' odds gives +0.015,
+  +0.036 and +0.140 with AlphaEarth: a quarter, a half and about 70% of the fused network's gain.
+- **The fused network is better than post hoc fusion with AlphaEarth at every site**, by 0.045,
+  0.039 and 0.057 IoU, several times the seed sd. With Sentinel-2 it is better at Jamaica and La
+  Paz and worse at Puerto San Carlos (0.768 against 0.790), where the satellite-only map alone
+  already scores 0.790 and the fused Sentinel-2 network does not reach it.
+- **The product rule is not safe by itself:** with Sentinel-2 in Jamaica it is 0.04 *below*
+  drone only, because the satellite-only model over-calls mangrove there (precision 0.59) and
+  the rule has no way to discount it.
+- **The fitted rule is safe and weak.** It never falls below drone only, and gains 0.01 to 0.04.
+  Its weights favour the drone model (about 0.9 to 1.0 on the drone logit, 0.13 to 0.28 on the
+  satellite logit) because it is fitted where the drone model was trained and is most
+  confident; that is exactly the confidence that does not transfer to a new site.
+- **Answer:** fusion inside the network is not required to get a benefit, but it is worth 0.04
+  to 0.06 IoU over the best simple combination with AlphaEarth, it needs no choice of rule, and
+  it costs 3.5% more multiply-adds. Post hoc fusion keeps one advantage: it degrades to exactly
+  the drone-only model when the satellite input is missing.
+
+## Is the baseline strong enough? Twice the schedule
+
+Drone only and drone + AlphaEarth (bottleneck) retrained for 10 epochs of 6,000 crops instead of
+5, site held out, seeds 0-2 (`python -m fusion.queue long`; rows `...:epochs_10` in `results/arms.csv`).
+
+| site | drone only, 5 epochs | drone only, 10 | + AlphaEarth, 5 | + AlphaEarth, 10 | gain at 5 | gain at 10 |
+|---|---|---|---|---|---|---|
+| Jamaica | 0.735 ± 0.009 | 0.742 ± 0.004 | 0.795 ± 0.005 | 0.797 ± 0.021 | +0.059 ± 0.004 | +0.055 ± 0.021 |
+| La Paz | 0.764 ± 0.020 | 0.751 ± 0.025 | 0.839 ± 0.010 | 0.833 ± 0.016 | +0.075 ± 0.014 | +0.083 ± 0.013 |
+| Puerto San Carlos | 0.670 ± 0.015 | 0.686 ± 0.021 | 0.866 ± 0.021 | 0.871 ± 0.002 | +0.196 ± 0.020 | +0.186 ± 0.021 |
+
+- **The gain survives.** Doubling the schedule moves the drone-only model by -0.013 to +0.016
+  IoU, inside its seed sd, and the paired gain from AlphaEarth is the same within noise at every
+  site (all three seeds positive at each: +0.034 to +0.075, +0.071 to +0.097, +0.161 to +0.202).
+- The drone-only model is not undertrained at 5 epochs; its limit on a new site is transfer, not
+  optimisation. The 10-epoch fused models still read the embedding (shuffled-input loss 0.28 /
+  0.18 / 0.44).
+
 ## Controls
 
 **Shuffled input.** In the table above: training with a random tile's input gives no gain, so
@@ -149,7 +213,9 @@ with the best fit is the estimate. + = the orthomosaic fits best when moved east
 Tested on the trained models without retraining, and on the satellite-only logistic regression
 where the input is the whole signal. Full table: `results/sensitivity.csv`.
 
-**Alignment: not supported. Both inputs tolerate a one-pixel shift, about equally.**
+**Alignment: not supported in absolute IoU; supported as a share of what each input adds.**
+Both inputs tolerate a one-pixel shift. AlphaEarth loses as much IoU as Sentinel-2 or more, but a
+smaller part of its own gain, at every site and both shift sizes.
 
 IoU lost when the input is read 1 or 2 satellite pixels off (mean of four directions; site held out):
 
@@ -165,6 +231,52 @@ IoU lost when the input is read 1 or 2 satellite pixels off (mean of four direct
   Carlos, where it also carries twice the gain. In the satellite-only model the two are within 0.01.
 - A one-pixel error costs a fused model under 0.01 IoU and two pixels under 0.03, against gains
   of 0.06 to 0.20. Misregistration of the size measured above is not what limits the result.
+- **Sign convention** of the variant `shift:<input>:dx,dy`: for a drone tile at ground position
+  P the model is given the satellite raster's values at P + (10 dx, 10 dy) metres, x east and y
+  north. "Read east" (dx = +1) means the raster's content has moved 10 m west as seen from the
+  tile; it is the correction for an orthomosaic that sits 10 m west of where it should.
+- **Per direction** (`fusion/shifts.py`, `results/shift_directions.csv`; IoU lost, mean of 3
+  seeds, seed sd 0.000 to 0.007; negative = IoU rises):
+
+  | site | input | 1 px: east / north / south / west | 2 px: east / north / south / west |
+  |---|---|---|---|
+  | Jamaica | Sentinel-2 | 0.000 / 0.001 / 0.000 / 0.002 | 0.001 / 0.004 / 0.002 / 0.004 |
+  | Jamaica | AlphaEarth | 0.000 / 0.001 / 0.002 / 0.002 | 0.002 / 0.005 / 0.006 / 0.006 |
+  | La Paz | Sentinel-2 | 0.000 / 0.007 / -0.001 / 0.009 | 0.010 / 0.017 / 0.005 / 0.022 |
+  | La Paz | AlphaEarth | 0.010 / 0.000 / 0.003 / -0.003 | 0.022 / 0.005 / 0.009 / -0.001 |
+  | Puerto San Carlos | Sentinel-2 | 0.009 / 0.017 / -0.008 / 0.002 | 0.025 / 0.040 / -0.007 / 0.014 |
+  | Puerto San Carlos | AlphaEarth | 0.011 / 0.024 / -0.011 / 0.007 | 0.036 / 0.056 / -0.008 / 0.030 |
+
+  The four-direction mean hides a spread: the worst direction costs up to 0.024 IoU at one
+  pixel and 0.056 at two (AlphaEarth, Puerto San Carlos, reading north).
+- **The direction that raises IoU at Puerto San Carlos is the one that corrects the measured
+  offset.** Reading one pixel south raises IoU by 0.011 (AlphaEarth) and 0.008 (Sentinel-2), in
+  every seed. The registration estimate above says the Puerto San Carlos orthomosaics fit best
+  when moved 8 to 14 m south, that is, their tiles show ground about one pixel south of their
+  nominal position, which is what reading south corrects; reading north doubles the error and is
+  the worst direction. Two independent measurements agree on a one-pixel north-south error at
+  this site, and correcting it would add about 0.01 IoU. At La Paz, where the measured offset is
+  about half a pixel (east and south), the directions do not line up as cleanly: Sentinel-2
+  barely moves reading east or south (0.000, -0.001), and AlphaEarth improves slightly reading
+  west (-0.003).
+- **As a share of each input's own gain over drone only** (`results/shift_share.csv`):
+
+  | site | input | gain | 1 px loss | share of gain | 2 px loss | share of gain |
+  |---|---|---|---|---|---|---|
+  | Jamaica | Sentinel-2 | 0.028 | 0.0008 | 2.8% | 0.0029 | 10.3% |
+  | Jamaica | AlphaEarth | 0.059 | 0.0012 | 2.1% | 0.0047 | 8.0% |
+  | La Paz | Sentinel-2 | 0.050 | 0.0037 | 7.5% | 0.0136 | 27.2% |
+  | La Paz | AlphaEarth | 0.075 | 0.0025 | 3.3% | 0.0087 | 11.6% |
+  | Puerto San Carlos | Sentinel-2 | 0.099 | 0.0048 | 4.9% | 0.0180 | 18.3% |
+  | Puerto San Carlos | AlphaEarth | 0.196 | 0.0079 | 4.0% | 0.0284 | 14.5% |
+
+  This confirms the reviewer's reading (about 8% against 10%, 12% against 27%, 15% against 18%
+  at two pixels). AlphaEarth loses more absolute IoU at Jamaica and Puerto San Carlos and less
+  at La Paz, but a smaller share of its gain at all three sites and both shift sizes. The gains
+  in the denominators have seed sds of 0.002 to 0.033 (the La Paz Sentinel-2 gain is 0.050 ±
+  0.028), so the size of the difference in share is uncertain, most of all at La Paz; its sign
+  is the same six times out of six. So: the embedding does not make misregistration cost less
+  IoU, it makes it cost less of what the input is worth.
 - **Smoothness does not separate them either.** The correlation between a pixel and its
   neighbour 10 / 20 / 30 m away, averaged over channels, is 0.96-0.97 / 0.91-0.93 / 0.85-0.88 for Sentinel-2 and
   0.97 / 0.92-0.94 / 0.85-0.88 for AlphaEarth within chunks (`results/autocorrelation.csv`); the drone
@@ -481,7 +593,7 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
 
 ## What was cut, and what is not verified
 
-- **Not run:** late fusion (the alternative named in the review); drone + both with FiLM or
+- **Not run:** late fusion trained end to end (the post hoc form was run, above); drone + both with FiLM or
   full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
   a tide-height covariate; input dropout with FiLM or on the 8-class models.
 - **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
@@ -498,7 +610,7 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
 - **Multiply-adds** count convolution and linear layers; SegFormer's attention products are not
   counted, so its figure is a lower bound.
 - The lit review's citations were each opened; which ones rest on the abstract alone is marked there.
-- GPU time used: about 16.1 hours of the 23 allowed (12, + 6 for the 8-class addition, + 5 for the dropout and second SegFormer follow-ups, which took 2.3).
+- GPU time used: about 17.6 hours of the 26 allowed (12; + 6 for the 8-class addition; + 5 for the dropout and second SegFormer follow-ups, which took 2.3; + 3 for the reviewer's controls, which took 1.5).
 
 ## Reproduce
 
@@ -518,9 +630,12 @@ python -m fusion.queue headline --arm drone_ae --fusion bottleneck --splits loso
 python -m fusion.queue headline_fuselr --arm drone_ae --fusion bottleneck --splits loso_la_paz loso_puerto_san_carlos loso_jamaica
 python -m fusion.queue dropout headline_multi && python -m fusion.missing --only drop0 multi
 python -m fusion.labelcheck            # label_question_*.csv
+python -m fusion.shifts                # shift_directions.csv, shift_share.csv
+python -m fusion.posthoc               # posthoc.csv
+python -m fusion.queue long            # drone and drone + AlphaEarth at 10 epochs
 python -m fusion.report && python -m fusion.report8    # summary.csv, arms.csv, tables.md, tables8.md, ...
 python -m fusion.wandb_clean
-pytest wp/9_drone_fusion/tests         # 15 tests on synthetic data
+pytest wp/9_drone_fusion/tests         # 16 tests on synthetic data
 ```
 
 W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.

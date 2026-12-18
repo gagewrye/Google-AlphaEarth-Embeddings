@@ -155,6 +155,7 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    default_epochs = cfg["epochs"]
     for k, v in (("epochs", a.epochs), ("crops_per_epoch", a.crops), ("batch", a.batch), ("lr", a.lr)):
         if v is not None:
             cfg[k] = v
@@ -162,7 +163,8 @@ def main(argv=None):
     inputs = cfg["arms"][a.arm]
     name = a.name or "_".join([a.arch, a.arm] + ([fusion] if inputs else []) + (["shuftrain"] if a.shuffle_train else [])
                               + ([f"fuselr{a.fusion_lr_mult:g}"] if a.fusion_lr_mult != 1 else [])
-                              + ([f"drop{a.aux_dropout:g}"] if a.aux_dropout else []) + [a.split, f"s{a.seed}"])
+                              + ([f"drop{a.aux_dropout:g}"] if a.aux_dropout else [])
+                              + ([f"ep{cfg['epochs']}"] if cfg["epochs"] != default_epochs else []) + [a.split, f"s{a.seed}"])
     out = Path(cfg["results_dir"]) / "runs" / f"{name}.json"
     if out.exists() and not a.force:
         print(f"{name}: done already")
@@ -211,6 +213,7 @@ def main(argv=None):
     notes = (f"WP9: {what}{', ' + fusion + ' fusion' if inputs else ''}"
              f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}; "
              f"{a.arch}, split {a.split}, seed {a.seed}."
+             f"{' Schedule of ' + str(cfg['epochs']) + ' epochs instead of ' + str(default_epochs) + '.' if cfg['epochs'] != default_epochs else ''}"
              f"{' Fusion block at ' + format(a.fusion_lr_mult, 'g') + 'x the learning rate.' if a.fusion_lr_mult != 1 else ''}"
              f"{' Satellite input dropped (set to its mean) for ' + format(a.aux_dropout, 'g') + ' of training crops.' if a.aux_dropout else ''} {a.note}").strip()
     run = None

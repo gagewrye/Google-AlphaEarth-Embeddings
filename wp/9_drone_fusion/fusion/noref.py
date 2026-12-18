@@ -61,7 +61,7 @@ def cell_table(data, c, cfg, min_px):
                 rasters[(inp, tag)], grid = r, g
     ch = Chunk10(np.load(Path(data) / "agg" / f"{c['name']}.npz"), grid, rasters[("ae", "flight")].shape[1:])
     man, non = ch.at("man"), ch.at("non")
-    return dict(rasters=rasters, man=man, non=non, keep=(man + non) >= min_px)
+    return dict(rasters=rasters, man=man, non=non, keep=(man + non) >= min_px, grid=grid)
 
 
 def design(tab, feats, spec=None):
@@ -83,10 +83,27 @@ def variants(feats, shift_px):
     return [(n, s) for n, s in out if s or n == "base"]
 
 
-def main():
+def fit_logreg(tabs, site, train, feats, max_train=200000):
+    """The satellite-only classifier of one split: standardised logistic regression on the training chunks' cells."""
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
+    X = np.concatenate([design(tabs[n], feats) for n in train])
+    man = np.concatenate([tabs[n]["man"][tabs[n]["keep"]] for n in train])
+    non = np.concatenate([tabs[n]["non"][tabs[n]["keep"]] for n in train])
+    w = (man + non) / 1e4                                   # equal weight per training site, as in the drone runs' sampler
+    s = np.concatenate([[site[n]] * int(tabs[n]["keep"].sum()) for n in train])
+    for k in np.unique(s):
+        w[s == k] /= w[s == k].sum()
+    if len(X) > max_train:
+        keep = np.random.default_rng(0).choice(len(X), max_train, replace=False)
+        X, man, non, w = X[keep], man[keep], non[keep], w[keep]
+    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+    model.fit(X, man >= non, logisticregression__sample_weight=w * len(w))
+    return model
+
+
+def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config")
     ap.add_argument("--min-px", type=int, default=500, help="labelled 0.1 m pixels a cell needs (of 10,000)")
@@ -100,19 +117,7 @@ def main():
     rows = []
     for split, (train, test) in make_splits(chunks, cfg).items():
         for fname, feats in FEATURES.items():
-            X = np.concatenate([design(tabs[n], feats) for n in train])
-            man = np.concatenate([tabs[n]["man"][tabs[n]["keep"]] for n in train])
-            non = np.concatenate([tabs[n]["non"][tabs[n]["keep"]] for n in train])
-            # equal weight per training site, as in the drone runs' sampler
-            w = (man + non) / 1e4
-            s = np.concatenate([[site[n]] * int(tabs[n]["keep"].sum()) for n in train])
-            for k in np.unique(s):
-                w[s == k] /= w[s == k].sum()
-            if len(X) > a.max_train:
-                keep = np.random.default_rng(0).choice(len(X), a.max_train, replace=False)
-                X, man, non, w = X[keep], man[keep], non[keep], w[keep]
-            model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
-            model.fit(X, man >= non, logisticregression__sample_weight=w * len(w))
+            model = fit_logreg(tabs, site, train, feats, a.max_train)
             for vname, spec in variants(feats, cfg["shift_px"]) + [("shuffle", "shuffle")]:
                 per = {}
                 for n in test:
