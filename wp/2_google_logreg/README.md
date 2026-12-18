@@ -14,7 +14,7 @@ tasks tuned ridge does not beat kNN.
 
 Only 6 evaluations reproduce Google's reported numbers within 2 points for all three of Google's
 probes, so "beats Google's reported score" can be claimed only there (4 of those 6 are wins). The
-other 9 gaps were followed up (see the lead section): our year mapping causes none of them, 3 are
+other 9 gaps were followed up (see the lead section): our year mapping is ruled out for the 7 it could be tested on (the other 2 were not tested), 3 are
 explained with a test, 5 fit documented differences that the release cannot test, and 1 (ASTER)
 is unexplained.
 
@@ -117,7 +117,7 @@ to +0.1 points. Neither accounts for a gap above, apart from ASTER's linear prob
 ## Lead: are the reproduction gaps caused by our own choices?
 
 Follow-up run on 2026-12-16/17 (`aef_eval/lead_checks.py`; lead note in `leads/`). It rules out our
-year mapping as the cause of any gap, explains three of the nine gaps and leaves one unexplained.
+year mapping as the cause for the seven gaps where a year shift could be run, explains three of the nine gaps and leaves one unexplained.
 
 ### Where each evaluation stands
 
