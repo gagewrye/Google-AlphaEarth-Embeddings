@@ -110,6 +110,15 @@ Per-region means and standard deviations for every model are in `results/per_reg
 - **Ranking is not stable across seeds either.** The same model is best in all three seeds in
   only 3 regions: Jamaica (SegFormer), Mahakam (logistic regression) and Para (torch MLP).
 
+## Lead: a few local labels fix Papua for logistic regression
+`python wp/4_loro/papua_labels.py run | summarize | wandb`; note in
+`leads/2026-12-17-papua-local-labels.md`, tables in `results/papua_labels/`. Adding 30 Papua
+pixels (15 mangrove, 15 coastal forest; weighted as one region, WP5's protocol) lifts logistic
+regression on the other Papua chips from 0.464 ± 0.192 to 0.920 ± 0.078 mangrove IoU, and the
+share of forest called mangrove from 99.6% to 1.4%. kNN goes from 0.838 to 0.900. A pixel-sampled
+regularized MLP is already at 0.918 with no local labels and stable across seeds, so the seed
+instability of the chip-trained MLP in the main table is not explained or cured here.
+
 ## Check against the README (4 held-out regions)
 The checked-in LORO folds trained on only the 3 other original regions (`train_px` 90,024 and 900
 chips in `results/model_comparison/*/holdout_*.json`), not on 10. The `loro_orig4` control repeats
