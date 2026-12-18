@@ -4,11 +4,19 @@
 
 ## Answer
 
-**Partly, and the gap is a difference of target. The drone labels measure mangrove canopy; the
-2020 training labels (GMW v3) measure mangrove extent. The maps find almost all drone-labelled
-canopy (recall 0.95-1.00) but, like the extent labels they were trained on, also mark mud, water
-and gaps in and beside the stands. Against the canopy target mangrove IoU is 0.43 in Jamaica and
-0.61-0.70 in Baja California Sur; against the extent labels the same models score 0.83-0.87.**
+**Partly, and most of the gap comes from the training labels. The maps find almost all
+drone-labelled canopy (recall 0.95-1.00) but, like the GMW v3.0 labels they were trained on, also
+mark mud, water and gaps in and beside the stands. Against drone canopy mangrove IoU is 0.43 in
+Jamaica and 0.61-0.70 in Baja California Sur; against the v3-based labels the same models score
+0.83-0.87.**
+
+**Revised 2026-12-18.** This section first called the gap a difference of target (drone labels
+measure canopy, GMW measures extent). What was measured since: GMW v3.0 (25 m) and GMW v4.0
+(10 m), both extent maps for 2020, agree with each other at only 0.40-0.71 IoU on these drone
+cells, and v4.0 scores 0.70-0.81 IoU against drone canopy where v3.0 scores 0.33-0.61. The same
+logistic regression trained on labels rebuilt from v4.0 scores 0.70-0.82 against canopy with the
+region held out. Extent against canopy accounts for what is left (v4.0 still marks 300 to 1,593
+cells per site with under half canopy), not for the gap reported below. See the addendum.
 
 All numbers below are measured, by `python -m drone_val.score` (commit dfe9bec,
 2026-12-16), with the drone fraction threshold at 0.5, the argmax map, the flight-year
@@ -65,15 +73,17 @@ On pixels where the 2020 label is defined, threshold 0.5, logreg with the region
   so it does not depend on the November 2026 relabelling.
 - **It is not change between 2020 and the flight.** Applied to the 2020 embeddings the Jamaica
   maps score 0.438 (held out) and 0.445 (pooled) against canopy, within 0.02 of the 2022 scores.
-- **Interpretation.** GMW v3 maps mangrove *extent* at about 25 m, which includes mud flats,
-  channels and gaps inside and beside stands; the drone labels measure *canopy* (confirmed by
-  Gage). A model trained on extent labels learns extent. The embeddings do carry the canopy
-  distinction at 10 m: the held-out models side with canopy on 9% of the disputed pixels in
-  Jamaica, 43% in La Paz and 37% in Puerto San Carlos.
-- **What this cannot settle.** Whether GMW's extent is itself too generous is not something
-  canopy labels can decide. What can be measured is how much of the gap a canopy-supported
-  training label removes and what it costs against the extent labels: the follow-up lead
-  (`leads/2026-12-16-canopy-supported-labels.md`).
+- **Interpretation (revised 2026-12-18).** GMW v3.0 maps mangrove extent at about 25 m and
+  marks mud flats, channels and gaps inside and beside stands; the drone labels measure canopy
+  (confirmed by Gage). A model trained on v3.0 labels learns v3.0's extent. The embeddings do
+  carry the distinction at 10 m: the held-out models side with canopy on 9% of the disputed
+  pixels in Jamaica, 43% in La Paz and 37% in Puerto San Carlos.
+- **How much is the product and how much the target.** This was first left open ("whether
+  GMW's extent is too generous is not something canopy labels can decide"). The 10 m GMW v4.0
+  answers part of it: it is also an extent map, it agrees with v3.0 at only 0.40-0.71 IoU on
+  these cells, and it is far closer to drone canopy (0.70-0.81 IoU against 0.33-0.61). Most of
+  the gap is v3.0, not the definition of extent. The addendum has the numbers; the earlier
+  follow-up (`leads/2026-12-16-canopy-supported-labels.md`) repaired the v3.0 labels with NDVI.
 - The extent label also masks canopy pixels as "ambiguous": 1,994 of the 4,207 masked Jamaica
   pixels have at least 50% canopy.
 - Jamaica is uneven: per chunk, extent-label IoU against canopy runs from 0.05 to 0.84
@@ -175,8 +185,9 @@ is more than twice the canopy area (0.72 of pixels against a mean canopy cover o
   pooled logreg's own year-to-year agreement, so it removes pixels where that map is unsure and
   flatters the maps. Unmasked scores are 0.02-0.07 lower and are in every table.
 - **One annotator, few sites.** 13 chunks at three sites; the La Paz result rests on one chunk.
-- **Canopy vs extent.** The drone labels measure canopy at flight time and the training labels
-  measure extent, so the mangrove scores above are agreement with canopy, not a test of GMW's extent.
+- **Canopy vs extent.** The drone labels measure canopy at flight time and GMW maps extent, so
+  the mangrove scores above are agreement with canopy. They are not by themselves a test of an
+  extent map; the comparison of GMW v3.0 with v4.0 in the addendum is what shows v3.0 over-maps.
 - Models scored are the per-pixel ones (logreg, MLP, kNN). FCN and SegFormer were not run.
 
 ## Lead: canopy-supported training labels
@@ -377,7 +388,8 @@ every row, the 0.3 and 0.7 thresholds and the cells where the training label is 
   0.5 GB global shapefile per year and was not downloaded; GMW v4.0 was used as the mask.
 - Whether any E4E label reached GMW v4.0's reference samples was not checked.
 - Three sites, 13 chunks; La Paz is one chunk. The `stable` cells come from an embedding map.
-- Not done: retraining the embedding models on v4.0-based labels.
+- The embedding rows above are the models trained on v3-based labels; the refit on v4.0 labels
+  follows.
 
 Reproduce (after the main steps; the NDVI rows need WP8's cache, paths in `config.yaml`):
 
@@ -386,6 +398,76 @@ python -m drone_val.products fetch     # data/products/ (Zenodo tiles), results/
 python -m drone_val.products score     # results/products/*.csv
 python -m drone_val.products report > results/products/tables.md
 ```
+
+### Refit on labels rebuilt from GMW v4.0
+
+Code: `drone_val/refit_v4.py`. Tables: `results/products_v4labels/tables.md`. Measured; 18
+logistic-regression fits, each a W&B run in group `wp3`.
+
+**Reading.** A logistic regression on AlphaEarth trained on v4.0 labels, with the site's region
+held out, matches GMW v4.0 itself against drone canopy in Jamaica (0.699 against 0.701) and at
+La Paz (0.820 against 0.810) and falls 0.03 short at Puerto San Carlos (0.746 against 0.778); it
+does not beat v4.0 by more than 0.01 anywhere. That holds only when the pixels that v3.0 alone
+calls mangrove stay in training as not mangrove: with those pixels left out, Jamaica reaches 0.51.
+
+**Labels.** GMW v4.0 was put on all 3,300 shared chips (`leads/label_product/`, nearest
+neighbour on each chip's UTM grid). The source layers of the other ten classes are not on disk
+and Earth Engine is in restricted mode, so the v4.0 label is the v3-based label with the mangrove
+class replaced: mangrove where v4.0 says so, the old class elsewhere, masked where the old label
+was masked and v4.0 is not mangrove. Pixels that only v3.0 calls mangrove (2.2 million of 48.6
+million defined chip pixels) have no known class, hence two variants:
+- `v4 labels, v3-only left out`: those pixels are dropped from training.
+- `v4 labels, v3-only kept`: they are kept as a twelfth class, "not mangrove, class unknown".
+
+Everything else is `train_models.py` unchanged: same sampler, splits, seeds 0-2, scikit-learn
+logistic regression, flight-year embedding, argmax map. The package has no Sentinel composite
+logistic regression, so none was refit here (the benchmark lead below has one).
+
+**Mangrove IoU against drone canopy ≥ 0.5, all cells / `stable` cells; precision / recall on all
+cells.** Same cells as the table above; mean over seeds 0-2.
+
+| map | Jamaica | La Paz | Puerto San Carlos |
+|---|---|---|---|
+| GMW v4.0 2020 itself | 0.701 / 0.710; 0.77 / 0.89 | 0.810 / 0.811; 0.84 / 0.96 | 0.778 / 0.789; 0.82 / 0.94 |
+| logreg, v3-based labels, region held out | 0.404 / 0.425; 0.41 / 0.97 | 0.629 / 0.674; 0.63 / 1.00 | 0.676 / 0.694; 0.71 / 0.93 |
+| logreg, v4 labels, v3-only left out, held out | 0.505 / 0.512; 0.51 / 0.97 | 0.789 / 0.789; 0.80 / 0.98 | 0.739 / 0.752; 0.81 / 0.89 |
+| **logreg, v4 labels, v3-only kept, held out** | **0.699 / 0.709**; 0.74 / 0.93 | **0.820 / 0.821**; 0.84 / 0.97 | **0.746 / 0.758**; 0.84 / 0.87 |
+| logreg, v3-based labels, pooled | 0.410 / 0.428; 0.41 / 0.98 | 0.540 / 0.614; 0.54 / 1.00 | 0.606 / 0.660; 0.62 / 0.98 |
+| logreg, v4 labels, v3-only left out, pooled | 0.519 / 0.524; 0.53 / 0.97 | 0.676 / 0.678; 0.68 / 1.00 | 0.689 / 0.700; 0.71 / 0.96 |
+| logreg, v4 labels, v3-only kept, pooled | 0.694 / 0.703; 0.73 / 0.93 | 0.765 / 0.765; 0.77 / 1.00 | 0.723 / 0.734; 0.76 / 0.93 |
+| logreg, v4 labels (v3-only kept), held out, and NDVI rule | 0.782 / 0.794 | 0.647 / 0.647 | 0.802 / 0.816 |
+
+- Seed spread is 0.002-0.006 for the `v3-only kept` rows and up to 0.03 in Jamaica for the
+  `left out` rows.
+- The refit map follows v4.0: its IoU with the GMW v4.0 extent on these cells is 0.82 / 0.90 /
+  0.86 (held out, `v3-only kept`), where the v3-trained map has 0.48 / 0.71 / 0.81.
+- Why the variant matters: with the v3-only pixels dropped, nothing in training says that the
+  ground between the two extents is not mangrove, and the model fills it in (Jamaica: 5,599
+  cells mapped with under half canopy, against 2,011 with the pixels kept and 8,600 for the
+  v3-trained map).
+- Pooled training is again no better than held out against canopy.
+- With the NDVI rule on top, the label product stops mattering (within 0.03 of the v3-trained
+  rows at every site).
+- Against the v4.0 labels of its own held-out region the refit scores 0.88 (Jamaica) and 0.91
+  (`mexico_pacific`) with `v3-only kept` (`results/products_v4labels/train_metrics_v4n.csv`).
+- The earlier NDVI `relabel` variant on v3.0 labels reached 0.658 in Jamaica and 0.745 / 0.735
+  in Baja (held-out logreg, `stable` cells); v4.0 labels give 0.709 / 0.821 / 0.758 there.
+
+```bash
+python -m leads.label_product.lp fetch               # GMW v4.0 on the shared chips (from wp/3_drone)
+python -m drone_val.refit_v4                         # v3-only left out -> data/models_v4labels/
+python -m drone_val.refit_v4 --variant v4n           # v3-only kept
+python -m drone_val.products score --model-dirs models models_v4labels --results-dir results/products_v4labels
+python -m drone_val.products report --results-dir results/products_v4labels > results/products_v4labels/tables.md
+```
+
+### Does the benchmark depend on the label product?
+
+Outside this package's subject, so it has its own folder, README, tests and results:
+`leads/label_product/`. In short: on the 11 regions' chips GMW v3.0 and v4.0 agree at 0.74-0.96
+IoU where the v3-based label is defined; AlphaEarth stays ahead of the Sentinel-2 + Sentinel-1
+composite for logistic regression under v4.0 labels, by 0.006-0.016 instead of 0.025; Jamaica
+stops being a hard region and Papua does not.
 
 ## What was scored
 
@@ -510,6 +592,8 @@ with `--labels-dir`, `--label-key`, `--chips-dir`, `--data-dir`. `run_all.sh` ru
 | `results/products/product_scores.csv`, `product_detail.csv` | addendum: GMW v3.0, GMW v4.0, canopy cover, embedding maps and NDVI rule on the same cells (mean over seeds, and per seed) |
 | `results/products/extent_agreement.csv`, `shift_check.csv` | addendum: each map against canopy and against the v3.0 extent; registration check |
 | `results/products/summary.csv`, `tables.md`, `sources.json` | addendum: team-format rows, generated tables, Zenodo records and tiles used |
+| `results/products_v4labels/` | addendum: the same tables with the logreg refit on GMW v4.0 labels added; `train_metrics.csv` (v3-only left out) and `train_metrics_v4n.csv` (kept) |
+| `leads/label_product/` | lead: GMW v3.0 against v4.0 on the 11 regions' chips and LORO under each label product |
 
 Nothing derived from the drone data is committed except these aggregate tables. The 10 m
 fraction rasters, embeddings and models stay in the gitignored `data/`.

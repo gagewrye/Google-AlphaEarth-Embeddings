@@ -294,8 +294,12 @@ def shift_rows(pieces, layer, name, max_shift=1, t=0.5):
 def site_candidates(d, s, label_year, layers, models, ndvi=None, ndvi_threshold=None):
     """Every map as (name, seed, bool [N]), the cells every one of them is defined on, the label's
     own defined cells, and the continuous canopy estimates. layers: {key: uint8 [N]}."""
-    from .score import IGNORE, predict
+    from .score import IGNORE, model_proba
     n = len(d["x"])
+
+    def is_mangrove(b, X):            # the argmax class is mangrove (as score.predict; any class ids)
+        return np.asarray(b["classes"])[model_proba(b["model"], X).argmax(1)] == 1
+
     gmw3 = d["aux"][f"gmw{label_year}"] > 0
     gmw4 = layers["gmw4_2020"] == 1
     lab = d["aux"][f"class{label_year}"].astype(int)
@@ -304,17 +308,17 @@ def site_candidates(d, s, label_year, layers, models, ndvi=None, ndvi_threshold=
     ok = np.ones(n, bool)
     emb = {}
     for (split, name, seed), b in sorted(models.items()):
-        if name != "logreg" or split not in (f"holdout_{s['holdout']}", "pooled"):
-            continue
+        if not name.startswith("logreg") or split not in (f"holdout_{s['holdout']}", "pooled"):
+            continue                # logreg, or logreg_<tag> for a refit on other labels
         kind = "pooled" if split == "pooled" else "heldout"
-        emb[(kind, seed)] = predict(b, d["emb"][s["year"]])[0] == 1
-        cands.append((f"alphaearth_logreg_{kind}", seed, emb[(kind, seed)]))
+        emb[(f"{name}_{kind}", seed)] = is_mangrove(b, d["emb"][s["year"]])
+        cands.append((f"alphaearth_{name}_{kind}", seed, emb[(f"{name}_{kind}", seed)]))
     if ndvi is not None:
         ok &= np.isfinite(ndvi)
         green = np.nan_to_num(ndvi, nan=-1.0) >= ndvi_threshold
         cands += [("s2_ndvi_rule", None, green), (f"gmw_v3_{label_year}_and_ndvi", None, gmw3 & green),
                   ("gmw_v4_2020_and_ndvi", None, gmw4 & green)]
-        cands += [(f"alphaearth_logreg_{k}_and_ndvi", seed, p & green) for (k, seed), p in sorted(emb.items())]
+        cands += [(f"alphaearth_{k}_and_ndvi", seed, p & green) for (k, seed), p in sorted(emb.items())]
     fcc = {}
     for y in sorted({s["year"], label_year}):
         v = layers.get(f"fcc{y}")
@@ -329,14 +333,16 @@ def site_candidates(d, s, label_year, layers, models, ndvi=None, ndvi_threshold=
     return cands, ok, lab != IGNORE, fcc
 
 
-def run(cfg, data_dir, results_dir, models=None, s2_dir=None, ndvi_thresholds=None, write=True):
-    """Score every product on the same cells. models as in score.run (default: data/models)."""
+def run(cfg, data_dir, results_dir, models=None, s2_dir=None, ndvi_thresholds=None, write=True,
+        model_dirs=("models",)):
+    """Score every product on the same cells. models as in score.run (default: the logreg bundles
+    in data/<model_dirs>; a bundle named logreg_<tag> is scored as its own row)."""
     from . import score as S
     data_dir, results_dir = Path(data_dir), Path(results_dir)
     if models is None:
         import joblib
         models = {}
-        for f in sorted((data_dir / "models").glob("*logreg*.joblib")):
+        for f in [f for m in model_dirs for f in sorted((data_dir / m).glob("*logreg*.joblib"))]:
             b = joblib.load(f)
             models[(f"holdout_{b['holdout']}" if b["holdout"] else "pooled", b["name"], b["seed"])] = b
     thr = json.load(open(ndvi_thresholds))["per_site"] if s2_dir and ndvi_thresholds else {}
@@ -359,7 +365,7 @@ def run(cfg, data_dir, results_dir, models=None, s2_dir=None, ndvi_thresholds=No
             if r["product"] == lab_name and r["cells"] != "label_defined":
                 continue        # the label is undefined on some cells; scored on its own set only
             detail.append(dict(site=site, **r))
-        refs = {c[0]: (c[2], np.ones(len(ok), bool)) for c in cands if c[0] == f"gmw_v3_{ly}"}
+        refs = {c[0]: (c[2], np.ones(len(ok), bool)) for c in cands if c[0] in (f"gmw_v3_{ly}", "gmw_v4_2020")}
         refs[lab_name] = (next(c[2] for c in cands if c[0] == lab_name), lab_ok)
         extent += [dict(site=site, **r) for r in extent_rows(
             [c for c in cands if c[0] != lab_name], canopy, refs, cells["all"])]
@@ -380,7 +386,7 @@ def run(cfg, data_dir, results_dir, models=None, s2_dir=None, ndvi_thresholds=No
         results_dir.mkdir(parents=True, exist_ok=True)
         for k, df in out.items():
             path = results_dir / f"{k}.csv"
-            if path.exists() and path.parent.name != "products":
+            if path.exists() and not path.parent.name.startswith("products"):
                 raise SystemExit(f"{path} exists: results go in their own folder, never over a package CSV")
             df.to_csv(path, index=False, float_format="%.4f")
     return out
@@ -420,7 +426,15 @@ LABELS = [("gmw_v3_2020", "GMW v3.0 2020 extent (25 m)"), ("gmw_v4_2020", "GMW v
           ("s2_ndvi_rule", "Sentinel-2 NDVI rule alone"),
           ("gmw_v3_2020_and_ndvi", "GMW v3.0 and NDVI rule"), ("gmw_v4_2020_and_ndvi", "GMW v4.0 and NDVI rule"),
           ("alphaearth_logreg_heldout_and_ndvi", "AlphaEarth logreg held out and NDVI rule"),
-          ("alphaearth_logreg_pooled_and_ndvi", "AlphaEarth logreg pooled and NDVI rule")]
+          ("alphaearth_logreg_pooled_and_ndvi", "AlphaEarth logreg pooled and NDVI rule"),
+          ("alphaearth_logreg_v4labels_heldout", "AlphaEarth logreg on GMW v4.0 labels, region held out"),
+          ("alphaearth_logreg_v4labels_pooled", "AlphaEarth logreg on GMW v4.0 labels, pooled"),
+          ("alphaearth_logreg_v4labels_heldout_and_ndvi", "AlphaEarth logreg on GMW v4.0 labels held out and NDVI rule"),
+          ("alphaearth_logreg_v4labels_pooled_and_ndvi", "AlphaEarth logreg on GMW v4.0 labels pooled and NDVI rule"),
+          ("alphaearth_logreg_v4nlabels_heldout", "AlphaEarth logreg on GMW v4.0 labels (v3-only kept as not mangrove), region held out"),
+          ("alphaearth_logreg_v4nlabels_pooled", "AlphaEarth logreg on GMW v4.0 labels (v3-only kept as not mangrove), pooled"),
+          ("alphaearth_logreg_v4nlabels_heldout_and_ndvi", "AlphaEarth logreg on GMW v4.0 labels (v3-only kept) held out and NDVI rule"),
+          ("alphaearth_logreg_v4nlabels_pooled_and_ndvi", "AlphaEarth logreg on GMW v4.0 labels (v3-only kept) pooled and NDVI rule")]
 SITES = {"jamaica": "Jamaica", "la_paz": "La Paz", "puerto_san_carlos": "Puerto San Carlos"}
 
 
@@ -471,14 +485,14 @@ def report(results_dir):
             if len(r):
                 out.append(f"| {sname} | {label_of(p)} | " + " | ".join(f3(r.iou.get(x, np.nan)) for x in THRESHOLDS) + " |")
     out += ["", "## Extent against canopy, and extent against extent (all cells, canopy >= 0.5)", "",
-            "| site | map | IoU vs canopy | IoU vs GMW v3.0 2020 | IoU vs 2020 training label | mapped, canopy < 0.5 | canopy >= 0.5, not mapped |",
-            "|---|---|---|---|---|---|---|"]
+            "| site | map | IoU vs canopy | IoU vs GMW v3.0 2020 | IoU vs GMW v4.0 2020 | IoU vs 2020 training label | mapped, canopy < 0.5 | canopy >= 0.5, not mapped |",
+            "|---|---|---|---|---|---|---|---|"]
     for site, sname in sites.items():
         for p in order:
             r = ext[(ext.site == site) & (ext["product"] == p)]
             if len(r):
                 r = r.iloc[0]
-                out.append(f"| {sname} | {label_of(p)} | {f3(r.iou_vs_canopy)} | {f3(r.get('iou_vs_gmw_v3_2020'))} | "
+                out.append(f"| {sname} | {label_of(p)} | {f3(r.iou_vs_canopy)} | {f3(r.get('iou_vs_gmw_v3_2020'))} | {f3(r.get('iou_vs_gmw_v4_2020'))} | "
                            f"{f3(r.get('iou_vs_labels_2020'))} | {r.mangrove_canopy_under:,.0f} | {r.canopy_not_mangrove:,.0f} |")
     fr = sc[sc.threshold.isna() & (sc.cells == "all")]
     if len(fr):
@@ -511,6 +525,7 @@ def main():
     ap.add_argument("--results-dir")
     ap.add_argument("--s2-dir", help="WP8's per-cell Sentinel-2 cache (data/drone); 'none' to skip the NDVI rows")
     ap.add_argument("--ndvi-thresholds", help="WP8's results/drone_threshold.json")
+    ap.add_argument("--model-dirs", nargs="*", default=["models"], help="folders under data/ holding logreg bundles")
     a = ap.parse_args()
     cfg = load_config(a.config)
     data = Path(a.data_dir or HERE / cfg["data_dir"])
@@ -523,7 +538,8 @@ def main():
     elif a.step == "score":
         s2 = a.s2_dir or pc.get("s2_dir")
         s2 = None if s2 in (None, "none") or not Path(s2).exists() else s2
-        out = run(cfg, data, res, s2_dir=s2, ndvi_thresholds=a.ndvi_thresholds or pc.get("ndvi_thresholds"))
+        out = run(cfg, data, res, s2_dir=s2, ndvi_thresholds=a.ndvi_thresholds or pc.get("ndvi_thresholds"),
+                  model_dirs=a.model_dirs)
         t = out["product_scores"]
         with pd.option_context("display.width", 250, "display.max_rows", 500):
             print(t[(t.threshold == 0.5)][["site", "cells", "product", "iou", "iou_sd", "precision",

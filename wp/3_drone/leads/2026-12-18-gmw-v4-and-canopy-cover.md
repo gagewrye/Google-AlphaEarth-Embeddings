@@ -57,7 +57,20 @@ cells as GMW v3.0, the embedding maps and WP8's NDVI rule.
   shapefile per year); GMW v4.0 was used as the mask.
 - Three sites, 13 chunks, La Paz one chunk.
 
-## Next run (not started; needs Gage's go-ahead and Earth Engine out of restricted mode, or v4.0 tiles for all 11 regions from Zenodo)
+## Follow-ups run on 2026-12-18 (approved by the coordinator)
 
-Rebuild the 2020 training label with GMW v4.0 in place of v3.0, refit logreg and the pixel MLP
-with the region held out, and score against canopy and against both extents.
+1. **Refit on v4.0 labels** (`drone_val/refit_v4.py`, `results/products_v4labels/`). Logistic
+   regression on AlphaEarth, region held out, against drone canopy on all cells: Jamaica 0.699,
+   La Paz 0.820, Puerto San Carlos 0.746, where GMW v4.0 itself scores 0.701 / 0.810 / 0.778 and
+   the v3-trained fit 0.404 / 0.629 / 0.676. The refit matches the product at two sites, is 0.03
+   short at the third and does not beat it. This needs the pixels only v3.0 calls mangrove kept
+   in training as not mangrove; left out, Jamaica reaches 0.505.
+2. **Benchmark sensitivity** (`leads/label_product/`). On the 11 regions' chips the two extents
+   agree at 0.74-0.96 IoU. AlphaEarth stays ahead of the Sentinel-2 + Sentinel-1 composite for
+   logistic regression by 0.006-0.016 under v4.0 labels (0.025 under v3). Jamaica stops being a
+   hard region; Papua does not.
+3. **Wording.** The README's answer and interpretation no longer call the gap a difference of
+   target.
+
+Closed. Not done: a rebuild of the full 11-class label from source layers with v4.0 (needs Earth
+Engine), and the MLP, FCN and kNN under v4.0 labels.
