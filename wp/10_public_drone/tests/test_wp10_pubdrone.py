@@ -1,0 +1,225 @@
+"""WP10 tests on synthetic data only: no network, no Earth Engine, no GPU."""
+import io
+import json
+import struct
+import zipfile
+
+import numpy as np
+import pytest
+
+from pubdrone import align, fetch_ee, flair_tiles, serbia_check, splits, train_lc
+from pubdrone.common import IGNORE, load_config, utm_epsg
+from pubdrone.hf import RangeFile
+
+rasterio = pytest.importorskip("rasterio")
+torch = pytest.importorskip("torch")
+
+
+# ---------------------------------------------------------------- remote zip reader
+class LocalRange(RangeFile):
+    """RangeFile over in-memory bytes: exercises the seek / block-cache / big-read logic."""
+
+    def __init__(self, blob, **kw):
+        self.blob = blob
+        super().__init__("repo", "path", size=len(blob), **kw)
+
+    def _get(self, start, end, tries=1):
+        self.bytes_fetched += end - start + 1
+        return self.blob[start:end + 1]
+
+
+def test_rangefile_reads_zip_members():
+    buf = io.BytesIO()
+    payload = {f"d/r/m{i}.bin": np.random.default_rng(i).bytes(50_000 + 7 * i) for i in range(20)}
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for k, v in payload.items():
+            z.writestr(k, v)
+    f = LocalRange(buf.getvalue(), block=4096)
+    z = zipfile.ZipFile(f)
+    assert sorted(z.namelist()) == sorted(payload)
+    for k in ["d/r/m3.bin", "d/r/m17.bin", "d/r/m0.bin"]:
+        assert z.read(k) == payload[k]
+
+
+# ---------------------------------------------------------------- grid placement
+def test_snapped_grid_puts_a_node_on_the_native_grid():
+    from pyproj import Transformer
+    for bounds in [(652000.0, 6860000.0, 653024.0, 6861024.0),      # near 3 E, UTM 31
+                   (956000.0, 6347000.0, 957024.0, 6348024.0),      # 6.2 E, UTM 32
+                   (346000.0, 6316000.0, 347536.0, 6316512.0)]:     # -1.4 E, UTM 30
+        lon, lat = fetch_ee._lonlat(bounds)
+        epsg = utm_epsg(lon, lat)
+        g = fetch_ee.snapped_grid(bounds, epsg)
+        x0, y1, w, h = g
+        assert x0 < bounds[0] and y1 > bounds[3] and x0 + 10 * w > bounds[2] and y1 - 10 * h < bounds[1]
+        # the grid node closest to the ROI centre maps onto a UTM 10 m node
+        cx, cy = (bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2
+        nx = x0 + 10 * round((cx - x0) / 10)
+        ny = y1 - 10 * round((y1 - cy) / 10)
+        ux, uy = Transformer.from_crs("EPSG:2154", f"EPSG:{epsg}", always_xy=True).transform(nx, ny)
+        assert abs(ux / 10 - round(ux / 10)) * 10 < 0.05 and abs(uy / 10 - round(uy / 10)) * 10 < 0.05
+        dm, dx = fetch_ee.displacement(g, epsg, bounds)
+        assert 0 <= dm <= dx <= 7.08          # nearest neighbour: never more than half a diagonal
+    # UTM 31 around 3 E is nearly parallel to Lambert-93: displacement well under a metre
+    b = (652000.0, 6860000.0, 653024.0, 6861024.0)
+    assert fetch_ee.displacement(fetch_ee.snapped_grid(b, 32631), 32631, b)[1] < 1.0
+
+
+def test_shift_years():
+    assert fetch_ee.shift_years(["2020-12-01", "2021-03-01"], 2) == ["2022-12-01", "2023-03-01"]
+
+
+# ---------------------------------------------------------------- tiles in WP9 format
+def _tif(arr, x0, y1, res=0.2, crs="EPSG:2154", float_noise=False):
+    from rasterio.io import MemoryFile
+    from rasterio.transform import Affine
+    r = res - 2e-17 if float_noise else res
+    tr = Affine(r, 0, x0, 0, -r, y1)
+    with MemoryFile() as m:
+        with m.open(driver="GTiff", width=arr.shape[2], height=arr.shape[1], count=arr.shape[0],
+                    dtype=arr.dtype, crs=crs, transform=tr) as d:
+            d.write(arr)
+        return m.read()
+
+
+def _fake_domain(tmp_path, dom="D099-2020", roi="AA-S1-1", grid=(2, 2), bad=None):
+    """In-memory RGBI and label zips for one ROI of grid patches; returns (rgbi zip, label zip, roi dict)."""
+    x0, y1 = 700000.0, 6600000.0
+    rz, lz = io.BytesIO(), io.BytesIO()
+    patches = []
+    rng = np.random.default_rng(0)
+    with zipfile.ZipFile(rz, "w") as zr, zipfile.ZipFile(lz, "w") as zl:
+        for r in range(1, grid[0] + 1):
+            for c in range(1, grid[1] + 1):
+                px, py = x0 + (c - 1) * 102.4, y1 - (r - 1) * 102.4
+                img = rng.integers(0, 255, (4, 512, 512), dtype=np.uint8)
+                lab = np.full((1, 512, 512), 8, np.uint8)
+                lab[0, :100] = 6                   # water
+                lab[0, 100:120] = 18               # undefined -> ignored
+                ox = px + (5.0 if bad == (r, c) else 0.0)
+                zr.writestr(flair_tiles.member(dom, "AERIAL_RGBI", roi, r, c), _tif(img, ox, py, float_noise=True))
+                zl.writestr(flair_tiles.member(dom, "AERIAL_LABEL-COSIA", roi, r, c), _tif(lab, ox, py))
+                patches.append(dict(id=f"{dom}_{roi}_{r}-{c}", row=r, col=c, xmin=px, ymax=py))
+    roi_d = dict(name=f"{dom}_{roi}", domain=dom, site=dom, dept=dom.split("-")[0], roi=roi, year=2020,
+                 roi_bounds=[x0, y1 - grid[0] * 102.4, x0 + grid[1] * 102.4, y1], n_roi_patches=len(patches),
+                 split_flairhub="train", dates=["20200612"], patches=patches)
+    return zipfile.ZipFile(io.BytesIO(rz.getvalue())), zipfile.ZipFile(io.BytesIO(lz.getvalue())), roi_d
+
+
+def _cfg(tmp_path):
+    cfg = load_config()
+    cfg["data_dir"] = tmp_path
+    return cfg
+
+
+def test_cut_roi_writes_wp9_tiles_and_drops_misplaced_patch(tmp_path):
+    cfg = _cfg(tmp_path)
+    rz, lz, roi = _fake_domain(tmp_path, bad=(2, 1))
+    name, msg = flair_tiles.cut_roi(roi, roi["domain"], rz, lz, cfg)
+    out = tmp_path / "tiles8" / name
+    meta = json.loads((out / "meta.json").read_text())
+    assert meta["n_tiles"] == 3 and meta["dropped"] == {"origin differs from metadata": 1}
+    im, lab, cls, pos = (np.load(out / f) for f in ("images.npy", "labels.npy", "cls.npy", "pos.npy"))
+    assert im.shape == (3, 3, 512, 512) and im.dtype == np.uint8 and lab.shape == (3, 512, 512)
+    assert set(np.unique(lab)) == {6, 8, IGNORE} and set(np.unique(cls)) == {6, 8, 18}
+    assert sorted(map(tuple, pos)) == [(0, 0), (0, 512), (512, 512)]
+    assert meta["tile_class_px"][6] == 3 * 100 * 512 and len(meta["tile_class_px"]) == len(cfg["classes"])
+    agg = np.load(tmp_path / "agg" / f"{name}.npz")
+    assert agg["rgbn"].shape == (4, 128, 128) and np.isnan(agg["rgbn"][0, 64:, :64]).all()
+
+
+def test_wp9_dataset_reads_prepared_tiles(tmp_path):
+    """The copied WP9 Tiles / AuxStore read the prepared format; the aux map follows the geometry."""
+    from pubdrone.wp9_data import AuxStore, Tiles
+    cfg = _cfg(tmp_path)
+    rz, lz, roi = _fake_domain(tmp_path)
+    flair_tiles.cut_roi(roi, roi["domain"], rz, lz, cfg)
+    x0, y1, w, h = 699940.0, 6600060.0, 33, 33          # 10 m grid with 6 px padding
+    ee = tmp_path / "ee"
+    ee.mkdir()
+    X, Y = np.meshgrid(x0 + 10 * (np.arange(w) + 0.5), y1 - 10 * (np.arange(h) + 0.5))
+    ae = np.zeros((64, h, w), np.float16)
+    ae[0], ae[1] = (X - 700000) / 100, (6600000 - Y) / 100      # band 0 = metres east / 100, band 1 = south
+    np.savez(ee / f"{roi['name']}_ae2020.npz", x=ae, n=np.ones((h, w), np.int16), x0=x0, y1=y1, cell=10)
+    s2 = np.ones((10, h, w), np.float16) * 0.1
+    np.savez(ee / f"{roi['name']}_s2_2020.npz", x=s2, n=np.ones((h, w), np.int16), x0=x0, y1=y1, cell=10)
+    chunk = dict(name=roi["name"], site=roi["site"])
+    sites = {roi["site"]: dict(year=2020)}
+    store = AuxStore(tmp_path, [chunk], sites, ["s2", "ae"])
+    norm = {"ae": (np.zeros(64), np.ones(64)), "s2": (np.zeros(13), np.ones(13))}
+    ds = Tiles(tmp_path, [roi["name"]], ["s2", "ae"], store, norm, False, sub="tiles8")
+    x, y, a, c, i = ds[1]
+    assert x.shape == (3, 512, 512) and a.shape == (1, 13 + 64, 16, 16)
+    # stride-32 cell centres are 6.4 m apart at 0.2 m: band 0 grows by 0.064 per cell eastwards
+    e = a[0, 13].numpy()
+    assert np.allclose(np.diff(e[5, 3:13]), 0.064, atol=2e-3)
+    p = ds.pos[roi["name"]][1]
+    assert abs(e[0, 0] - ((p[1] + 16) * 0.2) / 100) < 2e-3
+
+
+def test_train_lc_class_lists_and_weights(tmp_path):
+    cfg = _cfg(tmp_path)
+    names, lut = train_lc.class_list(cfg, "official")
+    assert len(names) == 15 and lut is None
+    names, lut = train_lc.class_list(cfg, "coarse")
+    assert len(names) == 11 and lut[7] == IGNORE and lut[1] == 0 and lut[10] == 6 and lut[IGNORE] == IGNORE
+    assert max(v for v in lut[:15] if v != IGNORE) == len(names) - 1
+
+    class DS:
+        roots = {}
+    rz, lz, roi = _fake_domain(tmp_path)
+    flair_tiles.cut_roi(roi, roi["domain"], rz, lz, cfg)
+    DS.roots = {roi["name"]: tmp_path / "tiles8" / roi["name"]}
+    w, px = train_lc.class_weights(DS, 11, lut)
+    assert px[4] > 0 and px[5] > 0 and px.sum() == px[4] + px[5] and w[0] == 0
+
+
+def test_variants_include_missing_and_shuffle():
+    v = [n for n, _ in train_lc.variants8(["s2", "ae"], [1])]
+    assert v[:4] == ["base", "mean", "mean:s2", "mean:ae"] and "shuffle:ae" in v and "date:ae:off" not in v
+
+
+# ---------------------------------------------------------------- splits
+def test_splits_hold_out_whole_departements():
+    sites = {f"D0{i:02d}-2020": dict(dept=f"D0{i:02d}", lon=float(i % 7), lat=43 + i % 5) for i in range(30)}
+    sites["D017-2018"] = dict(dept="D017", lon=2.0, lat=44.0)
+    chunks = [dict(name=f"{s}_R{k}", site=s, dept=v["dept"], bounds=[k * 5000.0, 0, k * 5000.0 + 1000, 1000], n_tiles=10)
+              for s, v in sites.items() for k in range(3)]
+    sp, region = splits.make_splits(chunks, sites)
+    by = {c["name"]: c for c in chunks}
+    for name, s in sp.items():
+        assert not set(s["train"]) & set(s["test"]) and len(s["train"]) + len(s["test"]) == len(chunks)
+        if name != "within":
+            assert not {by[n]["dept"] for n in s["train"]} & {by[n]["dept"] for n in s["test"]}
+    assert sorted(n for k in range(5) for n in sp[f"region{k}"]["test"]) == sorted(by)
+    assert len(sp["within"]["test"]) == len(sites)
+    assert {by[n]["dept"] for n in sp["official"]["test"]} <= set(splits.OFFICIAL_TEST)
+
+
+# ---------------------------------------------------------------- registration helpers
+def test_bin_means_and_offset_recovery():
+    rng = np.random.default_rng(0)
+    field = rng.normal(size=(20, 20))                                # truth on a 10 m grid
+    xs = np.arange(0, 200, 1.6) + 0.8
+    X, Y = np.meshgrid(xs, 200 - xs)
+    true_shift = np.array([4.0, -6.0])                               # aerial sits 4 m west, 6 m north of truth
+    ax, ay = X - true_shift[0], Y - true_shift[1]
+    v = field[np.clip((200 - Y) // 10, 0, 19).astype(int), np.clip(X // 10, 0, 19).astype(int)].ravel()
+    grid = (0.0, 200.0, 20, 20)
+    best = max(((dx, dy) for dx in align.OFFSETS for dy in align.OFFSETS),
+               key=lambda d: align.r2_line(*(lambda m, c: (m[c], field[c]))(*align.bin_means(ax.ravel() + d[0], ay.ravel() + d[1], v, grid))))
+    assert tuple(best) == (4, -6)
+
+
+# ---------------------------------------------------------------- shapefile reader
+def test_shapefile_area_and_dbf(tmp_path):
+    pts = [(0, 0), (0, 10), (10, 10), (10, 0), (0, 0)]                # clockwise outer ring, 100 m2
+    rec = struct.pack("<i4di", 5, 0, 0, 10, 10, 1) + struct.pack("<i", len(pts)) + struct.pack("<i", 0)
+    rec += b"".join(struct.pack("<2d", *p) for p in pts)
+    body = struct.pack(">2i", 1, len(rec) // 2) + rec
+    (tmp_path / "t.shp").write_bytes(b"\0" * 100 + body)
+    hdr = struct.pack("<4BIHH", 3, 0, 0, 0, 1, 32 + 32 + 1, 1 + 5) + b"\0" * 20
+    fld = b"class".ljust(11, b"\0") + b"C" + b"\0" * 4 + bytes([5]) + b"\0" * 15
+    (tmp_path / "t.dbf").write_bytes(hdr + fld + b"\x0d" + b" " + b"3".ljust(5) + b"\x1a")
+    assert serbia_check.read_shp_areas(tmp_path / "t.shp") == [100.0]
+    assert serbia_check.read_dbf(tmp_path / "t.dbf") == [{"class": "3"}]
