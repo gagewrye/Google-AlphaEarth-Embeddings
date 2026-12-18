@@ -37,3 +37,9 @@ the same chips again.
 ## Next
 Ask Gage for the four original `index.csv` files (or the whole original `data/chips`), then rerun
 `reproduce_all.sh` on them. Proposed fix for the repo, as a separate PR: commit the chip indexes.
+
+## Closed, Dec 18
+Gage recovered the original indexes and chip rasters. On them, 40 of 46 README numbers reproduce
+within 0.01 and the seeded FCN, MLP and logreg runs are identical to the committed CSVs. Only
+Jamaica and Mekong were two-pass mixes; Everglades and Sundarbans were single-pass with the
+first sampler. See "Rerun on the original chips" in the package README.
