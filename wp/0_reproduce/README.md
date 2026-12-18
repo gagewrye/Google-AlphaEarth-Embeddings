@@ -3,11 +3,11 @@
 **Question:** do the README numbers reproduce from one commit?
 
 **Answer:** no, not from a clean checkout. The README agrees with the CSVs committed under
-`results/` (163 of 163 checked numbers), and the code and the embeddings are stable: where the
+`results/` (164 of 164 checked numbers), and the code and the embeddings are stable: where the
 input chips are the same as in October, results come back identical. But the chips for four of
 the eleven regions (everglades, jamaica, mekong, sundarbans, the four LORO hold-out regions)
 cannot be regenerated, and every table in the README trains or tests on them. On the Dec 16,
-2026 data pull, 77 of 168 rerun numbers are within 0.01 of the README, 46 are off by 0.01-0.03
+2026 data pull, 77 of the 168 rerun numbers are within 0.01 of the README, 46 are off by 0.01-0.03
 and 45 by more than 0.03.
 
 - Command: `bash wp/0_reproduce/reproduce_all.sh` (stages listed at the top of the script)
@@ -144,7 +144,14 @@ conclusions (a small gain for any change, none for mangrove loss) hold.
 
 ### Storm check (README 2.5)
 
-See `results/comparison.md`, rows `storm.*`. STORM_STATUS
+Not rerun (15 numbers, rows `storm.*` in `results/comparison.md`, status "not run"). The first
+attempt failed on a relative config path (fixed in `reproduce_all.sh storm`); the second hung on
+Dec 17 because the Earth Engine project had exceeded its noncommercial compute quota and was in
+restricted mode. It wrote no rows. The README's storm numbers do match the committed
+`results/change_report/storm_check.csv` and `storm_damage_by_confidence.csv`. Two things will
+keep a rerun from matching exactly even with quota: the Jamaica, Everglades and Sundarbans
+pixels are sampled from chips that have changed, and `storm_check.py` has a fixed
+`TODAY = 2026-11-10` cut-off.
 
 ### Side probes (results README 5)
 
