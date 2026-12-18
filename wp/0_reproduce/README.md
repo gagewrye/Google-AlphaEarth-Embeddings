@@ -102,9 +102,11 @@ curve flat within 0.02). The Baja context differences are seed noise (the per-pi
 itself ranges 0.665-0.821 across seeds).
 
 The committed sweep was trained on an Apple laptop (MPS, no mixed precision) and exists only in
-W&B. Which nine training regions it used is not recorded (on today's chips, leaving out Mekong
-and Everglades gives its 2,379 / 321 split, which may be a coincidence). The rerun uses the nine
-regions other than Mekong and mexico_pacific.
+W&B. The rerun here trained on the nine regions other than Mekong and mexico_pacific. That was
+the wrong set: the recovered indexes show the original trained on jamaica, mahakam, matang,
+mexico_pacific, niger_delta, papua, para, rufiji and sundarbans (no Everglades), from a second
+chip set with its own jamaica, mekong and sundarbans chips. `rerun_original.sh` uses the right
+set.
 
 ### Change forecasting (README 2.4, results README 6)
 
@@ -184,6 +186,28 @@ unchanged regions: table 2.1 (LORO and pooled), figure 2 right, table 2.3 (train
 change number in 2.4, the forecast-skill numbers in 2.5, and `models/change_logreg_k2.pt`
 itself. They can be regenerated only from the original `data/chips/<region>/index.csv` of
 everglades, jamaica, mekong and sundarbans (4 files, about 300 rows each).
+
+## Original chips (rerun pending)
+
+Gage recovered the October chip indexes (branch `chip-indexes-original`, commit fb69a39) and is
+copying the original chip rasters to this machine.
+
+- **Seven single-pass regions** (mahakam, matang, mexico_pacific, niger_delta, papua, para,
+  rufiji): the Dec 16 pull has the same 300 chips at the same grid corners in every one. Five
+  index files are byte-identical to the originals; para and rufiji differ in bytes only.
+- **Four LORO regions:** 0, 3, 0 and 0 of 300 footprints shared (everglades, jamaica, mekong,
+  sundarbans). Jamaica and Mekong are the two-pass mixes; Everglades and Sundarbans were single
+  pass with the first sampler.
+- **Two original chip sets:** `data/chips2` (the four LORO regions) and `data/chips` (10 regions,
+  no Everglades, with its own jamaica, mekong and sundarbans chips; used by the receptive-field
+  sweep). Which jamaica / mekong / sundarbans chips the pooled and change runs used is not
+  recorded; `rerun_original.sh` uses the `chips2` versions for them.
+- **To rerun:** `bash wp/0_reproduce/rerun_original.sh <original_data>` (stages loro, pooled,
+  unseen, rf, change, in that order). It checks every index against the recorded sha256 before
+  running, writes to `orig/results/`, and `collect.py` then adds an "original chips" column to
+  `results/comparison.csv` and `.md`.
+- `chip_indexes_dec16/` holds the indexes of the Dec 16 pull, so the regenerated numbers here
+  can be pulled again. `chips_from_index.py` pulls chips at the footprints of any index.
 
 ## Other things that do not come from the README commands
 

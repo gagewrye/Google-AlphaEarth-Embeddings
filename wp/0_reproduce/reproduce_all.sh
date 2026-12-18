@@ -31,15 +31,15 @@ else
   export PYTHONPATH="$REPO/src"
 fi
 export PYTHONUNBUFFERED=1
-cd "$HERE"
+cd "${WORKDIR:-$HERE}"      # WORKDIR: another data/ + results/ tree, e.g. orig/ (original chips)
 mkdir -p logs results data models
 
 R4="everglades jamaica mekong sundarbans"
 R10="everglades jamaica mahakam matang mekong niger_delta papua para rufiji sundarbans"
 MC=results/model_comparison
 
-mg() { "$PY" capped.py -m mangrove_embed.cli "$@"; }
-py() { "$PY" capped.py "$@"; }
+mg() { "$PY" "$HERE/capped.py" -m mangrove_embed.cli "$@"; }
+py() { "$PY" "$HERE/capped.py" "$@"; }
 say() { echo; echo "=== $(date '+%F %T') $* ==="; }
 gpu_wait() {
   [ "$GPU_FREE_MB" = 0 ] && return 0
@@ -124,16 +124,21 @@ stage_unseen() {
 
 # README 2.2 / results README 2: receptive field. The committed numbers are a W&B export of runs
 # trained on another machine (results/receptive_field/rf_runs.csv); these are the same settings.
-stage_rf() {
+stage_rf() { stage_rf_matched; stage_rf_sweep; "$PY" "$HERE/rf_table.py"; }
+stage_rf_matched() {
   seg loro_fcn_pc      --protocol loro --model fcn --regions $R4                       # 630 m, seed 42
   seg loro_fcn_rf1_all --protocol loro --model fcn --fcn-dilations 0,0,0,0,0 --fcn-width 184 --regions $R4
-  # Mekong held out, 9 training regions (the committed sweep trained on 2,700 chips)
-  seg rf_sweep_10m   --protocol loro --model fcn --holdout mekong --regions $R10 --fcn-dilations 0,0,0,0,0 --fcn-width 184
-  seg rf_sweep_110m  --protocol loro --model fcn --holdout mekong --regions $R10 --fcn-dilations 1,1,1,1,1
-  seg rf_sweep_310m  --protocol loro --model fcn --holdout mekong --regions $R10 --fcn-dilations 1,2,4,4,4
-  seg rf_sweep_630m  --protocol loro --model fcn --holdout mekong --regions $R10 --fcn-dilations 1,2,4,8,16
-  seg rf_sweep_1270m --protocol loro --model fcn --holdout mekong --regions $R10 --fcn-dilations 1,2,8,20,32
-  "$PY" rf_table.py
+}
+# Mekong held out, 9 training regions (the committed sweep trained on 2,700 chips).
+# SWEEP_TRAIN: the nine training regions. The original sweep used jamaica mahakam matang
+# mexico_pacific niger_delta papua para rufiji sundarbans (chip_indexes_original/README.md).
+stage_rf_sweep() {
+  local RS="mekong ${SWEEP_TRAIN:-everglades jamaica mahakam matang niger_delta papua para rufiji sundarbans}"
+  seg rf_sweep_10m   --protocol loro --model fcn --holdout mekong --regions $RS --fcn-dilations 0,0,0,0,0 --fcn-width 184
+  seg rf_sweep_110m  --protocol loro --model fcn --holdout mekong --regions $RS --fcn-dilations 1,1,1,1,1
+  seg rf_sweep_310m  --protocol loro --model fcn --holdout mekong --regions $RS --fcn-dilations 1,2,4,4,4
+  seg rf_sweep_630m  --protocol loro --model fcn --holdout mekong --regions $RS --fcn-dilations 1,2,4,8,16
+  seg rf_sweep_1270m --protocol loro --model fcn --holdout mekong --regions $RS --fcn-dilations 1,2,8,20,32
 }
 
 # results README 2, third bullet: regularized MLP + mean-pooled neighbourhoods
@@ -161,6 +166,20 @@ stage_lead_jamaica() {
     say "Jamaica held out, logreg, trained on the 10 other regions, seed $s"
     mg compare-pixel --models logreg --holdout jamaica --seed $s --out results/lead_jamaica_logreg/train10
   done
+}
+
+# Rerun on the original October chips: see rerun_original.sh, which sets WORKDIR and calls this
+stage_orig_core() {
+  stage_loro
+  for s in 0 1 2; do
+    seg pooled_fcn_rf1_no_mexpac_s$s --protocol pooled --model fcn --fcn-dilations 0,0,0,0,0 \
+        --fcn-width 184 --seed $s --regions $R10
+    seg pooled_mlp_h128-64_bn_do0.1_no_mexpac_s$s --protocol pooled --model mlp --mlp-hidden 128,64 \
+        --mlp-norm --mlp-dropout 0.1 --seed $s --regions $R10
+    [ -f $MC/pooled_pixel_logreg_no_mexpac_s$s/summary.csv ] || \
+      mg compare-pixel --protocol pooled --models logreg --seed $s --regions $R10 --tag no_mexpac
+  done
+  stage_unseen
 }
 
 stage_temporal() {
@@ -219,7 +238,7 @@ stage_storm() {
 }
 
 stage_plots() { say "figures"; mg plots; }
-stage_collect() { say "summary + comparison"; "$PY" collect.py; }
+stage_collect() { say "summary + comparison"; (cd "$HERE" && "$PY" collect.py); }
 
 ALL="data loro pooled unseen rf context probes temporal change sweep report storm plots collect"
 for st in ${@:-$ALL}; do

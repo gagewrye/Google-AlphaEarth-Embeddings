@@ -569,8 +569,9 @@ def rounding_slack(readme, scale):
     return half
 
 
-def compare(committed_dir, regenerated_dir):
-    """One row per README number: README text, committed CSVs, regenerated, gaps and status."""
+def compare(committed_dir, regenerated_dir, original_dir=None):
+    """One row per README number: README text, committed CSVs, regenerated (fresh pull), gaps and
+    status. original_dir adds the rerun on the recovered original chip indexes."""
     a, b = claims(committed_dir), claims(regenerated_dir)
     out = a.rename(columns={"value": "committed"})
     out["regenerated"] = b.value.values
@@ -584,6 +585,11 @@ def compare(committed_dir, regenerated_dir):
     no_readme = out.readme.isna()
     out.loc[no_readme, "reproduces"] = [status(g) for g in out.regenerated_minus_committed[no_readme]]
     out.loc[no_readme, "readme_vs_committed"] = ""
+    if original_dir is not None:
+        out["original_chips"] = claims(original_dir).value.values
+        out["original_minus_readme"] = [gap(v, r, s) for v, r, s in
+                                        zip(out.original_chips, out.readme, out.scale)]
+        out["reproduces_original"] = [status(g, slack=k) for g, k in zip(out.original_minus_readme, slack)]
     return out
 
 

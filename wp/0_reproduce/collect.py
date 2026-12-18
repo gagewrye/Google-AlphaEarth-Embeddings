@@ -19,6 +19,8 @@ from repro import compare, summary_rows
 ap = argparse.ArgumentParser()
 ap.add_argument("--committed", default=str(Path(__file__).resolve().parents[2] / "results"))
 ap.add_argument("--regenerated", default="results")
+ap.add_argument("--original", default="orig/results",
+                help="rerun on the recovered original chip indexes (used if the folder exists)")
 ap.add_argument("--date", default=datetime.date.today().isoformat())
 a = ap.parse_args()
 
@@ -30,17 +32,30 @@ s = summary_rows(a.regenerated, commit, a.date)
 s.to_csv(out / "summary.csv", index=False)
 print(f"{len(s)} rows -> {out / 'summary.csv'}")
 
-c = compare(a.committed, a.regenerated)
+orig = a.original if Path(a.original, "model_comparison").exists() else None
+c = compare(a.committed, a.regenerated, orig)
+if orig:
+    so = summary_rows(orig, commit, a.date)
+    so["notes"] = "original chips: " + so.notes
+    so["split"] = so.split + "_origchips"
+    s = pd.concat([s, so], ignore_index=True)
+    s.to_csv(out / "summary.csv", index=False)
+    print(f"+ {len(so)} original-chip rows")
 c.to_csv(out / "comparison.csv", index=False)
 f = lambda v: "" if pd.isna(v) else f"{v:.3f}" if abs(v) < 10 else f"{v:,.1f}"
 g = lambda v: "" if pd.isna(v) else f"{v:+.3f}"
-lines = ["| id | README | committed CSV | regenerated | regenerated - README | status | quoted in |",
-         "|---|---|---|---|---|---|---|"]
+lines = ["| id | README | committed CSV | Dec 16 pull | Dec 16 - README | status | original chips | original - README | status | quoted in |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
 order = {"LARGE": 0, "gap": 1, "match": 2, "not run": 3}
 for r in c.assign(o=c.reproduces.map(order)).sort_values("o", kind="stable").itertuples():
     lines.append(f"| {r.id} | {f(r.readme)} | {f(r.committed)} | {f(r.regenerated)} | "
-                 f"{g(r.regenerated_minus_readme)} | {r.reproduces} | {r.where} |")
+                 f"{g(r.regenerated_minus_readme)} | {r.reproduces} | "
+                 f"{f(getattr(r, 'original_chips', float('nan')))} | "
+                 f"{g(getattr(r, 'original_minus_readme', float('nan')))} | "
+                 f"{getattr(r, 'reproduces_original', '')} | {r.where} |")
 (out / "comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(c.reproduces.value_counts().to_string())
+if orig:
+    print("original chips:", c.reproduces_original.value_counts().to_dict())
 print("README vs committed CSVs:", c.readme_vs_committed.value_counts().to_dict())
 print(f"-> {out / 'comparison.csv'}, {out / 'comparison.md'}")

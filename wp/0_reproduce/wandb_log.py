@@ -18,6 +18,7 @@ import pandas as pd
 
 PROJECT, GROUP = "alphaearth-mangrove-paper", "wp0"
 RES = Path("results")
+ORIG = Path("orig/results")   # reruns on the recovered original chip indexes
 LEDGER = RES / "wandb_runs.csv"
 
 NOTES = [  # first matching pattern wins
@@ -52,6 +53,12 @@ def flat(d, prefix):
 
 
 def jobs():
+    yield from _jobs(RES, "", "")
+    if ORIG.exists():
+        yield from _jobs(ORIG, "orig/", " [original October chip indexes]")
+
+
+def _jobs(RES, pre, suffix):
     """(key, name, job_type, config, history rows, summary) for every finished run on disk."""
     for js in sorted((RES / "model_comparison").glob("*/*.json")):
         j = json.loads(js.read_text())
@@ -63,8 +70,9 @@ def jobs():
                "train_chips": j.get("train_chips"), "val_chips": j.get("val_chips")}
         if "best_epoch" in j:
             summ.update(best_epoch=j["best_epoch"], **{"val/best_mangrove_iou": j["val_mangrove_iou"]})
-        yield (f"model_comparison/{folder}/{js.stem}", f"{folder}/{js.stem}",
-               "pooled" if js.stem == "pooled" else "loro", cfg, j.get("history", []), summ, folder)
+        yield (f"{pre}model_comparison/{folder}/{js.stem}", f"{pre}{folder}/{js.stem}",
+               "pooled" if js.stem == "pooled" else "loro", cfg, j.get("history", []), summ,
+               folder, suffix)
     for js in sorted((RES / "change").glob("change_*/change.json")):
         j = json.loads(js.read_text())
         folder = js.parent.name
@@ -72,7 +80,7 @@ def jobs():
         for m, info in j.get("methods", {}).items():
             summ.update(flat(info.get("test", {}), f"test/{m}"))
         cfg = {**j.get("config", {}), "test_year": j.get("test_year"), "chips": j.get("chips")}
-        yield (f"change/{folder}", folder, "change", cfg, [], summ, folder)
+        yield (f"{pre}change/{folder}", f"{pre}{folder}", "change", cfg, [], summ, folder, suffix)
 
 
 def main():
@@ -84,20 +92,20 @@ def main():
     todo = [j for j in jobs() if j[0] not in have]
     print(f"{len(have)} runs already logged, {len(todo)} to log")
     if a.dry_run:
-        for key, *_ , folder in todo:
-            print(" ", key, "|", note(folder))
+        for key, *_ , folder, suffix in todo:
+            print(" ", key, "|", note(folder) + suffix)
         return
     import wandb
-    for key, name, job_type, cfg, hist, summ, folder in todo:
+    for key, name, job_type, cfg, hist, summ, folder, suffix in todo:
         run = wandb.init(project=PROJECT, group=GROUP, name=name, job_type=job_type, config=cfg,
-                         notes=note(folder), tags=["wp0", "reproduction", job_type],
+                         notes=note(folder) + suffix, tags=["wp0", "reproduction", job_type],
                          reinit="finish_previous", settings=wandb.Settings(silent=True))
         for h in hist:
             run.log({"epoch": h["epoch"], "train/loss": h["loss"],
                      "val/mangrove_iou": h["val_mangrove_iou"], "val/miou": h["val_miou"]},
                     step=h["epoch"])
         run.summary.update(summ)
-        rows.append(dict(key=key, name=name, url=run.url, notes=note(folder)))
+        rows.append(dict(key=key, name=name, url=run.url, notes=note(folder) + suffix))
         run.finish()
         pd.concat([done, pd.DataFrame(rows)], ignore_index=True).to_csv(LEDGER, index=False)
     print(f"logged {len(rows)} runs -> {LEDGER}")

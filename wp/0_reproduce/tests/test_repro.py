@@ -121,3 +121,73 @@ def test_rf_table_schema(tmp_path):
     committed = Path(__file__).resolve().parents[3] / "results" / "receptive_field" / "rf_runs.csv"
     if committed.exists():   # same columns as the W&B export, so `mangrove plots` can read it
         assert list(t.columns) == list(pd.read_csv(committed).columns)
+
+
+def _index(path, region, n_m=3, n_r=3):
+    kinds = ["mangrove"] * n_m + ["random"] * n_r
+    df = pd.DataFrame(dict(chip=[f"chip_{i:04d}" for i in range(len(kinds))], kind=kinds,
+                           x0=np.arange(len(kinds)) * 1280.0, y1=5e6, lon=1.0, lat=2.0,
+                           region=region, crs="EPSG:32618"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
+
+
+def test_place_indexes_copies_bytes_and_refuses_short_or_foreign(tmp_path):
+    import chips_from_index as cfi
+    src, dst = tmp_path / "idx", tmp_path / "data"
+    _index(src / "jamaica" / "index.csv", "jamaica")
+    h = cfi.place_indexes(src, dst, ["jamaica"], 3, 3)
+    out = dst / "chips" / "jamaica" / "index.csv"
+    assert out.read_bytes() == (src / "jamaica" / "index.csv").read_bytes()
+    assert h["jamaica"] == cfi.sha(out)
+    assert cfi.place_indexes(src, dst, ["jamaica"], 3, 3) == h          # idempotent
+    assert len(cfi.missing(dst, ["jamaica"])["jamaica"]) == 6           # nothing pulled yet
+    (dst / "chips" / "jamaica" / "chip_0000.npz").write_bytes(b"x")
+    assert len(cfi.missing(dst, ["jamaica"])["jamaica"]) == 5
+    with pytest.raises(ValueError):                                      # would be topped up
+        cfi.place_indexes(src, tmp_path / "d2", ["jamaica"], 4, 3)
+    _index(src / "mekong" / "index.csv", "jamaica")
+    with pytest.raises(ValueError):                                      # names another region
+        cfi.place_indexes(src, tmp_path / "d3", ["mekong"], 3, 3)
+    _index(src / "jamaica" / "index.csv", "jamaica", 4, 4)
+    with pytest.raises(ValueError):                                      # never overwrite a different index
+        cfi.place_indexes(src, dst, ["jamaica"], 3, 3)
+
+
+def test_verify_indexes_parses_readme_and_catches_mismatch(tmp_path):
+    import verify_indexes as vi
+    files = {}
+    for r in ("everglades", "jamaica", "mahakam"):
+        _index(tmp_path / "c" / r / "index.csv", r)
+        files[r] = vi.sha(tmp_path / "c" / r / "index.csv")
+    other = "f" * 64
+    text = "\n".join([
+        "| region | rows | source | written | commit | sha256 |", "|---|---|---|---|---|---|",
+        f"| everglades | 6 | `data/chips2/everglades/index.csv` | 08:43 | `a02f73a` | {files['everglades']} |",
+        f"| jamaica | 6 | `data/chips2/jamaica/index.csv` | 08:45 + 08:49 | `a` + `b` | {files['jamaica']} |",
+        f"| mahakam | 6 | `data/chips/mahakam/index.csv` | 10:39 | `e30ef66` | {files['mahakam']} |",
+        f"  - `data/chips/jamaica/index.csv`, 300 rows, {other}"])
+    h = vi.parse_hashes(text)
+    assert h["chips2"] == files
+    assert h["chips"] == {"jamaica": other, "mahakam": files["mahakam"]}     # no everglades in the sweep set
+    assert vi.verify(tmp_path / "c", h["chips2"]) == []
+    bad = vi.verify(tmp_path / "c", h["chips"])
+    assert len(bad) == 1 and bad[0].startswith("jamaica: sha256")
+    assert vi.verify(tmp_path / "c", h["chips2"], ["papua"]) == ["papua: no recorded hash"]
+    (tmp_path / "c" / "mahakam" / "index.csv").unlink()
+    assert "missing" in vi.verify(tmp_path / "c", h["chips2"], ["mahakam"])[0]
+
+
+def test_verify_accepts_same_footprints_only_with_reference(tmp_path):
+    import verify_indexes as vi
+    _index(tmp_path / "a" / "papua" / "index.csv", "papua")
+    ref = pd.read_csv(tmp_path / "a" / "papua" / "index.csv")
+    moved = ref.assign(lon=ref.lon + 1e-12)                       # same chips, different bytes
+    (tmp_path / "b" / "papua").mkdir(parents=True)
+    moved.to_csv(tmp_path / "b" / "papua" / "index.csv", index=False, float_format="%.15f")
+    want = {"papua": vi.sha(tmp_path / "a" / "papua" / "index.csv")}
+    assert len(vi.verify(tmp_path / "b", want)) == 1               # hash only: rejected
+    assert vi.verify(tmp_path / "b", want, reference={"papua": ref}) == []
+    shifted = ref.assign(x0=ref.x0 + 10)
+    shifted.to_csv(tmp_path / "b" / "papua" / "index.csv", index=False)
+    assert len(vi.verify(tmp_path / "b", want, reference={"papua": ref})) == 1   # footprints differ
