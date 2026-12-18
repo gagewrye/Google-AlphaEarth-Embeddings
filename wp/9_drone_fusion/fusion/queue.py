@@ -43,6 +43,12 @@ def stage(name, cfg, a):
     if name == "long":                 # baseline strength: drone only and drone + AlphaEarth at twice the schedule
         return [["--split", sp, "--arm", arm, "--seed", str(s), "--epochs", str(2 * cfg["epochs"])]
                 for sp in SPLITS[:3] for s in seeds for arm in ("drone", "drone_ae")]
+    if name == "hicks_pixel":          # per-pixel form of Hicks et al.'s hybrid: satellite vector joined just before the output
+        return [["--split", sp, "--arm", arm, "--seed", str(s), "--fusion", "late"]
+                for sp in SPLITS for s in seeds for arm in ("drone_ae", "drone_s2")]
+    if name == "hicks_tile":           # their tile classifier and its drone-only baseline (hybrid_tile.py)
+        return [["@hybrid_tile", "--split", sp, "--arm", arm, "--seed", str(s)]
+                for sp in SPLITS for s in seeds for arm in ("drone", "drone_s2", "drone_ae")]
     raise SystemExit(f"unknown stage {name}")
 
 
@@ -58,8 +64,8 @@ def main():
     t0 = time.time()
     for st in a.stages:
         for args in stage(st, cfg, a):
-            module = "fusion.train8" if args[0] == "@train8" else "fusion.train"
-            args = [x for x in args if x != "@train8"]
+            module = {"@train8": "fusion.train8", "@hybrid_tile": "fusion.hybrid_tile"}.get(args[0], "fusion.train")
+            args = [x for x in args if not x.startswith("@")]
             cmd = [sys.executable, "-m", module, *args] + (["--config", a.config] if a.config else [])
             t = time.time()
             code = subprocess.call(cmd, cwd=HERE)

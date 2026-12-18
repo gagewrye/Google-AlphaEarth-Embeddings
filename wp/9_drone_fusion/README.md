@@ -35,7 +35,14 @@ The literature review and the design choice are in `LIT_REVIEW.md`.
    a satellite-only map after the fact gets a quarter to 70% of the gain; the fused network is
    0.04 to 0.06 IoU better. A shifted AlphaEarth input loses a smaller share of its gain than
    Sentinel-2 at every site, though not less IoU.
-7. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
+7. **Prior work from the same lab (Hicks et al. 2020) is now a baseline.** Their hybrid tile
+   classifier reproduces on our data within a site (+0.02 to +0.23 tile IoU) and only partly on
+   a held-out site. Their idea applied per pixel gains +0.011 / +0.086 / +0.144 with AlphaEarth
+   on a held-out site against +0.059 / +0.075 / +0.196 for our injection: ours is better by
+   0.05 at Jamaica and Puerto San Carlos (every seed), level at La Paz, and better with
+   Sentinel-2 in every row; theirs is clearly better only within La Paz (+0.05).
+   See "Baseline: the Hicks et al. hybrid CNN".
+8. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
    inference time, and keeps all of the gain of stacking 64 full-resolution channels at the
    input, which costs 61% more multiply-adds and 63% more inference time.
 
@@ -181,6 +188,190 @@ Drone only and drone + AlphaEarth (bottleneck) retrained for 10 epochs of 6,000 
 - The drone-only model is not undertrained at 5 epochs; its limit on a new site is transfer, not
   optimisation. The 10-epoch fused models still read the embedding (shuffled-input loss 0.28 /
   0.18 / 0.44).
+
+## Baseline: the Hicks et al. hybrid CNN
+
+Hicks, Kastner, Schurgers, Hsu and Aburto (NeurIPS 2020 climate workshop; Hicks's 2023 UCSD
+thesis) fused drone and satellite imagery for mangroves before this package did, with data from
+the same lab and the same Baja region. `LIT_REVIEW.md` section 2 describes the paper and corrects
+this package's earlier claim that no such paper existed. Tables: `results/tables_hicks.md`,
+`hicks_tile.csv`, `hicks_controls.csv`, `cost_hicks.csv`; code `fusion/hybrid_tile.py`,
+`fusion/tilescore.py`, `fusion/report_hicks.py`, and the `late` mode in `fusion/model.py`.
+
+**What they did** (paper pp. 2-4, thesis pp. 25-26 and 46-48). A tile classifier: 3 cm drone
+imagery cut into 85 x 85 px tiles, each the footprint of one 3 m PlanetScope pixel; a pretrained
+EfficientNet-b0 on the tile, one dense layer on the pixel's R, G, B, NIR, NDVI and NDWI, the two
+concatenated into a dense layer and the output. Tiles with both classes are removed. Mean IoU
+over 5-fold cross-validation on the Baja data: hybrid 0.953, drone-only CNN 0.898 (paper Table 1,
+p. 4; thesis Table 3, p. 49; both checked, and 0.949 appears in neither).
+
+**Our numbers must not be set beside their 0.953 and 0.898.** Different imagery (0.1 m against
+3 cm), a different satellite (free 10 m inputs against commercial 3 m PlanetScope), different
+splits (theirs are folds within one region; ours hold out sites or clusters of chunks), and for
+most of our tables a different unit (pixels including canopy edges against pure tiles). What can
+be compared is their *design* against ours on our data, below.
+
+**Two implementations.**
+
+1. *Faithful tile classifier* (`hybrid_tile.py`). Departures from the paper, all forced:
+   - tile = 100 x 100 px at 0.1 m, the footprint of one 10 m pixel, so the 100:1 ratio and "one
+     satellite pixel per tile" are kept; tiles are the 5 x 5 grid of our stored 512 px tiles, not
+     snapped to the satellite grid, with the satellite vector read at the tile centre;
+   - satellite input (a) Sentinel-2, 10 bands + NDVI, NDWI, MNDWI, the nearest thing to theirs,
+     and (b) the AlphaEarth embedding; no PlanetScope;
+   - EfficientNet-b0 from `google/efficientnet-b0` (ImageNet); dense widths 64 and 128, which
+     they do not give; one logit instead of two sigmoid outputs;
+   - RMSprop and binary cross-entropy as theirs, but 5 epochs of 24,000 tiles and the final
+     epoch scored, where they trained 30 epochs and kept the best;
+   - trained on pure tiles only, as theirs; our splits and seeds 0-2, not random 5-fold.
+   Scored three ways: `pure` (their rule: tiles at least 90% labelled and at least 98% one
+   class), `majority` (every tile at least half labelled, majority class), and `pixel` (the tile
+   decision painted onto its 0.1 m pixels). Our U-Nets are rescored at the same granularity by
+   majority vote of their pixels in each tile (`tilescore.py`).
+2. *Per-pixel adaptation* (`--fusion late`). Their idea inside our U-Net: a dense layer on the
+   satellite vector, concatenated with the decoder's last feature map and passed through one
+   dense layer to the output (1 x 1 convolutions). This is the "hybrid with a segmentation
+   network" that the thesis lists as future work (p. 53). Same backbone, data, loss and schedule
+   as our other arms, so it differs from `bottleneck` only in where and how the input enters.
+
+### Does their finding reproduce? Tile IoU under their rule (pure tiles)
+
+Mean of 3 seeds; in brackets the paired difference against the same family's drone-only model;
+`*` clear of seed noise. Seed sd is 0.004 to 0.07 for the tile classifiers (sds per row in
+`results/tables_hicks.md`).
+
+| split | site | tile CNN, drone only | hybrid + Sentinel-2 | hybrid + AlphaEarth | U-Net, drone only | U-Net + AlphaEarth (bottleneck) |
+|---|---|---|---|---|---|---|
+| chunks held out | Jamaica | 0.791 | 0.861 (+0.069 *) | 0.840 (+0.049 *) | 0.833 | 0.868 (+0.035 *) |
+| chunks held out | La Paz | 0.615 | 0.786 (+0.171 *) | 0.848 (+0.233 *) | 0.756 | 0.788 (+0.032 *) |
+| chunks held out | Puerto San Carlos | 0.963 | 0.992 (+0.029 *) | 0.979 (+0.016 *) | 0.991 | 0.994 (+0.003) |
+| site held out | Jamaica | 0.774 | 0.738 (-0.036 *) | 0.789 (+0.015) | 0.741 | 0.867 (+0.127 *) |
+| site held out | La Paz | 0.786 | 0.925 (+0.139 *) | 0.955 (+0.169 *) | 0.859 | 0.942 (+0.083 *) |
+| site held out | Puerto San Carlos | 0.772 | 0.805 (+0.033) | 0.928 (+0.156 *) | 0.746 | 0.957 (+0.211 *) |
+
+- **Within a site: yes, it reproduces.** The hybrid beats the drone-only CNN at all three sites
+  with both inputs, by 0.02 to 0.23 tile IoU, every difference clear. This is the setting
+  closest to theirs, and the size at Puerto San Carlos (0.96 to 0.99) is like their 0.90 to 0.95.
+- **On a held-out site: partly.** With AlphaEarth the hybrid gains 0.16 to 0.17 at the two Baja
+  sites and nothing clear in Jamaica. With Sentinel-2, their kind of input, it gains at La Paz,
+  not clearly at Puerto San Carlos, and is *worse* than drone only in Jamaica (-0.036).
+- **Pure tiles flatter the tile classifiers most.** Scored on every tile by majority label they
+  lose 0.03 to 0.20 IoU, and 0.07 to 0.29 painted onto pixels (drone-only tile CNN, site held
+  out: 0.77 to 0.79 pure, 0.65 to 0.70 majority, 0.61 to 0.66 pixels). The U-Nets lose -0.01 to
+  0.12 and 0.01 to 0.14 the same way: they are not trained to be right only away from edges.
+
+### Their design against ours, at 0.1 m (mangrove pixel IoU, site held out)
+
+Mean ± sd over seeds 0-2; in brackets the paired difference against the drone-only U-Net; `*`
+clear of seed noise (rule as above). Post hoc rows have no sd of their own (see "Post hoc fusion").
+
+| site | U-Net drone only | post hoc product, AlphaEarth | tile hybrid + AlphaEarth, painted | U-Net + AlphaEarth, late (their idea per pixel) | U-Net + AlphaEarth, FiLM | U-Net + AlphaEarth, bottleneck |
+|---|---|---|---|---|---|---|
+| Jamaica | 0.735 ± 0.009 | 0.750 (+0.015) | 0.686 ± 0.019 | 0.746 ± 0.008 (+0.011 *) | 0.779 ± 0.008 (+0.044 *) | 0.795 ± 0.005 (+0.059 *) |
+| La Paz | 0.764 ± 0.020 | 0.800 (+0.036) | 0.750 ± 0.009 | 0.850 ± 0.013 (+0.086 *) | 0.820 ± 0.021 (+0.056 *) | 0.839 ± 0.010 (+0.075 *) |
+| Puerto San Carlos | 0.670 ± 0.015 | 0.809 (+0.140) | 0.790 ± 0.048 | 0.813 ± 0.032 (+0.144 *) | 0.863 ± 0.001 (+0.193 *) | 0.866 ± 0.021 (+0.196 *) |
+
+**Late against bottleneck, both inputs, both kinds of split** (mean ± sd; `results/arms.csv`).
+The last column is the paired difference late minus bottleneck, mean ± sd over the three seeds,
+with its range; "clear" when all three seeds agree in sign.
+
+| split | site | drone only | + AlphaEarth, late | + AlphaEarth, bottleneck | late - bottleneck | + Sentinel-2, late | + Sentinel-2, bottleneck | late - bottleneck |
+|---|---|---|---|---|---|---|---|---|
+| site held out | Jamaica | 0.735 ± 0.009 | 0.746 ± 0.008 | 0.795 ± 0.005 | -0.049 ± 0.009, clear | 0.738 ± 0.013 | 0.763 ± 0.008 | -0.025 ± 0.005, clear |
+| site held out | La Paz | 0.764 ± 0.020 | 0.850 ± 0.013 | 0.839 ± 0.010 | +0.011 ± 0.022 | 0.785 ± 0.015 | 0.814 ± 0.009 | -0.029 ± 0.014, clear |
+| site held out | Puerto San Carlos | 0.670 ± 0.015 | 0.813 ± 0.032 | 0.866 ± 0.021 | -0.052 ± 0.050, clear | 0.696 ± 0.012 | 0.768 ± 0.021 | -0.072 ± 0.022, clear |
+| chunks held out | Jamaica | 0.728 ± 0.009 | 0.744 ± 0.011 | 0.735 ± 0.002 | +0.009 ± 0.011 | 0.731 ± 0.004 | 0.749 ± 0.006 | -0.019 ± 0.008, clear |
+| chunks held out | La Paz | 0.709 ± 0.007 | 0.767 ± 0.012 | 0.716 ± 0.014 | +0.051 ± 0.017, clear | 0.723 ± 0.011 | 0.736 ± 0.015 | -0.013 ± 0.015 |
+| chunks held out | Puerto San Carlos | 0.856 ± 0.002 | 0.867 ± 0.003 | 0.874 ± 0.010 | -0.006 ± 0.012 | 0.863 ± 0.007 | 0.871 ± 0.006 | -0.008 ± 0.012 |
+| chunks held out | all three pooled | 0.777 ± 0.003 | 0.796 ± 0.007 | 0.789 ± 0.005 | +0.007 ± 0.010 | 0.783 ± 0.003 | 0.797 ± 0.004 | -0.014 ± 0.003, clear |
+
+The tile hybrid painted onto pixels, chunks held out: 0.608 ± 0.006 / 0.554 ± 0.022 / 0.781 ±
+0.004 with AlphaEarth (drone-only tile CNN 0.573 / 0.430 / 0.747), below every U-Net.
+
+- **Their idea works per pixel too, and the model reads the input** (shuffled-input loss 0.23 /
+  0.49 / 0.46 with AlphaEarth). With AlphaEarth, joined at the output, it is clearly the best
+  design within La Paz (+0.051 over bottleneck, every seed) and level with bottleneck at La Paz
+  held out (+0.011 ± 0.022, inside the noise); it is clearly worse at Jamaica held out (-0.049,
+  five times its sd) and at Puerto San Carlos held out (-0.052, every seed, but with sd 0.050).
+  With Sentinel-2 it is worse than bottleneck in every row, clearly in five of seven.
+- **Injecting at the stride-32 feature map is better overall when the site is new:** mean gain
+  +0.110 against +0.080 with AlphaEarth and +0.059 against +0.017 with Sentinel-2. Joined at the
+  output the satellite vector acts on each pixel separately; injected deep it can change what
+  the decoder does with a whole patch. Within sites the two are level (pooled +0.012 against
+  +0.020, both small).
+- **A tile classifier cannot compete at 0.1 m.** Painted onto pixels the AlphaEarth hybrid
+  scores 0.69 / 0.75 / 0.79, below every fused U-Net and, in Jamaica and La Paz, below the
+  drone-only U-Net. That is the cost of one decision per 10 m cell, not of the fusion.
+- **Controls** (`hicks_controls.csv`, `missing.csv`). The tile hybrids read their input: a
+  shuffled vector costs 0.06 to 0.51 tile IoU. With the vector missing they lose up to 0.32, but
+  in Jamaica, site held out, they *gain* on pure tiles (Sentinel-2 +0.063, AlphaEarth +0.011):
+  there the satellite vector was hurting. The late U-Net with a missing input scores 0.747 / 0.712 / 0.529 (AlphaEarth, site
+  held out) against 0.735 / 0.764 / 0.670 drone only: the same weakness as bottleneck, milder
+  (bottleneck: 0.692 / 0.651 / 0.225).
+
+### Cost (`cost_hicks.csv`; per 512 px tile of imagery, batch 16, mixed precision)
+
+| model | parameters | G multiply-adds | inference ms | output |
+|---|---|---|---|---|
+| U-Net, drone only | 14.33 M | 21.59 | 0.80 | 0.1 m pixels |
+| U-Net + AlphaEarth, bottleneck | 17.29 M | 22.35 (+3.5%) | 0.82 | 0.1 m pixels |
+| U-Net + AlphaEarth, FiLM | 14.47 M | 21.59 | 0.82 | 0.1 m pixels |
+| U-Net + AlphaEarth, late | 14.34 M (+9,264) | 22.91 (+6.1%) | 1.27 (+59%) | 0.1 m pixels |
+| EfficientNet-b0 tile classifier, drone only | 4.17 M | 1.82 | 0.71 | one class per 10 m tile |
+| hybrid tile classifier + AlphaEarth | 4.18 M (+12,352) | 1.82 | 0.71 | one class per 10 m tile |
+
+- The late design adds almost no parameters but runs its dense layers on every 0.1 m pixel, so
+  it is the slowest of our light injections (+59% inference time against +2% for bottleneck).
+- The tile classifier needs a twelfth of the multiply-adds of the U-Net for the same area and
+  about the same wall time (25 small forward passes per 512 px tile), and its satellite branch
+  is nearly free. If a 10 m map of pure stands is the product, it is the cheap option.
+
+### Which design wins, and what was checked
+
+- **On a new site, our bottleneck injection wins.** Against the per-pixel hybrid, with
+  AlphaEarth: +0.049 (Jamaica, five times the seed sd of the difference), -0.011 (La Paz, inside
+  the noise), +0.052 (Puerto San Carlos, every seed, sd 0.050). Mean gain over drone only +0.110
+  against +0.080. With Sentinel-2 the margin is +0.025 to +0.072 at all three sites, every seed.
+- **Within a site it is a draw, except La Paz.** Pooled over the held-out clusters the late form
+  is +0.007 ± 0.010 ahead with AlphaEarth and 0.014 ± 0.003 behind with Sentinel-2. Within La
+  Paz (two training chunks) the late form with AlphaEarth is +0.051 ahead, every seed.
+- **Their tile classifier is not a competitor at 0.1 m** (painted onto pixels it is below the
+  drone-only U-Net in five of six rows), but it is the setting in which their claim was made,
+  and there it reproduces within a site.
+- **Verified here:** all 60 planned runs (36 tile classifiers, 24 late U-Nets: 4 splits x 3
+  seeds) have result files and W&B runs; `tables_hicks.md`, `hicks_tile.csv`,
+  `hicks_controls.csv`, `arms.csv`, `controls.csv`, `summary.csv` and `tables.md` were regenerated
+  from the run files by `report_hicks.py` and `report.py` and came out byte-identical to the
+  copies the numbers above were taken from; every number in this section was checked against
+  those files. The 0.953 / 0.898 figures were checked in both the paper and the thesis.
+- **Not re-run for this write-up:** `tilescore.py` (the U-Nets rescored per tile; reads the
+  private checkpoints, about half an hour of GPU), `missing.py --only _late_` (also reads
+  checkpoints) and `bench_hicks.py` (timings). Their CSVs are
+  as the run that produced them left them; their parameter and multiply-add counts follow from
+  the code. The tile classifiers' `pixel` scores cover the 500 x 500 px of each tile that the 5 x
+  5 grid covers, so the U-Nets' own pixel IoU in `tile_granularity.csv` differs from `arms.csv`
+  in the third decimal (for example 0.736 against 0.735).
+- **Not done:** their exact data (3 cm, PlanetScope, their folds), their 30-epoch schedule with
+  best-epoch selection, any tuning of the tile classifier's dense widths, or a test of the hybrid
+  with input dropout.
+
+### What this changes in how our result should be framed
+
+- **Not first.** UAV-satellite fusion for mangroves was shown by the lab that owns this data in
+  2020. Our contribution is narrower: segmentation at the drone's resolution (their stated next
+  step), free 10 m inputs and an embedding instead of commercial imagery, held-out-site tests,
+  and controls that show the gain is signal.
+- **Their headline setting is the easy one.** Within a site, on pure tiles, everything scores
+  0.79 to 0.99 and the satellite input adds a few points; the same design on a held-out site
+  with their kind of input (optical bands) is unreliable (-0.04 to +0.14). The paper's 0.95
+  describes that easy setting and should not be read as cross-site skill; ours should not be
+  read as contradicting it.
+- **Their qualitative reading matches ours.** The thesis attributes the hybrid's gain to water
+  and ambiguous textures being fixed by the satellite features (p. 49); our 8-class runs found
+  the same thing in numbers (water and mud).
+- **The date question.** The thesis says the Baja surveys ran "between May 2018 and July 2019"
+  around La Paz and Puerto San Carlos (p. 28); the 2020 paper says July 2018 to March 2020 (p.
+  2). May 2018 for Puerto San Carlos and July 2018 for La Paz, our working dates, fit the thesis.
 
 ## Controls
 
@@ -593,13 +784,16 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
 
 ## What was cut, and what is not verified
 
-- **Not run:** late fusion trained end to end (the post hoc form was run, above); drone + both with FiLM or
+- **Not run:** late fusion with a separately trained satellite branch (the post hoc form and the
+  jointly trained Hicks-style form were run, above); the Hicks baselines with both inputs, with
+  input dropout, or on the 8-class labels; drone + both with FiLM or
   full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
   a tide-height covariate; input dropout with FiLM or on the 8-class models.
 - **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
   whatever tides were imaged, and the embedding a summary of a year.
 - **Puerto San Carlos's flight date.** May 2018 is the working date. It comes from E4E's file
-  and folder names, not from flight logs; Gage has said it sounds right.
+  and folder names, not from flight logs; Gage has said it sounds right, and Hicks's thesis gives
+  May 2018 as the start of the Baja surveys (p. 28).
 - **`_info.txt` lists Chunk 12 0-2 to 0-7 under "0 No data instead of 255".** See "Open label
   question" below: it describes the imagery's fill colour, the labels are ordinary, and no result
   depends on those chunks.
@@ -610,7 +804,7 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
 - **Multiply-adds** count convolution and linear layers; SegFormer's attention products are not
   counted, so its figure is a lower bound.
 - The lit review's citations were each opened; which ones rest on the abstract alone is marked there.
-- GPU time used: about 17.6 hours of the 26 allowed (12; + 6 for the 8-class addition; + 5 for the dropout and second SegFormer follow-ups, which took 2.3; + 3 for the reviewer's controls, which took 1.5).
+- GPU time used: about 21.4 hours of the 30 allowed (12; + 6 for the 8-class addition; + 5 for the dropout and second SegFormer follow-ups, which took 2.3; + 3 for the reviewer's controls, which took 1.5; + 4 for the Hicks et al. baseline, which took 3.8).
 
 ## Reproduce
 
@@ -633,9 +827,12 @@ python -m fusion.labelcheck            # label_question_*.csv
 python -m fusion.shifts                # shift_directions.csv, shift_share.csv
 python -m fusion.posthoc               # posthoc.csv
 python -m fusion.queue long            # drone and drone + AlphaEarth at 10 epochs
+python -m fusion.queue hicks_tile hicks_pixel          # Hicks et al. baseline: tile classifiers, per-pixel form
+python -m fusion.missing --only _late_ && python -m fusion.tilescore && python -m fusion.bench_hicks
+python -m fusion.report_hicks          # hicks_tile.csv, hicks_controls.csv, tables_hicks.md
 python -m fusion.report && python -m fusion.report8    # summary.csv, arms.csv, tables.md, tables8.md, ...
 python -m fusion.wandb_clean
-pytest wp/9_drone_fusion/tests         # 16 tests on synthetic data
+pytest wp/9_drone_fusion/tests         # 17 tests on synthetic data
 ```
 
 W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.

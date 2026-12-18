@@ -28,7 +28,7 @@ dark water or mud) and not as sharper edges.
   satellite features at every encoder level in two forms: cropped and interpolated to the aerial
   grid, and averaged over the patch and passed through an MLP as one vector. Aerial-only scores
   54.7 mIoU, the fused baseline 54.9 +- 0.7, and 56.9 +- 1.1 with all training enhancements. At
-  a 20:1 ratio the gain is about 2 points with run-to-run noise near 1.
+  a 50:1 ratio (0.2 m to 10 m) the gain is about 2 points with run-to-run noise near 1.
   Garioud, Gonthier, Landrieu, De Wit, Valette, Poupée, Giordano, Wattrelos (2023), "FLAIR: a
   Country-Scale Land Cover Semantic Segmentation Dataset From Multi-Source Optical Imagery",
   NeurIPS Datasets and Benchmarks. https://arxiv.org/abs/2310.13336 `[full]`
@@ -71,8 +71,61 @@ dark water or mud) and not as sharper edges.
   on northeast Hainan Island in China using an upscaling method from field plots, UAV-LiDAR data
   and Sentinel-2 imagery", Int. J. Applied Earth Observation and Geoinformation 85:101986.
   https://doi.org/10.1016/j.jag.2019.101986 `[abstract]`
-  **We found no mangrove or wetland paper that feeds UAV imagery and Sentinel-2 into one
-  segmentation network.**
+  **Correction (2026-12-18).** The first version of this review said we had found no mangrove
+  paper that feeds UAV and satellite imagery into one network. That was wrong: the lab that
+  collected our drone data published one, described next. What remains true is narrower: we
+  found no mangrove or wetland paper that fuses UAV imagery with a satellite input in a
+  *segmentation* network (output at the drone's resolution), none that uses free 10 m inputs or
+  a foundation-model embedding for it, and none that tests such a fusion on a held-out site.
+- **Hicks et al. (2020), the direct precedent.** Hicks, Kastner, Schurgers, Hsu, Aburto (2020),
+  "Mangrove Ecosystem Detection using Mixed-Resolution Imagery with a Hybrid-Convolutional
+  Neural Network", Tackling Climate Change with Machine Learning workshop at NeurIPS 2020.
+  https://www.climatechange.ai/papers/neurips2020/23 `[full; 4 pages plus references]`. The
+  longer account is S. D. Hicks (2023), "Remote Sensing of Mangroves using Machine Learning
+  based on Satellite and Aerial Imagery", MS thesis, UC San Diego.
+  https://escholarship.org/uc/item/4pf2f7tr `[full text extracted and the fusion chapters read:
+  sections 3.3-3.4, 4.1, 5, 6.2, 6.3, 7; figures not seen]`.
+  - *What it does.* 3 cm RGB orthomosaics from a Phantom 4 Pro over mangroves near La Paz and
+    Puerto San Carlos, Baja California Sur (the same region and campaign as our Baja chunks),
+    paired with 3 m PlanetScope Dove imagery: R, G, B, NIR plus NDVI and NDWI per pixel (paper
+    p. 2). The drone imagery is cut into tiles the size of one PlanetScope pixel, 85 x 85 px
+    (thesis p. 46). A pretrained EfficientNet-b0 extracts features from the tile, one dense
+    layer takes the six satellite values, the two outputs are concatenated into another dense
+    layer and two sigmoid outputs (paper pp. 2-3, thesis pp. 25-26). It is a **tile
+    classifier**: one mangrove / not-mangrove decision per 3 m cell, not a segmentation.
+  - *Labels and scoring.* Tiles that contain both classes are removed and a tile takes the
+    class of the polygon its centre falls in (thesis p. 46), so only pure tiles are trained on
+    and scored. Mean IoU and accuracy over 5-fold cross-validation "for all methods" (paper pp.
+    3-4): hybrid 0.953 IoU / 0.967 accuracy, drone-only EfficientNet-b0 0.898 / 0.954, random
+    forest on the PlanetScope bands plus NDVI 0.824, on NDVI alone 0.730, Global Mangrove Watch
+    labels 0.662 (paper Table 1; the thesis gives the same two CNN rows). RMSprop, binary
+    cross-entropy, 30 epochs with the best epoch kept (thesis p. 47).
+  - *The headline number, checked (2026-12-18).* Hybrid 0.953 against drone-only 0.898 mean IoU,
+    in both sources: paper Table 1, p. 4 (hybrid 0.953 / 0.967 accuracy, EfficientNet-b0 CNN
+    0.898 / 0.954), and thesis Table 3, printed p. 49 (PDF p. 64; same two rows). The abstract
+    rounds it to "a 95% intersection over union (IOU) score". The value 0.949 appears in neither
+    document. The two differ only in the Global Mangrove Watch row: 0.662 IoU / 0.794 accuracy in
+    the paper, "2020 GMW Labels" 0.621 / 0.719 in the thesis. The paper gives no tile size and
+    no rule for mixed tiles; both come from the thesis (p. 46).
+  - *What it does not say.* How the folds were drawn for the hybrid model (for the satellite-only
+    models the thesis says a different 20% of the data each fold, p. 40, which reads as random;
+    nothing indicates folds by site); how many training runs or seeds; any measurement of
+    drone-to-satellite registration; any test on a site left out of training; any control
+    showing that the model reads the satellite input rather than gaining from added capacity.
+  - *How it differs from this package.* Their ratio is the same as ours (3 cm to 3 m against
+    0.1 m to 10 m, both 100:1), but each of their tiles sees exactly one satellite pixel and
+    produces one label, where our network segments a 51 m tile at 0.1 m using a 5 x 5 pixel
+    satellite patch. Their satellite input is commercial 4-band imagery; ours are free. Their
+    evaluation is within-region cross-validation on pure tiles; ours holds out whole sites and
+    scores every labelled pixel, edges included.
+  - *What they proposed next.* The thesis (section 7.2, p. 53) names replacing the tile CNN in
+    the hybrid model with a segmentation network such as U-Net or DeepLabV3, so that the output
+    has the drone's resolution, as future work; it was not done there. The thesis also says the
+    hybrid model was not run on the Jamaica data because the drone imagery there is incomplete
+    and of lower quality (section 6.3, p. 52). The fused U-Net in this package is, in effect,
+    that proposed next step, run on both regions.
+  - We reimplemented their design as a baseline; see the README, "Baseline: the Hicks et al.
+    hybrid CNN".
 
 ## 3. Where to inject the coarse input
 
@@ -227,7 +280,7 @@ and added back as a residual. Reasons:
 - It adds no input channels, so the drone encoder and its ImageNet weights are untouched and the
   extra cost is one small block at 1/1024 of the pixel count.
 - The evidence that fusion at many levels is worth more than this is weak at our ratio: FLAIR's
-  all-level fusion gains about 2 points at 20:1, inside two standard deviations of its seed noise.
+  all-level fusion gains about 2 points at 50:1, inside two standard deviations of its seed noise.
 
 **Compared against it, for AlphaEarth and for Sentinel-2:**
 
@@ -241,7 +294,9 @@ multiply-adds, time, memory) is measured in the README.
 
 **Alternative we would test second: late fusion.** (Its post hoc form, with no joint training,
 was run later at a reviewer's request; see the README, "Does the network need to be fused at all?".
-The end-to-end form below was not.) Train the satellite-only classifier
+A jointly trained form joined just before the output, Hicks et al.'s hybrid applied per pixel, was
+run in round four; see the README, "Baseline: the Hicks et al. hybrid CNN". The separately trained
+form below, with the logit added, was not.) Train the satellite-only classifier
 separately, upsample its mangrove logit and add it to the drone logit with a learned weight (or
 feed it as one extra input channel). It is the design most robust to a bad auxiliary input
 (Audebert et al.), it costs one channel instead of 64, and it lets the satellite branch be trained
@@ -251,10 +306,36 @@ comparison of arms.
 
 ## Looked for and not found
 
-- A mangrove or wetland paper fusing UAV imagery and Sentinel-2 as joint inputs to one network.
+- A mangrove or wetland paper fusing UAV imagery and a satellite input in a segmentation network,
+  or testing any UAV-satellite fusion on a held-out site. (An earlier version of this line
+  claimed there was no such fusion paper at all; Hicks et al. 2020, section 2, is one. Our search
+  had been phrased around Sentinel-2 and segmentation and missed a workshop paper on PlanetScope
+  and tile classification.)
 - A remote-sensing segmentation paper using FiLM proper to inject a coarse raster.
 - Any test of satellite-context fusion at a ratio near 100:1, or a clean early-concatenation
   baseline for embedding injection.
 - A current ESA figure for Sentinel-2 absolute geolocation after Collection-1 reprocessing (the
   ESA pages did not open). Search snippets suggest under 8 m; we do not rely on it.
 - Publication venues for the arXiv-only entries above were not checked; they are cited as arXiv.
+
+## Search log, round four (2026-12-18)
+
+Searches and fetches made to check the Hicks et al. entry and the FLAIR ratio. No author or
+person was contacted.
+
+- `climatechange.ai/papers/neurips2020/23` (workshop page): title, authors, abstract ("a 95%
+  intersection over union (IOU) score"), link to the PDF.
+- `ccai-papers.s3.us-east-1.amazonaws.com/neurips2020/23/paper.pdf`: downloaded and the text
+  extracted (5 pages incl. references). Table 1, p. 4: hybrid 0.953 / 0.967, EfficientNet-b0
+  0.898 / 0.954, GMW 0.662 / 0.794, random forest (NDVI) 0.730 / 0.913, random forest (RGB/NIR +
+  NDVI) 0.824 / 0.919. Figures were not looked at.
+- `escholarship.org/uc/item/4pf2f7tr` (thesis record): the HTML page returned nothing readable
+  and a direct download with curl was refused (HTTP 403); the PDF
+  (`escholarship.org/content/qt4pf2f7tr/qt4pf2f7tr.pdf`, 74 PDF pages) came through a second
+  fetcher and its text was extracted. Read: sections 6.2-6.3 and 7.2 (printed pp. 46-53),
+  Table 3 (p. 49), the architecture description (pp. 25-26) and the survey dates (p. 28).
+  Printed page = PDF page - 15. Figures were not looked at.
+- 0.949 against 0.953: searched both extracted texts for "0.949"; it does not occur. 0.953
+  occurs in the paper's Table 1 and the thesis's Table 3 and conclusion (p. 54).
+- FLAIR: the ratio follows from the numbers already quoted above (0.2 m aerial, 10 m
+  Sentinel-2), so 50:1; the earlier "20:1" was an arithmetic slip, corrected in sections 2 and 6.

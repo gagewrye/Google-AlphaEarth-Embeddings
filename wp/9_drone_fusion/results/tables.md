@@ -31,11 +31,13 @@
 | jamaica | drone_ae:bottleneck:input_dropout_0.5 | 3 | 0.765 ± 0.007 | 0.030 ± 0.002 | +0.028 to +0.032 | True |
 | jamaica | drone_ae:early | 3 | 0.790 ± 0.014 | 0.054 ± 0.018 | +0.038 to +0.074 | True |
 | jamaica | drone_ae:film | 3 | 0.779 ± 0.008 | 0.043 ± 0.013 | +0.032 to +0.058 | True |
+| jamaica | drone_ae:late | 3 | 0.746 ± 0.008 | 0.011 ± 0.010 | +0.003 to +0.022 | True |
 | jamaica | drone_both:bottleneck | 3 | 0.774 ± 0.022 | 0.039 ± 0.023 | +0.023 to +0.065 | True |
 | jamaica | drone_both:bottleneck:shuffled_training | 3 | 0.735 ± 0.004 | -0.001 ± 0.011 | -0.013 to +0.009 | False |
 | jamaica | drone_s2:bottleneck | 3 | 0.763 ± 0.008 | 0.028 ± 0.002 | +0.026 to +0.030 | True |
 | jamaica | drone_s2:early | 3 | 0.761 ± 0.012 | 0.026 ± 0.019 | +0.007 to +0.045 | True |
 | jamaica | drone_s2:film | 3 | 0.755 ± 0.008 | 0.020 ± 0.013 | +0.007 to +0.033 | True |
+| jamaica | drone_s2:late | 3 | 0.738 ± 0.013 | 0.003 ± 0.005 | -0.001 to +0.008 | False |
 
 ### resnet18_unet, split `loso_la_paz`
 
@@ -49,11 +51,13 @@
 | la_paz | drone_ae:bottleneck:input_dropout_0.5 | 3 | 0.803 ± 0.025 | 0.039 ± 0.016 | +0.021 to +0.050 | True |
 | la_paz | drone_ae:early | 3 | 0.840 ± 0.013 | 0.076 ± 0.032 | +0.054 to +0.112 | True |
 | la_paz | drone_ae:film | 3 | 0.820 ± 0.021 | 0.056 ± 0.025 | +0.028 to +0.077 | True |
+| la_paz | drone_ae:late | 3 | 0.850 ± 0.013 | 0.086 ± 0.027 | +0.055 to +0.107 | True |
 | la_paz | drone_both:bottleneck | 3 | 0.848 ± 0.004 | 0.084 ± 0.020 | +0.063 to +0.103 | True |
 | la_paz | drone_both:bottleneck:shuffled_training | 3 | 0.763 ± 0.024 | -0.001 ± 0.044 | -0.037 to +0.048 | False |
 | la_paz | drone_s2:bottleneck | 3 | 0.814 ± 0.009 | 0.050 ± 0.028 | +0.028 to +0.082 | True |
 | la_paz | drone_s2:early | 3 | 0.819 ± 0.016 | 0.055 ± 0.031 | +0.020 to +0.079 | True |
 | la_paz | drone_s2:film | 3 | 0.816 ± 0.027 | 0.052 ± 0.009 | +0.042 to +0.059 | True |
+| la_paz | drone_s2:late | 3 | 0.785 ± 0.015 | 0.021 ± 0.033 | -0.014 to +0.051 | False |
 
 ### resnet18_unet, split `loso_puerto_san_carlos`
 
@@ -67,11 +71,13 @@
 | puerto_san_carlos | drone_ae:bottleneck:input_dropout_0.5 | 3 | 0.772 ± 0.044 | 0.103 ± 0.050 | +0.044 to +0.135 | True |
 | puerto_san_carlos | drone_ae:early | 3 | 0.805 ± 0.011 | 0.135 ± 0.023 | +0.112 to +0.158 | True |
 | puerto_san_carlos | drone_ae:film | 3 | 0.863 ± 0.001 | 0.193 ± 0.016 | +0.182 to +0.212 | True |
+| puerto_san_carlos | drone_ae:late | 3 | 0.813 ± 0.032 | 0.144 ± 0.032 | +0.108 to +0.167 | True |
 | puerto_san_carlos | drone_both:bottleneck | 3 | 0.873 ± 0.011 | 0.203 ± 0.026 | +0.187 to +0.233 | True |
 | puerto_san_carlos | drone_both:bottleneck:shuffled_training | 3 | 0.645 ± 0.072 | -0.024 ± 0.088 | -0.079 to +0.077 | False |
 | puerto_san_carlos | drone_s2:bottleneck | 3 | 0.768 ± 0.021 | 0.099 ± 0.033 | +0.068 to +0.133 | True |
 | puerto_san_carlos | drone_s2:early | 3 | 0.758 ± 0.044 | 0.088 ± 0.058 | +0.030 to +0.145 | True |
 | puerto_san_carlos | drone_s2:film | 3 | 0.697 ± 0.024 | 0.028 ± 0.039 | -0.007 to +0.070 | False |
+| puerto_san_carlos | drone_s2:late | 3 | 0.696 ± 0.012 | 0.026 ± 0.012 | +0.014 to +0.036 | True |
 
 ### resnet18_unet, split `within`
 
@@ -81,38 +87,46 @@
 | jamaica | drone_ae:bottleneck | 3 | 0.735 ± 0.002 | 0.007 ± 0.007 | +0.003 to +0.016 | False |
 | jamaica | drone_ae:early | 3 | 0.728 ± 0.003 | 0.001 ± 0.011 | -0.008 to +0.013 | False |
 | jamaica | drone_ae:film | 3 | 0.728 ± 0.007 | 0.001 ± 0.007 | -0.007 to +0.005 | False |
+| jamaica | drone_ae:late | 3 | 0.744 ± 0.010 | 0.016 ± 0.016 | -0.001 to +0.030 | False |
 | jamaica | drone_both:bottleneck | 3 | 0.738 ± 0.003 | 0.010 ± 0.012 | +0.001 to +0.024 | True |
 | jamaica | drone_both:bottleneck:shuffled_training | 3 | 0.733 ± 0.011 | 0.005 ± 0.015 | -0.011 to +0.018 | False |
 | jamaica | drone_s2:bottleneck | 3 | 0.749 ± 0.006 | 0.021 ± 0.016 | +0.010 to +0.039 | True |
 | jamaica | drone_s2:early | 3 | 0.752 ± 0.005 | 0.024 ± 0.014 | +0.015 to +0.041 | True |
 | jamaica | drone_s2:film | 3 | 0.747 ± 0.008 | 0.019 ± 0.016 | +0.003 to +0.034 | True |
+| jamaica | drone_s2:late | 3 | 0.731 ± 0.004 | 0.003 ± 0.009 | -0.006 to +0.012 | False |
 | la_paz | drone | 3 | 0.709 ± 0.007 |  |  | False |
 | la_paz | drone_ae:bottleneck | 3 | 0.716 ± 0.014 | 0.007 ± 0.013 | -0.001 to +0.023 | False |
 | la_paz | drone_ae:early | 3 | 0.710 ± 0.031 | 0.001 ± 0.038 | -0.042 to +0.027 | False |
 | la_paz | drone_ae:film | 3 | 0.710 ± 0.004 | 0.002 ± 0.011 | -0.010 to +0.012 | False |
+| la_paz | drone_ae:late | 3 | 0.767 ± 0.012 | 0.058 ± 0.005 | +0.054 to +0.064 | True |
 | la_paz | drone_both:bottleneck | 3 | 0.729 ± 0.016 | 0.021 ± 0.016 | +0.009 to +0.038 | True |
 | la_paz | drone_both:bottleneck:shuffled_training | 3 | 0.684 ± 0.023 | -0.024 ± 0.021 | -0.049 to -0.012 | True |
 | la_paz | drone_s2:bottleneck | 3 | 0.736 ± 0.015 | 0.027 ± 0.010 | +0.016 to +0.036 | True |
 | la_paz | drone_s2:early | 3 | 0.735 ± 0.013 | 0.027 ± 0.013 | +0.017 to +0.041 | True |
 | la_paz | drone_s2:film | 3 | 0.718 ± 0.009 | 0.010 ± 0.015 | -0.001 to +0.027 | False |
+| la_paz | drone_s2:late | 3 | 0.723 ± 0.011 | 0.014 ± 0.015 | +0.003 to +0.032 | True |
 | overall | drone | 3 | 0.777 ± 0.003 |  |  | False |
 | overall | drone_ae:bottleneck | 3 | 0.789 ± 0.005 | 0.012 ± 0.002 | +0.010 to +0.014 | True |
 | overall | drone_ae:early | 3 | 0.774 ± 0.003 | -0.003 ± 0.006 | -0.007 to +0.003 | False |
 | overall | drone_ae:film | 3 | 0.783 ± 0.002 | 0.006 ± 0.002 | +0.004 to +0.009 | True |
+| overall | drone_ae:late | 3 | 0.796 ± 0.007 | 0.020 ± 0.009 | +0.010 to +0.027 | True |
 | overall | drone_both:bottleneck | 3 | 0.790 ± 0.004 | 0.013 ± 0.004 | +0.008 to +0.017 | True |
 | overall | drone_both:bottleneck:shuffled_training | 3 | 0.775 ± 0.008 | -0.002 ± 0.009 | -0.012 to +0.005 | False |
 | overall | drone_s2:bottleneck | 3 | 0.797 ± 0.004 | 0.020 ± 0.007 | +0.015 to +0.028 | True |
 | overall | drone_s2:early | 3 | 0.801 ± 0.002 | 0.025 ± 0.002 | +0.022 to +0.027 | True |
 | overall | drone_s2:film | 3 | 0.793 ± 0.004 | 0.017 ± 0.004 | +0.013 to +0.019 | True |
+| overall | drone_s2:late | 3 | 0.783 ± 0.003 | 0.006 ± 0.005 | +0.002 to +0.012 | True |
 | puerto_san_carlos | drone | 3 | 0.856 ± 0.002 |  |  | False |
 | puerto_san_carlos | drone_ae:bottleneck | 3 | 0.874 ± 0.010 | 0.018 ± 0.012 | +0.005 to +0.026 | True |
 | puerto_san_carlos | drone_ae:early | 3 | 0.847 ± 0.011 | -0.008 ± 0.010 | -0.015 to +0.003 | False |
 | puerto_san_carlos | drone_ae:film | 3 | 0.869 ± 0.004 | 0.013 ± 0.003 | +0.011 to +0.017 | True |
+| puerto_san_carlos | drone_ae:late | 3 | 0.867 ± 0.003 | 0.012 ± 0.002 | +0.009 to +0.014 | True |
 | puerto_san_carlos | drone_both:bottleneck | 3 | 0.868 ± 0.017 | 0.013 ± 0.018 | +0.002 to +0.034 | False |
 | puerto_san_carlos | drone_both:bottleneck:shuffled_training | 3 | 0.850 ± 0.009 | -0.005 ± 0.011 | -0.018 to +0.004 | False |
 | puerto_san_carlos | drone_s2:bottleneck | 3 | 0.871 ± 0.006 | 0.015 ± 0.007 | +0.009 to +0.023 | True |
 | puerto_san_carlos | drone_s2:early | 3 | 0.878 ± 0.010 | 0.022 ± 0.012 | +0.010 to +0.033 | True |
 | puerto_san_carlos | drone_s2:film | 3 | 0.870 ± 0.010 | 0.014 ± 0.011 | +0.002 to +0.023 | True |
+| puerto_san_carlos | drone_s2:late | 3 | 0.863 ± 0.007 | 0.007 ± 0.005 | +0.002 to +0.013 | False |
 
 ### segformer_b2, split `loso_jamaica`
 
@@ -153,11 +167,13 @@
 | resnet18 | loso_jamaica | jamaica | drone_ae:bottleneck:input_dropout_0.5 | 0.765 | 0.815 | 0.927 | 0.905 |
 | resnet18 | loso_jamaica | jamaica | drone_ae:early | 0.790 | 0.936 | 0.835 | 0.902 |
 | resnet18 | loso_jamaica | jamaica | drone_ae:film | 0.779 | 0.853 | 0.901 | 0.907 |
+| resnet18 | loso_jamaica | jamaica | drone_ae:late | 0.746 | 0.796 | 0.923 | 0.896 |
 | resnet18 | loso_jamaica | jamaica | drone_both:bottleneck | 0.774 | 0.910 | 0.843 | 0.897 |
 | resnet18 | loso_jamaica | jamaica | drone_both:bottleneck:shuffled_training | 0.735 | 0.780 | 0.926 | 0.891 |
 | resnet18 | loso_jamaica | jamaica | drone_s2:bottleneck | 0.763 | 0.797 | 0.948 | 0.907 |
 | resnet18 | loso_jamaica | jamaica | drone_s2:early | 0.761 | 0.798 | 0.942 | 0.905 |
 | resnet18 | loso_jamaica | jamaica | drone_s2:film | 0.755 | 0.787 | 0.949 | 0.903 |
+| resnet18 | loso_jamaica | jamaica | drone_s2:late | 0.738 | 0.770 | 0.946 | 0.895 |
 | resnet18 | loso_la_paz | la_paz | drone | 0.764 | 0.926 | 0.814 | 0.892 |
 | resnet18 | loso_la_paz | la_paz | drone:epochs_10 | 0.751 | 0.923 | 0.801 | 0.885 |
 | resnet18 | loso_la_paz | la_paz | drone_ae:bottleneck | 0.839 | 0.947 | 0.881 | 0.929 |
@@ -166,11 +182,13 @@
 | resnet18 | loso_la_paz | la_paz | drone_ae:bottleneck:input_dropout_0.5 | 0.803 | 0.934 | 0.851 | 0.911 |
 | resnet18 | loso_la_paz | la_paz | drone_ae:early | 0.840 | 0.941 | 0.887 | 0.930 |
 | resnet18 | loso_la_paz | la_paz | drone_ae:film | 0.820 | 0.939 | 0.867 | 0.920 |
+| resnet18 | loso_la_paz | la_paz | drone_ae:late | 0.850 | 0.955 | 0.886 | 0.933 |
 | resnet18 | loso_la_paz | la_paz | drone_both:bottleneck | 0.848 | 0.950 | 0.888 | 0.933 |
 | resnet18 | loso_la_paz | la_paz | drone_both:bottleneck:shuffled_training | 0.763 | 0.921 | 0.817 | 0.892 |
 | resnet18 | loso_la_paz | la_paz | drone_s2:bottleneck | 0.814 | 0.964 | 0.840 | 0.912 |
 | resnet18 | loso_la_paz | la_paz | drone_s2:early | 0.819 | 0.952 | 0.854 | 0.917 |
 | resnet18 | loso_la_paz | la_paz | drone_s2:film | 0.816 | 0.958 | 0.846 | 0.914 |
+| resnet18 | loso_la_paz | la_paz | drone_s2:late | 0.785 | 0.970 | 0.805 | 0.897 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone | 0.670 | 0.962 | 0.688 | 0.832 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone:epochs_10 | 0.686 | 0.966 | 0.703 | 0.841 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_ae:bottleneck | 0.866 | 0.952 | 0.906 | 0.933 |
@@ -179,47 +197,57 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_ae:bottleneck:input_dropout_0.5 | 0.772 | 0.969 | 0.792 | 0.885 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_ae:early | 0.805 | 0.964 | 0.830 | 0.901 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_ae:film | 0.863 | 0.947 | 0.906 | 0.931 |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_ae:late | 0.813 | 0.949 | 0.850 | 0.905 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_both:bottleneck | 0.873 | 0.948 | 0.916 | 0.936 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_both:bottleneck:shuffled_training | 0.645 | 0.964 | 0.661 | 0.820 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_s2:bottleneck | 0.768 | 0.967 | 0.789 | 0.883 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_s2:early | 0.758 | 0.970 | 0.776 | 0.877 |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_s2:film | 0.697 | 0.979 | 0.708 | 0.847 |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | drone_s2:late | 0.696 | 0.973 | 0.710 | 0.846 |
 | resnet18 | within | jamaica | drone | 0.728 | 0.840 | 0.845 | 0.901 |
 | resnet18 | within | jamaica | drone_ae:bottleneck | 0.735 | 0.872 | 0.825 | 0.896 |
 | resnet18 | within | jamaica | drone_ae:early | 0.728 | 0.843 | 0.843 | 0.901 |
 | resnet18 | within | jamaica | drone_ae:film | 0.728 | 0.854 | 0.832 | 0.897 |
+| resnet18 | within | jamaica | drone_ae:late | 0.744 | 0.888 | 0.821 | 0.897 |
 | resnet18 | within | jamaica | drone_both:bottleneck | 0.738 | 0.866 | 0.833 | 0.900 |
 | resnet18 | within | jamaica | drone_both:bottleneck:shuffled_training | 0.733 | 0.836 | 0.856 | 0.906 |
 | resnet18 | within | jamaica | drone_s2:bottleneck | 0.749 | 0.876 | 0.838 | 0.904 |
 | resnet18 | within | jamaica | drone_s2:early | 0.752 | 0.865 | 0.852 | 0.909 |
 | resnet18 | within | jamaica | drone_s2:film | 0.747 | 0.866 | 0.845 | 0.905 |
+| resnet18 | within | jamaica | drone_s2:late | 0.731 | 0.858 | 0.831 | 0.898 |
 | resnet18 | within | la_paz | drone | 0.709 | 0.942 | 0.741 | 0.864 |
 | resnet18 | within | la_paz | drone_ae:bottleneck | 0.716 | 0.948 | 0.745 | 0.867 |
 | resnet18 | within | la_paz | drone_ae:early | 0.710 | 0.938 | 0.745 | 0.866 |
 | resnet18 | within | la_paz | drone_ae:film | 0.710 | 0.943 | 0.742 | 0.865 |
+| resnet18 | within | la_paz | drone_ae:late | 0.767 | 0.943 | 0.804 | 0.895 |
 | resnet18 | within | la_paz | drone_both:bottleneck | 0.729 | 0.944 | 0.762 | 0.875 |
 | resnet18 | within | la_paz | drone_both:bottleneck:shuffled_training | 0.684 | 0.949 | 0.711 | 0.850 |
 | resnet18 | within | la_paz | drone_s2:bottleneck | 0.736 | 0.942 | 0.770 | 0.879 |
 | resnet18 | within | la_paz | drone_s2:early | 0.735 | 0.943 | 0.769 | 0.878 |
 | resnet18 | within | la_paz | drone_s2:film | 0.718 | 0.948 | 0.748 | 0.868 |
+| resnet18 | within | la_paz | drone_s2:late | 0.723 | 0.951 | 0.751 | 0.870 |
 | resnet18 | within | overall | drone | 0.777 | 0.891 | 0.858 | 0.912 |
 | resnet18 | within | overall | drone_ae:bottleneck | 0.789 | 0.908 | 0.858 | 0.915 |
 | resnet18 | within | overall | drone_ae:early | 0.774 | 0.893 | 0.853 | 0.910 |
 | resnet18 | within | overall | drone_ae:film | 0.783 | 0.898 | 0.860 | 0.914 |
+| resnet18 | within | overall | drone_ae:late | 0.796 | 0.922 | 0.854 | 0.915 |
 | resnet18 | within | overall | drone_both:bottleneck | 0.790 | 0.905 | 0.861 | 0.916 |
 | resnet18 | within | overall | drone_both:bottleneck:shuffled_training | 0.775 | 0.887 | 0.860 | 0.912 |
 | resnet18 | within | overall | drone_s2:bottleneck | 0.797 | 0.909 | 0.866 | 0.919 |
 | resnet18 | within | overall | drone_s2:early | 0.801 | 0.904 | 0.876 | 0.923 |
 | resnet18 | within | overall | drone_s2:film | 0.793 | 0.907 | 0.864 | 0.917 |
+| resnet18 | within | overall | drone_s2:late | 0.783 | 0.905 | 0.852 | 0.911 |
 | resnet18 | within | puerto_san_carlos | drone | 0.856 | 0.942 | 0.904 | 0.938 |
 | resnet18 | within | puerto_san_carlos | drone_ae:bottleneck | 0.874 | 0.941 | 0.924 | 0.947 |
 | resnet18 | within | puerto_san_carlos | drone_ae:early | 0.847 | 0.945 | 0.892 | 0.933 |
 | resnet18 | within | puerto_san_carlos | drone_ae:film | 0.869 | 0.939 | 0.922 | 0.945 |
+| resnet18 | within | puerto_san_carlos | drone_ae:late | 0.867 | 0.954 | 0.905 | 0.942 |
 | resnet18 | within | puerto_san_carlos | drone_both:bottleneck | 0.868 | 0.941 | 0.919 | 0.945 |
 | resnet18 | within | puerto_san_carlos | drone_both:bottleneck:shuffled_training | 0.850 | 0.938 | 0.901 | 0.935 |
 | resnet18 | within | puerto_san_carlos | drone_s2:bottleneck | 0.871 | 0.938 | 0.924 | 0.946 |
 | resnet18 | within | puerto_san_carlos | drone_s2:early | 0.878 | 0.940 | 0.930 | 0.950 |
 | resnet18 | within | puerto_san_carlos | drone_s2:film | 0.870 | 0.946 | 0.916 | 0.945 |
+| resnet18 | within | puerto_san_carlos | drone_s2:late | 0.863 | 0.952 | 0.902 | 0.939 |
 | segformer | loso_jamaica | jamaica | drone | 0.720 | 0.765 | 0.926 | 0.884 |
 | segformer | loso_jamaica | jamaica | drone_ae:bottleneck | 0.736 | 0.781 | 0.928 | 0.892 |
 | segformer | loso_jamaica | jamaica | drone_ae:bottleneck:fusion_lr_x10 | 0.734 | 0.787 | 0.916 | 0.889 |
@@ -344,6 +372,20 @@
 | resnet18_unet drone_ae:film | within | overall | all |  |  |  |  |  |  |  | 0.147 ± 0.015 |
 | resnet18_unet drone_ae:film | within | puerto_san_carlos | ae | 0.001 ± 0.000 | 0.003 ± 0.001 |  | 0.002 ± 0.001 | 0.000 ± 0.002 | 0.000 ± 0.001 |  |  |
 | resnet18_unet drone_ae:film | within | puerto_san_carlos | all |  |  |  |  |  |  |  | 0.182 ± 0.012 |
+| resnet18_unet drone_ae:late | loso_jamaica | jamaica | ae | 0.001 ± 0.000 | 0.004 ± 0.002 | 0.003 ± 0.002 | -0.005 ± 0.003 | 0.002 ± 0.000 | 0.004 ± 0.002 |  |  |
+| resnet18_unet drone_ae:late | loso_jamaica | jamaica | all |  |  |  |  |  |  |  | 0.228 ± 0.048 |
+| resnet18_unet drone_ae:late | loso_la_paz | la_paz | ae | 0.005 ± 0.002 | 0.020 ± 0.005 |  | 0.001 ± 0.002 | -0.002 ± 0.003 | 0.002 ± 0.002 |  |  |
+| resnet18_unet drone_ae:late | loso_la_paz | la_paz | all |  |  |  |  |  |  |  | 0.492 ± 0.010 |
+| resnet18_unet drone_ae:late | loso_puerto_san_carlos | puerto_san_carlos | ae | 0.008 ± 0.001 | 0.033 ± 0.003 |  | 0.005 ± 0.004 | -0.010 ± 0.002 | 0.002 ± 0.001 |  |  |
+| resnet18_unet drone_ae:late | loso_puerto_san_carlos | puerto_san_carlos | all |  |  |  |  |  |  |  | 0.463 ± 0.021 |
+| resnet18_unet drone_ae:late | within | jamaica | ae | 0.002 ± 0.000 | 0.007 ± 0.001 | -0.003 ± 0.004 | -0.003 ± 0.001 | -0.008 ± 0.003 | -0.006 ± 0.004 |  |  |
+| resnet18_unet drone_ae:late | within | jamaica | all |  |  |  |  |  |  |  | 0.328 ± 0.024 |
+| resnet18_unet drone_ae:late | within | la_paz | ae | 0.007 ± 0.003 | 0.031 ± 0.014 |  | 0.007 ± 0.004 | -0.001 ± 0.007 | 0.014 ± 0.009 |  |  |
+| resnet18_unet drone_ae:late | within | la_paz | all |  |  |  |  |  |  |  | 0.496 ± 0.025 |
+| resnet18_unet drone_ae:late | within | overall | ae | 0.004 ± 0.001 | 0.017 ± 0.002 | -0.002 ± 0.002 | -0.000 ± 0.001 | -0.006 ± 0.002 | -0.002 ± 0.003 |  |  |
+| resnet18_unet drone_ae:late | within | overall | all |  |  |  |  |  |  |  | 0.402 ± 0.030 |
+| resnet18_unet drone_ae:late | within | puerto_san_carlos | ae | 0.006 ± 0.003 | 0.025 ± 0.007 |  | 0.001 ± 0.002 | -0.006 ± 0.000 | -0.003 ± 0.002 |  |  |
+| resnet18_unet drone_ae:late | within | puerto_san_carlos | all |  |  |  |  |  |  |  | 0.469 ± 0.052 |
 | resnet18_unet drone_both:bottleneck | loso_jamaica | jamaica | ae | 0.001 ± 0.000 | 0.003 ± 0.001 | -0.016 ± 0.026 | 0.000 ± 0.010 | -0.015 ± 0.010 | 0.003 ± 0.020 |  | 0.165 ± 0.076 |
 | resnet18_unet drone_both:bottleneck | loso_jamaica | jamaica | all |  |  |  |  |  |  |  | 0.273 ± 0.061 |
 | resnet18_unet drone_both:bottleneck | loso_jamaica | jamaica | s2 | 0.001 ± 0.000 | 0.002 ± 0.001 | -0.001 ± 0.003 | -0.002 ± 0.001 | -0.001 ± 0.002 | 0.003 ± 0.005 | 0.003 ± 0.008 | 0.051 ± 0.038 |
@@ -428,6 +470,20 @@
 | resnet18_unet drone_s2:film | within | overall | s2 | 0.001 ± 0.000 | 0.002 ± 0.000 | 0.000 ± 0.001 | -0.002 ± 0.001 | -0.001 ± 0.003 | -0.001 ± 0.002 | -0.001 ± 0.002 |  |
 | resnet18_unet drone_s2:film | within | puerto_san_carlos | all |  |  |  |  |  |  |  | 0.054 ± 0.016 |
 | resnet18_unet drone_s2:film | within | puerto_san_carlos | s2 | 0.001 ± 0.000 | 0.002 ± 0.000 |  | -0.000 ± 0.000 | 0.000 ± 0.000 | -0.001 ± 0.000 | -0.000 ± 0.003 |  |
+| resnet18_unet drone_s2:late | loso_jamaica | jamaica | all |  |  |  |  |  |  |  | 0.163 ± 0.019 |
+| resnet18_unet drone_s2:late | loso_jamaica | jamaica | s2 | 0.001 ± 0.000 | 0.005 ± 0.000 | 0.005 ± 0.001 | 0.002 ± 0.000 | 0.002 ± 0.000 | -0.005 ± 0.001 | 0.012 ± 0.003 |  |
+| resnet18_unet drone_s2:late | loso_la_paz | la_paz | all |  |  |  |  |  |  |  | 0.306 ± 0.033 |
+| resnet18_unet drone_s2:late | loso_la_paz | la_paz | s2 | 0.005 ± 0.001 | 0.019 ± 0.003 |  | 0.004 ± 0.001 | 0.002 ± 0.000 | 0.002 ± 0.000 | -0.020 ± 0.001 |  |
+| resnet18_unet drone_s2:late | loso_puerto_san_carlos | puerto_san_carlos | all |  |  |  |  |  |  |  | 0.322 ± 0.015 |
+| resnet18_unet drone_s2:late | loso_puerto_san_carlos | puerto_san_carlos | s2 | 0.006 ± 0.001 | 0.020 ± 0.002 |  | 0.011 ± 0.002 | 0.001 ± 0.001 | -0.002 ± 0.002 | -0.042 ± 0.004 |  |
+| resnet18_unet drone_s2:late | within | jamaica | all |  |  |  |  |  |  |  | 0.269 ± 0.032 |
+| resnet18_unet drone_s2:late | within | jamaica | s2 | 0.002 ± 0.000 | 0.010 ± 0.002 | -0.004 ± 0.001 | -0.005 ± 0.002 | -0.003 ± 0.001 | -0.003 ± 0.001 | -0.002 ± 0.003 |  |
+| resnet18_unet drone_s2:late | within | la_paz | all |  |  |  |  |  |  |  | 0.422 ± 0.048 |
+| resnet18_unet drone_s2:late | within | la_paz | s2 | 0.008 ± 0.003 | 0.030 ± 0.011 |  | 0.005 ± 0.002 | 0.000 ± 0.000 | 0.001 ± 0.001 | -0.010 ± 0.004 |  |
+| resnet18_unet drone_s2:late | within | overall | all |  |  |  |  |  |  |  | 0.275 ± 0.048 |
+| resnet18_unet drone_s2:late | within | overall | s2 | 0.003 ± 0.001 | 0.013 ± 0.004 | -0.002 ± 0.001 | -0.001 ± 0.001 | -0.001 ± 0.000 | -0.002 ± 0.001 | 0.000 ± 0.001 |  |
+| resnet18_unet drone_s2:late | within | puerto_san_carlos | all |  |  |  |  |  |  |  | 0.245 ± 0.078 |
+| resnet18_unet drone_s2:late | within | puerto_san_carlos | s2 | 0.004 ± 0.002 | 0.013 ± 0.006 |  | 0.003 ± 0.000 | 0.000 ± 0.000 | -0.002 ± 0.001 | 0.004 ± 0.002 |  |
 | segformer_b2 drone_ae:bottleneck | loso_jamaica | jamaica | ae | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | -0.000 ± 0.000 | -0.000 ± 0.000 | 0.000 ± 0.000 |  |  |
 | segformer_b2 drone_ae:bottleneck | loso_jamaica | jamaica | all |  |  |  |  |  |  |  | 0.001 ± 0.001 |
 | segformer_b2 drone_ae:bottleneck | loso_la_paz | la_paz | ae | 0.000 ± 0.000 | 0.000 ± 0.000 |  | 0.000 ± 0.001 | -0.001 ± 0.000 | -0.000 ± 0.000 |  |  |
@@ -458,11 +514,13 @@
 | resnet18 | loso_jamaica | jamaica | dense | drone_ae:bottleneck:input_dropout_0.5 | 0.960 | 0.955 | -0.005 | 0.007 | False |
 | resnet18 | loso_jamaica | jamaica | dense | drone_ae:early | 0.960 | 0.896 | -0.064 | 0.028 | True |
 | resnet18 | loso_jamaica | jamaica | dense | drone_ae:film | 0.960 | 0.943 | -0.017 | 0.020 | False |
+| resnet18 | loso_jamaica | jamaica | dense | drone_ae:late | 0.960 | 0.959 | -0.001 | 0.004 | False |
 | resnet18 | loso_jamaica | jamaica | dense | drone_both:bottleneck | 0.960 | 0.892 | -0.068 | 0.057 | True |
 | resnet18 | loso_jamaica | jamaica | dense | drone_both:bottleneck:shuffled_training | 0.960 | 0.945 | -0.014 | 0.014 | False |
 | resnet18 | loso_jamaica | jamaica | dense | drone_s2:bottleneck | 0.960 | 0.967 | 0.007 | 0.005 | True |
 | resnet18 | loso_jamaica | jamaica | dense | drone_s2:early | 0.960 | 0.962 | 0.002 | 0.003 | False |
 | resnet18 | loso_jamaica | jamaica | dense | drone_s2:film | 0.960 | 0.966 | 0.006 | 0.000 | True |
+| resnet18 | loso_jamaica | jamaica | dense | drone_s2:late | 0.960 | 0.968 | 0.008 | 0.004 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone:epochs_10 | 0.615 | 0.609 | -0.006 | 0.009 | False |
 | resnet18 | loso_jamaica | jamaica | edge | drone_ae:bottleneck | 0.615 | 0.542 | -0.072 | 0.049 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone_ae:bottleneck:epochs_10 | 0.615 | 0.518 | -0.097 | 0.087 | True |
@@ -470,11 +528,13 @@
 | resnet18 | loso_jamaica | jamaica | edge | drone_ae:bottleneck:input_dropout_0.5 | 0.615 | 0.605 | -0.010 | 0.015 | False |
 | resnet18 | loso_jamaica | jamaica | edge | drone_ae:early | 0.615 | 0.524 | -0.091 | 0.034 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone_ae:film | 0.615 | 0.577 | -0.038 | 0.028 | True |
+| resnet18 | loso_jamaica | jamaica | edge | drone_ae:late | 0.615 | 0.586 | -0.029 | 0.016 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone_both:bottleneck | 0.615 | 0.533 | -0.082 | 0.068 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone_both:bottleneck:shuffled_training | 0.615 | 0.609 | -0.006 | 0.007 | False |
 | resnet18 | loso_jamaica | jamaica | edge | drone_s2:bottleneck | 0.615 | 0.627 | 0.013 | 0.012 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone_s2:early | 0.615 | 0.634 | 0.019 | 0.002 | True |
 | resnet18 | loso_jamaica | jamaica | edge | drone_s2:film | 0.615 | 0.635 | 0.020 | 0.002 | True |
+| resnet18 | loso_jamaica | jamaica | edge | drone_s2:late | 0.615 | 0.612 | -0.003 | 0.012 | False |
 | resnet18 | loso_jamaica | jamaica | interior | drone:epochs_10 | 0.754 | 0.762 | 0.008 | 0.009 | False |
 | resnet18 | loso_jamaica | jamaica | interior | drone_ae:bottleneck | 0.754 | 0.837 | 0.083 | 0.008 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_ae:bottleneck:epochs_10 | 0.754 | 0.844 | 0.089 | 0.019 | True |
@@ -482,11 +542,13 @@
 | resnet18 | loso_jamaica | jamaica | interior | drone_ae:bottleneck:input_dropout_0.5 | 0.754 | 0.791 | 0.037 | 0.003 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_ae:early | 0.754 | 0.833 | 0.079 | 0.016 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_ae:film | 0.754 | 0.812 | 0.057 | 0.014 | True |
+| resnet18 | loso_jamaica | jamaica | interior | drone_ae:late | 0.754 | 0.770 | 0.016 | 0.011 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_both:bottleneck | 0.754 | 0.814 | 0.060 | 0.015 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_both:bottleneck:shuffled_training | 0.754 | 0.754 | 0.000 | 0.013 | False |
 | resnet18 | loso_jamaica | jamaica | interior | drone_s2:bottleneck | 0.754 | 0.785 | 0.031 | 0.002 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_s2:early | 0.754 | 0.781 | 0.027 | 0.022 | True |
 | resnet18 | loso_jamaica | jamaica | interior | drone_s2:film | 0.754 | 0.774 | 0.020 | 0.015 | True |
+| resnet18 | loso_jamaica | jamaica | interior | drone_s2:late | 0.754 | 0.757 | 0.003 | 0.007 | False |
 | resnet18 | loso_jamaica | jamaica | mixed | drone:epochs_10 | 0.772 | 0.771 | -0.002 | 0.007 | False |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_ae:bottleneck | 0.772 | 0.726 | -0.047 | 0.037 | True |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_ae:bottleneck:epochs_10 | 0.772 | 0.705 | -0.068 | 0.075 | False |
@@ -494,11 +556,13 @@
 | resnet18 | loso_jamaica | jamaica | mixed | drone_ae:bottleneck:input_dropout_0.5 | 0.772 | 0.774 | 0.002 | 0.011 | False |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_ae:early | 0.772 | 0.712 | -0.060 | 0.032 | True |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_ae:film | 0.772 | 0.752 | -0.021 | 0.031 | False |
+| resnet18 | loso_jamaica | jamaica | mixed | drone_ae:late | 0.772 | 0.768 | -0.004 | 0.010 | False |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_both:bottleneck | 0.772 | 0.715 | -0.057 | 0.057 | False |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_both:bottleneck:shuffled_training | 0.772 | 0.768 | -0.005 | 0.005 | False |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_s2:bottleneck | 0.772 | 0.785 | 0.013 | 0.004 | True |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_s2:early | 0.772 | 0.786 | 0.013 | 0.005 | True |
 | resnet18 | loso_jamaica | jamaica | mixed | drone_s2:film | 0.772 | 0.785 | 0.012 | 0.004 | True |
+| resnet18 | loso_jamaica | jamaica | mixed | drone_s2:late | 0.772 | 0.776 | 0.004 | 0.004 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone:epochs_10 | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_ae:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_ae:bottleneck:epochs_10 | 0.000 | 0.000 | 0.000 | 0.000 | False |
@@ -506,11 +570,13 @@
 | resnet18 | loso_jamaica | jamaica | none | drone_ae:bottleneck:input_dropout_0.5 | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_ae:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_ae:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | loso_jamaica | jamaica | none | drone_ae:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_both:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_both:bottleneck:shuffled_training | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_s2:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_s2:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | none | drone_s2:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | loso_jamaica | jamaica | none | drone_s2:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_jamaica | jamaica | sparse | drone:epochs_10 | 0.284 | 0.285 | 0.001 | 0.008 | False |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_ae:bottleneck | 0.284 | 0.375 | 0.090 | 0.006 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_ae:bottleneck:epochs_10 | 0.284 | 0.357 | 0.073 | 0.047 | True |
@@ -518,11 +584,13 @@
 | resnet18 | loso_jamaica | jamaica | sparse | drone_ae:bottleneck:input_dropout_0.5 | 0.284 | 0.315 | 0.031 | 0.005 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_ae:early | 0.284 | 0.377 | 0.093 | 0.024 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_ae:film | 0.284 | 0.337 | 0.053 | 0.021 | True |
+| resnet18 | loso_jamaica | jamaica | sparse | drone_ae:late | 0.284 | 0.299 | 0.014 | 0.010 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_both:bottleneck | 0.284 | 0.364 | 0.080 | 0.006 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_both:bottleneck:shuffled_training | 0.284 | 0.291 | 0.007 | 0.005 | False |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_s2:bottleneck | 0.284 | 0.317 | 0.032 | 0.004 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_s2:early | 0.284 | 0.315 | 0.031 | 0.024 | True |
 | resnet18 | loso_jamaica | jamaica | sparse | drone_s2:film | 0.284 | 0.309 | 0.025 | 0.012 | True |
+| resnet18 | loso_jamaica | jamaica | sparse | drone_s2:late | 0.284 | 0.283 | -0.001 | 0.003 | False |
 | resnet18 | loso_la_paz | la_paz | dense | drone:epochs_10 | 0.887 | 0.877 | -0.011 | 0.024 | False |
 | resnet18 | loso_la_paz | la_paz | dense | drone_ae:bottleneck | 0.887 | 0.933 | 0.045 | 0.013 | True |
 | resnet18 | loso_la_paz | la_paz | dense | drone_ae:bottleneck:epochs_10 | 0.887 | 0.919 | 0.031 | 0.022 | True |
@@ -530,11 +598,13 @@
 | resnet18 | loso_la_paz | la_paz | dense | drone_ae:bottleneck:input_dropout_0.5 | 0.887 | 0.916 | 0.029 | 0.010 | True |
 | resnet18 | loso_la_paz | la_paz | dense | drone_ae:early | 0.887 | 0.939 | 0.052 | 0.009 | True |
 | resnet18 | loso_la_paz | la_paz | dense | drone_ae:film | 0.887 | 0.925 | 0.037 | 0.011 | True |
+| resnet18 | loso_la_paz | la_paz | dense | drone_ae:late | 0.887 | 0.939 | 0.052 | 0.023 | True |
 | resnet18 | loso_la_paz | la_paz | dense | drone_both:bottleneck | 0.887 | 0.931 | 0.044 | 0.016 | True |
 | resnet18 | loso_la_paz | la_paz | dense | drone_both:bottleneck:shuffled_training | 0.887 | 0.889 | 0.002 | 0.032 | False |
 | resnet18 | loso_la_paz | la_paz | dense | drone_s2:bottleneck | 0.887 | 0.915 | 0.027 | 0.021 | True |
 | resnet18 | loso_la_paz | la_paz | dense | drone_s2:early | 0.887 | 0.907 | 0.019 | 0.025 | False |
 | resnet18 | loso_la_paz | la_paz | dense | drone_s2:film | 0.887 | 0.914 | 0.026 | 0.015 | True |
+| resnet18 | loso_la_paz | la_paz | dense | drone_s2:late | 0.887 | 0.889 | 0.002 | 0.027 | False |
 | resnet18 | loso_la_paz | la_paz | edge | drone:epochs_10 | 0.522 | 0.518 | -0.004 | 0.023 | False |
 | resnet18 | loso_la_paz | la_paz | edge | drone_ae:bottleneck | 0.522 | 0.596 | 0.074 | 0.022 | True |
 | resnet18 | loso_la_paz | la_paz | edge | drone_ae:bottleneck:epochs_10 | 0.522 | 0.601 | 0.079 | 0.014 | True |
@@ -542,11 +612,13 @@
 | resnet18 | loso_la_paz | la_paz | edge | drone_ae:bottleneck:input_dropout_0.5 | 0.522 | 0.559 | 0.037 | 0.018 | True |
 | resnet18 | loso_la_paz | la_paz | edge | drone_ae:early | 0.522 | 0.600 | 0.078 | 0.014 | True |
 | resnet18 | loso_la_paz | la_paz | edge | drone_ae:film | 0.522 | 0.577 | 0.054 | 0.014 | True |
+| resnet18 | loso_la_paz | la_paz | edge | drone_ae:late | 0.522 | 0.587 | 0.065 | 0.029 | True |
 | resnet18 | loso_la_paz | la_paz | edge | drone_both:bottleneck | 0.522 | 0.611 | 0.089 | 0.018 | True |
 | resnet18 | loso_la_paz | la_paz | edge | drone_both:bottleneck:shuffled_training | 0.522 | 0.523 | 0.001 | 0.027 | False |
 | resnet18 | loso_la_paz | la_paz | edge | drone_s2:bottleneck | 0.522 | 0.529 | 0.007 | 0.020 | False |
 | resnet18 | loso_la_paz | la_paz | edge | drone_s2:early | 0.522 | 0.568 | 0.046 | 0.026 | True |
 | resnet18 | loso_la_paz | la_paz | edge | drone_s2:film | 0.522 | 0.556 | 0.033 | 0.024 | False |
+| resnet18 | loso_la_paz | la_paz | edge | drone_s2:late | 0.522 | 0.507 | -0.016 | 0.017 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone:epochs_10 | 0.826 | 0.810 | -0.017 | 0.048 | False |
 | resnet18 | loso_la_paz | la_paz | interior | drone_ae:bottleneck | 0.826 | 0.904 | 0.078 | 0.018 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_ae:bottleneck:epochs_10 | 0.826 | 0.895 | 0.069 | 0.035 | True |
@@ -554,11 +626,13 @@
 | resnet18 | loso_la_paz | la_paz | interior | drone_ae:bottleneck:input_dropout_0.5 | 0.826 | 0.866 | 0.040 | 0.017 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_ae:early | 0.826 | 0.904 | 0.078 | 0.039 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_ae:film | 0.826 | 0.884 | 0.058 | 0.030 | True |
+| resnet18 | loso_la_paz | la_paz | interior | drone_ae:late | 0.826 | 0.924 | 0.098 | 0.029 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_both:bottleneck | 0.826 | 0.912 | 0.086 | 0.022 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_both:bottleneck:shuffled_training | 0.826 | 0.825 | -0.001 | 0.053 | False |
 | resnet18 | loso_la_paz | la_paz | interior | drone_s2:bottleneck | 0.826 | 0.890 | 0.064 | 0.032 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_s2:early | 0.826 | 0.886 | 0.060 | 0.033 | True |
 | resnet18 | loso_la_paz | la_paz | interior | drone_s2:film | 0.826 | 0.886 | 0.060 | 0.005 | True |
+| resnet18 | loso_la_paz | la_paz | interior | drone_s2:late | 0.826 | 0.859 | 0.033 | 0.039 | False |
 | resnet18 | loso_la_paz | la_paz | mixed | drone:epochs_10 | 0.698 | 0.681 | -0.017 | 0.046 | False |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_ae:bottleneck | 0.698 | 0.782 | 0.083 | 0.017 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_ae:bottleneck:epochs_10 | 0.698 | 0.771 | 0.073 | 0.032 | True |
@@ -566,11 +640,13 @@
 | resnet18 | loso_la_paz | la_paz | mixed | drone_ae:bottleneck:input_dropout_0.5 | 0.698 | 0.739 | 0.041 | 0.022 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_ae:early | 0.698 | 0.773 | 0.074 | 0.047 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_ae:film | 0.698 | 0.759 | 0.061 | 0.022 | True |
+| resnet18 | loso_la_paz | la_paz | mixed | drone_ae:late | 0.698 | 0.780 | 0.082 | 0.037 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_both:bottleneck | 0.698 | 0.793 | 0.095 | 0.028 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_both:bottleneck:shuffled_training | 0.698 | 0.696 | -0.002 | 0.051 | False |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_s2:bottleneck | 0.698 | 0.731 | 0.032 | 0.035 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_s2:early | 0.698 | 0.755 | 0.056 | 0.041 | True |
 | resnet18 | loso_la_paz | la_paz | mixed | drone_s2:film | 0.698 | 0.739 | 0.041 | 0.013 | True |
+| resnet18 | loso_la_paz | la_paz | mixed | drone_s2:late | 0.698 | 0.691 | -0.008 | 0.043 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone:epochs_10 | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_ae:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_ae:bottleneck:epochs_10 | 0.000 | 0.000 | 0.000 | 0.000 | False |
@@ -578,11 +654,13 @@
 | resnet18 | loso_la_paz | la_paz | none | drone_ae:bottleneck:input_dropout_0.5 | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_ae:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_ae:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | loso_la_paz | la_paz | none | drone_ae:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_both:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_both:bottleneck:shuffled_training | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_s2:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_s2:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | none | drone_s2:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | loso_la_paz | la_paz | none | drone_s2:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_la_paz | la_paz | sparse | drone:epochs_10 | 0.462 | 0.482 | 0.020 | 0.045 | False |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_ae:bottleneck | 0.462 | 0.552 | 0.090 | 0.007 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_ae:bottleneck:epochs_10 | 0.462 | 0.595 | 0.134 | 0.031 | True |
@@ -590,11 +668,13 @@
 | resnet18 | loso_la_paz | la_paz | sparse | drone_ae:bottleneck:input_dropout_0.5 | 0.462 | 0.507 | 0.045 | 0.032 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_ae:early | 0.462 | 0.560 | 0.099 | 0.047 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_ae:film | 0.462 | 0.507 | 0.045 | 0.075 | False |
+| resnet18 | loso_la_paz | la_paz | sparse | drone_ae:late | 0.462 | 0.574 | 0.112 | 0.027 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_both:bottleneck | 0.462 | 0.588 | 0.126 | 0.035 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_both:bottleneck:shuffled_training | 0.462 | 0.468 | 0.007 | 0.031 | False |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_s2:bottleneck | 0.462 | 0.547 | 0.085 | 0.020 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_s2:early | 0.462 | 0.586 | 0.124 | 0.019 | True |
 | resnet18 | loso_la_paz | la_paz | sparse | drone_s2:film | 0.462 | 0.542 | 0.081 | 0.025 | True |
+| resnet18 | loso_la_paz | la_paz | sparse | drone_s2:late | 0.462 | 0.528 | 0.066 | 0.018 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone:epochs_10 | 0.741 | 0.745 | 0.004 | 0.011 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_ae:bottleneck | 0.741 | 0.945 | 0.204 | 0.021 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_ae:bottleneck:epochs_10 | 0.741 | 0.943 | 0.202 | 0.022 | True |
@@ -602,11 +682,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_ae:bottleneck:input_dropout_0.5 | 0.741 | 0.852 | 0.111 | 0.055 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_ae:early | 0.741 | 0.920 | 0.179 | 0.022 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_ae:film | 0.741 | 0.955 | 0.214 | 0.014 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_ae:late | 0.741 | 0.906 | 0.165 | 0.030 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_both:bottleneck | 0.741 | 0.954 | 0.213 | 0.023 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_both:bottleneck:shuffled_training | 0.741 | 0.709 | -0.032 | 0.092 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_s2:bottleneck | 0.741 | 0.858 | 0.117 | 0.038 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_s2:early | 0.741 | 0.852 | 0.111 | 0.060 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_s2:film | 0.741 | 0.803 | 0.061 | 0.038 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | dense | drone_s2:late | 0.741 | 0.787 | 0.046 | 0.016 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone:epochs_10 | 0.388 | 0.403 | 0.015 | 0.023 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_ae:bottleneck | 0.388 | 0.526 | 0.139 | 0.038 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_ae:bottleneck:epochs_10 | 0.388 | 0.530 | 0.142 | 0.014 | True |
@@ -614,11 +696,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_ae:bottleneck:input_dropout_0.5 | 0.388 | 0.422 | 0.035 | 0.044 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_ae:early | 0.388 | 0.419 | 0.031 | 0.044 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_ae:film | 0.388 | 0.546 | 0.158 | 0.015 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_ae:late | 0.388 | 0.468 | 0.081 | 0.028 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_both:bottleneck | 0.388 | 0.543 | 0.155 | 0.055 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_both:bottleneck:shuffled_training | 0.388 | 0.378 | -0.010 | 0.056 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_s2:bottleneck | 0.388 | 0.418 | 0.030 | 0.014 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_s2:early | 0.388 | 0.398 | 0.010 | 0.026 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_s2:film | 0.388 | 0.367 | -0.020 | 0.040 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | edge | drone_s2:late | 0.388 | 0.355 | -0.033 | 0.018 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone:epochs_10 | 0.708 | 0.723 | 0.016 | 0.019 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_ae:bottleneck | 0.708 | 0.915 | 0.207 | 0.021 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_ae:bottleneck:epochs_10 | 0.708 | 0.919 | 0.211 | 0.020 | True |
@@ -626,11 +710,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_ae:bottleneck:input_dropout_0.5 | 0.708 | 0.820 | 0.113 | 0.053 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_ae:early | 0.708 | 0.857 | 0.150 | 0.021 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_ae:film | 0.708 | 0.909 | 0.201 | 0.017 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_ae:late | 0.708 | 0.862 | 0.154 | 0.033 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_both:bottleneck | 0.708 | 0.921 | 0.213 | 0.023 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_both:bottleneck:shuffled_training | 0.708 | 0.681 | -0.026 | 0.093 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_s2:bottleneck | 0.708 | 0.817 | 0.109 | 0.036 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_s2:early | 0.708 | 0.807 | 0.099 | 0.062 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_s2:film | 0.708 | 0.741 | 0.034 | 0.040 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | interior | drone_s2:late | 0.708 | 0.742 | 0.034 | 0.013 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone:epochs_10 | 0.560 | 0.600 | 0.041 | 0.033 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_ae:bottleneck | 0.560 | 0.756 | 0.196 | 0.036 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_ae:bottleneck:epochs_10 | 0.560 | 0.768 | 0.209 | 0.015 | True |
@@ -638,11 +724,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_ae:bottleneck:input_dropout_0.5 | 0.560 | 0.647 | 0.088 | 0.049 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_ae:early | 0.560 | 0.629 | 0.069 | 0.044 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_ae:film | 0.560 | 0.733 | 0.173 | 0.025 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_ae:late | 0.560 | 0.679 | 0.119 | 0.036 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_both:bottleneck | 0.560 | 0.762 | 0.203 | 0.038 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_both:bottleneck:shuffled_training | 0.560 | 0.547 | -0.013 | 0.090 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_s2:bottleneck | 0.560 | 0.624 | 0.065 | 0.028 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_s2:early | 0.560 | 0.605 | 0.045 | 0.063 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_s2:film | 0.560 | 0.522 | -0.038 | 0.047 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | mixed | drone_s2:late | 0.560 | 0.544 | -0.016 | 0.010 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone:epochs_10 | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_ae:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_ae:bottleneck:epochs_10 | 0.000 | 0.000 | 0.000 | 0.000 | False |
@@ -650,11 +738,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_ae:bottleneck:input_dropout_0.5 | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_ae:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_ae:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_ae:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_both:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_both:bottleneck:shuffled_training | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_s2:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_s2:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_s2:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | none | drone_s2:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone:epochs_10 | 0.418 | 0.419 | 0.001 | 0.028 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_ae:bottleneck | 0.418 | 0.463 | 0.044 | 0.012 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_ae:bottleneck:epochs_10 | 0.418 | 0.498 | 0.079 | 0.016 | True |
@@ -662,155 +752,193 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_ae:bottleneck:input_dropout_0.5 | 0.418 | 0.429 | 0.011 | 0.025 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_ae:early | 0.418 | 0.338 | -0.081 | 0.044 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_ae:film | 0.418 | 0.390 | -0.028 | 0.040 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_ae:late | 0.418 | 0.419 | 0.001 | 0.025 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_both:bottleneck | 0.418 | 0.453 | 0.035 | 0.055 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_both:bottleneck:shuffled_training | 0.418 | 0.413 | -0.006 | 0.047 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_s2:bottleneck | 0.418 | 0.412 | -0.006 | 0.017 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_s2:early | 0.418 | 0.384 | -0.034 | 0.012 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_s2:film | 0.418 | 0.278 | -0.141 | 0.025 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | sparse | drone_s2:late | 0.418 | 0.395 | -0.024 | 0.011 | True |
 | resnet18 | within | jamaica | dense | drone_ae:bottleneck | 0.927 | 0.917 | -0.010 | 0.016 | False |
 | resnet18 | within | jamaica | dense | drone_ae:early | 0.927 | 0.923 | -0.004 | 0.019 | False |
 | resnet18 | within | jamaica | dense | drone_ae:film | 0.927 | 0.919 | -0.008 | 0.015 | False |
+| resnet18 | within | jamaica | dense | drone_ae:late | 0.927 | 0.926 | -0.001 | 0.017 | False |
 | resnet18 | within | jamaica | dense | drone_both:bottleneck | 0.927 | 0.930 | 0.003 | 0.019 | False |
 | resnet18 | within | jamaica | dense | drone_both:bottleneck:shuffled_training | 0.927 | 0.935 | 0.009 | 0.027 | False |
 | resnet18 | within | jamaica | dense | drone_s2:bottleneck | 0.927 | 0.944 | 0.017 | 0.019 | True |
 | resnet18 | within | jamaica | dense | drone_s2:early | 0.927 | 0.944 | 0.017 | 0.024 | False |
 | resnet18 | within | jamaica | dense | drone_s2:film | 0.927 | 0.949 | 0.022 | 0.013 | True |
+| resnet18 | within | jamaica | dense | drone_s2:late | 0.927 | 0.933 | 0.006 | 0.015 | False |
 | resnet18 | within | jamaica | edge | drone_ae:bottleneck | 0.566 | 0.553 | -0.013 | 0.009 | False |
 | resnet18 | within | jamaica | edge | drone_ae:early | 0.566 | 0.570 | 0.004 | 0.006 | False |
 | resnet18 | within | jamaica | edge | drone_ae:film | 0.566 | 0.561 | -0.004 | 0.015 | False |
+| resnet18 | within | jamaica | edge | drone_ae:late | 0.566 | 0.546 | -0.020 | 0.017 | True |
 | resnet18 | within | jamaica | edge | drone_both:bottleneck | 0.566 | 0.555 | -0.011 | 0.007 | True |
 | resnet18 | within | jamaica | edge | drone_both:bottleneck:shuffled_training | 0.566 | 0.574 | 0.008 | 0.008 | True |
 | resnet18 | within | jamaica | edge | drone_s2:bottleneck | 0.566 | 0.550 | -0.016 | 0.009 | True |
 | resnet18 | within | jamaica | edge | drone_s2:early | 0.566 | 0.574 | 0.008 | 0.008 | True |
 | resnet18 | within | jamaica | edge | drone_s2:film | 0.566 | 0.562 | -0.003 | 0.017 | False |
+| resnet18 | within | jamaica | edge | drone_s2:late | 0.566 | 0.552 | -0.013 | 0.010 | True |
 | resnet18 | within | jamaica | interior | drone_ae:bottleneck | 0.786 | 0.802 | 0.016 | 0.013 | True |
 | resnet18 | within | jamaica | interior | drone_ae:early | 0.786 | 0.786 | -0.000 | 0.014 | False |
 | resnet18 | within | jamaica | interior | drone_ae:film | 0.786 | 0.790 | 0.004 | 0.004 | False |
+| resnet18 | within | jamaica | interior | drone_ae:late | 0.786 | 0.817 | 0.031 | 0.016 | True |
 | resnet18 | within | jamaica | interior | drone_both:bottleneck | 0.786 | 0.806 | 0.020 | 0.015 | True |
 | resnet18 | within | jamaica | interior | drone_both:bottleneck:shuffled_training | 0.786 | 0.790 | 0.004 | 0.020 | False |
 | resnet18 | within | jamaica | interior | drone_s2:bottleneck | 0.786 | 0.824 | 0.037 | 0.017 | True |
 | resnet18 | within | jamaica | interior | drone_s2:early | 0.786 | 0.818 | 0.032 | 0.017 | True |
 | resnet18 | within | jamaica | interior | drone_s2:film | 0.786 | 0.815 | 0.029 | 0.018 | True |
+| resnet18 | within | jamaica | interior | drone_s2:late | 0.786 | 0.794 | 0.008 | 0.010 | False |
 | resnet18 | within | jamaica | mixed | drone_ae:bottleneck | 0.704 | 0.684 | -0.020 | 0.007 | True |
 | resnet18 | within | jamaica | mixed | drone_ae:early | 0.704 | 0.692 | -0.013 | 0.008 | True |
 | resnet18 | within | jamaica | mixed | drone_ae:film | 0.704 | 0.688 | -0.017 | 0.017 | True |
+| resnet18 | within | jamaica | mixed | drone_ae:late | 0.704 | 0.691 | -0.013 | 0.024 | False |
 | resnet18 | within | jamaica | mixed | drone_both:bottleneck | 0.704 | 0.684 | -0.020 | 0.008 | True |
 | resnet18 | within | jamaica | mixed | drone_both:bottleneck:shuffled_training | 0.704 | 0.714 | 0.010 | 0.002 | False |
 | resnet18 | within | jamaica | mixed | drone_s2:bottleneck | 0.704 | 0.692 | -0.012 | 0.015 | False |
 | resnet18 | within | jamaica | mixed | drone_s2:early | 0.704 | 0.705 | 0.001 | 0.014 | False |
 | resnet18 | within | jamaica | mixed | drone_s2:film | 0.704 | 0.694 | -0.010 | 0.024 | False |
+| resnet18 | within | jamaica | mixed | drone_s2:late | 0.704 | 0.690 | -0.015 | 0.015 | True |
 | resnet18 | within | jamaica | none | drone_ae:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_ae:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_ae:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | within | jamaica | none | drone_ae:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_both:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_both:bottleneck:shuffled_training | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_s2:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_s2:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | none | drone_s2:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | within | jamaica | none | drone_s2:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | jamaica | sparse | drone_ae:bottleneck | 0.421 | 0.452 | 0.031 | 0.011 | True |
 | resnet18 | within | jamaica | sparse | drone_ae:early | 0.421 | 0.454 | 0.033 | 0.006 | True |
 | resnet18 | within | jamaica | sparse | drone_ae:film | 0.421 | 0.430 | 0.009 | 0.013 | False |
+| resnet18 | within | jamaica | sparse | drone_ae:late | 0.421 | 0.451 | 0.031 | 0.001 | True |
 | resnet18 | within | jamaica | sparse | drone_both:bottleneck | 0.421 | 0.455 | 0.035 | 0.017 | True |
 | resnet18 | within | jamaica | sparse | drone_both:bottleneck:shuffled_training | 0.421 | 0.422 | 0.002 | 0.025 | False |
 | resnet18 | within | jamaica | sparse | drone_s2:bottleneck | 0.421 | 0.457 | 0.036 | 0.006 | True |
 | resnet18 | within | jamaica | sparse | drone_s2:early | 0.421 | 0.462 | 0.041 | 0.004 | True |
 | resnet18 | within | jamaica | sparse | drone_s2:film | 0.421 | 0.435 | 0.014 | 0.008 | True |
+| resnet18 | within | jamaica | sparse | drone_s2:late | 0.421 | 0.432 | 0.011 | 0.005 | True |
 | resnet18 | within | la_paz | dense | drone_ae:bottleneck | 0.848 | 0.846 | -0.002 | 0.011 | False |
 | resnet18 | within | la_paz | dense | drone_ae:early | 0.848 | 0.841 | -0.007 | 0.038 | False |
 | resnet18 | within | la_paz | dense | drone_ae:film | 0.848 | 0.854 | 0.006 | 0.013 | False |
+| resnet18 | within | la_paz | dense | drone_ae:late | 0.848 | 0.877 | 0.029 | 0.007 | True |
 | resnet18 | within | la_paz | dense | drone_both:bottleneck | 0.848 | 0.854 | 0.006 | 0.007 | False |
 | resnet18 | within | la_paz | dense | drone_both:bottleneck:shuffled_training | 0.848 | 0.794 | -0.054 | 0.040 | True |
 | resnet18 | within | la_paz | dense | drone_s2:bottleneck | 0.848 | 0.862 | 0.014 | 0.001 | True |
 | resnet18 | within | la_paz | dense | drone_s2:early | 0.848 | 0.856 | 0.009 | 0.012 | False |
 | resnet18 | within | la_paz | dense | drone_s2:film | 0.848 | 0.864 | 0.017 | 0.012 | True |
+| resnet18 | within | la_paz | dense | drone_s2:late | 0.848 | 0.858 | 0.010 | 0.012 | False |
 | resnet18 | within | la_paz | edge | drone_ae:bottleneck | 0.581 | 0.573 | -0.007 | 0.010 | False |
 | resnet18 | within | la_paz | edge | drone_ae:early | 0.581 | 0.591 | 0.011 | 0.021 | False |
 | resnet18 | within | la_paz | edge | drone_ae:film | 0.581 | 0.577 | -0.004 | 0.009 | False |
+| resnet18 | within | la_paz | edge | drone_ae:late | 0.581 | 0.615 | 0.034 | 0.010 | True |
 | resnet18 | within | la_paz | edge | drone_both:bottleneck | 0.581 | 0.596 | 0.015 | 0.017 | True |
 | resnet18 | within | la_paz | edge | drone_both:bottleneck:shuffled_training | 0.581 | 0.566 | -0.015 | 0.014 | False |
 | resnet18 | within | la_paz | edge | drone_s2:bottleneck | 0.581 | 0.599 | 0.018 | 0.007 | True |
 | resnet18 | within | la_paz | edge | drone_s2:early | 0.581 | 0.601 | 0.020 | 0.018 | True |
 | resnet18 | within | la_paz | edge | drone_s2:film | 0.581 | 0.589 | 0.008 | 0.010 | False |
+| resnet18 | within | la_paz | edge | drone_s2:late | 0.581 | 0.595 | 0.015 | 0.011 | True |
 | resnet18 | within | la_paz | interior | drone_ae:bottleneck | 0.784 | 0.800 | 0.016 | 0.016 | False |
 | resnet18 | within | la_paz | interior | drone_ae:early | 0.784 | 0.781 | -0.004 | 0.048 | False |
 | resnet18 | within | la_paz | interior | drone_ae:film | 0.784 | 0.790 | 0.005 | 0.013 | False |
+| resnet18 | within | la_paz | interior | drone_ae:late | 0.784 | 0.858 | 0.074 | 0.014 | True |
 | resnet18 | within | la_paz | interior | drone_both:bottleneck | 0.784 | 0.809 | 0.024 | 0.016 | True |
 | resnet18 | within | la_paz | interior | drone_both:bottleneck:shuffled_training | 0.784 | 0.754 | -0.031 | 0.027 | True |
 | resnet18 | within | la_paz | interior | drone_s2:bottleneck | 0.784 | 0.817 | 0.033 | 0.015 | True |
 | resnet18 | within | la_paz | interior | drone_s2:early | 0.784 | 0.815 | 0.031 | 0.010 | True |
 | resnet18 | within | la_paz | interior | drone_s2:film | 0.784 | 0.795 | 0.010 | 0.020 | False |
+| resnet18 | within | la_paz | interior | drone_s2:late | 0.784 | 0.798 | 0.014 | 0.018 | True |
 | resnet18 | within | la_paz | mixed | drone_ae:bottleneck | 0.682 | 0.694 | 0.011 | 0.017 | False |
 | resnet18 | within | la_paz | mixed | drone_ae:early | 0.682 | 0.685 | 0.002 | 0.042 | False |
 | resnet18 | within | la_paz | mixed | drone_ae:film | 0.682 | 0.687 | 0.005 | 0.013 | False |
+| resnet18 | within | la_paz | mixed | drone_ae:late | 0.682 | 0.757 | 0.075 | 0.010 | True |
 | resnet18 | within | la_paz | mixed | drone_both:bottleneck | 0.682 | 0.706 | 0.024 | 0.018 | True |
 | resnet18 | within | la_paz | mixed | drone_both:bottleneck:shuffled_training | 0.682 | 0.668 | -0.014 | 0.020 | False |
 | resnet18 | within | la_paz | mixed | drone_s2:bottleneck | 0.682 | 0.713 | 0.031 | 0.014 | True |
 | resnet18 | within | la_paz | mixed | drone_s2:early | 0.682 | 0.712 | 0.030 | 0.014 | True |
 | resnet18 | within | la_paz | mixed | drone_s2:film | 0.682 | 0.693 | 0.011 | 0.019 | False |
+| resnet18 | within | la_paz | mixed | drone_s2:late | 0.682 | 0.695 | 0.013 | 0.019 | True |
 | resnet18 | within | la_paz | none | drone_ae:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_ae:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_ae:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | within | la_paz | none | drone_ae:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_both:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_both:bottleneck:shuffled_training | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_s2:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_s2:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | none | drone_s2:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | within | la_paz | none | drone_s2:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | la_paz | sparse | drone_ae:bottleneck | 0.555 | 0.541 | -0.014 | 0.003 | False |
 | resnet18 | within | la_paz | sparse | drone_ae:early | 0.555 | 0.557 | 0.002 | 0.024 | False |
 | resnet18 | within | la_paz | sparse | drone_ae:film | 0.555 | 0.509 | -0.046 | 0.028 | True |
+| resnet18 | within | la_paz | sparse | drone_ae:late | 0.555 | 0.548 | -0.007 | 0.032 | False |
 | resnet18 | within | la_paz | sparse | drone_both:bottleneck | 0.555 | 0.576 | 0.021 | 0.038 | False |
 | resnet18 | within | la_paz | sparse | drone_both:bottleneck:shuffled_training | 0.555 | 0.528 | -0.027 | 0.017 | False |
 | resnet18 | within | la_paz | sparse | drone_s2:bottleneck | 0.555 | 0.580 | 0.025 | 0.010 | True |
 | resnet18 | within | la_paz | sparse | drone_s2:early | 0.555 | 0.594 | 0.039 | 0.028 | True |
 | resnet18 | within | la_paz | sparse | drone_s2:film | 0.555 | 0.520 | -0.035 | 0.029 | True |
+| resnet18 | within | la_paz | sparse | drone_s2:late | 0.555 | 0.574 | 0.018 | 0.011 | True |
 | resnet18 | within | puerto_san_carlos | dense | drone_ae:bottleneck | 0.945 | 0.951 | 0.006 | 0.003 | True |
 | resnet18 | within | puerto_san_carlos | dense | drone_ae:early | 0.945 | 0.936 | -0.008 | 0.008 | True |
 | resnet18 | within | puerto_san_carlos | dense | drone_ae:film | 0.945 | 0.949 | 0.004 | 0.002 | True |
+| resnet18 | within | puerto_san_carlos | dense | drone_ae:late | 0.945 | 0.948 | 0.004 | 0.003 | True |
 | resnet18 | within | puerto_san_carlos | dense | drone_both:bottleneck | 0.945 | 0.951 | 0.006 | 0.008 | False |
 | resnet18 | within | puerto_san_carlos | dense | drone_both:bottleneck:shuffled_training | 0.945 | 0.944 | -0.001 | 0.006 | False |
 | resnet18 | within | puerto_san_carlos | dense | drone_s2:bottleneck | 0.945 | 0.951 | 0.007 | 0.004 | True |
 | resnet18 | within | puerto_san_carlos | dense | drone_s2:early | 0.945 | 0.954 | 0.010 | 0.006 | True |
 | resnet18 | within | puerto_san_carlos | dense | drone_s2:film | 0.945 | 0.949 | 0.004 | 0.004 | False |
+| resnet18 | within | puerto_san_carlos | dense | drone_s2:late | 0.945 | 0.949 | 0.004 | 0.004 | True |
 | resnet18 | within | puerto_san_carlos | edge | drone_ae:bottleneck | 0.527 | 0.579 | 0.052 | 0.039 | True |
 | resnet18 | within | puerto_san_carlos | edge | drone_ae:early | 0.527 | 0.510 | -0.017 | 0.030 | False |
 | resnet18 | within | puerto_san_carlos | edge | drone_ae:film | 0.527 | 0.575 | 0.048 | 0.023 | True |
+| resnet18 | within | puerto_san_carlos | edge | drone_ae:late | 0.527 | 0.545 | 0.019 | 0.003 | True |
 | resnet18 | within | puerto_san_carlos | edge | drone_both:bottleneck | 0.527 | 0.563 | 0.036 | 0.075 | False |
 | resnet18 | within | puerto_san_carlos | edge | drone_both:bottleneck:shuffled_training | 0.527 | 0.516 | -0.011 | 0.036 | False |
 | resnet18 | within | puerto_san_carlos | edge | drone_s2:bottleneck | 0.527 | 0.570 | 0.044 | 0.032 | True |
 | resnet18 | within | puerto_san_carlos | edge | drone_s2:early | 0.527 | 0.589 | 0.062 | 0.043 | True |
 | resnet18 | within | puerto_san_carlos | edge | drone_s2:film | 0.527 | 0.556 | 0.030 | 0.039 | False |
+| resnet18 | within | puerto_san_carlos | edge | drone_s2:late | 0.527 | 0.526 | -0.000 | 0.013 | False |
 | resnet18 | within | puerto_san_carlos | interior | drone_ae:bottleneck | 0.959 | 0.967 | 0.008 | 0.004 | True |
 | resnet18 | within | puerto_san_carlos | interior | drone_ae:early | 0.959 | 0.952 | -0.007 | 0.004 | True |
 | resnet18 | within | puerto_san_carlos | interior | drone_ae:film | 0.959 | 0.962 | 0.003 | 0.004 | True |
+| resnet18 | within | puerto_san_carlos | interior | drone_ae:late | 0.959 | 0.967 | 0.007 | 0.004 | True |
 | resnet18 | within | puerto_san_carlos | interior | drone_both:bottleneck | 0.959 | 0.965 | 0.006 | 0.003 | True |
 | resnet18 | within | puerto_san_carlos | interior | drone_both:bottleneck:shuffled_training | 0.959 | 0.956 | -0.003 | 0.006 | False |
 | resnet18 | within | puerto_san_carlos | interior | drone_s2:bottleneck | 0.959 | 0.967 | 0.008 | 0.002 | True |
 | resnet18 | within | puerto_san_carlos | interior | drone_s2:early | 0.959 | 0.972 | 0.012 | 0.003 | True |
 | resnet18 | within | puerto_san_carlos | interior | drone_s2:film | 0.959 | 0.970 | 0.011 | 0.004 | True |
+| resnet18 | within | puerto_san_carlos | interior | drone_s2:late | 0.959 | 0.967 | 0.008 | 0.004 | True |
 | resnet18 | within | puerto_san_carlos | mixed | drone_ae:bottleneck | 0.787 | 0.816 | 0.029 | 0.019 | True |
 | resnet18 | within | puerto_san_carlos | mixed | drone_ae:early | 0.787 | 0.776 | -0.011 | 0.016 | False |
 | resnet18 | within | puerto_san_carlos | mixed | drone_ae:film | 0.787 | 0.811 | 0.024 | 0.010 | True |
+| resnet18 | within | puerto_san_carlos | mixed | drone_ae:late | 0.787 | 0.802 | 0.015 | 0.002 | True |
 | resnet18 | within | puerto_san_carlos | mixed | drone_both:bottleneck | 0.787 | 0.805 | 0.019 | 0.036 | False |
 | resnet18 | within | puerto_san_carlos | mixed | drone_both:bottleneck:shuffled_training | 0.787 | 0.780 | -0.007 | 0.014 | False |
 | resnet18 | within | puerto_san_carlos | mixed | drone_s2:bottleneck | 0.787 | 0.811 | 0.025 | 0.015 | True |
 | resnet18 | within | puerto_san_carlos | mixed | drone_s2:early | 0.787 | 0.822 | 0.036 | 0.021 | True |
 | resnet18 | within | puerto_san_carlos | mixed | drone_s2:film | 0.787 | 0.811 | 0.024 | 0.015 | True |
+| resnet18 | within | puerto_san_carlos | mixed | drone_s2:late | 0.787 | 0.793 | 0.006 | 0.011 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_ae:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_ae:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_ae:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | within | puerto_san_carlos | none | drone_ae:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_both:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_both:bottleneck:shuffled_training | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_s2:bottleneck | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_s2:early | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | none | drone_s2:film | 0.000 | 0.000 | 0.000 | 0.000 | False |
+| resnet18 | within | puerto_san_carlos | none | drone_s2:late | 0.000 | 0.000 | 0.000 | 0.000 | False |
 | resnet18 | within | puerto_san_carlos | sparse | drone_ae:bottleneck | 0.616 | 0.645 | 0.029 | 0.023 | True |
 | resnet18 | within | puerto_san_carlos | sparse | drone_ae:early | 0.616 | 0.618 | 0.002 | 0.011 | False |
 | resnet18 | within | puerto_san_carlos | sparse | drone_ae:film | 0.616 | 0.616 | -0.001 | 0.013 | False |
+| resnet18 | within | puerto_san_carlos | sparse | drone_ae:late | 0.616 | 0.617 | 0.001 | 0.015 | False |
 | resnet18 | within | puerto_san_carlos | sparse | drone_both:bottleneck | 0.616 | 0.630 | 0.013 | 0.013 | False |
 | resnet18 | within | puerto_san_carlos | sparse | drone_both:bottleneck:shuffled_training | 0.616 | 0.594 | -0.023 | 0.030 | False |
 | resnet18 | within | puerto_san_carlos | sparse | drone_s2:bottleneck | 0.616 | 0.614 | -0.003 | 0.024 | False |
 | resnet18 | within | puerto_san_carlos | sparse | drone_s2:early | 0.616 | 0.631 | 0.015 | 0.012 | True |
 | resnet18 | within | puerto_san_carlos | sparse | drone_s2:film | 0.616 | 0.601 | -0.015 | 0.049 | False |
+| resnet18 | within | puerto_san_carlos | sparse | drone_s2:late | 0.616 | 0.605 | -0.011 | 0.022 | False |
 | segformer | loso_jamaica | jamaica | dense | drone_ae:bottleneck | 0.948 | 0.951 | 0.003 | 0.025 | False |
 | segformer | loso_jamaica | jamaica | dense | drone_ae:bottleneck:fusion_lr_x10 | 0.948 | 0.940 | -0.008 | 0.010 | False |
 | segformer | loso_jamaica | jamaica | dense | drone_ae:multi | 0.948 | 0.944 | -0.004 | 0.007 | False |
@@ -878,11 +1006,13 @@
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_ae:bottleneck:input_dropout_0.5 | 0.0119 | -0.0044 | 0.0018 | True |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_ae:early | 0.0029 | -0.0134 | 0.0006 | True |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_ae:film | 0.0082 | -0.0081 | 0.0008 | True |
+| resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_ae:late | 0.0121 | -0.0042 | 0.0030 | True |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_both:bottleneck | 0.0062 | -0.0101 | 0.0024 | True |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_both:bottleneck:shuffled_training | 0.0149 | -0.0013 | 0.0023 | False |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_s2:bottleneck | 0.0148 | -0.0015 | 0.0038 | False |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_s2:early | 0.0130 | -0.0033 | 0.0024 | True |
 | resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_s2:film | 0.0142 | -0.0021 | 0.0032 | False |
+| resnet18 | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_s2:late | 0.0159 | -0.0004 | 0.0034 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone | 0.0030 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone:epochs_10 | 0.0029 | -0.0001 | 0.0009 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_ae:bottleneck | 0.0016 | -0.0013 | 0.0008 | True |
@@ -891,11 +1021,13 @@
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_ae:bottleneck:input_dropout_0.5 | 0.0027 | -0.0003 | 0.0014 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_ae:early | 0.0048 | 0.0018 | 0.0065 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_ae:film | 0.0018 | -0.0012 | 0.0006 | True |
+| resnet18 | loso_jamaica | jamaica | building | 573992 | drone_ae:late | 0.0017 | -0.0013 | 0.0006 | True |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_both:bottleneck | 0.0018 | -0.0012 | 0.0011 | True |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_both:bottleneck:shuffled_training | 0.0036 | 0.0006 | 0.0007 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_s2:bottleneck | 0.0022 | -0.0008 | 0.0013 | False |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_s2:early | 0.0023 | -0.0007 | 0.0007 | True |
 | resnet18 | loso_jamaica | jamaica | building | 573992 | drone_s2:film | 0.0020 | -0.0010 | 0.0005 | True |
+| resnet18 | loso_jamaica | jamaica | building | 573992 | drone_s2:late | 0.0023 | -0.0007 | 0.0010 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone:epochs_10 | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
@@ -904,11 +1036,13 @@
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_ae:bottleneck:input_dropout_0.5 | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_ae:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | loso_jamaica | jamaica | car | 1204 | drone_ae:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_both:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_both:bottleneck:shuffled_training | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_s2:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_s2:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | car | 1204 | drone_s2:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | loso_jamaica | jamaica | car | 1204 | drone_s2:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone | 0.3348 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone:epochs_10 | 0.2694 | -0.0654 | 0.0096 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_ae:bottleneck | 0.1166 | -0.2183 | 0.0390 | True |
@@ -917,11 +1051,13 @@
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_ae:bottleneck:input_dropout_0.5 | 0.2336 | -0.1012 | 0.0291 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_ae:early | 0.0702 | -0.2647 | 0.0216 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_ae:film | 0.1686 | -0.1663 | 0.0295 | True |
+| resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_ae:late | 0.2277 | -0.1071 | 0.0264 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_both:bottleneck | 0.0987 | -0.2362 | 0.0494 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_both:bottleneck:shuffled_training | 0.2992 | -0.0356 | 0.0318 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_s2:bottleneck | 0.2668 | -0.0680 | 0.0438 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_s2:early | 0.2284 | -0.1065 | 0.0082 | True |
 | resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_s2:film | 0.2700 | -0.0648 | 0.0286 | True |
+| resnet18 | loso_jamaica | jamaica | low vegetation | 5630056 | drone_s2:late | 0.2849 | -0.0500 | 0.0290 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone | 0.6041 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone:epochs_10 | 0.5273 | -0.0768 | 0.0336 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_ae:bottleneck | 0.2601 | -0.3440 | 0.1646 | True |
@@ -930,11 +1066,13 @@
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_ae:bottleneck:input_dropout_0.5 | 0.5098 | -0.0943 | 0.0784 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_ae:early | 0.1874 | -0.4167 | 0.1072 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_ae:film | 0.3466 | -0.2575 | 0.0934 | True |
+| resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_ae:late | 0.5986 | -0.0055 | 0.0492 | False |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_both:bottleneck | 0.1929 | -0.4112 | 0.1434 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_both:bottleneck:shuffled_training | 0.5673 | -0.0368 | 0.0455 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_s2:bottleneck | 0.4861 | -0.1180 | 0.0426 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_s2:early | 0.4582 | -0.1459 | 0.0537 | True |
 | resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_s2:film | 0.5207 | -0.0834 | 0.0236 | True |
+| resnet18 | loso_jamaica | jamaica | other tree | 5545160 | drone_s2:late | 0.5960 | -0.0081 | 0.0921 | False |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone | 0.0022 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone:epochs_10 | 0.0016 | -0.0006 | 0.0002 | True |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_ae:bottleneck | 0.0012 | -0.0010 | 0.0009 | False |
@@ -943,11 +1081,13 @@
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_ae:bottleneck:input_dropout_0.5 | 0.0020 | -0.0002 | 0.0008 | False |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_ae:early | 0.0002 | -0.0020 | 0.0002 | True |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_ae:film | 0.0008 | -0.0015 | 0.0003 | True |
+| resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_ae:late | 0.0020 | -0.0003 | 0.0009 | False |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_both:bottleneck | 0.0008 | -0.0014 | 0.0006 | True |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_both:bottleneck:shuffled_training | 0.0016 | -0.0006 | 0.0011 | False |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_s2:bottleneck | 0.0014 | -0.0008 | 0.0002 | True |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_s2:early | 0.0010 | -0.0012 | 0.0003 | True |
 | resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_s2:film | 0.0016 | -0.0006 | 0.0003 | True |
+| resnet18 | loso_jamaica | jamaica | road / impervious | 1319644 | drone_s2:late | 0.0018 | -0.0004 | 0.0007 | False |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone | 0.0122 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone:epochs_10 | 0.0133 | 0.0011 | 0.0060 | False |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_ae:bottleneck | 0.0055 | -0.0067 | 0.0026 | True |
@@ -956,11 +1096,13 @@
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_ae:bottleneck:input_dropout_0.5 | 0.0080 | -0.0042 | 0.0002 | True |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_ae:early | 0.0030 | -0.0092 | 0.0036 | True |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_ae:film | 0.0063 | -0.0059 | 0.0032 | True |
+| resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_ae:late | 0.0040 | -0.0082 | 0.0028 | True |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_both:bottleneck | 0.0048 | -0.0074 | 0.0023 | True |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_both:bottleneck:shuffled_training | 0.0094 | -0.0028 | 0.0026 | False |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_s2:bottleneck | 0.0063 | -0.0058 | 0.0041 | True |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_s2:early | 0.0057 | -0.0065 | 0.0025 | True |
 | resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_s2:film | 0.0085 | -0.0037 | 0.0045 | False |
+| resnet18 | loso_jamaica | jamaica | water | 15352048 | drone_s2:late | 0.0054 | -0.0068 | 0.0038 | True |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone | 0.0067 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone:epochs_10 | 0.0055 | -0.0012 | 0.0011 | False |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_ae:bottleneck | 0.0079 | 0.0012 | 0.0025 | False |
@@ -969,11 +1111,13 @@
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_ae:bottleneck:input_dropout_0.5 | 0.0068 | 0.0001 | 0.0020 | False |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_ae:early | 0.0095 | 0.0028 | 0.0011 | True |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_ae:film | 0.0070 | 0.0003 | 0.0010 | False |
+| resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_ae:late | 0.0150 | 0.0083 | 0.0030 | True |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_both:bottleneck | 0.0080 | 0.0013 | 0.0028 | False |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_both:bottleneck:shuffled_training | 0.0066 | -0.0001 | 0.0030 | False |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_s2:bottleneck | 0.0063 | -0.0004 | 0.0020 | False |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_s2:early | 0.0092 | 0.0025 | 0.0008 | True |
 | resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_s2:film | 0.0080 | 0.0013 | 0.0012 | False |
+| resnet18 | loso_la_paz | la_paz | bare soil / mud | 18077185 | drone_s2:late | 0.0047 | -0.0020 | 0.0012 | True |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone:epochs_10 | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
@@ -982,11 +1126,13 @@
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_ae:bottleneck:input_dropout_0.5 | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_ae:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | loso_la_paz | la_paz | building | 156 | drone_ae:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_both:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_both:bottleneck:shuffled_training | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_s2:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_s2:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | building | 156 | drone_s2:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | loso_la_paz | la_paz | building | 156 | drone_s2:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone:epochs_10 | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
@@ -995,11 +1141,13 @@
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_ae:bottleneck:input_dropout_0.5 | 0.0462 | 0.0462 | 0.0800 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_ae:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | loso_la_paz | la_paz | car | 440 | drone_ae:late | 0.0189 | 0.0189 | 0.0328 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_both:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_both:bottleneck:shuffled_training | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_s2:bottleneck | 0.0750 | 0.0750 | 0.1299 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_s2:early | 0.0689 | 0.0689 | 0.0610 | False |
 | resnet18 | loso_la_paz | la_paz | car | 440 | drone_s2:film | 0.1152 | 0.1152 | 0.1994 | False |
+| resnet18 | loso_la_paz | la_paz | car | 440 | drone_s2:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone | 0.0538 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone:epochs_10 | 0.0445 | -0.0094 | 0.0115 | True |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_ae:bottleneck | 0.0591 | 0.0052 | 0.0127 | False |
@@ -1008,11 +1156,13 @@
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_ae:bottleneck:input_dropout_0.5 | 0.0521 | -0.0017 | 0.0048 | False |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_ae:early | 0.0804 | 0.0265 | 0.0083 | True |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_ae:film | 0.0532 | -0.0007 | 0.0206 | False |
+| resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_ae:late | 0.0589 | 0.0051 | 0.0279 | False |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_both:bottleneck | 0.0806 | 0.0268 | 0.0088 | True |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_both:bottleneck:shuffled_training | 0.0624 | 0.0086 | 0.0178 | False |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_s2:bottleneck | 0.0483 | -0.0055 | 0.0259 | False |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_s2:early | 0.1117 | 0.0579 | 0.0313 | True |
 | resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_s2:film | 0.0714 | 0.0176 | 0.0246 | False |
+| resnet18 | loso_la_paz | la_paz | low vegetation | 3380781 | drone_s2:late | 0.0371 | -0.0167 | 0.0112 | True |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone | 0.5912 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone:epochs_10 | 0.5181 | -0.0730 | 0.0751 | True |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_ae:bottleneck | 0.6168 | 0.0256 | 0.0577 | False |
@@ -1021,11 +1171,13 @@
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_ae:bottleneck:input_dropout_0.5 | 0.6518 | 0.0607 | 0.0123 | True |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_ae:early | 0.7423 | 0.1511 | 0.0172 | True |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_ae:film | 0.6442 | 0.0530 | 0.1236 | False |
+| resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_ae:late | 0.6208 | 0.0296 | 0.1014 | False |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_both:bottleneck | 0.6960 | 0.1048 | 0.1137 | False |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_both:bottleneck:shuffled_training | 0.6438 | 0.0526 | 0.1329 | False |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_s2:bottleneck | 0.6028 | 0.0117 | 0.1173 | False |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_s2:early | 0.7195 | 0.1284 | 0.1062 | True |
 | resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_s2:film | 0.6637 | 0.0726 | 0.1019 | False |
+| resnet18 | loso_la_paz | la_paz | other tree | 16410 | drone_s2:late | 0.4953 | -0.0958 | 0.0030 | True |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone:epochs_10 | 0.0006 | 0.0006 | 0.0011 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
@@ -1034,11 +1186,13 @@
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_ae:bottleneck:input_dropout_0.5 | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_ae:film | 0.0011 | 0.0011 | 0.0020 | False |
+| resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_ae:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_both:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_both:bottleneck:shuffled_training | 0.0015 | 0.0015 | 0.0026 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_s2:bottleneck | 0.0013 | 0.0013 | 0.0019 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_s2:early | 0.0190 | 0.0190 | 0.0255 | False |
 | resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_s2:film | 0.0140 | 0.0140 | 0.0162 | False |
+| resnet18 | loso_la_paz | la_paz | road / impervious | 2643 | drone_s2:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone | 0.0103 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone:epochs_10 | 0.0068 | -0.0035 | 0.0021 | True |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_ae:bottleneck | 0.0110 | 0.0007 | 0.0015 | False |
@@ -1047,11 +1201,13 @@
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_ae:bottleneck:input_dropout_0.5 | 0.0109 | 0.0006 | 0.0017 | False |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_ae:early | 0.0158 | 0.0055 | 0.0021 | True |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_ae:film | 0.0114 | 0.0011 | 0.0018 | False |
+| resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_ae:late | 0.0167 | 0.0063 | 0.0029 | True |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_both:bottleneck | 0.0119 | 0.0016 | 0.0030 | False |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_both:bottleneck:shuffled_training | 0.0114 | 0.0011 | 0.0046 | False |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_s2:bottleneck | 0.0097 | -0.0006 | 0.0030 | False |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_s2:early | 0.0146 | 0.0043 | 0.0022 | True |
 | resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_s2:film | 0.0129 | 0.0026 | 0.0040 | False |
+| resnet18 | loso_la_paz | la_paz | water | 2008901 | drone_s2:late | 0.0076 | -0.0027 | 0.0006 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone | 0.0143 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone:epochs_10 | 0.0138 | -0.0005 | 0.0034 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:bottleneck | 0.0208 | 0.0065 | 0.0100 | False |
@@ -1060,11 +1216,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:bottleneck:input_dropout_0.5 | 0.0152 | 0.0009 | 0.0070 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:early | 0.0070 | -0.0073 | 0.0034 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:film | 0.0241 | 0.0098 | 0.0088 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:late | 0.0221 | 0.0077 | 0.0040 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_both:bottleneck | 0.0184 | 0.0041 | 0.0041 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_both:bottleneck:shuffled_training | 0.0140 | -0.0003 | 0.0026 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:bottleneck | 0.0136 | -0.0008 | 0.0029 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:early | 0.0092 | -0.0051 | 0.0034 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:film | 0.0074 | -0.0069 | 0.0023 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:late | 0.0080 | -0.0063 | 0.0023 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone:epochs_10 | 0.0001 | 0.0001 | 0.0001 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0001 | False |
@@ -1073,11 +1231,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_ae:bottleneck:input_dropout_0.5 | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_ae:early | 0.0040 | 0.0040 | 0.0069 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_ae:film | 0.0002 | 0.0002 | 0.0001 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_ae:late | 0.0015 | 0.0015 | 0.0015 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_both:bottleneck | 0.0001 | 0.0001 | 0.0001 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_both:bottleneck:shuffled_training | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_s2:bottleneck | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_s2:early | 0.0001 | 0.0001 | 0.0001 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_s2:film | 0.0000 | -0.0000 | 0.0000 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | building | 1305076 | drone_s2:late | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone:epochs_10 | 0.0001 | 0.0001 | 0.0001 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
@@ -1086,11 +1246,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_ae:bottleneck:input_dropout_0.5 | 0.0001 | 0.0001 | 0.0002 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_ae:early | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_ae:film | 0.0002 | 0.0001 | 0.0002 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_ae:late | 0.0033 | 0.0033 | 0.0051 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_both:bottleneck | 0.0002 | 0.0002 | 0.0003 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_both:bottleneck:shuffled_training | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_s2:bottleneck | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_s2:early | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_s2:film | 0.0001 | 0.0001 | 0.0001 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | car | 166427 | drone_s2:late | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone | 0.1549 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone:epochs_10 | 0.1365 | -0.0185 | 0.0509 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_ae:bottleneck | 0.1731 | 0.0181 | 0.0833 | False |
@@ -1099,11 +1261,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_ae:bottleneck:input_dropout_0.5 | 0.1523 | -0.0026 | 0.0618 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_ae:early | 0.0333 | -0.1216 | 0.0497 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_ae:film | 0.1909 | 0.0360 | 0.0607 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_ae:late | 0.1389 | -0.0161 | 0.0326 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_both:bottleneck | 0.1532 | -0.0017 | 0.0279 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_both:bottleneck:shuffled_training | 0.1424 | -0.0125 | 0.0350 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_s2:bottleneck | 0.1084 | -0.0465 | 0.0304 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_s2:early | 0.0590 | -0.0959 | 0.0546 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_s2:film | 0.0496 | -0.1053 | 0.0367 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | low vegetation | 4231241 | drone_s2:late | 0.0656 | -0.0894 | 0.0372 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone | 0.2728 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone:epochs_10 | 0.2510 | -0.0218 | 0.0230 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_ae:bottleneck | 0.2429 | -0.0299 | 0.0360 | False |
@@ -1112,11 +1276,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_ae:bottleneck:input_dropout_0.5 | 0.2543 | -0.0185 | 0.0359 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_ae:early | 0.1727 | -0.1001 | 0.0406 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_ae:film | 0.2467 | -0.0261 | 0.0215 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_ae:late | 0.2119 | -0.0610 | 0.0447 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_both:bottleneck | 0.2332 | -0.0396 | 0.0102 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_both:bottleneck:shuffled_training | 0.2634 | -0.0094 | 0.0217 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_s2:bottleneck | 0.1804 | -0.0925 | 0.0237 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_s2:early | 0.1820 | -0.0908 | 0.0590 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_s2:film | 0.1680 | -0.1048 | 0.0230 | True |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | other tree | 602581 | drone_s2:late | 0.1597 | -0.1131 | 0.0318 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone | 0.0013 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone:epochs_10 | 0.0019 | 0.0006 | 0.0007 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_ae:bottleneck | 0.0016 | 0.0003 | 0.0004 | False |
@@ -1125,11 +1291,13 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_ae:bottleneck:input_dropout_0.5 | 0.0011 | -0.0002 | 0.0002 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_ae:early | 0.0003 | -0.0010 | 0.0002 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_ae:film | 0.0018 | 0.0005 | 0.0007 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_ae:late | 0.0010 | -0.0003 | 0.0001 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_both:bottleneck | 0.0020 | 0.0007 | 0.0019 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_both:bottleneck:shuffled_training | 0.0014 | 0.0001 | 0.0006 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_s2:bottleneck | 0.0009 | -0.0004 | 0.0004 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_s2:early | 0.0007 | -0.0006 | 0.0006 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_s2:film | 0.0009 | -0.0004 | 0.0008 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | road / impervious | 4101318 | drone_s2:late | 0.0005 | -0.0008 | 0.0003 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone | 0.0049 | 0.0000 | 0.0000 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone:epochs_10 | 0.0042 | -0.0007 | 0.0001 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_ae:bottleneck | 0.0072 | 0.0023 | 0.0018 | True |
@@ -1138,137 +1306,167 @@
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_ae:bottleneck:input_dropout_0.5 | 0.0068 | 0.0019 | 0.0017 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_ae:early | 0.0047 | -0.0002 | 0.0018 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_ae:film | 0.0056 | 0.0007 | 0.0022 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_ae:late | 0.0069 | 0.0020 | 0.0010 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_both:bottleneck | 0.0071 | 0.0022 | 0.0020 | True |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_both:bottleneck:shuffled_training | 0.0054 | 0.0005 | 0.0005 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_s2:bottleneck | 0.0064 | 0.0015 | 0.0024 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_s2:early | 0.0051 | 0.0002 | 0.0008 | False |
 | resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_s2:film | 0.0050 | 0.0001 | 0.0006 | False |
+| resnet18 | loso_puerto_san_carlos | puerto_san_carlos | water | 10882404 | drone_s2:late | 0.0051 | 0.0002 | 0.0009 | False |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone | 0.0041 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_ae:bottleneck | 0.0050 | 0.0009 | 0.0005 | True |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_ae:early | 0.0114 | 0.0073 | 0.0003 | True |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_ae:film | 0.0056 | 0.0015 | 0.0004 | True |
+| resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_ae:late | 0.0041 | -0.0000 | 0.0006 | False |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_both:bottleneck | 0.0062 | 0.0021 | 0.0008 | True |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_both:bottleneck:shuffled_training | 0.0034 | -0.0006 | 0.0001 | True |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_s2:bottleneck | 0.0060 | 0.0019 | 0.0011 | True |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_s2:early | 0.0079 | 0.0038 | 0.0035 | True |
 | resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_s2:film | 0.0055 | 0.0015 | 0.0016 | False |
+| resnet18 | within | jamaica | bare soil / mud | 4446757 | drone_s2:late | 0.0036 | -0.0005 | 0.0009 | False |
 | resnet18 | within | jamaica | building | 62744 | drone | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_ae:bottleneck | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_ae:early | 0.0008 | -0.0001 | 0.0001 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_ae:film | 0.0009 | 0.0000 | 0.0000 | False |
+| resnet18 | within | jamaica | building | 62744 | drone_ae:late | 0.0009 | -0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_both:bottleneck | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_both:bottleneck:shuffled_training | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_s2:bottleneck | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_s2:early | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | building | 62744 | drone_s2:film | 0.0009 | 0.0000 | 0.0000 | False |
+| resnet18 | within | jamaica | building | 62744 | drone_s2:late | 0.0009 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_ae:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | within | jamaica | car | 2404 | drone_ae:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_both:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_both:bottleneck:shuffled_training | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_s2:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_s2:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | car | 2404 | drone_s2:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | within | jamaica | car | 2404 | drone_s2:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone | 0.2293 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_ae:bottleneck | 0.1632 | -0.0661 | 0.0278 | True |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_ae:early | 0.1852 | -0.0441 | 0.0372 | True |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_ae:film | 0.1748 | -0.0545 | 0.0591 | True |
+| resnet18 | within | jamaica | low vegetation | 1998809 | drone_ae:late | 0.1713 | -0.0580 | 0.0355 | True |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_both:bottleneck | 0.1891 | -0.0402 | 0.0467 | False |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_both:bottleneck:shuffled_training | 0.2084 | -0.0208 | 0.0285 | False |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_s2:bottleneck | 0.1752 | -0.0540 | 0.0424 | True |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_s2:early | 0.2055 | -0.0238 | 0.0144 | False |
 | resnet18 | within | jamaica | low vegetation | 1998809 | drone_s2:film | 0.2049 | -0.0244 | 0.0257 | False |
+| resnet18 | within | jamaica | low vegetation | 1998809 | drone_s2:late | 0.2070 | -0.0223 | 0.0055 | False |
 | resnet18 | within | jamaica | other tree | 702345 | drone | 0.5396 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | other tree | 702345 | drone_ae:bottleneck | 0.3074 | -0.2322 | 0.0221 | True |
 | resnet18 | within | jamaica | other tree | 702345 | drone_ae:early | 0.2738 | -0.2658 | 0.1143 | True |
 | resnet18 | within | jamaica | other tree | 702345 | drone_ae:film | 0.4174 | -0.1222 | 0.1045 | True |
+| resnet18 | within | jamaica | other tree | 702345 | drone_ae:late | 0.3628 | -0.1768 | 0.0223 | True |
 | resnet18 | within | jamaica | other tree | 702345 | drone_both:bottleneck | 0.3490 | -0.1906 | 0.0791 | True |
 | resnet18 | within | jamaica | other tree | 702345 | drone_both:bottleneck:shuffled_training | 0.5544 | 0.0148 | 0.0647 | False |
 | resnet18 | within | jamaica | other tree | 702345 | drone_s2:bottleneck | 0.3225 | -0.2171 | 0.1040 | True |
 | resnet18 | within | jamaica | other tree | 702345 | drone_s2:early | 0.4829 | -0.0567 | 0.0530 | False |
 | resnet18 | within | jamaica | other tree | 702345 | drone_s2:film | 0.4233 | -0.1163 | 0.0289 | True |
+| resnet18 | within | jamaica | other tree | 702345 | drone_s2:late | 0.4708 | -0.0688 | 0.0466 | False |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_ae:bottleneck | 0.0000 | -0.0000 | 0.0000 | True |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_ae:early | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_ae:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | within | jamaica | road / impervious | 750006 | drone_ae:late | 0.0000 | -0.0000 | 0.0000 | True |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_both:bottleneck | 0.0000 | -0.0000 | 0.0000 | True |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_both:bottleneck:shuffled_training | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_s2:bottleneck | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_s2:early | 0.0000 | -0.0000 | 0.0000 | True |
 | resnet18 | within | jamaica | road / impervious | 750006 | drone_s2:film | 0.0000 | -0.0000 | 0.0000 | False |
+| resnet18 | within | jamaica | road / impervious | 750006 | drone_s2:late | 0.0000 | -0.0000 | 0.0000 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone | 0.0056 | 0.0000 | 0.0000 | False |
 | resnet18 | within | jamaica | water | 9242611 | drone_ae:bottleneck | 0.0045 | -0.0012 | 0.0008 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone_ae:early | 0.0035 | -0.0022 | 0.0006 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone_ae:film | 0.0042 | -0.0015 | 0.0004 | True |
+| resnet18 | within | jamaica | water | 9242611 | drone_ae:late | 0.0034 | -0.0022 | 0.0006 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone_both:bottleneck | 0.0039 | -0.0018 | 0.0008 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone_both:bottleneck:shuffled_training | 0.0052 | -0.0004 | 0.0003 | False |
 | resnet18 | within | jamaica | water | 9242611 | drone_s2:bottleneck | 0.0043 | -0.0013 | 0.0010 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone_s2:early | 0.0032 | -0.0025 | 0.0009 | True |
 | resnet18 | within | jamaica | water | 9242611 | drone_s2:film | 0.0060 | 0.0003 | 0.0015 | False |
+| resnet18 | within | jamaica | water | 9242611 | drone_s2:late | 0.0040 | -0.0017 | 0.0007 | True |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone | 0.0121 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:bottleneck | 0.0129 | 0.0008 | 0.0015 | False |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:early | 0.0113 | -0.0008 | 0.0031 | False |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:film | 0.0121 | 0.0000 | 0.0019 | False |
+| resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_ae:late | 0.0089 | -0.0031 | 0.0012 | True |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_both:bottleneck | 0.0117 | -0.0004 | 0.0027 | False |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_both:bottleneck:shuffled_training | 0.0128 | 0.0007 | 0.0020 | False |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:bottleneck | 0.0120 | -0.0001 | 0.0018 | False |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:early | 0.0100 | -0.0020 | 0.0011 | True |
 | resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:film | 0.0102 | -0.0019 | 0.0026 | False |
+| resnet18 | within | puerto_san_carlos | bare soil / mud | 12703068 | drone_s2:late | 0.0089 | -0.0031 | 0.0031 | True |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_ae:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | within | puerto_san_carlos | building | 1305076 | drone_ae:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_both:bottleneck | 0.0002 | 0.0002 | 0.0003 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_both:bottleneck:shuffled_training | 0.0001 | 0.0001 | 0.0001 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_s2:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_s2:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | building | 1305076 | drone_s2:film | 0.0000 | 0.0000 | 0.0000 | False |
+| resnet18 | within | puerto_san_carlos | building | 1305076 | drone_s2:late | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_ae:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_ae:early | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_ae:film | 0.0000 | -0.0000 | 0.0000 | False |
+| resnet18 | within | puerto_san_carlos | car | 166427 | drone_ae:late | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_both:bottleneck | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_both:bottleneck:shuffled_training | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_s2:bottleneck | 0.0000 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_s2:early | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | car | 166427 | drone_s2:film | 0.0000 | -0.0000 | 0.0000 | False |
+| resnet18 | within | puerto_san_carlos | car | 166427 | drone_s2:late | 0.0000 | -0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone | 0.1631 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_ae:bottleneck | 0.1540 | -0.0091 | 0.0279 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_ae:early | 0.1481 | -0.0150 | 0.0388 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_ae:film | 0.1582 | -0.0048 | 0.0274 | False |
+| resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_ae:late | 0.1153 | -0.0478 | 0.0162 | True |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_both:bottleneck | 0.1512 | -0.0119 | 0.0357 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_both:bottleneck:shuffled_training | 0.1734 | 0.0104 | 0.0249 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_s2:bottleneck | 0.1536 | -0.0095 | 0.0319 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_s2:early | 0.1452 | -0.0179 | 0.0206 | False |
 | resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_s2:film | 0.1364 | -0.0266 | 0.0321 | False |
+| resnet18 | within | puerto_san_carlos | low vegetation | 4231241 | drone_s2:late | 0.1280 | -0.0351 | 0.0455 | False |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone | 0.2417 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_ae:bottleneck | 0.2554 | 0.0137 | 0.0134 | False |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_ae:early | 0.2530 | 0.0113 | 0.0423 | False |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_ae:film | 0.2541 | 0.0124 | 0.0033 | True |
+| resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_ae:late | 0.1869 | -0.0548 | 0.0207 | True |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_both:bottleneck | 0.2379 | -0.0038 | 0.0076 | False |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_both:bottleneck:shuffled_training | 0.2484 | 0.0067 | 0.0175 | False |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_s2:bottleneck | 0.2275 | -0.0142 | 0.0026 | True |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_s2:early | 0.2049 | -0.0369 | 0.0084 | True |
 | resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_s2:film | 0.2052 | -0.0365 | 0.0025 | True |
+| resnet18 | within | puerto_san_carlos | other tree | 602581 | drone_s2:late | 0.1915 | -0.0502 | 0.0124 | True |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone | 0.0017 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_ae:bottleneck | 0.0020 | 0.0003 | 0.0008 | False |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_ae:early | 0.0017 | -0.0000 | 0.0006 | False |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_ae:film | 0.0021 | 0.0004 | 0.0003 | True |
+| resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_ae:late | 0.0009 | -0.0008 | 0.0004 | True |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_both:bottleneck | 0.0018 | 0.0001 | 0.0006 | False |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_both:bottleneck:shuffled_training | 0.0024 | 0.0007 | 0.0004 | True |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_s2:bottleneck | 0.0020 | 0.0003 | 0.0004 | False |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_s2:early | 0.0024 | 0.0007 | 0.0010 | False |
 | resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_s2:film | 0.0021 | 0.0004 | 0.0014 | False |
+| resnet18 | within | puerto_san_carlos | road / impervious | 4101318 | drone_s2:late | 0.0012 | -0.0005 | 0.0006 | True |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone | 0.0056 | 0.0000 | 0.0000 | False |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_ae:bottleneck | 0.0072 | 0.0016 | 0.0008 | False |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_ae:early | 0.0069 | 0.0014 | 0.0007 | False |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_ae:film | 0.0055 | -0.0000 | 0.0022 | False |
+| resnet18 | within | puerto_san_carlos | water | 10882404 | drone_ae:late | 0.0062 | 0.0006 | 0.0016 | False |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_both:bottleneck | 0.0081 | 0.0025 | 0.0018 | True |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_both:bottleneck:shuffled_training | 0.0053 | -0.0003 | 0.0009 | False |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_s2:bottleneck | 0.0095 | 0.0039 | 0.0028 | True |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_s2:early | 0.0056 | 0.0000 | 0.0025 | False |
 | resnet18 | within | puerto_san_carlos | water | 10882404 | drone_s2:film | 0.0062 | 0.0007 | 0.0013 | False |
+| resnet18 | within | puerto_san_carlos | water | 10882404 | drone_s2:late | 0.0049 | -0.0007 | 0.0014 | False |
 | segformer | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone | 0.0084 | 0.0000 | 0.0000 | False |
 | segformer | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_ae:bottleneck | 0.0081 | -0.0003 | 0.0026 | False |
 | segformer | loso_jamaica | jamaica | bare soil / mud | 25369174 | drone_ae:bottleneck:fusion_lr_x10 | 0.0078 | -0.0006 | 0.0021 | False |

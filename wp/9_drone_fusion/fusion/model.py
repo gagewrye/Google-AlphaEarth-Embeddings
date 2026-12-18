@@ -15,6 +15,8 @@ fusion:
               feature map (starts as identity). Uses no within-tile position at all.
   early       aux upsampled to the image grid and concatenated to RGB at the first convolution
               (new input weights start at zero).
+  late        (U-Net only) the per-pixel form of Hicks et al.'s hybrid CNN: dense layer on the satellite
+              vector -> concatenated with the decoder's last feature map -> dense layer -> output.
 The encoder split (encode / decode) lets evaluation run the drone encoder once and the fusion and
 decoder once per control variant when the fusion is not `early`.
 """
@@ -117,9 +119,15 @@ class FusionUNet(nn.Module):
             r.conv1.weight.data[:, :3] = w
         self.stem = nn.Sequential(r.conv1, r.bn1, r.relu)
         self.pool, self.l1, self.l2, self.l3, self.l4 = r.maxpool, r.layer1, r.layer2, r.layer3, r.layer4
-        self.fuse = Fuse(512, aux_ch, fusion) if aux_ch and fusion != "early" else None
+        self.fuse = Fuse(512, aux_ch, fusion) if aux_ch and fusion not in ("early", "late") else None
+        self.late = None
+        if aux_ch and fusion == "late":
+            # Hicks et al.'s hybrid idea per pixel: a dense layer on the satellite pixel vector, joined with the
+            # image features by concatenation just before the output, then one dense layer (1x1 convolutions)
+            self.late_sat = nn.Sequential(nn.Conv2d(aux_ch, 64, 1), nn.ReLU(inplace=True))
+            self.late = nn.Sequential(nn.Conv2d(16 + 64, 64, 1), nn.ReLU(inplace=True))
         self.up = nn.ModuleList([Up(512, 256, 256), Up(256, 128, 128), Up(128, 64, 64), Up(64, 64, 32), Up(32, 0, 16)])
-        self.head = nn.Conv2d(16, n_out, 3, padding=1)
+        self.head = nn.Conv2d(16, n_out, 3, padding=1) if self.late is None else nn.Conv2d(64, n_out, 1)
 
     def encode(self, x, aux=None):
         if self.aux_ch and self.fusion == "early":
@@ -137,8 +145,11 @@ class FusionUNet(nn.Module):
         x = self.up[0](f5, f4)
         x = self.up[1](x, f3)
         x = self.up[2](x, f2)
-        x = self.up[3](x, f1)
-        return self.head(self.up[4](x))
+        x = self.up[4](self.up[3](x, f1))
+        if self.late is not None:
+            sat = F.interpolate(self.late_sat(aux.to(x.dtype)), x.shape[-2:], mode="bilinear", align_corners=False)
+            x = self.late(torch.cat([x, sat], 1))
+        return self.head(x)
 
     def forward(self, x, aux=None):
         return self.decode(self.encode(x, aux), aux)
@@ -213,3 +224,34 @@ def multiclass_loss(logits, y, weight=None, ignore=255):
     present = t.sum((0, 2, 3)) > 0
     jac = 1 - (inter + 1) / (total - inter + 1)
     return ce + (jac[present].mean() if present.any() else 0)
+
+
+class HybridTile(nn.Module):
+    """Hicks et al. (2020) hybrid CNN, tile classifier: an EfficientNet-b0 feature extractor on the drone
+    tile, one dense layer on the satellite pixel vector, the two concatenated into a dense layer, one
+    output (mangrove logit). With aux_ch = 0 it is their drone-only baseline: features -> dense -> output.
+    Layer widths are not given in the paper or thesis; 64 and 128 are ours."""
+
+    def __init__(self, aux_ch=0, pretrained=True, sat_width=64, width=128):
+        super().__init__()
+        from transformers import EfficientNetConfig, EfficientNetModel
+        self.enc = (EfficientNetModel.from_pretrained("google/efficientnet-b0") if pretrained
+                    else EfficientNetModel(EfficientNetConfig(width_coefficient=1.0, depth_coefficient=1.0, hidden_dim=1280,
+                                                              dropout_rate=0.2, image_size=224)))
+        for m in self.enc.modules():          # the port carries TensorFlow's momentum 0.99, which in PyTorch means
+            if isinstance(m, nn.BatchNorm2d):  # "forget the running statistics every step"; 0.01 is the intended value
+                m.momentum = 0.01
+        self.aux_ch = aux_ch
+        self.sat = nn.Sequential(nn.Linear(aux_ch, sat_width), nn.ReLU(inplace=True)) if aux_ch else None
+        self.fc = nn.Sequential(nn.Linear(1280 + (sat_width if aux_ch else 0), width), nn.ReLU(inplace=True), nn.Linear(width, 1))
+
+    def encode(self, x):
+        return self.enc(x).pooler_output
+
+    def decode(self, f, aux=None):
+        if self.sat is not None:
+            f = torch.cat([f, self.sat(aux.to(f.dtype))], 1)
+        return self.fc(f)[:, 0]
+
+    def forward(self, x, aux=None):
+        return self.decode(self.encode(x), aux)

@@ -317,3 +317,52 @@ def test_posthoc_rules_and_cells():
     p = combine(zd, zs, (1.0, 0.0, 0.5))
     assert p["drone"].tolist() == [True, False, False] and p["satellite"].tolist() == [False, True, True]
     assert p["product"].tolist() == [True, True, False] and p["fitted"].tolist() == [True, False, False]
+
+
+def test_hicks_baseline(tmp_path):
+    """Tile labels, tile scoring, the late (per-pixel hybrid) fusion mode and the tile classifier end to end."""
+    pytest.importorskip("transformers")
+    from types import SimpleNamespace
+    from fusion import hybrid_tile
+    from fusion.hybrid_tile import subtile_stats, tile_labels
+    from fusion.model import HybridTile
+    from fusion.queue import stage
+    from fusion.tilescore import tile_counts
+    lab = np.full((1, 512, 512), 255, np.uint8)
+    lab[0, :100, :100] = 1                    # pure mangrove
+    lab[0, :100, 100:200] = 0                 # pure other
+    lab[0, :100, 200:300] = 0
+    lab[0, :60, 200:300] = 1                  # mixed, 60% mangrove
+    lab[0, :40, 300:400] = 1                  # 40% labelled: no label under either rule
+    n_lab, n_man = subtile_stats(lab, 100)
+    pure, major = tile_labels(n_lab, n_man, 100)
+    assert pure[0, 0, :4].tolist() == [1, 0, -1, -1] and major[0, 0, :4].tolist() == [1, 0, 1, -1] and pure[0, 1, 0] == -1
+    y = torch.from_numpy(lab).long()
+    c = tile_counts(y == 1, y, 100)           # a perfect pixel map
+    assert c[0].tolist() == [1, 0, 0, 1] and c[1].tolist() == [2, 0, 0, 1] and c[2, 1] == 0 and c[2, 2] == 0
+    m = FusionUNet(5, "late", pretrained=False).eval()
+    x, a = torch.randn(1, 3, 64, 64), torch.randn(1, 5, 2, 2)
+    assert torch.allclose(m(x, a), m.decode(m.encode(x), a), atol=1e-6) and not torch.allclose(m(x, a), m(x, -a), atol=1e-4)
+    h = HybridTile(5, pretrained=False).eval()
+    assert h(torch.randn(2, 3, 100, 100), torch.randn(2, 5)).shape == (2,)
+    assert HybridTile(0, pretrained=False)(torch.randn(2, 3, 100, 100), torch.zeros(2, 0)).shape == (2,)
+    cfg = dict(seeds=[0, 1, 2], arms={}, splits8={})
+    ns = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=None)
+    assert len(stage("hicks_pixel", cfg, ns)) == 24 and len(stage("hicks_tile", cfg, ns)) == 36
+    # end to end on the synthetic world: the label follows the satellite field, the image is noise.
+    # (Sentinel-2 here: all 13 synthetic channels carry the field; with 64 mostly-noise channels and ~50 tiles it overfits.)
+    make_world(tmp_path, T=200, n_tiles=12)
+    cfg = dict(data_dir=str(tmp_path), results_dir=str(tmp_path / "results"), sites=SITES, eval_tiles_per_chunk=12,
+               arms=dict(drone=[], drone_s2=["s2"]), pretrained=False, workers=0, within_holdout=dict(east=["Chunk 1"], west=["Chunk 3"]))
+    (tmp_path / "cfg.yaml").write_text(yaml.safe_dump(cfg))
+    iou = {}
+    for arm in ("drone", "drone_s2"):
+        hybrid_tile.main(["--config", str(tmp_path / "cfg.yaml"), "--split", "within", "--arm", arm, "--no-wandb",
+                          "--epochs", "6", "--tiles-per-epoch", "640", "--batch", "16", "--lr", "3e-4"])
+        r = json.loads((tmp_path / "results" / "runs_tile" / f"hicks_tile_{arm}_within_s0.json").read_text())
+        tot = {v: np.sum([np.array(s[v]["pure"]["counts"]) for s in r["sites"].values() if v in s], 0) for v in ("base", "shuffle", "mean")
+               if any(v in s for s in r["sites"].values())}
+        iou[arm] = {v: counts_to_metrics(*c)["mangrove_iou"] for v, c in tot.items()}
+        assert set(r["sites"]["east"]["base"]) == {"pure", "majority", "pixel"}
+    assert set(iou["drone"]) == {"base"} and iou["drone_s2"]["base"] > iou["drone"]["base"] + 0.1
+    assert iou["drone_s2"]["shuffle"] < iou["drone_s2"]["base"] - 0.1

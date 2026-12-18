@@ -142,10 +142,18 @@ def main():
                              n_labels="", metric=m, value=round(getattr(r, m), 5), commit=r.commit, date=r.date,
                              notes="0.1 m drone tiles; base inputs"))
     if noref is not None:
+        # results/ CSVs are never rewritten: a no-drone row whose value is unchanged keeps the commit and date it was first written with
+        stamp = {}
+        if (res / "summary.csv").exists():
+            old = pd.read_csv(res / "summary.csv", dtype=str, keep_default_na=False)
+            for o in old[old.model == "logreg"].itertuples():
+                stamp[(o.features, o.split, o.region, o.metric, float(o.value))] = (o.commit, o.date)
         for r in noref[noref.variant == "base"].itertuples():
             for m in METRICS:
+                v = round(getattr(r, m), 5)
+                commit, date = stamp.get((r.features, r.split, r.site, m, v), (git_commit(), pd.Timestamp.now().strftime("%Y-%m-%d")))
                 rows.append(dict(package="wp9", model="logreg", features=r.features, split=r.split, region=r.site, seed=0, n_labels="",
-                                 metric=m, value=round(getattr(r, m), 5), commit=git_commit(), date=pd.Timestamp.now().strftime("%Y-%m-%d"),
+                                 metric=m, value=v, commit=commit, date=date,
                                  notes="no drone image: 10 m inputs only, scored at 0.1 m; deterministic fit"))
     pd.DataFrame(rows)[COLUMNS].to_csv(res / "summary.csv", index=False)
 
