@@ -289,3 +289,14 @@ Removing every training chip within 5 km of a test chip lowers pooled mangrove I
 0.007 against a control that drops the same number of chips at random, so block size inflates the
 pooled scores by less than 0.01. The package also records that the pooled runs used 0.1 degree
 blocks, not the 5 km stated in the outline above.
+
+### 2026-12-19: validation against drone labels, and the label product (`wp/3_drone`, PRs #5 and #6)
+
+Maps scored against hand-labelled 0.1 m drone canopy at three sites (Jamaica, La Paz, Puerto San
+Carlos), as site-level aggregates only. The maps find almost all labelled canopy but also mark mud,
+water and gaps. PR #6 traces most of that gap to the training labels: Global Mangrove Watch v4.0
+scores 0.70 to 0.81 IoU against drone canopy where v3.0 scores 0.33 to 0.61, and the same
+classifier retrained on labels rebuilt from v4.0 reaches 0.70 to 0.82. On the 11-region benchmark
+the lead of AlphaEarth over the Sentinel composite is 0.025 under v3.0 labels and 0.016 under v4.0
+(`leads/label_product/`). The v4.0 labels are an approximation in which only the mangrove class
+was replaced.
