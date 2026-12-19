@@ -17,6 +17,9 @@ BASE_ARMS = ["drone", "drone_s2", "drone_ae", "drone_both"]   # the arms of roun
 R5 = ["--out-sub", "runs8_temporal"]
 R6 = ["--out-sub", "runs8_r6"]
 R6_NOTE = "Round six (last before freezing the fusion experiments)."
+R7 = ["--out-sub", "runs8_r7"]
+R7_NOTE = ("Round seven: input dropout on the 8-class fusion designs; scored with the embedding present and missing "
+           "(mean-filled), paired against the existing drone-only runs.")
 
 
 def stage(name, cfg, a):
@@ -83,6 +86,11 @@ def stage(name, cfg, a):
         runs = [["@train8", "--split", sp, "--arm", arm, "--seed", str(s), "--fusion", "film", "--aux-dropout", "0.3", "--note", R6_NOTE] + R6
                 for arm in ("drone_ae3", "drone_ae") for sp in cfg["splits8"] for s in seeds]
         return runs + [["@temporal", "--task", "eight", "--set", "r6"]]
+    # round seven: whole-input dropout on the 8 classes; seed-major so that a stopped queue leaves whole seeds
+    if name in ("r7_dropout8", "r7_late05"):
+        p, designs = ("0.3", ("late", "film", "bottleneck")) if name == "r7_dropout8" else ("0.5", ("late",))
+        return [["@train8", "--split", sp, "--arm", "drone_ae", "--seed", str(s), "--fusion", f, "--aux-dropout", p, "--note", R7_NOTE] + R7
+                for s in seeds for f in designs for sp in cfg["splits8"]]
     if name == "t_eval":               # every checkpoint at every year 2017-2025 (fusion.temporal)
         return [["@temporal", "--task", t] for t in ("eight", "binary")]
     raise SystemExit(f"unknown stage {name}")
@@ -95,11 +103,15 @@ def main():
     ap.add_argument("--arm", default="drone_ae")
     ap.add_argument("--fusion", default="bottleneck")
     ap.add_argument("--splits", nargs="*")
+    ap.add_argument("--budget-h", type=float, help="start no new run once the queue has used this many hours")
     a = ap.parse_args()
     cfg = load_config(a.config)
     t0 = time.time()
     for st in a.stages:
         for args in stage(st, cfg, a):
+            if a.budget_h and (time.time() - t0) / 3600 >= a.budget_h:
+                print(f"[queue] budget of {a.budget_h} h reached; not started: {' '.join(args)}", flush=True)
+                continue
             module = {"@train8": "fusion.train8", "@hybrid_tile": "fusion.hybrid_tile", "@temporal": "fusion.temporal",
                       "@missing": "fusion.missing"}.get(args[0], "fusion.train")
             args = [x for x in args if not x.startswith("@")]

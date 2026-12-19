@@ -45,6 +45,11 @@ The literature review and the design choice are in `LIT_REVIEW.md`.
 8. **Cost:** injecting at the stride-32 feature map adds 3.5% multiply-adds and no measurable
    inference time, and keeps all of the gain of stacking 64 full-resolution channels at the
    input, which costs 61% more multiply-adds and 63% more inference time.
+9. **On the 8 classes, input dropout is not enough for one model to serve both cases (round
+   seven).** Dropout cuts the mean loss with the embedding missing to -0.015 to -0.019 mIoU,
+   but it keeps only 50% to 69% of the gain. Mangrove at a new region still drops when the
+   embedding is missing, under every design. Ship late fusion without dropout plus a drone-only
+   fallback. See "Round seven".
 
 ## Setup
 
@@ -1090,6 +1095,120 @@ no dropout, and they lost -0.039 to -0.078 mIoU when the input was missing.
 each during the Sentinel-2 stage, and the binary re-scoring took 0.4 h. The overrun was noticed
 only when the last stage began, and the queue was then stopped by hand.
 
+## Round seven: input dropout on the 8 classes
+
+Round six ranked the fusion designs on the 8 classes without input dropout, and every design lost
+mIoU when the embedding was missing. Dropout had only been tested on the binary task. This round
+fills that gap.
+
+- **Runs (36 new):** 8 classes, drone + AlphaEarth (one year), splits `to_baja`, `to_jamaica`
+  and `within8`, seeds 0-2. Late, FiLM and bottleneck fusion with whole-input dropout 0.3; late
+  with 0.5 as well. Dropout sets the whole standardised embedding to its training mean for that
+  share of training crops (`--aux-dropout` in `train8.py`).
+- **Comparison:** the existing drone-only and no-dropout runs (`runs8`, `runs8_r6`). Nothing
+  was retrained.
+- **Scoring:** each model with the embedding present and missing (mean-filled). Differences are
+  paired against drone only by seed. `*` means clear, by the rule in `report_r6.py`.
+- **Files:** `results/runs8_r7/`, `results/fusion8_dropout.csv` (mIoU and per class),
+  `fusion8_dropout_vs_nodrop.csv`, `fusion8_dropout_summary.csv`, `results/tables_r7.md`.
+  Code: `fusion/report_r7.py`, `python -m fusion.queue r7_dropout8 r7_late05`.
+
+mIoU difference against drone only, input present / input missing:
+
+| split | site | drone only | bottleneck 0 | bottleneck 0.3 | FiLM 0 | FiLM 0.3 | late 0 | late 0.3 | late 0.5 |
+|---|---|---|---|---|---|---|---|---|---|
+| Jamaica to Baja | La Paz | 0.391 | +0.172* / -0.038 | +0.113* / -0.017 | +0.066* / -0.069* | +0.031 / -0.043* | +0.081* / +0.007 | +0.052* / -0.043* | +0.058* / -0.016 |
+| Jamaica to Baja | Puerto San Carlos | 0.345 | +0.001 / -0.072* | +0.018 / -0.013 | +0.023* / -0.065* | +0.016 / -0.027* | +0.080* / -0.071* | +0.048* / -0.016 | +0.040 / -0.015 |
+| Baja to Jamaica | Jamaica | 0.460 | +0.016* / -0.072* | -0.010 / -0.030* | +0.027* / -0.069* | +0.014 / -0.014 | +0.029* / -0.072* | +0.017 / -0.014 | +0.007 / -0.023 |
+| chunks held out | Jamaica | 0.493 | +0.017 / -0.079* | +0.020 / +0.004 | +0.016* / -0.039* | +0.013* / +0.000 | +0.022* / -0.010 | +0.003 / -0.012 | +0.001 / -0.010 |
+| chunks held out | Puerto San Carlos | 0.624 | +0.044* / -0.174* | +0.031* / -0.020* | +0.046* / -0.078* | +0.035* / -0.012* | +0.056* / -0.058* | +0.043* / -0.008 | +0.029* / -0.010 |
+
+Mean over the five rows:
+
+| design | dropout | gain, present | share of the no-dropout gain kept | rows with a clear gain | change, missing | worst row, missing | rows clearly below drone only, missing |
+|---|---|---|---|---|---|---|---|
+| bottleneck | 0 | +0.050 | | 3 of 5 | -0.087 | -0.174 | 4 |
+| bottleneck | 0.3 | +0.034 | 69% | 2 of 5 | -0.015 | -0.030 | 2 |
+| FiLM | 0 | +0.036 | | 5 of 5 | -0.064 | -0.078 | 5 |
+| FiLM | 0.3 | +0.022 | 62% | 2 of 5 | -0.019 | -0.043 | 3 |
+| late | 0 | +0.054 | | 5 of 5 | -0.041 | -0.072 | 3 |
+| late | 0.3 | +0.033 | 61% | 3 of 5 | -0.019 | -0.043 | 1 |
+| late | 0.5 | +0.027 | 50% | 2 of 5 | -0.015 | -0.023 | 0 |
+
+- **Dropout removes most of the missing-input loss on the 8 classes too.** For every design,
+  the mean loss falls from between -0.04 and -0.09 to between -0.015 and -0.019. Against the
+  same design without dropout, dropout 0.3 raises the missing-input score in 13 of 15
+  design-and-row pairs, 11 of them clearly (`fusion8_dropout_vs_nodrop.csv`).
+- **It costs more of the gain than on the binary task.** With the input present, dropout 0.3
+  keeps 61% to 69% of the gain. On the binary task FiLM kept +0.084 of +0.098. Only 2 or 3 of
+  the 5 rows stay clear.
+- **FiLM + 0.3, the binary recommendation, does not carry over.** It has the smallest gain of
+  any dropout model (+0.022, clear in 2 rows). It is clearly below drone only in three rows when
+  the embedding is missing (worst -0.043, La Paz).
+- **Bottleneck + 0.3 keeps the most gain** (+0.034), mostly from La Paz (+0.113). It gains
+  nothing when Jamaica is the new site (-0.010). With the input missing it is clearly below drone
+  only in two rows, both by small amounts (-0.030 Jamaica, -0.020 Puerto San Carlos).
+- **Late + 0.5 is the only model never clearly below drone only on mIoU when the input is
+  missing** (worst -0.023). It keeps half the gain (+0.027). In Jamaica that gain is about zero
+  (+0.007 and +0.001).
+
+**Classes** (IoU against drone only; full tables in `tables_r7.md`):
+
+- **No design keeps mangrove safe at a new region when the input is missing.** Jamaica to Baja,
+  input missing:
+
+  | site | bottleneck 0.3 | FiLM 0.3 | late 0.3 | late 0.5 |
+  |---|---|---|---|---|
+  | La Paz | -0.102 | -0.127 | -0.118* | -0.066 |
+  | Puerto San Carlos | -0.155 | -0.244* | -0.131 | -0.181* |
+
+  Drone-only mangrove IoU has seed sd 0.08 and 0.13 there, so few of these are clear, but every
+  one is negative. In the other three rows the dropout models stay within 0.05 of drone-only
+  mangrove when the input is missing.
+- **Late fusion still loses mangrove in Jamaica with dropout.** Chunks held out, input present:
+  -0.047* without dropout, -0.044* at 0.3, -0.039* at 0.5. Bottleneck and FiLM with 0.3 stay
+  above drone only there (+0.025, +0.021*).
+- **Late fusion keeps most of its Puerto San Carlos mangrove gain from Jamaica training** (+0.114
+  at 0.3, +0.080 at 0.5, against +0.181* without dropout). Bottleneck and FiLM lose that
+  mangrove with or without dropout (-0.185 and -0.181* at 0.3).
+- **Water and bare soil:** late fusion with dropout keeps about half its gains. For example,
+  water at Puerto San Carlos, Jamaica trained, goes from +0.184* to +0.083*. Bottleneck and FiLM
+  keep most of theirs. With the input missing, dropout brings the large water and road losses of
+  the no-dropout models to within 0.06 of drone only.
+- **Building in Jamaica, Baja trained:** the bottleneck still loses it (-0.178 at 0.3, not
+  clear). Late fusion gains a little (+0.028* at 0.3).
+
+**Recommendation for an 8-class model: no single design + dropout model is safe.**
+
+- Late + 0.5 comes closest: it is the only model never clearly below drone only on mIoU with the
+  embedding missing. But it has three problems:
+  - It loses mangrove at both Baja sites when trained on Jamaica and the embedding is missing
+    (-0.066 and -0.181*).
+  - It loses mangrove in Jamaica even with the embedding present.
+  - It keeps only half the gain of late fusion without dropout.
+- **What I would ship is two models:**
+  - **Late fusion without dropout** when the embedding is available. It gains +0.054 mIoU and is
+    clear in all five rows.
+  - **The drone-only model** when the embedding is not available, which gives drone-only skill
+    exactly.
+- The annual embedding covers any site for 2017-2025, so a missing embedding should be rare.
+- If only one model can be shipped, use late + 0.5. Without the embedding, do not trust its
+  mangrove map at a new region.
+
+**Limits**
+
+- Three seeds and five split/site rows.
+- The labels are 13 hand-labelled chunks from one annotator, with one La Paz chunk.
+- At the Baja sites, Jamaica trained, drone-only mangrove has a seed sd of 0.08 to 0.13.
+  Mangrove differences under about 0.1 there are not reliable.
+- Not tried: dropout rates other than 0.3 and 0.5, and 0.5 for FiLM and bottleneck.
+- The bottleneck no-dropout runs come from `runs8` (the first 8-class round), and FiLM and late
+  from round six. All use the same code path, config and test tiles.
+
+**GPU time, round seven:** 2.60 h of queue time against the 5 h budget. Of that, 2.32 h was
+training (`tables_r7.md`). Runs took 130-175 s (FiLM, bottleneck) and 360-540 s (late). No run
+was stopped.
+
 ## What a deliverable needs
 
 - **Fetching the embedding for a new flight.** `fusion/fetch_ee.py` is the recipe: take the
@@ -1195,8 +1314,8 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
   jointly trained Hicks-style form were run, above); the Hicks baselines with both inputs, with
   input dropout, or on the 8-class labels; drone + both with FiLM or
   full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
-  a tide-height covariate; input dropout on the 8-class models (FiLM and late fusion with
-  dropout were run in round five); the round-six deliverable candidate (FiLM + 30% dropout) on the 8-class labels (stopped: GPU budget).
+  a tide-height covariate; input dropout on the 8-class models for designs and rates beyond
+  round seven's (bottleneck, FiLM and late at 0.3, late at 0.5); the round-six deliverable candidate (FiLM + 30% dropout) on the 8-class labels (stopped: GPU budget).
 - **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
   whatever tides were imaged, and the embedding a summary of a year.
 - **Puerto San Carlos's flight date.** May 2018 is the working date. It comes from E4E's file
@@ -1216,6 +1335,7 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
   Round five (8 GPU hours allowed): 3.13 h for the off-year, multi-year and year-aug 8-class runs and the re-scoring of
   every checkpoint at every year, and 2.68 h for the FiLM / late dropout runs with their missing-input scoring; 5.8 h in all.
   Round six (4 GPU hours allowed): 5.5 h, over budget; see the round-six section.
+  Round seven (5 GPU hours allowed): 2.6 h.
 
 ## Reproduce
 
@@ -1251,8 +1371,10 @@ python -m fusion.queue dropout_designs dropout_designs_05   # FiLM and late, dro
 python -m fusion.report_dropout        # dropout_designs_summary.csv, tables_dropout.md
 python -m fusion.queue r6_fusion8 r6_candidate r6_fusion8_s2   # round six (r6_candidate8 was not run)
 python -m fusion.report_r6             # fusion8_designs.csv, fusion_binary_rank.csv, candidate_*.csv, tables_r6.md
+python -m fusion.queue r7_dropout8 r7_late05 --budget-h 4.75   # round seven: 8-class dropout runs -> results/runs8_r7/
+python -m fusion.report_r7             # fusion8_dropout*.csv, tables_r7.md
 python -m fusion.wandb_clean
-pytest wp/9_drone_fusion/tests         # 19 tests on synthetic data
+pytest wp/9_drone_fusion/tests         # 20 tests on synthetic data
 ```
 
 W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.
