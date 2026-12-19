@@ -274,3 +274,11 @@ training labels. Six evaluations reproduce the reported numbers within 2 points.
 is ahead on 6 of 13 classification evaluations at the largest label count and on 10 of 13 at 10
 labels per class. PR #15 follows up the nine evaluations that do not reproduce: three are
 explained by a test, five fit documented differences the release cannot test, one is unexplained.
+
+### 2026-12-19: more unseen regions (`wp/5_unseen`, PRs #12 and #14)
+
+Models trained on all 11 regions and scored on three coasts far from training, beside Baja north:
+Saloum (Senegal) holds at 0.90 to 0.96 mangrove IoU, Qeshm (Persian Gulf) loses recall (0.72 to
+0.81 for the stable models), and temperate mangrove in Northland, New Zealand fails for every
+model (0.33 to 0.60). PR #14 adds the learning curve for local labels on the unseen regions
+(`fewshot.py`, `leads/`).
