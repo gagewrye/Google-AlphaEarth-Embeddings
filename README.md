@@ -282,3 +282,10 @@ Saloum (Senegal) holds at 0.90 to 0.96 mangrove IoU, Qeshm (Persian Gulf) loses 
 0.81 for the stable models), and temperate mangrove in Northland, New Zealand fails for every
 model (0.33 to 0.60). PR #14 adds the learning curve for local labels on the unseen regions
 (`fewshot.py`, `leads/`).
+
+### 2026-12-19: spatial leakage check (`wp/7_leakage`, PR #13)
+
+Removing every training chip within 5 km of a test chip lowers pooled mangrove IoU by 0.004 to
+0.007 against a control that drops the same number of chips at random, so block size inflates the
+pooled scores by less than 0.01. The package also records that the pooled runs used 0.1 degree
+blocks, not the 5 km stated in the outline above.
