@@ -264,6 +264,8 @@ reports no per-evaluation AlphaEarth numbers at 1 or 10 labels per class.
   (`region` holds the evaluation name, `n_labels` the number of training labels).
   `results/trials.csv` has the same rows with all diagnostics, including the chosen settings.
 - `results/table_max.*`, `results/table_lowshot.*`, `results/by_model.csv` the tables above.
+- `OLMOEARTH_CHECK.md`, `aef_eval/olmoearth_check.py`, `results/olmoearth_check/`: why OlmoEarth
+  v1.3's Ethiopia and Africa crop mask scores differ from ours (they pool train and test).
 - `leads/` lead notes. `tests/test_wp2.py` synthetic-data tests.
 
 ## Reproduce
