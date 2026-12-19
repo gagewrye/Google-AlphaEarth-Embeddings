@@ -147,3 +147,44 @@ def test_within_region(tmp_path):
     from mangrove_embed.seg.train import load_index
     f = wr.block_folds(load_index(tmp_path / "test"), 3, 0)
     assert set(f) == {0, 1, 2}
+
+
+def test_fewshot(tmp_path):
+    pytest.importorskip("torch")
+    fs = _load("fewshot")
+    w = fs.weights(100, 10, "pool_region", 50)
+    assert len(w) == 110 and w[:100].sum() == 100 and w[100:].sum() == pytest.approx(50)
+    assert fs.weights(100, 10, "pool_w1", 50).sum() == 110
+    o = fs.local_order(50, 30, np.random.default_rng(0))
+    assert len(o) == 30 and len(set(o)) == 30
+
+    _chips(tmp_path / "train", ("a", "b", "c"))
+    _chips(tmp_path / "test", ("far",), n=12, seed=5, lon0=200)
+    from mangrove_embed.seg.train import load_index
+    g = load_index(tmp_path / "test")
+    lab, blocks = fs.label_blocks(g, 2, np.random.default_rng(0))
+    assert len(blocks) == 2 and 0 < lab.sum() < len(g)
+
+    kw = dict(epochs=2, min_steps=20, device="cpu")
+    n = fs.run(tmp_path / "train", tmp_path / "test", tmp_path / "res" / "fewshot", seeds=(0,),
+               draws=2, ks=(10, 40), n_label_blocks=2, n_test=1500, pool_per_region=300, **kw)
+    assert n == 1
+    assert fs.run(tmp_path / "train", tmp_path / "test", tmp_path / "res" / "fewshot", seeds=(0,),
+                  draws=2, ks=(10, 40), n_label_blocks=2, n_test=1500, pool_per_region=300, **kw) == 0
+    df = fs.load(tmp_path / "res" / "fewshot")
+    assert set(df["mode"]) <= set(fs.MODES) and {"zero_shot", "pool_w1", "pool_region"} <= set(df["mode"])
+    assert set(df.model) == set(fs.MODELS) and set(df.draw) == {0, 1}
+    lr = df[(df.model == "logreg") & (df["mode"] != "local_only")]
+    assert (lr.mangrove_iou > 0.8).all()
+    # test pixels never come from the label blocks
+    lab0, _ = fs.label_blocks(g, 2, np.random.default_rng(0))
+    assert df.test_px[df.draw == 0].max() <= (12 - lab0.sum()) * 16 * 14
+
+    fs.within(tmp_path / "test", tmp_path / "res" / "fewshot" / "within.csv", seeds=(0,), k=3,
+              n_train=400, n_test=900, **kw)
+    fs.summarize(tmp_path / "res")
+    s = pd.read_csv(tmp_path / "res" / "fewshot_summary.csv")
+    assert list(s.columns) == unseen.SUMMARY_COLS and "fewshot_within_region" in set(s.split)
+    assert set(s.n_labels[s.split == "fewshot_pool_w1"]) == {10, 40}
+    md = (tmp_path / "res" / "fewshot_tables.md").read_text(encoding="utf-8")
+    assert "far, logreg" in md and "zero-shot" in md and "within-region" in md
