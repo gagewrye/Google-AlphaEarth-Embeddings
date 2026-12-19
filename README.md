@@ -243,3 +243,72 @@ results/          numbers and figures (index: results/README.md)
 models/           shipped change model
 legacy/           v3 Code Editor kNN + change baseline (reference)
 ```
+
+## Changelog
+
+Work merged after the outline above was written. The abstract and sections 1 to 6 have not been
+revised to reflect it; each entry says where the work lives and what it found. Unless an entry
+says otherwise, models were trained and scored on labels built from Global Mangrove Watch v3.0.
+
+### 2026-12-19: baselines matched to Google's protocol (`wp/1_baselines`, PRs #16 and #18)
+
+AlphaEarth against Sentinel-2 and Sentinel-1 composites, CCDC, MOSAIKS, Clay and Prithvi features
+on the 11-region mangrove benchmark, region held out, seeds 0 to 2. With all labels, logistic
+regression scores 0.850 mangrove IoU on AlphaEarth and 0.825 on the 14-band composite. With 10
+labels per class a regularised linear probe on AlphaEarth leads the best alternative by 0.09. A
+dilated FCN reading the raw composite is level with one reading AlphaEarth. PR #18 extends the FCN
+comparison to all 11 held-out regions (`leads/`).
+
+### 2026-12-19: leave-one-region-out over all 11 regions, with seeds (`wp/4_loro`, PRs #17 and #20)
+
+Every model family in the repository (kNN, logistic regression, MLPs, FCNs, SegFormer-B0) with each
+of the 11 regions held out in turn, seeds 0 to 2, plus the original 4-region protocol as a control.
+PR #20 shows that a few local labels repair the Papua fold for logistic regression (`leads/`,
+`papua_labels.py`).
+
+### 2026-12-19: tuned linear probe on Google's AlphaEarth evaluation datasets (`wp/2_google_logreg`, PRs #11 and #15)
+
+Google's kNN and least-squares probes rerun on the released annual embeddings for the 15
+evaluations of the AlphaEarth Foundations paper, beside a logistic regression tuned inside the
+training labels. Six evaluations reproduce the reported numbers within 2 points. The tuned probe
+is ahead on 6 of 13 classification evaluations at the largest label count and on 10 of 13 at 10
+labels per class. PR #15 follows up the nine evaluations that do not reproduce: three are
+explained by a test, five fit documented differences the release cannot test, one is unexplained.
+
+### 2026-12-19: more unseen regions (`wp/5_unseen`, PRs #12 and #14)
+
+Models trained on all 11 regions and scored on three coasts far from training, beside Baja north:
+Saloum (Senegal) holds at 0.90 to 0.96 mangrove IoU, Qeshm (Persian Gulf) loses recall (0.72 to
+0.81 for the stable models), and temperate mangrove in Northland, New Zealand fails for every
+model (0.33 to 0.60). PR #14 adds the learning curve for local labels on the unseen regions
+(`fewshot.py`, `leads/`).
+
+### 2026-12-19: spatial leakage check (`wp/7_leakage`, PR #13)
+
+Removing every training chip within 5 km of a test chip lowers pooled mangrove IoU by 0.004 to
+0.007 against a control that drops the same number of chips at random, so block size inflates the
+pooled scores by less than 0.01. The package also records that the pooled runs used 0.1 degree
+blocks, not the 5 km stated in the outline above.
+
+### 2026-12-19: validation against drone labels, and the label product (`wp/3_drone`, PRs #5 and #6)
+
+Maps scored against hand-labelled 0.1 m drone canopy at three sites (Jamaica, La Paz, Puerto San
+Carlos), as site-level aggregates only. The maps find almost all labelled canopy but also mark mud,
+water and gaps. PR #6 traces most of that gap to the training labels: Global Mangrove Watch v4.0
+scores 0.70 to 0.81 IoU against drone canopy where v3.0 scores 0.33 to 0.61, and the same
+classifier retrained on labels rebuilt from v4.0 reaches 0.70 to 0.82. On the 11-region benchmark
+the lead of AlphaEarth over the Sentinel composite is 0.025 under v3.0 labels and 0.016 under v4.0
+(`leads/label_product/`). The v4.0 labels are an approximation in which only the mangrove class
+was replaced.
+
+### 2026-12-19: satellite inputs for drone segmentation (`wp/9_drone_fusion`, PR #21)
+
+A ResNet18 U-Net on 0.1 m drone imagery with the 10 m AlphaEarth embedding or a Sentinel-2
+composite added as a second input. With a site held out, injecting the embedding at the U-Net
+bottleneck raises mangrove IoU from 0.735 / 0.764 / 0.670 to 0.795 / 0.839 / 0.866 (Jamaica / La
+Paz / Puerto San Carlos) for 3.5% more multiply-adds; a model trained on shuffled embeddings gains
+nothing, and gains within a site are small. The package compares four fusion points, an
+implementation of the hybrid design of Hicks et al. (2020), input dropout for when the embedding
+is missing, sensitivity to misregistration, season and year (2017 to 2025), and 8-class runs.
+SegFormer did not use the embedding in three designs. Drone imagery and labels are not in the
+repository.

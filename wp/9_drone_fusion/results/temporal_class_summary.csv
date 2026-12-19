@@ -1,0 +1,63 @@
+split,site,model,metric,years,worst,best,mean_change,clear_drops,clear_rises
+to_baja,la_paz,AlphaEarth,iou_bare soil / mud,8,-0.0481,0.0269,0.0005,0,0
+to_baja,la_paz,AlphaEarth,iou_low vegetation,8,-0.0237,0.0443,0.0046,0,0
+to_baja,la_paz,AlphaEarth,iou_mangrove,8,-0.0105,0.0198,0.0069,0,1
+to_baja,la_paz,AlphaEarth,iou_water,8,-0.0922,0.0677,-0.006,0,0
+to_baja,la_paz,Sentinel-2,iou_bare soil / mud,8,-0.0171,-0.0021,-0.0071,3,0
+to_baja,la_paz,Sentinel-2,iou_low vegetation,8,-0.0154,0.0053,-0.0058,0,0
+to_baja,la_paz,Sentinel-2,iou_mangrove,8,-0.0307,0.018,-0.0079,0,0
+to_baja,la_paz,Sentinel-2,iou_water,8,-0.0438,-0.0021,-0.0168,6,0
+to_baja,puerto_san_carlos,AlphaEarth,iou_bare soil / mud,8,0.0078,0.0495,0.0314,0,6
+to_baja,puerto_san_carlos,AlphaEarth,iou_building,8,-0.0015,0.0066,0.002,0,0
+to_baja,puerto_san_carlos,AlphaEarth,iou_car,8,0.0,0.0,0.0,0,0
+to_baja,puerto_san_carlos,AlphaEarth,iou_low vegetation,8,0.0022,0.0302,0.0218,0,1
+to_baja,puerto_san_carlos,AlphaEarth,iou_mangrove,8,0.0363,0.285,0.1979,0,3
+to_baja,puerto_san_carlos,AlphaEarth,iou_other tree,8,0.003,0.0527,0.0231,0,2
+to_baja,puerto_san_carlos,AlphaEarth,iou_road / impervious,8,-0.0893,-0.0273,-0.0589,4,0
+to_baja,puerto_san_carlos,AlphaEarth,iou_water,8,-0.0025,0.0053,0.0009,0,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_bare soil / mud,8,-0.0141,0.0015,-0.0061,3,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_building,8,-0.0003,0.0021,0.0013,0,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_car,8,0.0,0.0,0.0,0,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_low vegetation,8,-0.0048,0.007,0.0003,0,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_mangrove,8,-0.0186,0.0413,0.002,0,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_other tree,8,-0.0008,0.0036,0.0006,0,1
+to_baja,puerto_san_carlos,Sentinel-2,iou_road / impervious,8,-0.0148,-0.002,-0.0088,8,0
+to_baja,puerto_san_carlos,Sentinel-2,iou_water,8,-0.0339,-0.001,-0.0199,0,0
+to_jamaica,jamaica,AlphaEarth,iou_bare soil / mud,8,-0.0145,0.0153,0.0008,0,3
+to_jamaica,jamaica,AlphaEarth,iou_building,8,-0.0384,0.0319,-0.001,0,0
+to_jamaica,jamaica,AlphaEarth,iou_low vegetation,8,-0.0214,0.0027,-0.0061,0,0
+to_jamaica,jamaica,AlphaEarth,iou_mangrove,8,-0.0135,0.003,-0.0059,4,0
+to_jamaica,jamaica,AlphaEarth,iou_other tree,8,-0.0059,0.0086,0.0021,0,0
+to_jamaica,jamaica,AlphaEarth,iou_road / impervious,8,-0.0196,0.0256,0.0088,0,2
+to_jamaica,jamaica,AlphaEarth,iou_water,8,-0.0048,0.0125,0.0007,0,1
+to_jamaica,jamaica,Sentinel-2,iou_bare soil / mud,8,-0.0755,0.001,-0.0184,3,0
+to_jamaica,jamaica,Sentinel-2,iou_building,8,-0.0935,0.0704,0.0208,1,1
+to_jamaica,jamaica,Sentinel-2,iou_low vegetation,8,-0.0508,0.0017,-0.0229,6,0
+to_jamaica,jamaica,Sentinel-2,iou_mangrove,8,-0.0281,0.0056,-0.0066,2,0
+to_jamaica,jamaica,Sentinel-2,iou_other tree,8,-0.0057,0.0181,0.0002,0,0
+to_jamaica,jamaica,Sentinel-2,iou_road / impervious,8,0.0008,0.0387,0.018,0,0
+to_jamaica,jamaica,Sentinel-2,iou_water,8,-0.0668,0.0062,-0.0107,4,2
+within8,jamaica,AlphaEarth,iou_bare soil / mud,8,-0.0034,0.0206,0.0084,0,1
+within8,jamaica,AlphaEarth,iou_building,8,0.0022,0.0157,0.0089,0,0
+within8,jamaica,AlphaEarth,iou_low vegetation,8,-0.0011,0.0087,0.0047,0,2
+within8,jamaica,AlphaEarth,iou_mangrove,8,-0.0109,0.0153,0.001,0,0
+within8,jamaica,AlphaEarth,iou_other tree,8,0.0029,0.055,0.026,0,0
+within8,jamaica,AlphaEarth,iou_road / impervious,8,-0.0018,0.0035,0.001,0,0
+within8,jamaica,AlphaEarth,iou_water,8,-0.004,0.0001,-0.0018,4,0
+within8,jamaica,Sentinel-2,iou_bare soil / mud,8,-0.0088,0.0019,-0.0037,0,0
+within8,jamaica,Sentinel-2,iou_building,8,-0.0039,0.0013,-0.0008,0,0
+within8,jamaica,Sentinel-2,iou_low vegetation,8,-0.006,0.0048,-0.0017,1,0
+within8,jamaica,Sentinel-2,iou_mangrove,8,-0.0595,0.0252,-0.0117,1,1
+within8,jamaica,Sentinel-2,iou_other tree,8,-0.022,0.0191,-0.0009,0,0
+within8,jamaica,Sentinel-2,iou_road / impervious,8,-0.0117,0.0004,-0.0056,0,0
+within8,jamaica,Sentinel-2,iou_water,8,-0.0068,0.0014,-0.001,1,0
+within8,puerto_san_carlos,AlphaEarth,iou_bare soil / mud,8,-0.0146,0.0101,0.0007,1,0
+within8,puerto_san_carlos,AlphaEarth,iou_low vegetation,8,0.0024,0.024,0.013,0,4
+within8,puerto_san_carlos,AlphaEarth,iou_mangrove,8,-0.0005,0.0264,0.0128,0,3
+within8,puerto_san_carlos,AlphaEarth,iou_road / impervious,8,-0.0598,-0.0095,-0.0322,1,0
+within8,puerto_san_carlos,AlphaEarth,iou_water,8,-0.0013,0.0025,0.0011,0,4
+within8,puerto_san_carlos,Sentinel-2,iou_bare soil / mud,8,-0.0196,0.0036,-0.0051,0,0
+within8,puerto_san_carlos,Sentinel-2,iou_low vegetation,8,-0.0022,0.0106,0.0012,0,0
+within8,puerto_san_carlos,Sentinel-2,iou_mangrove,8,-0.0021,0.0168,0.003,0,3
+within8,puerto_san_carlos,Sentinel-2,iou_road / impervious,8,-0.0013,0.0046,0.0004,0,0
+within8,puerto_san_carlos,Sentinel-2,iou_water,8,-0.0244,-0.0027,-0.0122,0,0

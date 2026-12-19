@@ -1,0 +1,386 @@
+package,model,features,split,region,seed,n_labels,metric,value,commit,date,notes
+wp1,knn1,ccdc,loro_points,everglades,2,max,mangrove_iou,0.33583489681050654,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,everglades,2,max,balanced_accuracy,0.7381577134986226,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,everglades,2,max,balanced_accuracy_11class,0.3122277501381979,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,everglades,2,max,mangrove_iou,0.38333333333333336,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,everglades,2,max,balanced_accuracy,0.7830165289256198,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,everglades,2,max,balanced_accuracy_11class,0.33492537313432835,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,everglades,2,max,mangrove_iou,0.6338797814207651,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,everglades,2,max,balanced_accuracy,0.8696212121212121,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,everglades,2,max,balanced_accuracy_11class,0.4779270315091211,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,everglades,2,max,mangrove_iou,0.721875,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,everglades,2,max,balanced_accuracy,0.8798347107438016,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,everglades,2,max,balanced_accuracy_11class,0.4488059701492537,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,everglades,2,max,mangrove_iou_tuned,0.696875,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,everglades,2,max,mangrove_iou,0.6118251928020566,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,everglades,2,max,balanced_accuracy,0.873681129476584,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,everglades,2,max,balanced_accuracy_11class,0.38526257600884467,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,everglades,2,max,mangrove_iou_tuned,0.6666666666666666,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,everglades,2,1,mangrove_iou,0.13162421599425525,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1091
+wp1,knn1,ccdc,loro_points,everglades,2,1,balanced_accuracy,0.5884048898071625,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1068
+wp1,knn1,ccdc,loro_points,everglades,2,1,balanced_accuracy_11class,0.16506815920398007,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0496
+wp1,knn3,ccdc,loro_points,everglades,2,1,mangrove_iou,0.13162421599425525,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1091
+wp1,knn3,ccdc,loro_points,everglades,2,1,balanced_accuracy,0.5884048898071625,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1068
+wp1,knn3,ccdc,loro_points,everglades,2,1,balanced_accuracy_11class,0.16506815920398007,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0496
+wp1,linear,ccdc,loro_points,everglades,2,1,mangrove_iou,0.11691038714628296,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1033
+wp1,linear,ccdc,loro_points,everglades,2,1,balanced_accuracy,0.5673920110192837,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1066
+wp1,linear,ccdc,loro_points,everglades,2,1,balanced_accuracy_11class,0.15832664455500275,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0451
+wp1,knn1,ccdc,loro_points,everglades,2,10,mangrove_iou,0.27289236665072236,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0882
+wp1,knn1,ccdc,loro_points,everglades,2,10,balanced_accuracy,0.6973106749311294,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0741
+wp1,knn1,ccdc,loro_points,everglades,2,10,balanced_accuracy_11class,0.2538745163073522,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0478
+wp1,knn3,ccdc,loro_points,everglades,2,10,mangrove_iou,0.2666294376463624,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0819
+wp1,knn3,ccdc,loro_points,everglades,2,10,balanced_accuracy,0.7026213498622589,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0656
+wp1,knn3,ccdc,loro_points,everglades,2,10,balanced_accuracy_11class,0.2530100608070757,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0434
+wp1,linear,ccdc,loro_points,everglades,2,10,mangrove_iou,0.3822412389050308,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1023
+wp1,linear,ccdc,loro_points,everglades,2,10,balanced_accuracy,0.7310307162534434,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0673
+wp1,linear,ccdc,loro_points,everglades,2,10,balanced_accuracy_11class,0.2527257048092869,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0520
+wp1,knn1,ccdc,loro_points,jamaica,2,max,mangrove_iou,0.4305835010060362,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,jamaica,2,max,balanced_accuracy,0.8194687814702921,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,jamaica,2,max,balanced_accuracy_11class,0.39318817204301076,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,jamaica,2,max,mangrove_iou,0.448,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,jamaica,2,max,balanced_accuracy,0.8355689828801611,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,jamaica,2,max,balanced_accuracy_11class,0.4025913978494623,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,jamaica,2,max,mangrove_iou,0.3655913978494624,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,jamaica,2,max,balanced_accuracy,0.8303902316213494,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,jamaica,2,max,balanced_accuracy_11class,0.4387741935483871,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,jamaica,2,max,mangrove_iou,0.596401028277635,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,jamaica,2,max,balanced_accuracy,0.869861530715005,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,jamaica,2,max,balanced_accuracy_11class,0.5103494623655914,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,jamaica,2,max,mangrove_iou_tuned,0.6049723756906077,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,jamaica,2,max,mangrove_iou,0.5858310626702997,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,jamaica,2,max,balanced_accuracy,0.8456822759315206,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,jamaica,2,max,balanced_accuracy_11class,0.5526290322580645,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,jamaica,2,max,mangrove_iou_tuned,0.6377245508982036,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,jamaica,2,1,mangrove_iou,0.14306136581549833,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1274
+wp1,knn1,ccdc,loro_points,jamaica,2,1,balanced_accuracy,0.6094017875125882,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1318
+wp1,knn1,ccdc,loro_points,jamaica,2,1,balanced_accuracy_11class,0.18026516129032252,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0600
+wp1,knn3,ccdc,loro_points,jamaica,2,1,mangrove_iou,0.14306136581549833,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1274
+wp1,knn3,ccdc,loro_points,jamaica,2,1,balanced_accuracy,0.6094017875125882,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1318
+wp1,knn3,ccdc,loro_points,jamaica,2,1,balanced_accuracy_11class,0.18026516129032252,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0600
+wp1,linear,ccdc,loro_points,jamaica,2,1,mangrove_iou,0.12657100795413642,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1060
+wp1,linear,ccdc,loro_points,jamaica,2,1,balanced_accuracy,0.5921448388721047,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1283
+wp1,linear,ccdc,loro_points,jamaica,2,1,balanced_accuracy_11class,0.1592102688172043,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0564
+wp1,knn1,ccdc,loro_points,jamaica,2,10,mangrove_iou,0.28436589352979114,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0987
+wp1,knn1,ccdc,loro_points,jamaica,2,10,balanced_accuracy,0.7151117321248739,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0812
+wp1,knn1,ccdc,loro_points,jamaica,2,10,balanced_accuracy_11class,0.30360655913978496,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0431
+wp1,knn3,ccdc,loro_points,jamaica,2,10,mangrove_iou,0.26333299607546423,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0952
+wp1,knn3,ccdc,loro_points,jamaica,2,10,balanced_accuracy,0.7144935548841893,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0872
+wp1,knn3,ccdc,loro_points,jamaica,2,10,balanced_accuracy_11class,0.2914210752688172,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0446
+wp1,linear,ccdc,loro_points,jamaica,2,10,mangrove_iou,0.3452679068872999,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0836
+wp1,linear,ccdc,loro_points,jamaica,2,10,balanced_accuracy,0.7643528197381673,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0560
+wp1,linear,ccdc,loro_points,jamaica,2,10,balanced_accuracy_11class,0.29704569892473115,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0417
+wp1,knn1,ccdc,loro_points,mahakam,2,max,mangrove_iou,0.35714285714285715,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mahakam,2,max,balanced_accuracy,0.7398284845853236,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mahakam,2,max,balanced_accuracy_11class,0.3109554655870445,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mahakam,2,max,mangrove_iou,0.39090909090909093,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mahakam,2,max,balanced_accuracy,0.7562715298885512,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mahakam,2,max,balanced_accuracy_11class,0.35422537112010793,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mahakam,2,max,mangrove_iou,0.522077922077922,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mahakam,2,max,balanced_accuracy,0.8165458098132871,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mahakam,2,max,balanced_accuracy_11class,0.4257260458839406,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mahakam,2,max,mangrove_iou,0.5958702064896755,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mahakam,2,max,balanced_accuracy,0.8281994499927631,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mahakam,2,max,balanced_accuracy_11class,0.47891767881241576,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mahakam,2,max,mangrove_iou_tuned,0.6018808777429467,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mahakam,2,max,mangrove_iou,0.6339285714285714,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mahakam,2,max,balanced_accuracy,0.8471841076856275,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mahakam,2,max,balanced_accuracy_11class,0.5158758434547909,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mahakam,2,max,mangrove_iou_tuned,0.6264705882352941,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mahakam,2,1,mangrove_iou,0.16186659957826335,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1362
+wp1,knn1,ccdc,loro_points,mahakam,2,1,balanced_accuracy,0.6097056737588652,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1281
+wp1,knn1,ccdc,loro_points,mahakam,2,1,balanced_accuracy_11class,0.18152504723346827,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0432
+wp1,knn3,ccdc,loro_points,mahakam,2,1,mangrove_iou,0.16186659957826335,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1362
+wp1,knn3,ccdc,loro_points,mahakam,2,1,balanced_accuracy,0.6097056737588652,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1281
+wp1,knn3,ccdc,loro_points,mahakam,2,1,balanced_accuracy_11class,0.18152504723346827,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0432
+wp1,linear,ccdc,loro_points,mahakam,2,1,mangrove_iou,0.1311327604842265,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1022
+wp1,linear,ccdc,loro_points,mahakam,2,1,balanced_accuracy,0.5786946808510638,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1196
+wp1,linear,ccdc,loro_points,mahakam,2,1,balanced_accuracy_11class,0.1647958839406208,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0423
+wp1,knn1,ccdc,loro_points,mahakam,2,10,mangrove_iou,0.2659432348974045,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0659
+wp1,knn1,ccdc,loro_points,mahakam,2,10,balanced_accuracy,0.6848621363438994,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0590
+wp1,knn1,ccdc,loro_points,mahakam,2,10,balanced_accuracy_11class,0.24832304993252363,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0308
+wp1,knn3,ccdc,loro_points,mahakam,2,10,mangrove_iou,0.2720055204173847,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0684
+wp1,knn3,ccdc,loro_points,mahakam,2,10,balanced_accuracy,0.7007276161528441,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0644
+wp1,knn3,ccdc,loro_points,mahakam,2,10,balanced_accuracy_11class,0.25162582995951416,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0309
+wp1,linear,ccdc,loro_points,mahakam,2,10,mangrove_iou,0.29615613180100214,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0630
+wp1,linear,ccdc,loro_points,mahakam,2,10,balanced_accuracy,0.6935963525835865,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0463
+wp1,linear,ccdc,loro_points,mahakam,2,10,balanced_accuracy_11class,0.22210777327935222,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0259
+wp1,knn1,ccdc,loro_points,matang,2,max,mangrove_iou,0.5746102449888641,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,matang,2,max,balanced_accuracy,0.8965769403319874,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,matang,2,max,balanced_accuracy_11class,0.448948948948949,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,matang,2,max,mangrove_iou,0.6153846153846154,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,matang,2,max,balanced_accuracy,0.9214804845222073,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,matang,2,max,balanced_accuracy_11class,0.454111111111111,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,matang,2,max,mangrove_iou,0.4614121510673235,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,matang,2,max,balanced_accuracy,0.8990197397936295,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,matang,2,max,balanced_accuracy_11class,0.4537177177177177,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,matang,2,max,mangrove_iou,0.8034188034188035,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,matang,2,max,balanced_accuracy,0.9585598923283983,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,matang,2,max,balanced_accuracy_11class,0.5713963963963964,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,matang,2,max,mangrove_iou_tuned,0.7608695652173914,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,matang,2,max,mangrove_iou,0.8011204481792717,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,matang,2,max,balanced_accuracy,0.9638806639748767,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,matang,2,max,balanced_accuracy_11class,0.6343663663663663,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,matang,2,max,mangrove_iou_tuned,0.7955182072829131,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,matang,2,1,mangrove_iou,0.15439031131634395,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1734
+wp1,knn1,ccdc,loro_points,matang,2,1,balanced_accuracy,0.6074380215343204,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1686
+wp1,knn1,ccdc,loro_points,matang,2,1,balanced_accuracy_11class,0.18575483483483488,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0676
+wp1,knn3,ccdc,loro_points,matang,2,1,mangrove_iou,0.15439031131634395,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1734
+wp1,knn3,ccdc,loro_points,matang,2,1,balanced_accuracy,0.6074380215343204,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1686
+wp1,knn3,ccdc,loro_points,matang,2,1,balanced_accuracy_11class,0.18575483483483488,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0676
+wp1,linear,ccdc,loro_points,matang,2,1,mangrove_iou,0.1368239024705413,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1405
+wp1,linear,ccdc,loro_points,matang,2,1,balanced_accuracy,0.5814581426648722,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1620
+wp1,linear,ccdc,loro_points,matang,2,1,balanced_accuracy_11class,0.1783900900900901,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0678
+wp1,knn1,ccdc,loro_points,matang,2,10,mangrove_iou,0.3706584641325799,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1417
+wp1,knn1,ccdc,loro_points,matang,2,10,balanced_accuracy,0.759952714221624,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1155
+wp1,knn1,ccdc,loro_points,matang,2,10,balanced_accuracy_11class,0.2851878678678678,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0494
+wp1,knn3,ccdc,loro_points,matang,2,10,mangrove_iou,0.35773358512062814,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1427
+wp1,knn3,ccdc,loro_points,matang,2,10,balanced_accuracy,0.7734911170928669,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1190
+wp1,knn3,ccdc,loro_points,matang,2,10,balanced_accuracy_11class,0.2767828828828829,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0508
+wp1,linear,ccdc,loro_points,matang,2,10,mangrove_iou,0.3922726699682137,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1028
+wp1,linear,ccdc,loro_points,matang,2,10,balanced_accuracy,0.7938743382682819,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0717
+wp1,linear,ccdc,loro_points,matang,2,10,balanced_accuracy_11class,0.3220246246246246,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0379
+wp1,knn1,ccdc,loro_points,mekong,2,max,mangrove_iou,0.27151051625239003,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mekong,2,max,balanced_accuracy,0.695613647520864,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mekong,2,max,balanced_accuracy_11class,0.29750000000000004,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mekong,2,max,mangrove_iou,0.29577464788732394,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mekong,2,max,balanced_accuracy,0.7087334315169367,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mekong,2,max,balanced_accuracy_11class,0.32446969696969696,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mekong,2,max,mangrove_iou,0.2897800776196636,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mekong,2,max,balanced_accuracy,0.7862567501227296,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mekong,2,max,balanced_accuracy_11class,0.36272727272727273,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mekong,2,max,mangrove_iou,0.38486312399355876,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mekong,2,max,balanced_accuracy,0.8392390770741286,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mekong,2,max,balanced_accuracy_11class,0.4127272727272727,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mekong,2,max,mangrove_iou_tuned,0.4307116104868914,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mekong,2,max,mangrove_iou,0.4594594594594595,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mekong,2,max,balanced_accuracy,0.8350122729504172,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mekong,2,max,balanced_accuracy_11class,0.4524242424242425,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mekong,2,max,mangrove_iou_tuned,0.4899497487437186,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mekong,2,1,mangrove_iou,0.12379653278333116,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1250
+wp1,knn1,ccdc,loro_points,mekong,2,1,balanced_accuracy,0.5731103092783505,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1012
+wp1,knn1,ccdc,loro_points,mekong,2,1,balanced_accuracy_11class,0.15439848484848487,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0427
+wp1,knn3,ccdc,loro_points,mekong,2,1,mangrove_iou,0.12379653278333116,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1250
+wp1,knn3,ccdc,loro_points,mekong,2,1,balanced_accuracy,0.5731103092783505,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1012
+wp1,knn3,ccdc,loro_points,mekong,2,1,balanced_accuracy_11class,0.15439848484848487,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0427
+wp1,linear,ccdc,loro_points,mekong,2,1,mangrove_iou,0.11004472779488954,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0998
+wp1,linear,ccdc,loro_points,mekong,2,1,balanced_accuracy,0.5606471526755032,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0959
+wp1,linear,ccdc,loro_points,mekong,2,1,balanced_accuracy_11class,0.14418560606060607,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0385
+wp1,knn1,ccdc,loro_points,mekong,2,10,mangrove_iou,0.21518076314313803,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0813
+wp1,knn1,ccdc,loro_points,mekong,2,10,balanced_accuracy,0.6258101129111437,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0586
+wp1,knn1,ccdc,loro_points,mekong,2,10,balanced_accuracy_11class,0.2297742424242424,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0280
+wp1,knn3,ccdc,loro_points,mekong,2,10,mangrove_iou,0.223650362583458,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0829
+wp1,knn3,ccdc,loro_points,mekong,2,10,balanced_accuracy,0.6464174275895925,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0653
+wp1,knn3,ccdc,loro_points,mekong,2,10,balanced_accuracy_11class,0.23067878787878787,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0285
+wp1,linear,ccdc,loro_points,mekong,2,10,mangrove_iou,0.2618017110675588,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0562
+wp1,linear,ccdc,loro_points,mekong,2,10,balanced_accuracy,0.6981302405498282,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0488
+wp1,linear,ccdc,loro_points,mekong,2,10,balanced_accuracy_11class,0.21829242424242426,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0327
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou,0.625,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy,0.8640698772426818,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy_11class,0.34939242224388756,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou,0.6685393258426966,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy,0.8808026440037772,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy_11class,0.36459368010552284,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou,0.7357357357357357,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy,0.8989848914069878,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy_11class,0.32003519336277264,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou,0.7327327327327328,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy,0.8973182247403211,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy_11class,0.3375759209344115,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou_tuned,0.7392638036809815,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou,0.7378048780487805,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy,0.8954013220018886,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mexico_pacific,2,max,balanced_accuracy_11class,0.3647754583166064,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,mexico_pacific,2,max,mangrove_iou_tuned,0.7366771159874608,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,1,mangrove_iou,0.18956040968135543,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2153
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,1,balanced_accuracy,0.6169826251180358,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1613
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,1,balanced_accuracy_11class,0.179308738210245,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0563
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,1,mangrove_iou,0.18956040968135543,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2153
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,1,balanced_accuracy,0.6169826251180358,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1613
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,1,balanced_accuracy_11class,0.179308738210245,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0563
+wp1,linear,ccdc,loro_points,mexico_pacific,2,1,mangrove_iou,0.1747362678486932,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2043
+wp1,linear,ccdc,loro_points,mexico_pacific,2,1,balanced_accuracy,0.5931101510859301,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1599
+wp1,linear,ccdc,loro_points,mexico_pacific,2,1,balanced_accuracy_11class,0.17065568250309412,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0577
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,10,mangrove_iou,0.3634535290062334,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.2211
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,10,balanced_accuracy,0.6928162417374882,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1217
+wp1,knn1,ccdc,loro_points,mexico_pacific,2,10,balanced_accuracy_11class,0.2445942138118116,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0538
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,10,mangrove_iou,0.3561900367848515,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.2043
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,10,balanced_accuracy,0.6955335221907458,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1187
+wp1,knn3,ccdc,loro_points,mexico_pacific,2,10,balanced_accuracy_11class,0.24111729998193185,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0518
+wp1,linear,ccdc,loro_points,mexico_pacific,2,10,mangrove_iou,0.5140931685492892,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1870
+wp1,linear,ccdc,loro_points,mexico_pacific,2,10,balanced_accuracy,0.786848253068933,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1066
+wp1,linear,ccdc,loro_points,mexico_pacific,2,10,balanced_accuracy_11class,0.2900403657899622,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0417
+wp1,knn1,ccdc,loro_points,niger_delta,2,max,mangrove_iou,0.127689429373246,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,niger_delta,2,max,balanced_accuracy,0.5620970500213767,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,niger_delta,2,max,balanced_accuracy_11class,0.1379261073688508,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,niger_delta,2,max,mangrove_iou,0.12669471715755026,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,niger_delta,2,max,balanced_accuracy,0.5585499501211344,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,niger_delta,2,max,balanced_accuracy_11class,0.13561246265471616,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,niger_delta,2,max,mangrove_iou,0.05732484076433121,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,niger_delta,2,max,balanced_accuracy,0.5270072680632749,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,niger_delta,2,max,balanced_accuracy_11class,0.15219413980589733,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,niger_delta,2,max,mangrove_iou,0.045454545454545456,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,niger_delta,2,max,balanced_accuracy,0.5216232007980619,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,niger_delta,2,max,balanced_accuracy_11class,0.16555382360036372,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,niger_delta,2,max,mangrove_iou_tuned,0.026402640264026403,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,niger_delta,2,max,mangrove_iou,0.08187134502923976,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,niger_delta,2,max,balanced_accuracy,0.5376884708564914,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,niger_delta,2,max,balanced_accuracy_11class,0.15401195049082375,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,niger_delta,2,max,mangrove_iou_tuned,0.056962025316455694,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,niger_delta,2,1,mangrove_iou,0.04150740090495552,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0459
+wp1,knn1,ccdc,loro_points,niger_delta,2,1,balanced_accuracy,0.5121835898532136,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0198
+wp1,knn1,ccdc,loro_points,niger_delta,2,1,balanced_accuracy_11class,0.10461715006773183,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0260
+wp1,knn3,ccdc,loro_points,niger_delta,2,1,mangrove_iou,0.04150740090495552,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0459
+wp1,knn3,ccdc,loro_points,niger_delta,2,1,balanced_accuracy,0.5121835898532136,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0198
+wp1,knn3,ccdc,loro_points,niger_delta,2,1,balanced_accuracy_11class,0.10461715006773183,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0260
+wp1,linear,ccdc,loro_points,niger_delta,2,1,mangrove_iou,0.040036646799752135,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0447
+wp1,linear,ccdc,loro_points,niger_delta,2,1,balanced_accuracy,0.5080293786518455,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0203
+wp1,linear,ccdc,loro_points,niger_delta,2,1,balanced_accuracy_11class,0.10086054296795265,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0255
+wp1,knn1,ccdc,loro_points,niger_delta,2,10,mangrove_iou,0.026745259163161242,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0323
+wp1,knn1,ccdc,loro_points,niger_delta,2,10,balanced_accuracy,0.5081936012540972,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0154
+wp1,knn1,ccdc,loro_points,niger_delta,2,10,balanced_accuracy_11class,0.10788701961439254,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0301
+wp1,knn3,ccdc,loro_points,niger_delta,2,10,mangrove_iou,0.028680847461406013,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0325
+wp1,knn3,ccdc,loro_points,niger_delta,2,10,balanced_accuracy,0.5093738919766282,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0159
+wp1,knn3,ccdc,loro_points,niger_delta,2,10,balanced_accuracy_11class,0.10726595037948376,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0300
+wp1,linear,ccdc,loro_points,niger_delta,2,10,mangrove_iou,0.04520036607092974,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0500
+wp1,linear,ccdc,loro_points,niger_delta,2,10,balanced_accuracy,0.5147328202935727,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0228
+wp1,linear,ccdc,loro_points,niger_delta,2,10,balanced_accuracy_11class,0.11484728608806993,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0178
+wp1,knn1,ccdc,loro_points,papua,2,max,mangrove_iou,0.25820568927789933,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,papua,2,max,balanced_accuracy,0.6247143293614421,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,papua,2,max,balanced_accuracy_11class,0.23470505617977527,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,papua,2,max,mangrove_iou,0.2811158798283262,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,papua,2,max,balanced_accuracy,0.6422563397494654,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,papua,2,max,balanced_accuracy_11class,0.26365636704119855,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,papua,2,max,mangrove_iou,0.4604651162790698,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,papua,2,max,balanced_accuracy,0.8368881759853346,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,papua,2,max,balanced_accuracy_11class,0.28604400749063674,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,papua,2,max,mangrove_iou,0.479646017699115,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,papua,2,max,balanced_accuracy,0.8302184540177208,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,papua,2,max,balanced_accuracy_11class,0.33836142322097373,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,papua,2,max,mangrove_iou_tuned,0.4841549295774648,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,papua,2,max,mangrove_iou,0.5203094777562862,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,papua,2,max,balanced_accuracy,0.848883287503819,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,papua,2,max,balanced_accuracy_11class,0.3309878277153558,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,papua,2,max,mangrove_iou_tuned,0.49250936329588013,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,papua,2,1,mangrove_iou,0.12271611809081556,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1084
+wp1,knn1,ccdc,loro_points,papua,2,1,balanced_accuracy,0.5415368622059273,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0654
+wp1,knn1,ccdc,loro_points,papua,2,1,balanced_accuracy_11class,0.14516072097378277,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0564
+wp1,knn3,ccdc,loro_points,papua,2,1,mangrove_iou,0.12271611809081556,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1084
+wp1,knn3,ccdc,loro_points,papua,2,1,balanced_accuracy,0.5415368622059273,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0654
+wp1,knn3,ccdc,loro_points,papua,2,1,balanced_accuracy_11class,0.14516072097378277,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0564
+wp1,linear,ccdc,loro_points,papua,2,1,mangrove_iou,0.14861278943391398,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1094
+wp1,linear,ccdc,loro_points,papua,2,1,balanced_accuracy,0.5494726703330278,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0768
+wp1,linear,ccdc,loro_points,papua,2,1,balanced_accuracy_11class,0.13851615168539325,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0552
+wp1,knn1,ccdc,loro_points,papua,2,10,mangrove_iou,0.2132891309349721,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0796
+wp1,knn1,ccdc,loro_points,papua,2,10,balanced_accuracy,0.5945300641613198,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0570
+wp1,knn1,ccdc,loro_points,papua,2,10,balanced_accuracy_11class,0.18340393258426968,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0358
+wp1,knn3,ccdc,loro_points,papua,2,10,mangrove_iou,0.24221281723594645,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0755
+wp1,knn3,ccdc,loro_points,papua,2,10,balanced_accuracy,0.6152920562175374,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0592
+wp1,knn3,ccdc,loro_points,papua,2,10,balanced_accuracy_11class,0.1863873595505618,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0310
+wp1,linear,ccdc,loro_points,papua,2,10,mangrove_iou,0.2714778138513491,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1071
+wp1,linear,ccdc,loro_points,papua,2,10,balanced_accuracy,0.6468550259700581,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0812
+wp1,linear,ccdc,loro_points,papua,2,10,balanced_accuracy_11class,0.19232649812734082,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0466
+wp1,knn1,ccdc,loro_points,para,2,max,mangrove_iou,0.5667506297229219,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,para,2,max,balanced_accuracy,0.8550575657894737,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,para,2,max,balanced_accuracy_11class,0.3695114750445633,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,para,2,max,mangrove_iou,0.6047120418848168,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,para,2,max,balanced_accuracy,0.868141447368421,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,para,2,max,balanced_accuracy_11class,0.3879562165775401,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,para,2,max,mangrove_iou,0.5911214953271028,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,para,2,max,balanced_accuracy,0.8953508771929825,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,para,2,max,balanced_accuracy_11class,0.39743204099821744,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,para,2,max,mangrove_iou,0.8140243902439024,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,para,2,max,balanced_accuracy,0.9392434210526316,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,para,2,max,balanced_accuracy_11class,0.45031305704099817,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,para,2,max,mangrove_iou_tuned,0.7848837209302325,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,para,2,max,mangrove_iou,0.8535031847133758,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,para,2,max,balanced_accuracy,0.9437883771929825,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,para,2,max,balanced_accuracy_11class,0.5220733065953653,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,para,2,max,mangrove_iou_tuned,0.8653846153846154,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,para,2,1,mangrove_iou,0.18517408097566126,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2035
+wp1,knn1,ccdc,loro_points,para,2,1,balanced_accuracy,0.6344996162280703,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1727
+wp1,knn1,ccdc,loro_points,para,2,1,balanced_accuracy_11class,0.19485061831550804,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0577
+wp1,knn3,ccdc,loro_points,para,2,1,mangrove_iou,0.18517408097566126,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2035
+wp1,knn3,ccdc,loro_points,para,2,1,balanced_accuracy,0.6344996162280703,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1727
+wp1,knn3,ccdc,loro_points,para,2,1,balanced_accuracy_11class,0.19485061831550804,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0577
+wp1,linear,ccdc,loro_points,para,2,1,mangrove_iou,0.15445891070559672,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1574
+wp1,linear,ccdc,loro_points,para,2,1,balanced_accuracy,0.6064895559210526,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1522
+wp1,linear,ccdc,loro_points,para,2,1,balanced_accuracy_11class,0.1683272782976827,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0454
+wp1,knn1,ccdc,loro_points,para,2,10,mangrove_iou,0.34424786067691465,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1875
+wp1,knn1,ccdc,loro_points,para,2,10,balanced_accuracy,0.7306477521929824,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1369
+wp1,knn1,ccdc,loro_points,para,2,10,balanced_accuracy_11class,0.2928591020499109,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0351
+wp1,knn3,ccdc,loro_points,para,2,10,mangrove_iou,0.3290232664338403,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1770
+wp1,knn3,ccdc,loro_points,para,2,10,balanced_accuracy,0.7356008771929824,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1436
+wp1,knn3,ccdc,loro_points,para,2,10,balanced_accuracy_11class,0.2994160427807487,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0362
+wp1,linear,ccdc,loro_points,para,2,10,mangrove_iou,0.34523064222149535,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1563
+wp1,linear,ccdc,loro_points,para,2,10,balanced_accuracy,0.7337566885964912,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1163
+wp1,linear,ccdc,loro_points,para,2,10,balanced_accuracy_11class,0.244607185828877,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0412
+wp1,knn1,ccdc,loro_points,rufiji,2,max,mangrove_iou,0.5677966101694916,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,rufiji,2,max,balanced_accuracy,0.8230952380952381,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,rufiji,2,max,balanced_accuracy_11class,0.3581480439065578,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,rufiji,2,max,mangrove_iou,0.6125356125356125,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,rufiji,2,max,balanced_accuracy,0.8470899470899471,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,rufiji,2,max,balanced_accuracy_11class,0.40060136973449667,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,rufiji,2,max,mangrove_iou,0.7307692307692307,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,rufiji,2,max,balanced_accuracy,0.903289241622575,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,rufiji,2,max,balanced_accuracy_11class,0.46669762641898865,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,rufiji,2,max,mangrove_iou,0.7620578778135049,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,rufiji,2,max,balanced_accuracy,0.8925749559082893,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,rufiji,2,max,balanced_accuracy_11class,0.5566744095736532,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,rufiji,2,max,mangrove_iou_tuned,0.7378640776699029,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,rufiji,2,max,mangrove_iou,0.7841269841269841,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,rufiji,2,max,balanced_accuracy,0.9083597883597884,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,rufiji,2,max,balanced_accuracy_11class,0.48194483535040805,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,rufiji,2,max,mangrove_iou_tuned,0.7870967741935484,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,rufiji,2,1,mangrove_iou,0.18191962964836114,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2303
+wp1,knn1,ccdc,loro_points,rufiji,2,1,balanced_accuracy,0.6091699294532628,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1630
+wp1,knn1,ccdc,loro_points,rufiji,2,1,balanced_accuracy_11class,0.18238419128780453,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0626
+wp1,knn3,ccdc,loro_points,rufiji,2,1,mangrove_iou,0.18191962964836114,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.2303
+wp1,knn3,ccdc,loro_points,rufiji,2,1,balanced_accuracy,0.6091699294532628,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1630
+wp1,knn3,ccdc,loro_points,rufiji,2,1,balanced_accuracy_11class,0.18238419128780453,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0626
+wp1,linear,ccdc,loro_points,rufiji,2,1,mangrove_iou,0.16044878122872208,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1921
+wp1,linear,ccdc,loro_points,rufiji,2,1,balanced_accuracy,0.5819471781305114,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1736
+wp1,linear,ccdc,loro_points,rufiji,2,1,balanced_accuracy_11class,0.1572193461043796,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0654
+wp1,knn1,ccdc,loro_points,rufiji,2,10,mangrove_iou,0.33031150436231194,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1829
+wp1,knn1,ccdc,loro_points,rufiji,2,10,balanced_accuracy,0.6884536155202823,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1143
+wp1,knn1,ccdc,loro_points,rufiji,2,10,balanced_accuracy_11class,0.28450977755768286,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0361
+wp1,knn3,ccdc,loro_points,rufiji,2,10,mangrove_iou,0.3367555334030098,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1900
+wp1,knn3,ccdc,loro_points,rufiji,2,10,balanced_accuracy,0.7021985890652558,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1291
+wp1,knn3,ccdc,loro_points,rufiji,2,10,balanced_accuracy_11class,0.2936906753786246,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0402
+wp1,linear,ccdc,loro_points,rufiji,2,10,mangrove_iou,0.4041245335094038,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1915
+wp1,linear,ccdc,loro_points,rufiji,2,10,balanced_accuracy,0.741793827160494,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1119
+wp1,linear,ccdc,loro_points,rufiji,2,10,balanced_accuracy_11class,0.30088376899060754,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0487
+wp1,knn1,ccdc,loro_points,sundarbans,2,max,mangrove_iou,0.12285714285714286,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,sundarbans,2,max,balanced_accuracy,0.5608159722222222,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,sundarbans,2,max,balanced_accuracy_11class,0.17045214045214044,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,sundarbans,2,max,mangrove_iou,0.12181303116147309,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,sundarbans,2,max,balanced_accuracy,0.5601649305555556,1f4896d,2026-12-16,
+wp1,knn3,ccdc,loro_points,sundarbans,2,max,balanced_accuracy_11class,0.1854785954785955,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,sundarbans,2,max,mangrove_iou,0.6658415841584159,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,sundarbans,2,max,balanced_accuracy,0.9257638888888888,1f4896d,2026-12-16,
+wp1,linear,ccdc,loro_points,sundarbans,2,max,balanced_accuracy_11class,0.3436123136123136,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,sundarbans,2,max,mangrove_iou,0.5929978118161926,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,sundarbans,2,max,balanced_accuracy,0.9175954861111111,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,sundarbans,2,max,balanced_accuracy_11class,0.32382395382395385,1f4896d,2026-12-16,
+wp1,logreg,ccdc,loro_points,sundarbans,2,max,mangrove_iou_tuned,0.7352112676056338,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,sundarbans,2,max,mangrove_iou,0.7379679144385026,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,sundarbans,2,max,balanced_accuracy,0.9439409722222223,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,sundarbans,2,max,balanced_accuracy_11class,0.36363155363155364,1f4896d,2026-12-16,
+wp1,mlp,ccdc,loro_points,sundarbans,2,max,mangrove_iou_tuned,0.8037383177570093,1f4896d,2026-12-16,
+wp1,knn1,ccdc,loro_points,sundarbans,2,1,mangrove_iou,0.08762189094494291,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1350
+wp1,knn1,ccdc,loro_points,sundarbans,2,1,balanced_accuracy,0.5504408854166666,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0990
+wp1,knn1,ccdc,loro_points,sundarbans,2,1,balanced_accuracy_11class,0.13060562770562772,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0492
+wp1,knn3,ccdc,loro_points,sundarbans,2,1,mangrove_iou,0.08762189094494291,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1350
+wp1,knn3,ccdc,loro_points,sundarbans,2,1,balanced_accuracy,0.5504408854166666,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0990
+wp1,knn3,ccdc,loro_points,sundarbans,2,1,balanced_accuracy_11class,0.13060562770562772,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0492
+wp1,linear,ccdc,loro_points,sundarbans,2,1,mangrove_iou,0.08670932388824251,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1450
+wp1,linear,ccdc,loro_points,sundarbans,2,1,balanced_accuracy,0.53866875,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.1029
+wp1,linear,ccdc,loro_points,sundarbans,2,1,balanced_accuracy_11class,0.12693338143338143,1f4896d,2026-12-16,mean of 100 draws; draw sd 0.0432
+wp1,knn1,ccdc,loro_points,sundarbans,2,10,mangrove_iou,0.13576601358694032,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1468
+wp1,knn1,ccdc,loro_points,sundarbans,2,10,balanced_accuracy,0.5802725694444445,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1010
+wp1,knn1,ccdc,loro_points,sundarbans,2,10,balanced_accuracy_11class,0.18113621933621932,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0341
+wp1,knn3,ccdc,loro_points,sundarbans,2,10,mangrove_iou,0.16231869685546615,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1414
+wp1,knn3,ccdc,loro_points,sundarbans,2,10,balanced_accuracy,0.5987930555555556,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1061
+wp1,knn3,ccdc,loro_points,sundarbans,2,10,balanced_accuracy_11class,0.186193265993266,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0348
+wp1,linear,ccdc,loro_points,sundarbans,2,10,mangrove_iou,0.09582552204483763,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.1120
+wp1,linear,ccdc,loro_points,sundarbans,2,10,balanced_accuracy,0.5557123263888889,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0864
+wp1,linear,ccdc,loro_points,sundarbans,2,10,balanced_accuracy_11class,0.14556825396825396,1f4896d,2026-12-16,mean of 50 draws; draw sd 0.0345
