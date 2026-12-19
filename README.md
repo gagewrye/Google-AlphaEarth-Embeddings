@@ -243,3 +243,18 @@ results/          numbers and figures (index: results/README.md)
 models/           shipped change model
 legacy/           v3 Code Editor kNN + change baseline (reference)
 ```
+
+## Changelog
+
+Work merged after the outline above was written. The abstract and sections 1 to 6 have not been
+revised to reflect it; each entry says where the work lives and what it found. Unless an entry
+says otherwise, models were trained and scored on labels built from Global Mangrove Watch v3.0.
+
+### 2026-12-19: baselines matched to Google's protocol (`wp/1_baselines`, PRs #16 and #18)
+
+AlphaEarth against Sentinel-2 and Sentinel-1 composites, CCDC, MOSAIKS, Clay and Prithvi features
+on the 11-region mangrove benchmark, region held out, seeds 0 to 2. With all labels, logistic
+regression scores 0.850 mangrove IoU on AlphaEarth and 0.825 on the 14-band composite. With 10
+labels per class a regularised linear probe on AlphaEarth leads the best alternative by 0.09. A
+dilated FCN reading the raw composite is level with one reading AlphaEarth. PR #18 extends the FCN
+comparison to all 11 held-out regions (`leads/`).
