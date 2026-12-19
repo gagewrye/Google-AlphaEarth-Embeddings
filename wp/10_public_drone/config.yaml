@@ -1,0 +1,78 @@
+# WP10 public aerial / drone datasets. Paths are overridable with --config.
+# Downloads and prepared tiles live outside the repository and are never committed.
+raw_dir: "A:/Desktop/AlphaEarth/data/wp10/flair_hub"      # metadata, label zips
+data_dir: "A:/Desktop/AlphaEarth/data/wp10/prep_flair"   # WP9-format tiles8/, ee/, agg/, chunks8.json, sites.json
+results_dir: results                                     # committed: small tables only
+project: intricate-web-334523
+
+flair:
+  repo: IGNF/FLAIR-HUB
+  res: 0.2                 # m; BD ORTHO patches, 512 x 512 px
+  rois_per_domain: 3       # whole ROIs (contiguous ~1 km blocks of patches) drawn per departement, seed below
+  tiles_per_roi: 100       # fixed random subset of a larger ROI's patches
+  min_roi_patches: 50      # ROIs with fewer patches are not drawn
+  seed: 0
+  workers: 6               # threads for range reads (I/O bound)
+
+# Classes. labels.npy holds the official FLAIR-HUB land-cover benchmark classes (COSIA 0..14);
+# COSIA 15-18 (clear cut, ligneous, mixed, undefined) are ignored there too. cls.npy keeps the raw
+# COSIA code. `coarse` is an alternative 11-class list applied at training time by a lookup table.
+classes:
+  - building
+  - greenhouse
+  - swimming pool
+  - impervious surface
+  - pervious surface
+  - bare soil
+  - water
+  - snow
+  - herbaceous vegetation
+  - agricultural land
+  - plowed land
+  - vineyard
+  - deciduous
+  - coniferous
+  - brushwood
+cosia_to_class: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 255, 255, 255, 255]
+coarse:
+  classes: [building, impervious surface, pervious surface, bare soil, water, herbaceous vegetation,
+            agricultural land, vineyard, deciduous, coniferous, brushwood]
+  # official class index -> coarse index (greenhouse and pool into building, plowed into agricultural, snow ignored)
+  lut: [0, 0, 0, 1, 2, 3, 4, 255, 5, 6, 6, 7, 8, 9, 10]
+
+# Satellite inputs, as in WP9 (fusion/fetch_ee.py), on a 10 m Lambert-93 grid whose nodes are put on
+# the native UTM 10 m grid at each ROI's centre; EE resamples by nearest neighbour.
+s2_collection: "COPERNICUS/S2_HARMONIZED"
+s2_bands: ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"]
+cs_min: 0.6
+cell_m: 10
+pad_px: 6
+year_offsets: [-2, -1, 1, 2]   # extra AlphaEarth / Sentinel-2 years for the date controls (fetched with --controls)
+
+# Tiles (WP9 values)
+tile: 512
+crop: 448
+min_labelled: 0.1
+
+# Training settings copied from WP9 so train_lc.py runs the same arms (addendum runs: pubdrone.queue_lc).
+arms:
+  drone: []
+  drone_s2: [s2]
+  drone_ae: [ae]
+  drone_both: [s2, ae]
+fusion: bottleneck
+pretrained: true
+seeds: [0, 1, 2]
+epochs: 5
+crops_per_epoch: 6000
+batch: 16
+lr: 1.0e-4
+weight_decay: 0.01
+workers: 4
+shift_px: [1, 2]
+eval_tiles_per_chunk: 100
+min_class_px: 100000
+wandb_entity: gagepersonal
+wandb_project: alphaearth-mangrove-paper
+wandb_group: wp10
+# splits8 is written by `python -m pubdrone.splits` into data_dir/splits.json and merged on load.

@@ -1,0 +1,12 @@
+n_domains,n_train_tiles,arm,n_runs,n_draws,miou_mean,miou_sd,gain_vs_aerial_only_mean,gain_sd,n_pairs,clear_of_noise,gain_per_draw,gain_draw_min,gain_draw_max
+2,400,aerial only,3,1,0.3246,0.0086,,,,,,,
+2,400,+ AlphaEarth,3,1,0.402,0.0064,0.0773,0.0028,3,True,0.0773,0.0773,0.0773
+5,400,aerial only,3,1,0.4063,0.002,,,,,,,
+5,400,+ AlphaEarth,3,1,0.4926,0.0089,0.0863,0.0089,3,True,0.0863,0.0863,0.0863
+15,400,aerial only,3,1,0.4554,0.0083,,,,,,,
+15,400,+ AlphaEarth,3,1,0.5042,0.0019,0.0488,0.0102,3,True,0.0488,0.0488,0.0488
+56,400,aerial only,3,1,0.4973,0.006,,,,,,,
+56,400,+ AlphaEarth,3,1,0.5614,0.0051,0.0641,0.0054,3,True,0.0641,0.0641,0.0641
+56,14282,aerial only,3,1,0.5417,0.0076,,,,,,,
+56,14282,+ Sentinel-2,3,1,0.5606,0.011,0.0189,0.0034,3,True,,,
+56,14282,+ AlphaEarth,3,1,0.5871,0.002,0.0454,0.0097,3,True,,,
