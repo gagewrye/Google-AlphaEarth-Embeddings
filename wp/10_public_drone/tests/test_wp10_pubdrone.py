@@ -253,6 +253,30 @@ def test_analyse_lc_tables(tmp_path, monkeypatch):
     assert float(t["mIoU"]["gain_rgbi_mean"]) < float(t["mIoU"]["gain_rgb_mean"]) and t["mIoU"]["gain_rgbi_minus_gain_rgb_clear"] == "True"
 
 
+def test_filerows_and_variant_groups(tmp_path):
+    import pickle
+    a = np.random.default_rng(0).integers(0, 255, (3, 4, 6, 5), dtype=np.uint8)
+    np.save(tmp_path / "a.npy", a)
+    r = train_lc.FileRows(tmp_path / "a.npy")
+    assert r.shape == a.shape and np.array_equal(r[2], a[2]) and np.array_equal(r[1, :, 2:4, 1:3], a[1, :, 2:4, 1:3])
+    r2 = pickle.loads(pickle.dumps(r))
+    assert r2._f is None and np.array_equal(r2[0], a[0])
+    core, groups = train_lc.split_variants(train_lc.variants_lc(["s2", "ae"], "full"))
+    assert [n for n, _ in core] == ["base", "mean", "mean:s2", "mean:ae", "shuffle", "shuffle:s2", "shuffle:ae"]
+    g = dict(groups)
+    assert [n for n, _ in g["off"]] == ["date:s2:off"] and [n for n, _ in g["y2019"]] == ["year:ae:2019"] and len(groups) == 5 + 9
+
+
+def test_queue_order_and_memory_helpers():
+    from pubdrone import queue_lc, winmem
+    import os
+    phases = [p for p, _ in queue_lc.jobs()]
+    order = list(dict.fromkeys(phases))
+    assert order == ["P1", "P2a", "P5", "P5s2", "P2b", "P7", "P2c", "P4", "P6"]
+    ws, pv, n = winmem.tree_memory(os.getpid())
+    assert n >= 1 and ws > 0 and pv > 0 and winmem.available_bytes() > 0
+
+
 def test_rgbi_stack_and_stem():
     rgb = np.arange(2 * 3 * 4 * 4, dtype=np.uint8).reshape(2, 3, 4, 4)
     nir = np.full((2, 1, 4, 4), 7, np.uint8)

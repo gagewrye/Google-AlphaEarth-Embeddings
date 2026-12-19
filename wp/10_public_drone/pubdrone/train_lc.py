@@ -19,6 +19,7 @@ Differences from WP9 fusion/train8.py (everything else is the same code, copied)
   - results/runs_lc/<name>.json and data_dir/ckpt_lc/<name>.pt.
 """
 import argparse
+import gc
 import json
 import time
 from functools import partial
@@ -81,6 +82,30 @@ def variants_lc(inputs, which="full"):
     if "ae" in inputs:
         out += [(f"year:ae:{y}", {"ae": (f"y{y}", (0, 0), False)}) for y in AE_YEARS]
     return out
+
+
+def split_variants(variants):
+    """(core, [(tag, variants)]): core variants read only the flight-year rasters (or none: mean); every
+    other variant changes one input to one other tag, and they are grouped by that tag so each extra
+    year or window is loaded once, on its own."""
+    core, groups = [], {}
+    for n, spec in variants:
+        tags = {t for t, _, _ in spec.values() if t not in ("flight", "mean")}
+        if not tags:
+            core.append((n, spec))
+            continue
+        assert len(tags) == 1, n
+        groups.setdefault(tags.pop(), []).append((n, spec))
+    return core, list(groups.items())
+
+
+def note_available(available, variants, store, test_names, by_name):
+    """available[site][variant]: every raster the variant asks for exists for every test chunk of the site
+    (otherwise a non-explicit tag silently fell back to the flight year)."""
+    for s in available:
+        cs = [c for c in test_names if by_name[c]["site"] == s]
+        for n, spec in variants:
+            available[s][n] = all(spec[i][0] == "mean" or store.has(c, i, spec[i][0]) for i in spec for c in cs)
 
 
 def class_list(cfg, which):
@@ -153,11 +178,51 @@ class _Stack4:
         return np.concatenate([np.asarray(self.rgb[k]), np.asarray(self.nir[k])], 0)
 
 
-class TilesRGBI(Tiles):
+class FileRows:
+    """Rows of a .npy file read with plain file reads (no memory map), so the pages of the 24 GB tile
+    files never count against the process. a[t] and a[t, ...] read row t only; picklable (the file is
+    reopened in each worker)."""
+
+    def __init__(self, path):
+        self.path = str(path)
+        with open(self.path, "rb") as f:
+            version = np.lib.format.read_magic(f)
+            read = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
+            shape, fortran, dtype = read(f)
+            self.offset = f.tell()
+        assert not fortran
+        self.shape, self.dtype = shape, np.dtype(dtype)
+        self.row_shape = shape[1:]
+        self.row_bytes = int(np.prod(self.row_shape)) * self.dtype.itemsize
+        self._f = None
+
+    def __getstate__(self):
+        return {k: v for k, v in self.__dict__.items() if k != "_f"} | {"_f": None}
+
+    def __getitem__(self, k):
+        t, rest = (k[0], k[1:]) if isinstance(k, tuple) else (k, ())
+        if self._f is None:
+            self._f = open(self.path, "rb", buffering=0)
+        self._f.seek(self.offset + int(t) * self.row_bytes)
+        row = np.frombuffer(self._f.read(self.row_bytes), self.dtype).reshape(self.row_shape)
+        return row[rest] if rest else row
+
+
+class TilesF(Tiles):
+    """WP9 Tiles with the tile arrays read by FileRows instead of memory maps."""
+
+    def _arrays(self, c):
+        if c not in self._mm:
+            r = self.roots[c]
+            self._mm[c] = tuple(FileRows(r / f) for f in ("images.npy", "labels.npy", "cls.npy"))
+        return self._mm[c]
+
+
+class TilesRGBI(TilesF):
     def _arrays(self, c):
         if c not in self._mm or not isinstance(self._mm[c][0], _Stack4):
             im, lb, cl = super()._arrays(c)
-            self._mm[c] = (_Stack4(im, np.load(self.roots[c] / "nir.npy", mmap_mode="r")), lb, cl)
+            self._mm[c] = (_Stack4(im, FileRows(self.roots[c] / "nir.npy")), lb, cl)
         return self._mm[c]
 
 
@@ -275,10 +340,10 @@ def main(argv=None):
         keep = {d for d, _ in quotas}
         train_names = [n for n in train_names if by_name[n]["site"] in keep]
     store = AuxStore(data, [by_name[n] for n in train_names], cfg["sites"], inputs)
-    test_tags = ["flight"] + DATE_TAGS + ([f"y{y}" for y in AE_YEARS] if a.eval == "full" else [])
-    test_store = AuxStore(data, [by_name[n] for n in test_names], cfg["sites"], inputs, test_tags)
+    test_chunks = [by_name[n] for n in test_names]
+    test_store = AuxStore(data, test_chunks, cfg["sites"], inputs)          # flight year only; other years later, one at a time
     norm = {i: store.stats(train_names, i) for i in inputs}
-    TilesC = TilesRGBI if a.rgbi else Tiles
+    TilesC = TilesRGBI if a.rgbi else TilesF
     train = TilesC(data, train_names, inputs, store, norm, True, cfg["crop"], shuffle_aux=a.shuffle_train, sub="tiles8")
     px_official = None
     if quotas:
@@ -289,12 +354,13 @@ def main(argv=None):
         for c, t in train.index:     # labels read directly: an open memmap in train._mm would be pickled to the workers
             y = np.asarray(np.load(train.roots[c] / "labels.npy", mmap_mode="r")[t])
             px_official += np.bincount(y[y != IGNORE], minlength=len(cfg["classes"]))[:len(cfg["classes"])]
-    variants = variants_lc(inputs, a.eval)
-    test = TilesC(data, test_names, inputs, test_store, norm, False, variants=[v for _, v in variants],
+    core, groups = split_variants(variants_lc(inputs, a.eval))
+    variants = core + [v for _, vs in groups for v in vs]
+    test = TilesC(data, test_names, inputs, test_store, norm, False, variants=[v for _, v in core],
                   max_per_chunk=cfg.get("eval_tiles_per_chunk"), sub="tiles8")
-    available = {s: {n: all(spec[i][0] == "mean" or test_store.has(c, i, spec[i][0]) for i in spec for c in test_names
-                            if by_name[c]["site"] == s) for n, spec in variants}
-                 for s in sorted({by_name[c]["site"] for c in test_names})}
+    test_sites = sorted({by_name[c]["site"] for c in test_names})
+    available = {s: {} for s in test_sites}
+    note_available(available, core, test_store, test_names, by_name)
     site = np.array([train.site_of(i) for i in range(len(train))])
     w = np.zeros(len(train))
     for s in np.unique(site):
@@ -359,11 +425,25 @@ def main(argv=None):
             run.log({"epoch": ep + 1, "train/loss": tot / len(loader), "train/epoch_s": epoch_s[-1]})
     (data / "ckpt_lc").mkdir(exist_ok=True)
     torch.save(model.state_dict(), data / "ckpt_lc" / f"{name}.pt")
+    n_train = len(train)
+    del loader, train, store                  # ends the persistent training workers before evaluation
+    gc.collect()
     t_eval = time.time()
-    cm = evaluate(model, test, len(variants), K, device, lut, cfg["batch"], workers, prep=lambda x: prep(x, False))
+    ev = partial(evaluate, model, K=K, device=device, lut=lut, batch=cfg["batch"], prep=lambda x: prep(x, False))
+    cm = ev(test, len(core), workers=workers)
+    del test
+    for tag, vs in groups:                    # one extra year / window at a time, one loader worker, released after use
+        st = AuxStore(data, test_chunks, cfg["sites"], inputs, ["flight", tag])
+        note_available(available, vs, st, test_names, by_name)
+        ds = TilesC(data, test_names, inputs, st, norm, False, variants=[v for _, v in vs],
+                    max_per_chunk=cfg.get("eval_tiles_per_chunk"), sub="tiles8")
+        part = ev(ds, len(vs), workers=1)
+        cm = {s: np.concatenate([cm[s], part[s]]) for s in cm}
+        del st, ds, part
+        gc.collect()
     res = dict(name=name, arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none", split=a.split, seed=a.seed,
                shuffle_train=a.shuffle_train, rgbi=a.rgbi, n_domains=a.n_domains or None, draw=a.draw if a.n_domains else None,
-               quotas=quotas, n_train_tiles=len(train), train_chunks=train_names, test_chunks=test_names, classes=CLASSES,
+               quotas=quotas, n_train_tiles=n_train, train_chunks=train_names, test_chunks=test_names, classes=CLASSES,
                variants=[n for n, _ in variants], available=available, class_weights=weights.tolist(), train_class_px=train_px.tolist(),
                confusion={s: c.tolist() for s, c in cm.items()}, epoch_s=epoch_s, eval_s=time.time() - t_eval,
                wall_s=time.time() - t_start, commit=git_commit(), date=time.strftime("%Y-%m-%d"),
