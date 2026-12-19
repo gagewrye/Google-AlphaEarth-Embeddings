@@ -258,3 +258,10 @@ regression scores 0.850 mangrove IoU on AlphaEarth and 0.825 on the 14-band comp
 labels per class a regularised linear probe on AlphaEarth leads the best alternative by 0.09. A
 dilated FCN reading the raw composite is level with one reading AlphaEarth. PR #18 extends the FCN
 comparison to all 11 held-out regions (`leads/`).
+
+### 2026-12-19: leave-one-region-out over all 11 regions, with seeds (`wp/4_loro`, PRs #17 and #20)
+
+Every model family in the repository (kNN, logistic regression, MLPs, FCNs, SegFormer-B0) with each
+of the 11 regions held out in turn, seeds 0 to 2, plus the original 4-region protocol as a control.
+PR #20 shows that a few local labels repair the Papua fold for logistic regression (`leads/`,
+`papua_labels.py`).
