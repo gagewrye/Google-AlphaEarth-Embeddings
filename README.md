@@ -265,3 +265,12 @@ Every model family in the repository (kNN, logistic regression, MLPs, FCNs, SegF
 of the 11 regions held out in turn, seeds 0 to 2, plus the original 4-region protocol as a control.
 PR #20 shows that a few local labels repair the Papua fold for logistic regression (`leads/`,
 `papua_labels.py`).
+
+### 2026-12-19: tuned linear probe on Google's AlphaEarth evaluation datasets (`wp/2_google_logreg`, PRs #11 and #15)
+
+Google's kNN and least-squares probes rerun on the released annual embeddings for the 15
+evaluations of the AlphaEarth Foundations paper, beside a logistic regression tuned inside the
+training labels. Six evaluations reproduce the reported numbers within 2 points. The tuned probe
+is ahead on 6 of 13 classification evaluations at the largest label count and on 10 of 13 at 10
+labels per class. PR #15 follows up the nine evaluations that do not reproduce: three are
+explained by a test, five fit documented differences the release cannot test, one is unexplained.
