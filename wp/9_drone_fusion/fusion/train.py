@@ -209,7 +209,8 @@ def main(argv=None):
     scaler = torch.amp.GradScaler(enabled=device.type == "cuda")
 
     what = {"drone": "drone RGB only (baseline)", "drone_s2": "drone + Sentinel-2", "drone_ae": "drone + AlphaEarth",
-            "drone_both": "drone + Sentinel-2 + AlphaEarth"}.get(a.arm, a.arm)
+            "drone_both": "drone + Sentinel-2 + AlphaEarth", "drone_ae3": "drone + AlphaEarth 3-year stack (Y-1, Y, Y+1)",
+            "drone_aem": "drone + AlphaEarth mean 2017-2025"}.get(a.arm, a.arm)
     notes = (f"WP9: {what}{', ' + fusion + ' fusion' if inputs else ''}"
              f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}; "
              f"{a.arch}, split {a.split}, seed {a.seed}."

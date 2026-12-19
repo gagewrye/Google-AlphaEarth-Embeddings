@@ -15,6 +15,8 @@ from .common import HERE, load_config
 SPLITS = ["loso_la_paz", "loso_puerto_san_carlos", "loso_jamaica", "within"]
 BASE_ARMS = ["drone", "drone_s2", "drone_ae", "drone_both"]   # the arms of rounds one to four (config also has round five's)
 R5 = ["--out-sub", "runs8_temporal"]
+R6 = ["--out-sub", "runs8_r6"]
+R6_NOTE = "Round six (last before freezing the fusion experiments)."
 
 
 def stage(name, cfg, a):
@@ -66,6 +68,21 @@ def stage(name, cfg, a):
         runs = [["--split", sp, "--arm", "drone_ae", "--seed", str(s), "--fusion", f, "--aux-dropout", p]
                 for f in ("film", "late") for sp in SPLITS[:3] for s in seeds]
         return runs + [["@missing", "--only", f"film_drop{p}", f"late_drop{p}", "--out", "dropout_designs.csv"]]
+    # round six: fusion point on the 8 classes; the deliverable candidate (FiLM, 30% input dropout, 3-year AlphaEarth stack)
+    if name in ("r6_fusion8", "r6_fusion8_s2"):
+        arm, designs = ("drone_ae", ("early", "film", "late")) if name == "r6_fusion8" else ("drone_s2", ("film", "late"))
+        return [["@train8", "--split", sp, "--arm", arm, "--seed", str(s), "--fusion", f, "--note", R6_NOTE] + R6
+                for f in designs for sp in cfg["splits8"] for s in seeds]
+    if name == "r6_candidate":
+        runs = [["--split", sp, "--arm", "drone_ae3", "--seed", str(s), "--fusion", "film", "--aux-dropout", "0.3", "--note",
+                 R6_NOTE + " Deliverable candidate; dropout withholds the whole 192-channel stack at once."]
+                for sp in SPLITS[:3] for s in seeds]
+        return runs + [["@missing", "--only", "ae3_film_drop0.3", "--out", "candidate_missing.csv"],
+                       ["@temporal", "--task", "binary", "--set", "r6"]]
+    if name == "r6_candidate8":
+        runs = [["@train8", "--split", sp, "--arm", arm, "--seed", str(s), "--fusion", "film", "--aux-dropout", "0.3", "--note", R6_NOTE] + R6
+                for arm in ("drone_ae3", "drone_ae") for sp in cfg["splits8"] for s in seeds]
+        return runs + [["@temporal", "--task", "eight", "--set", "r6"]]
     if name == "t_eval":               # every checkpoint at every year 2017-2025 (fusion.temporal)
         return [["@temporal", "--task", t] for t in ("eight", "binary")]
     raise SystemExit(f"unknown stage {name}")

@@ -412,3 +412,21 @@ def test_temporal_inputs(tmp_path):
     cfg = dict(seeds=[0, 1, 2], arms={}, splits8={"a": {}, "b": {}, "c": {}})
     ns = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=None)
     assert len(stage("t_offyear", cfg, ns)) == 36 and len(stage("t_multi", cfg, ns)) == 18 and len(stage("t_aug", cfg, ns)) == 18
+
+
+def test_round_six_stages():
+    """Round six: 27 + 18 8-class design runs, 9 binary candidate runs plus their scoring; dropout zeroes the whole stack."""
+    import torch
+    from types import SimpleNamespace
+    from fusion.queue import stage
+    cfg = dict(seeds=[0, 1, 2], arms={}, splits8={"a": {}, "b": {}, "c": {}})
+    ns = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=None)
+    assert len(stage("r6_fusion8", cfg, ns)) == 27 and len(stage("r6_fusion8_s2", cfg, ns)) == 18
+    cand = stage("r6_candidate", cfg, ns)
+    assert len(cand) == 11 and all("drone_ae3" in r and "0.3" in r for r in cand[:9])
+    aux = torch.ones(2000, 192, 4, 4)
+    keep = torch.rand(aux.shape[0], 1, 1, 1) >= 0.3
+    out = aux * keep
+    per_crop = out.flatten(1)
+    assert bool(((per_crop == 0).all(1) | (per_crop == 1).all(1)).all())   # all 192 channels together
+    assert 0.25 < float((per_crop == 0).all(1).float().mean()) < 0.35

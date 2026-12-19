@@ -1,0 +1,669 @@
+{
+ "sites": {
+  "la_paz": {
+   "variants": {
+    "base": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    },
+    "shuffle": {
+     "counts": [
+      20871336,
+      2326287,
+      5047807,
+      52513850
+     ],
+     "mangrove_iou": 0.7389278902817199,
+     "precision": 0.8997187341134046,
+     "recall": 0.8052479204269987,
+     "balanced_accuracy": 0.8814142484288625
+    },
+    "shift:ae3:1,0": {
+     "counts": [
+      21974598,
+      1289876,
+      3944545,
+      53550261
+     ],
+     "mangrove_iou": 0.807621840390497,
+     "precision": 0.944555978355668,
+     "recall": 0.8478134481529732,
+     "balanced_accuracy": 0.9121463960525067
+    },
+    "shift:ae3:-1,0": {
+     "counts": [
+      21942189,
+      1212232,
+      3976954,
+      53627905
+     ],
+     "mangrove_iou": 0.8087385545332664,
+     "precision": 0.9476457649275705,
+     "recall": 0.8465630595888143,
+     "balanced_accuracy": 0.9122291139333746
+    },
+    "shift:ae3:0,1": {
+     "counts": [
+      21949658,
+      1228888,
+      3969485,
+      53611249
+     ],
+     "mangrove_iou": 0.8085174943258315,
+     "precision": 0.9469816614036101,
+     "recall": 0.8468512249807025,
+     "balanced_accuracy": 0.9122213370524543
+    },
+    "shift:ae3:0,-1": {
+     "counts": [
+      21972373,
+      1248546,
+      3946770,
+      53591591
+     ],
+     "mangrove_iou": 0.8087685706355074,
+     "precision": 0.946231843795674,
+     "recall": 0.8477276042653108,
+     "balanced_accuracy": 0.9124802966538124
+    },
+    "shift:ae3:2,0": {
+     "counts": [
+      21978412,
+      1403116,
+      3940731,
+      53437021
+     ],
+     "mangrove_iou": 0.8044141591659753,
+     "precision": 0.939990406101774,
+     "recall": 0.8479605980799597,
+     "balanced_accuracy": 0.9111875155354456
+    },
+    "shift:ae3:-2,0": {
+     "counts": [
+      21895430,
+      1203877,
+      4023713,
+      53636260
+     ],
+     "mangrove_iou": 0.8072637191581173,
+     "precision": 0.9478825490305834,
+     "recall": 0.8447590261761355,
+     "balanced_accuracy": 0.9114032731855306
+    },
+    "shift:ae3:0,2": {
+     "counts": [
+      21914423,
+      1225838,
+      4004720,
+      53614299
+     ],
+     "mangrove_iou": 0.8073103090401869,
+     "precision": 0.9470257487588407,
+     "recall": 0.8454918050338316,
+     "balanced_accuracy": 0.9115694351787689
+    },
+    "shift:ae3:0,-2": {
+     "counts": [
+      21960436,
+      1265857,
+      3958707,
+      53574280
+     ],
+     "mangrove_iou": 0.8078144565017473,
+     "precision": 0.9454989653320915,
+     "recall": 0.8472670566306918,
+     "balanced_accuracy": 0.9120921913562496
+    },
+    "date:ae3:-2": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    },
+    "date:ae3:-1": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    },
+    "date:ae3:1": {
+     "counts": [
+      21931175,
+      1246111,
+      3987968,
+      53594026
+     ],
+     "mangrove_iou": 0.8073244962112263,
+     "precision": 0.9462356809162211,
+     "recall": 0.8461381226995044,
+     "balanced_accuracy": 0.9117077567636604
+    },
+    "date:ae3:2": {
+     "counts": [
+      21949893,
+      1246885,
+      3969250,
+      53593252
+     ],
+     "mangrove_iou": 0.8079905166850303,
+     "precision": 0.9462474917852816,
+     "recall": 0.8468602916385005,
+     "balanced_accuracy": 0.9120617843580088
+    },
+    "date:ae3:off": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    }
+   },
+   "strata": {
+    "edge": {
+     "counts": [
+      3108347,
+      537612,
+      1955511,
+      4205127
+     ],
+     "mangrove_iou": 0.5549162987572905,
+     "precision": 0.8525457911073603,
+     "recall": 0.613829811183489,
+     "balanced_accuracy": 0.7502375299233808
+    },
+    "interior": {
+     "counts": [
+      18857932,
+      698282,
+      1997353,
+      49399116
+     ],
+     "mangrove_iou": 0.8749332303093961,
+     "precision": 0.9642935999779917,
+     "recall": 0.9042279690735466,
+     "balanced_accuracy": 0.9451447403456879
+    },
+    "none": {
+     "counts": [
+      0,
+      281693,
+      0,
+      22897497
+     ],
+     "mangrove_iou": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "balanced_accuracy": 0.49392357972819584
+    },
+    "sparse": {
+     "counts": [
+      890861,
+      268291,
+      533883,
+      18631056
+     ],
+     "mangrove_iou": 0.5261917207854533,
+     "precision": 0.7685454539180366,
+     "recall": 0.6252779446693582,
+     "balanced_accuracy": 0.8055410815980308
+    },
+    "mixed": {
+     "counts": [
+      8317193,
+      503349,
+      2379842,
+      11375695
+     ],
+     "mangrove_iou": 0.7425810579351565,
+     "precision": 0.942934459129609,
+     "recall": 0.7775232108710498,
+     "balanced_accuracy": 0.8675751783122648
+    },
+    "dense": {
+     "counts": [
+      12758225,
+      182561,
+      1039139,
+      699995
+     ],
+     "mangrove_iou": 0.9126104038469448,
+     "precision": 0.9858925879772682,
+     "recall": 0.9246856863383469,
+     "balanced_accuracy": 0.8589154119353481
+    }
+   },
+   "class_fp": {
+    "0": [
+     894770,
+     31353621
+    ],
+    "2": [
+     9696,
+     16410
+    ],
+    "3": [
+     211958,
+     3380781
+    ],
+    "4": [
+     16993,
+     2008901
+    ],
+    "5": [
+     102477,
+     18077185
+    ],
+    "6": [
+     0,
+     156
+    ],
+    "7": [
+     0,
+     2643
+    ],
+    "8": [
+     0,
+     440
+    ]
+   }
+  },
+  "overall": {
+   "variants": {
+    "base": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    },
+    "shuffle": {
+     "counts": [
+      20871336,
+      2326287,
+      5047807,
+      52513850
+     ],
+     "mangrove_iou": 0.7389278902817199,
+     "precision": 0.8997187341134046,
+     "recall": 0.8052479204269987,
+     "balanced_accuracy": 0.8814142484288625
+    },
+    "shift:ae3:1,0": {
+     "counts": [
+      21974598,
+      1289876,
+      3944545,
+      53550261
+     ],
+     "mangrove_iou": 0.807621840390497,
+     "precision": 0.944555978355668,
+     "recall": 0.8478134481529732,
+     "balanced_accuracy": 0.9121463960525067
+    },
+    "shift:ae3:-1,0": {
+     "counts": [
+      21942189,
+      1212232,
+      3976954,
+      53627905
+     ],
+     "mangrove_iou": 0.8087385545332664,
+     "precision": 0.9476457649275705,
+     "recall": 0.8465630595888143,
+     "balanced_accuracy": 0.9122291139333746
+    },
+    "shift:ae3:0,1": {
+     "counts": [
+      21949658,
+      1228888,
+      3969485,
+      53611249
+     ],
+     "mangrove_iou": 0.8085174943258315,
+     "precision": 0.9469816614036101,
+     "recall": 0.8468512249807025,
+     "balanced_accuracy": 0.9122213370524543
+    },
+    "shift:ae3:0,-1": {
+     "counts": [
+      21972373,
+      1248546,
+      3946770,
+      53591591
+     ],
+     "mangrove_iou": 0.8087685706355074,
+     "precision": 0.946231843795674,
+     "recall": 0.8477276042653108,
+     "balanced_accuracy": 0.9124802966538124
+    },
+    "shift:ae3:2,0": {
+     "counts": [
+      21978412,
+      1403116,
+      3940731,
+      53437021
+     ],
+     "mangrove_iou": 0.8044141591659753,
+     "precision": 0.939990406101774,
+     "recall": 0.8479605980799597,
+     "balanced_accuracy": 0.9111875155354456
+    },
+    "shift:ae3:-2,0": {
+     "counts": [
+      21895430,
+      1203877,
+      4023713,
+      53636260
+     ],
+     "mangrove_iou": 0.8072637191581173,
+     "precision": 0.9478825490305834,
+     "recall": 0.8447590261761355,
+     "balanced_accuracy": 0.9114032731855306
+    },
+    "shift:ae3:0,2": {
+     "counts": [
+      21914423,
+      1225838,
+      4004720,
+      53614299
+     ],
+     "mangrove_iou": 0.8073103090401869,
+     "precision": 0.9470257487588407,
+     "recall": 0.8454918050338316,
+     "balanced_accuracy": 0.9115694351787689
+    },
+    "shift:ae3:0,-2": {
+     "counts": [
+      21960436,
+      1265857,
+      3958707,
+      53574280
+     ],
+     "mangrove_iou": 0.8078144565017473,
+     "precision": 0.9454989653320915,
+     "recall": 0.8472670566306918,
+     "balanced_accuracy": 0.9120921913562496
+    },
+    "date:ae3:-2": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    },
+    "date:ae3:-1": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    },
+    "date:ae3:1": {
+     "counts": [
+      21931175,
+      1246111,
+      3987968,
+      53594026
+     ],
+     "mangrove_iou": 0.8073244962112263,
+     "precision": 0.9462356809162211,
+     "recall": 0.8461381226995044,
+     "balanced_accuracy": 0.9117077567636604
+    },
+    "date:ae3:2": {
+     "counts": [
+      21949893,
+      1246885,
+      3969250,
+      53593252
+     ],
+     "mangrove_iou": 0.8079905166850303,
+     "precision": 0.9462474917852816,
+     "recall": 0.8468602916385005,
+     "balanced_accuracy": 0.9120617843580088
+    },
+    "date:ae3:off": {
+     "counts": [
+      21966279,
+      1235894,
+      3952864,
+      53604243
+     ],
+     "mangrove_iou": 0.8089209747716418,
+     "precision": 0.9467336960206271,
+     "recall": 0.8474924884669219,
+     "balanced_accuracy": 0.9124780922228268
+    }
+   }
+  }
+ },
+ "chunks": {
+  "Chunk 1": [
+   13675216,
+   341124,
+   2237671,
+   23145392
+  ],
+  "Chunk 4": [
+   2052980,
+   187516,
+   221340,
+   11196458
+  ],
+  "Chunk 5 0-0": [
+   3929191,
+   649388,
+   178320,
+   9534545
+  ],
+  "Chunk 6": [
+   2308892,
+   57866,
+   1315533,
+   9727848
+  ]
+ },
+ "name": "resnet18_drone_ae3_film_drop0.3_loso_la_paz_s1",
+ "arm": "drone_ae3",
+ "inputs": [
+  "ae3"
+ ],
+ "fusion": "film",
+ "arch": "resnet18",
+ "split": "loso_la_paz",
+ "seed": 1,
+ "shuffle_train": false,
+ "train_chunks": [
+  "Chunk 1 0-0",
+  "Chunk 1 0-1",
+  "Chunk 1 0-2",
+  "Chunk 1 1-0",
+  "Chunk 1 1-1",
+  "Chunk 1 1-2",
+  "Chunk 1 2-1",
+  "Chunk 1 2-2",
+  "Chunk 10",
+  "Chunk 10 0-0",
+  "Chunk 11",
+  "Chunk 11 0-0",
+  "Chunk 12",
+  "Chunk 12 0-2",
+  "Chunk 12 0-3",
+  "Chunk 12 0-4",
+  "Chunk 12 0-5",
+  "Chunk 12 0-6",
+  "Chunk 12 0-7",
+  "Chunk 13",
+  "Chunk 13 0-0",
+  "Chunk 14",
+  "Chunk 15",
+  "Chunk 16",
+  "Chunk 17",
+  "Chunk 18",
+  "Chunk 19",
+  "Chunk 2 0-0",
+  "Chunk 2 0-1",
+  "Chunk 2 1-0",
+  "Chunk 2 2-2",
+  "Chunk 2 3-1",
+  "Chunk 2 3-2",
+  "Chunk 2 4-2",
+  "Chunk 21",
+  "Chunk 22",
+  "Chunk 23",
+  "Chunk 3 0-0",
+  "Chunk 3 0-1",
+  "Chunk 3 1-0",
+  "Chunk 3 1-1",
+  "Chunk 3 1-2",
+  "Chunk 3 2-0",
+  "Chunk 3 2-2",
+  "Chunk 4 0-0",
+  "Chunk 4 0-1",
+  "Chunk 4 1-0",
+  "Chunk 4 1-1",
+  "Chunk 4 2-1",
+  "Chunk 4 3-0",
+  "Chunk 4 3-1",
+  "Chunk 5",
+  "Chunk 6 0-1",
+  "Chunk 6 1-0",
+  "Chunk 6 1-1",
+  "Chunk 6 2-0",
+  "Chunk 6 2-1",
+  "Chunk 7 0-2",
+  "Chunk 7 1-1",
+  "Chunk 7 1-2",
+  "Chunk 7 2-1",
+  "Chunk 7 2-2",
+  "Chunk 7 3-0",
+  "Chunk 7 3-1",
+  "Chunk 7 4-1",
+  "Chunk 8",
+  "Chunk 8 2-2",
+  "Chunk 9",
+  "Chunk 9 0-0"
+ ],
+ "test_chunks": [
+  "Chunk 1",
+  "Chunk 4",
+  "Chunk 5 0-0",
+  "Chunk 6"
+ ],
+ "available": {
+  "jamaica": {
+   "base": true,
+   "shuffle": true,
+   "shift:ae3:1,0": true,
+   "shift:ae3:-1,0": true,
+   "shift:ae3:0,1": true,
+   "shift:ae3:0,-1": true,
+   "shift:ae3:2,0": true,
+   "shift:ae3:-2,0": true,
+   "shift:ae3:0,2": true,
+   "shift:ae3:0,-2": true,
+   "date:ae3:-2": true,
+   "date:ae3:-1": true,
+   "date:ae3:1": true,
+   "date:ae3:2": true,
+   "date:ae3:off": true
+  },
+  "la_paz": {
+   "base": true,
+   "shuffle": true,
+   "shift:ae3:1,0": true,
+   "shift:ae3:-1,0": true,
+   "shift:ae3:0,1": true,
+   "shift:ae3:0,-1": true,
+   "shift:ae3:2,0": true,
+   "shift:ae3:-2,0": true,
+   "shift:ae3:0,2": true,
+   "shift:ae3:0,-2": true,
+   "date:ae3:-2": false,
+   "date:ae3:-1": false,
+   "date:ae3:1": true,
+   "date:ae3:2": true,
+   "date:ae3:off": false
+  },
+  "puerto_san_carlos": {
+   "base": true,
+   "shuffle": true,
+   "shift:ae3:1,0": true,
+   "shift:ae3:-1,0": true,
+   "shift:ae3:0,1": true,
+   "shift:ae3:0,-1": true,
+   "shift:ae3:2,0": true,
+   "shift:ae3:-2,0": true,
+   "shift:ae3:0,2": true,
+   "shift:ae3:0,-2": true,
+   "date:ae3:-2": true,
+   "date:ae3:-1": true,
+   "date:ae3:1": true,
+   "date:ae3:2": true,
+   "date:ae3:off": true
+  }
+ },
+ "epoch_s": [
+  55.05903196334839,
+  19.63559055328369,
+  19.767269134521484,
+  19.55559992790222,
+  19.34504246711731
+ ],
+ "eval_s": 33.17062282562256,
+ "train_peak_gb": 2.828181266784668,
+ "n_params": 14485009,
+ "commit": "a776787",
+ "date": "2026-12-19",
+ "config": {
+  "epochs": 5,
+  "crops_per_epoch": 6000,
+  "batch": 16,
+  "lr": 0.0001,
+  "crop": 448,
+  "tile": 512
+ },
+ "bce_weight": 1.0,
+ "fusion_lr_mult": 1.0,
+ "aux_dropout": 0.3
+}

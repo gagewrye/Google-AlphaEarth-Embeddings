@@ -946,6 +946,150 @@ Mean over the three sites (gain when present / change when missing / worst site 
 - Missing-input scores at Puerto San Carlos have seed sd 0.03 to 0.08, so differences between
   designs there under about 0.05 are not reliable. Three sites and three seeds.
 
+## Round six: the fusion point on the 8 classes, and a deliverable candidate
+
+The last planned round before the fusion experiments are frozen. Tables: `results/tables_r6.md`.
+New files: `results/fusion8_designs.csv`, `fusion_binary_rank.csv`, `candidate_binary.csv`,
+`candidate_missing.csv`, `results/runs8_r6/`, `results/runs_temporal_r6/`. Code:
+`fusion/report_r6.py`, `fusion/temporal.py --set r6`, and `--aux-dropout` in `fusion/train8.py`.
+Seeds 0-2 throughout. Differences are paired against drone only by seed; `*` means clear of seed
+noise. "Missing" means the satellite input was set to its training mean (zero after
+standardising).
+
+### 1. Fusion point on the 8 classes
+
+- **Runs:** drone + AlphaEarth with early (full channels), FiLM and late fusion on `to_baja`,
+  `to_jamaica` and `within8` (27 new runs), and drone + Sentinel-2 with FiLM and late (18 runs).
+- **Comparison:** the existing drone-only and bottleneck runs. None of these models was trained
+  with input dropout.
+
+AlphaEarth, mIoU (difference against drone only):
+
+| split | site | drone only | bottleneck | early | FiLM | late |
+|---|---|---|---|---|---|---|
+| Jamaica to Baja | La Paz | 0.391 ± 0.002 | 0.563 (+0.172*) | 0.472 (+0.081*) | 0.457 (+0.066*) | 0.472 (+0.081*) |
+| Jamaica to Baja | Puerto San Carlos | 0.345 ± 0.018 | 0.346 (+0.001) | 0.351 (+0.005) | 0.368 (+0.023*) | 0.425 (+0.080*) |
+| Baja to Jamaica | Jamaica | 0.460 ± 0.012 | 0.476 (+0.016*) | 0.476 (+0.016) | 0.487 (+0.027*) | 0.489 (+0.029*) |
+| chunks held out | Jamaica | 0.493 ± 0.009 | 0.510 (+0.017) | 0.509 (+0.016*) | 0.509 (+0.016*) | 0.515 (+0.022*) |
+| chunks held out | Puerto San Carlos | 0.624 ± 0.003 | 0.668 (+0.044*) | 0.679 (+0.055*) | 0.671 (+0.046*) | 0.680 (+0.056*) |
+| **mean gain; rows clear** | | | **+0.050; 3 of 5** | **+0.035; 3 of 5** | **+0.036; 5 of 5** | **+0.054; 5 of 5** |
+| **input missing: mean, worst** | | | -0.087, -0.174 | -0.078, -0.216 | -0.064, -0.078 | -0.041, -0.072 |
+
+**Classes that move** (IoU against drone only, input present):
+
+- **Water gains under every design and split** (+0.07 to +0.30, all clear). Bare soil / mud
+  gains in most rows (up to +0.25), but not with bottleneck or early at Puerto San Carlos from
+  Jamaica.
+- **Mangrove at Puerto San Carlos, Jamaica-trained.**
+  - Bottleneck, early and FiLM lose it (-0.21 to -0.28, clear).
+  - Late fusion gains it (+0.18, clear). This explains why late is best there.
+- **Mangrove in Jamaica** is the reverse.
+  - Late fusion is clearly *below* drone only: -0.019 Baja to Jamaica, -0.047 chunks held out.
+  - Bottleneck and FiLM are clearly above it (+0.015 to +0.039).
+- **Building in Jamaica** (Baja-trained): -0.23* with bottleneck; -0.06 to -0.08 with FiLM and
+  early, not clear; +0.02 with late.
+- **Road / impervious:** +0.09 to +0.13 with bottleneck and FiLM (clear in the
+  Jamaica-to-Baja and Baja-to-Jamaica splits); less with late.
+
+Sentinel-2, mIoU:
+
+- **Bottleneck** gains most: +0.044 mean (3 of 5 rows clear); missing input -0.044.
+- **FiLM** gains +0.034 (3 of 5 clear) and is the safest when the input is missing: -0.020 mean,
+  worst -0.043.
+- **Late** is the weakest: +0.014 mean, clearly *below* drone only at Puerto San Carlos from
+  Jamaica (-0.063); missing input -0.069.
+
+**Does the binary ranking carry over?**
+
+- **Safety when the input is missing: yes for AlphaEarth.** Late is safest and FiLM second, on
+  both tasks.
+- **Gain when the input is present: no for AlphaEarth.**
+  - Binary order: bottleneck +0.110, FiLM +0.098, early +0.088, late +0.080.
+  - 8-class order: late +0.054, bottleneck +0.050, FiLM +0.036, early +0.035. Late moves from
+    last to first.
+  - On the 8 classes, late is the only design that does not lose Puerto San Carlos mangrove
+    when trained on Jamaica. Its cost is a small clear loss of mangrove in Jamaica.
+  - FiLM is the only AlphaEarth design whose gain is clear in all five rows *and* whose loss
+    when missing is never worse than -0.08.
+- **Sentinel-2: the ranking carries over.** Bottleneck gains most and FiLM is safest on both
+  tasks; late is last for gain on both.
+- **Without dropout, every AlphaEarth design loses mIoU when the input is missing** (worst rows -0.07 to -0.22), so
+  any deliverable needs input dropout.
+
+### 2. Deliverable candidate: FiLM, 30% input dropout, 3-year AlphaEarth stack
+
+- **Runs:** binary mangrove, site held out, seeds 0-2.
+- **Input:** the years Y-1, Y and Y+1 stacked into 192 channels.
+- **How dropout withholds the stack:** in training, each crop draws one number. With
+  probability 0.3 the *whole* standardised satellite tensor (all 192 channels, every cell) is
+  multiplied by zero, i.e. set to the training mean. One draw per crop, so the three years are
+  always withheld together (`aux * (rand(B, 1, 1, 1) >= 0.3)` in `fusion/train.py`; the same
+  line is now in `train8.py`).
+- **Scoring:**
+  - Present at the flight year; missing (mean-filled).
+  - At every centre year 2017-2025. The stack needs Y-1 and Y+1, and the collection covers
+    2017-2025, so centre years 2017 and 2025 are no data for it.
+- **Comparison:** the existing single-year FiLM + 0.3 dropout runs, re-scored the same way.
+
+Mangrove IoU, mean ± sd (difference against drone only):
+
+| site | drone only | model | present | missing | centre years | worst year | years with a clear gain | stack minus single, present / missing |
+|---|---|---|---|---|---|---|---|---|
+| Jamaica | 0.735 ± 0.009 | FiLM + 0.3, one year | 0.770 ± 0.008 (+0.035*) | 0.752 ± 0.005 (+0.017*) | 2017-2025 | 0.764 (2018) | 9 of 9 | |
+| Jamaica | | FiLM + 0.3, 3-year stack | 0.784 ± 0.008 (+0.049*) | 0.757 ± 0.009 (+0.021*) | 2018-2024 | 0.780 (2018) | 7 of 7 | +0.014 ± 0.014 / +0.004 ± 0.013 |
+| La Paz | 0.764 ± 0.020 | FiLM + 0.3, one year | 0.803 ± 0.009 (+0.039*) | 0.742 ± 0.028 (-0.022) | 2017-2025 | 0.802 (2021) | 9 of 9 | |
+| La Paz | | FiLM + 0.3, 3-year stack | 0.811 ± 0.008 (+0.047*) | 0.751 ± 0.015 (-0.013) | 2018-2024 | 0.807 (2021) | 7 of 7 | +0.008 ± 0.016 / +0.009 ± 0.025 |
+| Puerto San Carlos | 0.670 ± 0.015 | FiLM + 0.3, one year | 0.847 ± 0.007 (+0.177*) | 0.636 ± 0.083 (-0.033) | 2017-2025 | 0.834 (2021) | 9 of 9 | |
+| Puerto San Carlos | | FiLM + 0.3, 3-year stack | 0.832 ± 0.034 (+0.163*) | 0.577 ± 0.050 (-0.092*) | 2018-2024 | 0.824 (2020) | 7 of 7 | -0.015 ± 0.041 / -0.059 ± 0.034 |
+
+- **The stack adds nothing that is clear on top of dropout.**
+  - With the input present it is +0.014 (Jamaica), +0.008 (La Paz) and -0.015 (Puerto San
+    Carlos), none clear.
+  - With the input missing it is worse at Puerto San Carlos: -0.059 against the single year.
+    It is the only candidate clearly below drone only there (-0.092).
+- **The single-year FiLM + dropout model is safe across years.**
+  - Its mangrove IoU varies by at most 0.006 (Jamaica), 0.003 (La Paz) and 0.013 (Puerto San
+    Carlos) over the nine centre years.
+  - Its gain over drone only is clear in every year at every site.
+  - That includes Jamaica 2025, after Hurricane Beryl: 0.767 against 0.770 at the flight year.
+    The bottleneck model without dropout lost 0.035 there (round five).
+- **With the input missing**, the single-year model is clearly *above* drone only in Jamaica
+  (+0.017*) and within seed noise of it at La Paz (-0.022) and Puerto San Carlos (-0.033).
+
+**Recommendation.** Ship the ResNet18 U-Net with drone + AlphaEarth (one year: the flight year,
+or the most recent year before a known disturbance), FiLM fusion, trained with 30% input
+dropout.
+
+- It keeps +0.035 to +0.177 mangrove IoU over drone only when the embedding is present.
+- It barely moves with the embedding's year.
+- With no embedding it falls back to about drone-only skill.
+- The 3-year stack costs three annual layers for no clear gain and less safety; do not ship it.
+- If the larger gain without dropout matters more than safety, the bottleneck model without
+  dropout gains more (+0.110 against +0.084 mean over sites). But it loses up to 0.445 when the
+  embedding is missing.
+
+### 3. Not run: the candidate on the 8 classes
+
+The GPU budget ran out first; see the GPU note below. The 8-class candidate stage
+(`fusion.queue r6_candidate8`: the stack and the single year, FiLM + 0.3, three splits) was
+stopped during its first run. That run left no result file and is marked
+`stopped-incomplete` in W&B. Its 8-class result is not known. The 8-class FiLM runs above had
+no dropout, and they lost -0.039 to -0.078 mIoU when the input was missing.
+
+### Limits
+
+- Three sites and three seeds.
+- The 8-class labels are 13 chunks from one annotator, with one La Paz chunk.
+- The missing-input scores at Puerto San Carlos have seed sd 0.03 to 0.08.
+- The 8-class design comparison has no dropout arm, so it ranks the designs as trained, not as
+  they would be shipped.
+- The 8-class "missing" variant comes from the same run files as the earlier 8-class tables (the
+  `mean` variant written by `train8.py`).
+
+**GPU time, round six:** 5.5 h against the 4 h budget. Runs slowed from about 155 s to 450-700 s
+each during the Sentinel-2 stage, and the binary re-scoring took 0.4 h. The overrun was noticed
+only when the last stage began, and the queue was then stopped by hand.
+
 ## What a deliverable needs
 
 - **Fetching the embedding for a new flight.** `fusion/fetch_ee.py` is the recipe: take the
@@ -1052,7 +1196,7 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
   input dropout, or on the 8-class labels; drone + both with FiLM or
   full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
   a tide-height covariate; input dropout on the 8-class models (FiLM and late fusion with
-  dropout were run in round five); FiLM and late fusion on the 8-class labels (noted, not approved).
+  dropout were run in round five); the round-six deliverable candidate (FiLM + 30% dropout) on the 8-class labels (stopped: GPU budget).
 - **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
   whatever tides were imaged, and the embedding a summary of a year.
 - **Puerto San Carlos's flight date.** May 2018 is the working date. It comes from E4E's file
@@ -1071,6 +1215,7 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
 - GPU time used: about 21.4 hours of the 30 allowed (12; + 6 for the 8-class addition; + 5 for the dropout and second SegFormer follow-ups, which took 2.3; + 3 for the reviewer's controls, which took 1.5; + 4 for the Hicks et al. baseline, which took 3.8).
   Round five (8 GPU hours allowed): 3.13 h for the off-year, multi-year and year-aug 8-class runs and the re-scoring of
   every checkpoint at every year, and 2.68 h for the FiLM / late dropout runs with their missing-input scoring; 5.8 h in all.
+  Round six (4 GPU hours allowed): 5.5 h, over budget; see the round-six section.
 
 ## Reproduce
 
@@ -1104,8 +1249,10 @@ python -m fusion.temporal --task change               # temporal_change.csv
 python -m fusion.report_temporal       # temporal_*.csv, tables_temporal.md
 python -m fusion.queue dropout_designs dropout_designs_05   # FiLM and late, dropout 0.3 and 0.5 -> dropout_designs.csv
 python -m fusion.report_dropout        # dropout_designs_summary.csv, tables_dropout.md
+python -m fusion.queue r6_fusion8 r6_candidate r6_fusion8_s2   # round six (r6_candidate8 was not run)
+python -m fusion.report_r6             # fusion8_designs.csv, fusion_binary_rank.csv, candidate_*.csv, tables_r6.md
 python -m fusion.wandb_clean
-pytest wp/9_drone_fusion/tests         # 18 tests on synthetic data
+pytest wp/9_drone_fusion/tests         # 19 tests on synthetic data
 ```
 
 W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.
