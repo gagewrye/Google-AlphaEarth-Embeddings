@@ -36,8 +36,12 @@ Branch `wp/10_public_drone`, work of 2026-12-18. Every number below comes from a
    about 50 departements. The published numbers suggest it will be much smaller.
 6. **Estimated cost of the WP9 arm set:** 105 ResNet18 runs (7 splits x 15) in about 9 GPU-hours.
    Allow 13 with a 1.5x margin. The official split alone is 15 runs, about 1.3 hours.
+7. **Training (addendum).** On held-out departements AlphaEarth adds +0.045 mIoU (RGB) and +0.043
+   (RGBI), and +0.072 on a held-out region. Near-infrared does not reduce the gain overall, only on
+   the forest classes. With the training volume fixed, the gain is about +0.06 to +0.07 whether
+   training covers 2 or 56 domains. The embedding year barely matters. 132 runs, 5.7 GPU-hours.
 
-## Addendum (18 Dec 2026): training on FLAIR-HUB, `official` split
+## Addendum (18 Dec 2026): training on FLAIR-HUB
 
 **What ran.** `pubdrone/queue_lc.py` runs `pubdrone/train_lc.py` (WP9's `train8`). Every run has:
 
@@ -51,69 +55,109 @@ Branch `wp/10_public_drone`, work of 2026-12-18. Every number below comes from a
 other 56 domains: 166 ROIs and 14,282 tiles.
 
 mIoU comes from the confusion matrix pooled over all test tiles. A difference is called **clear** when all
-three paired differences (same seed, and the same draw in the sweep) share a sign and the mean exceeds
-twice their standard error. All tables are `results/lc_*_addendum1.csv`, from `python -m pubdrone.analyse_lc`;
-the per-run JSONs are in `results/runs_lc/`. Every run is in W&B under `gagepersonal/alphaearth-mangrove-paper`,
-group `wp10`, with a description.
+paired differences (same seed, and the same domain draw in the sweep) share a sign and the mean exceeds twice
+their standard error.
 
-**Stopped early.** At about 18:33 the queue was killed by Claude Code's low-memory guard while the session was idle.
-- 42 runs finished: priority 1, the first sweep draw, and RGBI aerial-only.
-- Still owed:
-  - the owner's 2x2 (RGBI + AlphaEarth and RGBI + Sentinel-2, 6 runs; RGBI + AlphaEarth seed 0 was killed after training, before evaluation);
-  - sweep draws 1-2;
-  - the Sentinel-2 sweep arm;
-  - the region fold.
-- It was not restarted, as the guard instructs; that needs a go-ahead.
-- The memory use of a run was not measured. Each loader worker holds a copy of the satellite rasters
-  (all nine AlphaEarth years at evaluation), so a run may exceed the team's 8 GB guideline.
+All 132 runs are finished. The final tables are `results/lc_*_addendum2.csv`, from
+`python -m pubdrone.analyse_lc --tag addendum2`. The `addendum1` tables are the earlier snapshot of 42 runs;
+their numbers are unchanged in `addendum2`. The per-run JSONs are in `results/runs_lc/`. Every run is in W&B
+under `gagepersonal/alphaearth-mangrove-paper`, group `wp10`, with a description.
 
-**Arms on `official`** (`lc_arms_addendum1.csv`, `lc_controls_addendum1.csv`):
+### Memory
 
-| arm | mIoU (mean ± sd) | gain over aerial only (paired) | input missing at test | input shuffled at test |
+The first queue was killed by Claude Code's low-memory guard after 42 runs. Before resuming:
+
+- **Evaluation.** Every loader worker no longer holds all nine AlphaEarth years:
+  - training and the standard evaluation load only the flight-year rasters;
+  - each other year or Sentinel-2 window is loaded on its own for one evaluation pass, with one loader
+    worker, then released;
+  - the training workers are shut down before evaluation.
+- **Tile reads.** Tiles are read with plain file reads (`FileRows`), not memory maps, so the 24 GB of
+  tile files do not count against the processes.
+- **Measurement.** `pubdrone/winmem.py` samples the run's whole process tree every 3 s. RGBI + AlphaEarth
+  seed 0, with all 21 evaluation variants, ran first: **peak working set 7.2 GB**, private commit 13.5 GB.
+  Free system memory fell by 7.8 GB, from 42.6 to 34.8 GB.
+- **Guard.** The queue then ran with a guard: no new run if free memory is under 16 GB or the previous run
+  peaked over 12 GB, and a run is killed if it passes 12 GB or free memory falls under 8 GB. It never
+  triggered.
+
+Per-run peaks are in `results/lc_run_memory_20261218_184548.csv` (the measurement run) and
+`results/lc_run_memory_20261218_185046.csv` (the other 89 runs):
+
+| runs | mean peak working set | max peak working set | max private commit |
+|---|---|---|---|
+| owner's 2x2 (RGBI + AlphaEarth / Sentinel-2) | 5.0-7.2 GB | 7.2 GB | 13.5 GB |
+| sweep (400 tiles) | 4.6-5.2 GB | 7.2 GB | 13.5 GB |
+| region0 fold | 6.1 GB | **8.0 GB** | 14.3 GB |
+
+- Working set is what the processes keep in RAM; the 12 GB limit was applied to it.
+- Private commit is reserved address space, most of it the CUDA and driver reservations of the GPU
+  process. It is not resident.
+- The lowest free system memory seen during the queue was 22.7 GB, with other agents running.
+
+### Arms on `official` (`lc_arms_addendum2.csv`, `lc_controls_addendum2.csv`)
+
+| arm | mIoU (mean ± sd) | gain over aerial-only RGB (paired) | input missing at test | input shuffled at test |
 |---|---|---|---|---|
 | aerial only (RGB) | 0.542 ± 0.008 | | | |
 | + Sentinel-2 | 0.561 ± 0.011 | **+0.019 ± 0.003, clear** | 0.455 | 0.410 |
 | + AlphaEarth | 0.587 ± 0.002 | **+0.045 ± 0.010, clear** | 0.405 | 0.265 |
 | + both | 0.600 ± 0.007 | **+0.058 ± 0.006, clear** | 0.402 | 0.254 |
 | + AlphaEarth, shuffled between tiles in training | 0.534 ± 0.007 | -0.008 ± 0.013, not clear | 0.534 | 0.534 |
-| aerial only, **RGBI** | 0.559 ± 0.010 | +0.018 ± 0.009, clear | | |
+| aerial only, RGBI | 0.559 ± 0.010 | +0.018 ± 0.009, clear | | |
+| RGBI + Sentinel-2 | 0.568 ± 0.003 | | 0.478 | 0.431 |
+| RGBI + AlphaEarth | 0.603 ± 0.004 | | 0.412 | 0.275 |
 
 - The gain comes from the embedding's content, not from extra capacity. The shuffled-in-training
   control learns to ignore the input and matches aerial only.
 - The models rely on the satellite input. Missing it (training mean) or getting another tile's input
-  costs 0.11-0.35 mIoU, far below aerial only. That matches WP9.
+  costs 0.09-0.35 mIoU, far below aerial only. That matches WP9.
 - In "+ both", AlphaEarth carries almost everything:
   - AlphaEarth missing: -0.132;
   - Sentinel-2 missing: -0.005.
 
-**Per class** (`lc_classes_addendum1.csv`; IoU gain over aerial-only RGB, * = clear):
+### The owner's 2x2: does near-infrared in the image take away AlphaEarth's gain? (`lc_rgbi_2x2_addendum2.csv`)
 
-| class | aerial RGB | + S2 | + AE | + both | RGBI |
+| | no satellite input | + AlphaEarth | AlphaEarth gain (paired by seed) |
+|---|---|---|---|
+| RGB | 0.542 ± 0.008 | 0.587 ± 0.002 | **+0.045 ± 0.010, clear** |
+| RGBI | 0.559 ± 0.010 | 0.603 ± 0.004 | **+0.043 ± 0.011, clear** |
+| gain with RGBI minus gain with RGB | | | **-0.002 ± 0.006, not clear** |
+
+| | no satellite input | + Sentinel-2 | Sentinel-2 gain |
+|---|---|---|---|
+| RGB | 0.542 | 0.561 | +0.019 ± 0.003, clear |
+| RGBI | 0.559 | 0.568 ± 0.003 | +0.009 ± 0.008, not clear |
+| difference | | | -0.011 ± 0.009, not clear |
+
+**Overall, near-infrared does not reduce AlphaEarth's gain on FLAIR.** The image gains about +0.018 from
+NIR, and AlphaEarth adds +0.04 on top of either image. Sentinel-2's gain about halves with RGBI, as the
+coordinator expected, but neither the RGBI gain nor the drop is clear of seed noise.
+
+AlphaEarth gain per class with RGB and with RGBI (* = clear):
+
+| class | NIR alone (no satellite) | AE gain, RGB | AE gain, RGBI | difference | reading |
 |---|---|---|---|---|---|
-| coniferous | 0.485 | +0.065* | **+0.180*** | +0.179* | +0.101* |
-| water | 0.721 | +0.048* | **+0.091*** | +0.095* | +0.065* |
-| bare soil | 0.467 | +0.063* | +0.049 | +0.070* | -0.014 |
-| agricultural | 0.667 | +0.003 | +0.046* | +0.050* | +0.005* |
-| deciduous | 0.650 | +0.011 | +0.042* | +0.038* | +0.032* |
-| pervious | 0.366 | +0.024 | +0.040* | +0.031* | -0.033* |
-| herbaceous | 0.352 | +0.015 | +0.034* | +0.064* | +0.048* |
-| brushwood | 0.173 | +0.004 | +0.024 | +0.061* | -0.008 |
-| building | 0.712 | -0.004 | +0.011 | +0.026* | -0.016* |
-| impervious | 0.624 | -0.001 | +0.006 | +0.017* | -0.006 |
-| vineyard | 0.741 | -0.020* | -0.024 | +0.012 | +0.018* |
+| coniferous | +0.101* | +0.180* | +0.075* | **-0.105*** | NIR closes more than half the gap |
+| deciduous | +0.032* | +0.042* | +0.021* | **-0.021*** | NIR closes half |
+| herbaceous | +0.048* | +0.034* | +0.009 | -0.025 | NIR closes most (not clear) |
+| water | +0.065* | +0.091* | +0.078* | -0.013 | AE still adds; little overlap |
+| agricultural | +0.005* | +0.046* | +0.045* | -0.001 | AE adds, NIR does not |
+| pervious | -0.033* | +0.040* | +0.084* | **+0.044*** | AE adds more with RGBI |
+| bare soil | -0.014 | +0.049 | +0.102* | +0.053 | AE adds more with RGBI (not clear) |
+| building | -0.016* | +0.011 | +0.020* | +0.009* | small |
+| impervious | -0.006 | +0.006 | +0.011* | +0.005 | small |
+| vineyard | +0.018* | -0.024 | +0.011 | +0.034 | not clear |
+| brushwood | -0.008 | +0.024 | +0.022 | -0.003 | not clear |
 
-- AlphaEarth helps most on coniferous, water, agricultural, deciduous and pervious. Vineyard is the
-  only class it may hurt (not clear).
-- Near-infrared alone recovers part of the AlphaEarth gain on the vegetation and water classes:
-  - water: +0.065 of +0.091;
-  - coniferous: +0.101 of +0.180;
-  - deciduous: +0.032 of +0.042;
-  - herbaceous: +0.048 against +0.034.
-- NIR gives nothing on agricultural (+0.005 against +0.046), pervious (-0.033 against +0.040) or bare soil.
-- **Whether AlphaEarth still adds on top of RGBI (the owner's 2x2) is not answered: those runs were not finished.**
+- The owner's hypothesis holds for the forest classes: coniferous and deciduous, and herbaceous without
+  being clear. There near-infrared already supplies a good part of what the embedding adds.
+- It does not hold for the overall score. The embedding's gain on agricultural land, water, pervious
+  surfaces and bare soil stays, or grows, with RGBI and makes up for the forest losses.
 
-**Training-diversity sweep** (`lc_sweep_addendum1.csv`, `lc_sweep_runs_addendum1.csv`). Same `official`
-test set, training on nested subsets of 2, 5, 15 or all 56 training domains.
+### Training-diversity sweep (`lc_sweep_addendum2.csv`, `lc_sweep_runs_addendum2.csv`)
+
+Same `official` test set. Training uses nested subsets of 2, 5, 15 or all 56 training domains.
 
 Every sweep run uses exactly **400 training tiles** and the same 1,875 steps, so the number of domains
 varies and the data volume does not:
@@ -122,27 +166,44 @@ varies and the data volume does not:
 - Each domain gives floor(400 / d) tiles (the remainder one each to the leading domains), drawn at random with seed 2000 + draw.
 - Class weights and input standardisation come from the subset.
 
-Only **draw 0** finished, so the spread below is over seeds only.
+Aerial-only and + AlphaEarth have 3 domain draws x 3 seeds = 9 paired runs per row. The "per draw" column
+is the gain averaged over seeds within each draw.
 
-| training domains | tiles | aerial only | + AlphaEarth | gain (paired over 3 seeds) |
-|---|---|---|---|---|
-| 2 | 400 | 0.325 ± 0.009 | 0.402 ± 0.006 | +0.077 ± 0.003, clear |
-| 5 | 400 | 0.406 ± 0.002 | 0.493 ± 0.009 | +0.086 ± 0.009, clear |
-| 15 | 400 | 0.455 ± 0.008 | 0.504 ± 0.002 | +0.049 ± 0.010, clear |
-| 56 | 400 | 0.497 ± 0.006 | 0.561 ± 0.005 | +0.064 ± 0.005, clear |
-| 56 | 14,282 (priority 1) | 0.542 ± 0.008 | 0.587 ± 0.002 | +0.045 ± 0.010, clear |
+| training domains | tiles | aerial only | + AlphaEarth | AE gain, mean ± sd (9 pairs) | AE gain per draw | + Sentinel-2 gain |
+|---|---|---|---|---|---|---|
+| 2 | 400 | 0.334 ± 0.010 | 0.406 ± 0.013 | **+0.072 ± 0.016, clear** | 0.077 / 0.058 / 0.082 | +0.036 ± 0.014 (3 draws) |
+| 5 | 400 | 0.409 ± 0.026 | 0.470 ± 0.040 | **+0.061 ± 0.024, clear** | 0.086 / 0.038 / 0.060 | +0.019 ± 0.009 (3 draws) |
+| 15 | 400 | 0.456 ± 0.011 | 0.518 ± 0.012 | **+0.063 ± 0.016, clear** | 0.049 / 0.059 / 0.080 | +0.030 (1 draw) |
+| 56 | 400 | 0.492 ± 0.010 | 0.553 ± 0.008 | **+0.062 ± 0.009, clear** | 0.064 / 0.068 / 0.053 | +0.020 (1 draw) |
+| 56 | 14,282 (all) | 0.542 ± 0.008 | 0.587 ± 0.002 | +0.045 ± 0.010, clear (3 seeds) | | +0.019 |
 
-**Hypothesis ("the satellite input helps most when training sites are few"): not supported as a clear
-trend.**
-- The gain is larger with 2-5 domains (+0.08 to +0.09) than with 15-56 (+0.05 to +0.06), but it does
-  not fall steadily: 56 domains beats 15.
-- It comes from one domain draw. Draw-to-draw spread, which the coordinator expected to dominate at
-  2-5 domains, is unmeasured.
-- What does hold: **the gain stays large (+0.05 to +0.09) at every diversity level.** It shrinks a
-  little with more data (+0.064 at 400 tiles against +0.045 at all 14,282, both with 56 domains).
+**Verdict on "the satellite input helps most when training sites are few": not supported on FLAIR.**
+- With the training data fixed at 400 tiles, the AlphaEarth gain is about the same at every number of
+  domains: +0.072, +0.061, +0.063 and +0.062.
+- The per-draw gains at 2 domains (0.058-0.082) overlap those at 56 (0.053-0.068). The draw-to-draw spread
+  at 5 domains (0.038-0.086) is as large as any difference between rows.
+- What lowers the gain is more data: +0.062 with 400 tiles against +0.045 with all 14,282, both with 56 domains.
+- Sentinel-2's gain is largest with 2 domains (+0.036, draws 0.020-0.048) and about +0.02 elsewhere. That
+  hints at the hypothesis but rests on 3 draws.
+- The mangrove result (+0.06 to +0.20 IoU with two training regions) is not contradicted. It is
+  reproduced at about +0.06 to +0.07 mIoU at every diversity level here, rather than only with few sites.
 
-**Year offset** (evaluation only; `lc_years_addendum1.csv`, `lc_years_offset_addendum1.csv`,
-`lc_s2dates_addendum1.csv`, per class `lc_years_classes_addendum1.csv`):
+### Region fold (`lc_region_addendum2.csv`)
+
+`region0` holds out one of five geographic regions: 12 domains, with no neighbouring departement in
+training. RGB, core evaluation.
+
+| arm | mIoU | gain over aerial only |
+|---|---|---|
+| aerial only | 0.493 ± 0.007 | |
+| + Sentinel-2 | 0.511 ± 0.010 | +0.018 ± 0.007, clear |
+| + AlphaEarth | 0.565 ± 0.006 | **+0.072 ± 0.010, clear** |
+| + both | 0.568 ± 0.006 | +0.074 ± 0.013, clear |
+
+Holding out a whole region lowers aerial-only from 0.542 to 0.493, and the AlphaEarth gain rises from
++0.045 to +0.072. This is one fold.
+
+### Year offset, evaluation only (`lc_years_addendum2.csv`, `lc_years_offset_addendum2.csv`, `lc_s2dates_addendum2.csv`; per class `lc_years_classes_addendum2.csv`)
 
 | model, input changed at test | change in mIoU against the flight-year input |
 |---|---|
@@ -158,28 +219,56 @@ trend.**
 - **On FLAIR the AlphaEarth year barely matters.** The embedding is used as a near-constant
   description of the place. Sentinel-2 depends on the season, not the year.
 
-**Compared with published FLAIR fusion** (re-read; see Prior work):
+### Compared with published FLAIR fusion (re-read; see Prior work)
 
 | source | added input | gain (mIoU points) |
 |---|---|---|
 | FLAIR-HUB | Sentinel-2 | +0.6 |
 | U-T&T | Sentinel-2 | +0.2 to +1.7 |
 | PinMix | AlphaEarth | +0.06 to +1.84 |
-| this package | Sentinel-2 | +1.9 |
-| this package | AlphaEarth | +4.5 |
-| this package | both | +5.8 |
+| this package, RGB | AlphaEarth | +4.5 |
+| this package, RGBI | AlphaEarth | +4.3 |
+| this package, RGB | Sentinel-2 | +1.9 |
+| this package, RGBI | Sentinel-2 | +0.9 |
 
-Our gains are larger. Likely reasons, none tested separately:
-- **A weaker image baseline.** We use RGB only, where they use RGBI, and NIR alone is worth +1.8 here.
-  We also use a ResNet18 U-Net with a short schedule, against Swin-B UPerNet or DINOv3. Our aerial-only
-  0.542 on 11 classes is below FLAIR-HUB's 0.641 on 15, though the two numbers are not directly comparable.
-- **Less training data.** We train on 14,282 tiles from 166 ROIs, a small subset of FLAIR-HUB.
-- **A different Sentinel-2 input.** Our L1C composite is a single snapshot; theirs is a time series.
-- **A different test set.** Our 4,323 test tiles are a sample of the 16 test departements, not FLAIR-HUB's full 50,700-patch test set.
+The published models all use RGBI. **Near-infrared does not explain the size of our AlphaEarth gain**,
+because the gain stays at +4.3 with RGBI. Likely reasons, none tested separately:
+- **A weaker image model.** We use a ResNet18 U-Net with a short schedule (1,875 steps), against Swin-B
+  UPerNet or frozen DINOv3. Our RGBI aerial-only 0.559 on 11 classes is below FLAIR-HUB's 0.641 on 15,
+  though the two numbers are not directly comparable.
+- **Less training data.** We train on 14,282 tiles from 166 ROIs. The sweep shows the gain growing as
+  training data shrinks.
+- **Injection design.** WP9's bottleneck injection of a 10 m map at the stride-32 cells is not PinMix's
+  coordinate read-out of frozen features, nor U-T&T's time-series branch.
+- **Sentinel-2 input.** Ours is a single L1C composite; the published work uses a time series. A larger
+  Sentinel-2 gain would be expected from theirs, not a smaller one.
+- **Test set.** Ours is a 4,323-tile sample of the 16 test departements, not FLAIR-HUB's full 50,700 patches.
 
-**GPU time:** 1.88 GPU-hours for the 42 finished runs (`lc_gpu_addendum1.csv`, from each run's wall
-time). Add about 0.05 h for the run killed after training and a smoke test. A full-data run takes
-2.4-3.7 minutes, a sweep run 2.4-3.4. `lc_rgbi_2x2` and `lc_region` tables are written by `analyse_lc` once those runs exist; with none yet they were header-only and are not committed.
+### Limits
+
+- **Region folds:** only `region0` was run, out of five.
+- **Sentinel-2 sweep arm:** has three draws only for 2 and 5 domains.
+- **`within` split:** not run.
+- **Classes:** only the coarse 11-class list was used.
+- **Image model:** ResNet18 only.
+- **Evaluation path:** RGBI + AlphaEarth seeds 1-2 and RGBI + Sentinel-2 used the core evaluation (base,
+  missing, shuffled); only seed 0 has the year variants.
+- **Unchanged evaluation numbers:** the memory fixes do not change a single input value. Tiles and rasters
+  are the same arrays, read differently. No earlier run was repeated to show this.
+
+### GPU time
+
+**5.70 GPU-hours for the 132 finished runs** (`lc_gpu_addendum2.csv`, from each run's wall time):
+
+| runs | count | GPU-hours |
+|---|---|---|
+| official | 15 | 0.75 |
+| RGBI | 9 | 0.40 |
+| sweep | 96 | 4.02 |
+| region0 | 12 | 0.53 |
+
+Add about 0.1 h not in any run file: the run killed by the memory guard and three smoke tests. The total
+is about 5.8 of the 8-hour budget. A run took 2.4-4.5 minutes.
 
 ## Ranked datasets
 

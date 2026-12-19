@@ -1,0 +1,11 @@
+arm,s2_window,n_test_domains_available,n_test_domains,miou_mean,miou_sd,miou_flight_window_same_domains,change_mean,sd,n,clear_of_seed_noise
++ Sentinel-2,-2,16,16,0.5657,0.0088,0.5606,0.005,0.0022,3,True
++ Sentinel-2,-1,16,16,0.5603,0.0096,0.5606,-0.0004,0.0017,3,False
++ Sentinel-2,1,16,16,0.5629,0.008,0.5606,0.0023,0.0031,3,False
++ Sentinel-2,2,16,16,0.5607,0.0094,0.5606,0.0001,0.0016,3,False
++ Sentinel-2,off,16,16,0.495,0.0022,0.5606,-0.0656,0.0123,3,True
++ both,-2,16,16,0.5997,0.0066,0.6,-0.0003,0.001,3,False
++ both,-1,16,16,0.5974,0.0047,0.6,-0.0025,0.0029,3,False
++ both,1,16,16,0.5997,0.0068,0.6,-0.0002,0.0011,3,False
++ both,2,16,16,0.5989,0.0061,0.6,-0.001,0.0012,3,False
++ both,off,16,16,0.582,0.005,0.6,-0.018,0.0025,3,True
