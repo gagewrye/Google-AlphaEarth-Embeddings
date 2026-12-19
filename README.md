@@ -338,3 +338,12 @@ each site held out: it gains +0.035, +0.039 and +0.177 mangrove IoU at the three
 within 0.033 of drone only when the embedding is missing, and moves at most 0.013 across
 embedding years 2017 to 2025. A three-year embedding stack adds nothing clear. The candidate was
 not run on the 8 classes. This closes the fusion experiments.
+
+### 2026-12-19: storm damage in Sentinel-2 and the embeddings (`wp/8_storms`, PR #23)
+
+The storm tables cut from the closed risk-factor package, with the cached open-data samples they
+are computed from. After Hurricane Beryl (2024) and Melissa (2025), 32% and 93% of sampled
+mangrove pixels at Black River, Jamaica lost greenness in Sentinel-2, against at most 2.3% in any
+storm-free year; an AlphaEarth class map marks 23 to 26% as lost. No Baja California Sur storm
+since 2017 exceeds its storm-free years in either source. Landsat extends the record to Hurricane
+Odile (2014). Nothing here establishes a cause.
