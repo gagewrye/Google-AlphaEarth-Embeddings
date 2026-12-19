@@ -300,3 +300,15 @@ classifier retrained on labels rebuilt from v4.0 reaches 0.70 to 0.82. On the 11
 the lead of AlphaEarth over the Sentinel composite is 0.025 under v3.0 labels and 0.016 under v4.0
 (`leads/label_product/`). The v4.0 labels are an approximation in which only the mangrove class
 was replaced.
+
+### 2026-12-19: satellite inputs for drone segmentation (`wp/9_drone_fusion`, PR #21)
+
+A ResNet18 U-Net on 0.1 m drone imagery with the 10 m AlphaEarth embedding or a Sentinel-2
+composite added as a second input. With a site held out, injecting the embedding at the U-Net
+bottleneck raises mangrove IoU from 0.735 / 0.764 / 0.670 to 0.795 / 0.839 / 0.866 (Jamaica / La
+Paz / Puerto San Carlos) for 3.5% more multiply-adds; a model trained on shuffled embeddings gains
+nothing, and gains within a site are small. The package compares four fusion points, an
+implementation of the hybrid design of Hicks et al. (2020), input dropout for when the embedding
+is missing, sensitivity to misregistration, season and year (2017 to 2025), and 8-class runs.
+SegFormer did not use the embedding in three designs. Drone imagery and labels are not in the
+repository.
