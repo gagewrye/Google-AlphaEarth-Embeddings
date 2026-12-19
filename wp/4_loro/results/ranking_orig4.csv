@@ -1,0 +1,5 @@
+region,order,best,worst,best_iou,worst_iou,spread,lead_over_second,median_seed_std,lead_exceeds_2std,agreement_with_overall,multi_seed_models,best_by_seed,seed_rank_agreement
+everglades,pixel_mlp > knn > logreg,pixel_mlp,logreg,0.9067854758988906,0.8814139067765884,0.025371569122302207,0.006577449795515444,0.005949146511448076,False,-0.5,knn logreg pixel_mlp,logreg pixel_mlp pixel_mlp,0.0
+jamaica,pixel_mlp > logreg > knn,pixel_mlp,knn,0.6399842688670683,0.389261128959669,0.25072313990739925,0.1385428937385179,0.01856603485435707,True,0.5,knn logreg pixel_mlp,pixel_mlp pixel_mlp pixel_mlp,1.0
+mekong,logreg > pixel_mlp > knn,logreg,knn,0.8178416008929498,0.7516572779801209,0.06618432291282883,0.03306095408712917,0.007642056392398103,True,1.0,knn logreg pixel_mlp,logreg logreg logreg,1.0
+sundarbans,logreg > knn > pixel_mlp,logreg,pixel_mlp,0.9644347026066434,0.7042736039670093,0.2601610986396341,0.005901818117498903,0.00948184537505105,False,0.5,knn logreg pixel_mlp,logreg logreg logreg,1.0

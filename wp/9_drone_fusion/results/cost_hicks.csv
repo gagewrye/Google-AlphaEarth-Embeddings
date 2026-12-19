@@ -1,0 +1,9 @@
+model,parameters,gmacs_per_512_tile,infer_ms_per_512_tile,output
+drone-only U-Net,14328209,21.5923,0.8012,0.1 m pixels
+"U-Net + AlphaEarth, bottleneck",17286801,22.3493,0.8193,0.1 m pixels
+"U-Net + AlphaEarth, film",14468625,21.5924,0.8153,0.1 m pixels
+"U-Net + AlphaEarth, late (per-pixel hybrid)",14337473,22.9145,1.2739,0.1 m pixels
+"U-Net + Sentinel-2, late (per-pixel hybrid)",14334209,22.9137,1.2448,0.1 m pixels
+"EfficientNet-b0 tile classifier, drone only",4171645,1.8165,0.7129,one class per 10 m tile
+hybrid tile classifier + Sentinel-2,4180733,1.8167,0.7101,one class per 10 m tile
+hybrid tile classifier + AlphaEarth,4183997,1.8168,0.7122,one class per 10 m tile

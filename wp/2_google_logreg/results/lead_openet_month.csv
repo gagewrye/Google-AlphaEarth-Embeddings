@@ -1,0 +1,8 @@
+model,features,r2,mae,n_train,n_test,note
+knn3,embedding,-0.3293910332233376,39.21744229925853,3000,32683,"Google's probe, main run"
+linear_lstsq,embedding,-0.13466256422891654,37.4485370247647,3000,32683,"Google's probe, main run"
+linear_lstsq,month one-hot,0.04164419691672505,32.93987387539604,3000,32683,month climatology of the training labels; no embedding
+linear_lstsq,embedding + month one-hot,0.5141698500343478,24.458246542634548,3000,32683,
+ridge_cv,embedding + month one-hot,0.515827116689291,24.400728063674393,3000,32683,alpha/n=0.0001
+ridge_cv,embedding x seasonal harmonics + month one-hot,0.7156158937611323,16.81247978682299,3000,32683,alpha/n=0.001
+knn3,"embedding, neighbours from the same month",0.603734826152279,20.061418270456606,3000,32683,

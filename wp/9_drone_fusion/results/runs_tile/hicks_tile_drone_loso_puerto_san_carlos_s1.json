@@ -1,0 +1,141 @@
+{
+ "name": "hicks_tile_drone_loso_puerto_san_carlos_s1",
+ "arm": "drone",
+ "inputs": [],
+ "split": "loso_puerto_san_carlos",
+ "seed": 1,
+ "train_chunks": [
+  "Chunk 1",
+  "Chunk 1 0-0",
+  "Chunk 1 0-1",
+  "Chunk 1 0-2",
+  "Chunk 1 1-0",
+  "Chunk 1 1-1",
+  "Chunk 1 1-2",
+  "Chunk 1 2-1",
+  "Chunk 1 2-2",
+  "Chunk 10",
+  "Chunk 11",
+  "Chunk 12 0-2",
+  "Chunk 12 0-3",
+  "Chunk 12 0-4",
+  "Chunk 12 0-5",
+  "Chunk 12 0-6",
+  "Chunk 12 0-7",
+  "Chunk 13",
+  "Chunk 14",
+  "Chunk 15",
+  "Chunk 16",
+  "Chunk 17",
+  "Chunk 18",
+  "Chunk 19",
+  "Chunk 2 0-0",
+  "Chunk 2 0-1",
+  "Chunk 2 1-0",
+  "Chunk 2 2-2",
+  "Chunk 2 3-1",
+  "Chunk 2 3-2",
+  "Chunk 2 4-2",
+  "Chunk 21",
+  "Chunk 22",
+  "Chunk 23",
+  "Chunk 3 0-0",
+  "Chunk 3 0-1",
+  "Chunk 3 1-0",
+  "Chunk 3 1-1",
+  "Chunk 3 1-2",
+  "Chunk 3 2-0",
+  "Chunk 3 2-2",
+  "Chunk 4",
+  "Chunk 4 0-0",
+  "Chunk 4 0-1",
+  "Chunk 4 1-0",
+  "Chunk 4 1-1",
+  "Chunk 4 2-1",
+  "Chunk 4 3-0",
+  "Chunk 4 3-1",
+  "Chunk 5",
+  "Chunk 5 0-0",
+  "Chunk 6",
+  "Chunk 6 0-1",
+  "Chunk 6 1-0",
+  "Chunk 6 1-1",
+  "Chunk 6 2-0",
+  "Chunk 6 2-1",
+  "Chunk 7 0-2",
+  "Chunk 7 1-1",
+  "Chunk 7 1-2",
+  "Chunk 7 2-1",
+  "Chunk 7 2-2",
+  "Chunk 7 3-0",
+  "Chunk 7 3-1",
+  "Chunk 7 4-1",
+  "Chunk 9"
+ ],
+ "test_chunks": [
+  "Chunk 10 0-0",
+  "Chunk 11 0-0",
+  "Chunk 12",
+  "Chunk 13 0-0",
+  "Chunk 8",
+  "Chunk 8 2-2",
+  "Chunk 9 0-0"
+ ],
+ "sites": {
+  "puerto_san_carlos": {
+   "base": {
+    "pure": {
+     "counts": [
+      7755,
+      97,
+      1776,
+      11497
+     ],
+     "mangrove_iou": 0.805463232239302,
+     "precision": 0.9876464595007641,
+     "recall": 0.8136606861819327,
+     "balanced_accuracy": 0.9026471448849978,
+     "accuracy": 0.9113372781065089
+    },
+    "majority": {
+     "counts": [
+      9199,
+      252,
+      4048,
+      14590
+     ],
+     "mangrove_iou": 0.6814578857693162,
+     "precision": 0.973336154904243,
+     "recall": 0.6944213784253038,
+     "balanced_accuracy": 0.8387212673018583,
+     "accuracy": 0.8469151625191356
+    },
+    "pixel": {
+     "counts": [
+      90251460,
+      4200936,
+      41044642,
+      145289053
+     ],
+     "mangrove_iou": 0.6660769957200098,
+     "precision": 0.9555232458052202,
+     "recall": 0.6873887238480241,
+     "balanced_accuracy": 0.8296434678537743,
+     "accuracy": 0.8388610424438724
+    }
+   }
+  }
+ },
+ "epoch_s": [
+  19.890554666519165,
+  9.592394351959229,
+  9.626264333724976,
+  9.601607084274292,
+  9.682138442993164
+ ],
+ "n_params": 4171645,
+ "commit": "db8317b",
+ "date": "2026-12-18",
+ "n_train_tiles": 147569,
+ "n_test_tiles": 29102
+}

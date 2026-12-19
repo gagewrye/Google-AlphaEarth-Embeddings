@@ -1,0 +1,11 @@
+{
+  "ndvi_threshold": 0.2,
+  "youden_j": 0.9008626080668916,
+  "sensitivity_thresholds": [
+    0.3,
+    0.4,
+    0.5
+  ],
+  "rule": "max Youden J between label mangrove and label tidal flat / water / seasonal water / barren, seed-0 training pixels of all 11 regions; no drone data",
+  "canopy_signal": "NDVI, Sentinel-2 SR 2020 annual median, Cloud Score+ >= 0.6 (WP1 pull)"
+}

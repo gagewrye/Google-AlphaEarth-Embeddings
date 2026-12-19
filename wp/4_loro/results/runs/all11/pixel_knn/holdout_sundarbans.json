@@ -1,0 +1,43 @@
+{
+  "tag": "holdout_sundarbans",
+  "model_info": {
+    "model": "knn",
+    "params": null,
+    "receptive_field_m": 10,
+    "train_px": 299995,
+    "val_px": 29955,
+    "test_px": 99982
+  },
+  "test": {
+    "sundarbans": {
+      "mangrove_iou": 0.9466013808244504,
+      "mangrove_precision": 0.9796409512847726,
+      "mangrove_recall": 0.9655970061291843,
+      "mangrove_f1": 0.9725682824940084,
+      "mangrove_ap": 0.9933613246850611,
+      "miou": 0.283608259486274,
+      "overall_acc": 0.8543437818807386,
+      "mangrove_px": 67872,
+      "valid_px": 99982,
+      "per_class_iou": {
+        "mangrove": 0.9466013808244504,
+        "tidal_flat": 0.04858914336327977,
+        "water": 0.6501236462863478,
+        "seasonal_water": 0.19954519613416713,
+        "built_up": 0.16806722689075632,
+        "barren": 0.024271844660194174,
+        "coastal_forest": 0.3039647577092511,
+        "cropland": 0.45718354993768917,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.03773584905660377
+      },
+      "threshold": 0.5,
+      "val_mangrove_iou_tuned": 0.9201664532650448,
+      "mangrove_iou_tuned": 0.9495815502358801,
+      "mangrove_f1_tuned": 0.9741388351987535,
+      "mangrove_precision_tuned": 0.9909312604785856,
+      "mangrove_recall_tuned": 0.9579060584629892,
+      "fit_seconds": 625.1
+    }
+  }
+}
