@@ -92,6 +92,7 @@ def main(argv=None):
     ap.add_argument("--shuffle-train", action="store_true")
     ap.add_argument("--train-year", help="+N / -N (offset from the flight year) or a calendar year")
     ap.add_argument("--year-aug", help="random training year per crop from this range, e.g. 2017-2025")
+    ap.add_argument("--aux-dropout", type=float, default=0.0, help="share of training crops whose whole satellite input is set to its mean")
     ap.add_argument("--out-sub", default="runs8", help="folder under results/ for the run file")
     ap.add_argument("--note", default="")
     ap.add_argument("--no-wandb", action="store_true")
@@ -102,7 +103,7 @@ def main(argv=None):
     inputs = cfg["arms"][a.arm]
     train_tags, eval_tag, ytag = train_tags_for(a.train_year, a.year_aug)
     name = "_".join(["resnet18", "8class", a.arm] + ([fusion] if inputs else []) + (["shuftrain"] if a.shuffle_train else [])
-                    + ([ytag] if ytag else []) + [a.split, f"s{a.seed}"])
+                    + ([ytag] if ytag else []) + ([f"drop{a.aux_dropout:g}"] if a.aux_dropout else []) + [a.split, f"s{a.seed}"])
     out = Path(cfg["results_dir"]) / a.out_sub / f"{name}.json"
     if out.exists() and not a.force:
         print(f"{name}: done already")
@@ -144,17 +145,19 @@ def main(argv=None):
     scaler = torch.amp.GradScaler(enabled=device.type == "cuda")
     wt = torch.tensor(weights, dtype=torch.float32, device=device)
     what = {"drone": "drone RGB only (baseline)", "drone_s2": "drone + Sentinel-2", "drone_ae": "drone + AlphaEarth",
-            "drone_both": "drone + Sentinel-2 + AlphaEarth"}.get(a.arm, a.arm)
+            "drone_both": "drone + Sentinel-2 + AlphaEarth", "drone_ae3": "drone + AlphaEarth 3-year stack (Y-1, Y, Y+1)",
+            "drone_aem": "drone + AlphaEarth mean 2017-2025"}.get(a.arm, a.arm)
     notes = (f"WP9 8-class land cover on hand relabels: {what}{', ' + fusion + ' fusion' if inputs else ''}"
              f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}; "
              f"resnet18, split {a.split}, seed {a.seed}."
-             f"{' Round five (temporal): trained on the satellite input of ' + ytag_text(a) + '.' if ytag else ''} {a.note}").strip()
+             f"{' Round five (temporal): trained on the satellite input of ' + ytag_text(a) + '.' if ytag else ''}"
+             f"{' Whole satellite input (all channels) set to its training mean for ' + format(a.aux_dropout, 'g') + ' of training crops.' if a.aux_dropout else ''} {a.note}").strip()
     run = None
     if not a.no_wandb:
         import wandb
         run = wandb.init(project=cfg["wandb_project"], group=cfg["wandb_group"], name=name, notes=notes,
                          config=dict(task="8class", arm=a.arm, inputs=inputs, train_tags=[str(t) for t in train_tags], fusion=fusion if inputs else "none", split=a.split,
-                                     seed=a.seed, shuffle_train=a.shuffle_train, epochs=cfg["epochs"], crops_per_epoch=cfg["crops_per_epoch"],
+                                     seed=a.seed, shuffle_train=a.shuffle_train, aux_dropout=a.aux_dropout, epochs=cfg["epochs"], crops_per_epoch=cfg["crops_per_epoch"],
                                      batch=cfg["batch"], lr=cfg["lr"], n_train_tiles=len(train), n_test_tiles=len(test),
                                      class_weights=dict(zip(CLASSES, weights.round(3).tolist())), commit=git_commit()))
     print(f"=== {name}: {len(train)} train tiles, {len(test)} test tiles, {len(variants)} variants; weights {weights.round(2).tolist()}", flush=True)
@@ -165,6 +168,8 @@ def main(argv=None):
         for x, y, aux in loader:
             x, y, aux = finish(x.to(device, non_blocking=True), True), y.to(device).long(), aux.to(device)
             with torch.autocast("cuda", enabled=device.type == "cuda"):
+                if a.aux_dropout and aux.shape[1]:   # one draw per crop: the whole input (every channel, every year of a stack) at once
+                    aux = aux * (torch.rand(aux.shape[0], 1, 1, 1, device=device) >= a.aux_dropout)
                 logits = model(x, aux)
             loss = multiclass_loss(logits, y, wt)
             opt.zero_grad(set_to_none=True)
@@ -180,7 +185,7 @@ def main(argv=None):
     (data / "ckpt8").mkdir(exist_ok=True)
     torch.save(model.state_dict(), data / "ckpt8" / f"{name}.pt")
     cm = evaluate8(model, test, len(variants), device, cfg["batch"], workers)
-    res = dict(name=name, arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none", split=a.split, seed=a.seed,
+    res = dict(name=name, arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none", split=a.split, seed=a.seed, aux_dropout=a.aux_dropout,
                shuffle_train=a.shuffle_train, train_tags=[str(t) for t in train_tags], eval_tag=str(eval_tag), train_chunks=train_names, test_chunks=test_names, classes=CLASSES,
                variants=[n for n, _ in variants], available=available, class_weights=weights.tolist(), train_class_px=train_px.tolist(),
                confusion={s: c.tolist() for s, c in cm.items()}, epoch_s=epoch_s, commit=git_commit(), date=time.strftime("%Y-%m-%d"),

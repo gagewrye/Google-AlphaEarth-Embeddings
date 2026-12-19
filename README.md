@@ -325,3 +325,16 @@ smaller on the forest classes. The gain does not depend on how many training dom
 fixed data volume, and the embedding year (2017 to 2025) changes mIoU by at most 0.006, while an
 off-season Sentinel-2 composite costs 0.066. The baseline here is weaker than published FLAIR
 models, which is the likely reason these gains are larger than published ones.
+
+### 2026-12-19: fusion point on the 8 classes and the deliverable candidate (`wp/9_drone_fusion`, PR #24)
+
+Early, bottleneck, FiLM and late fusion of the AlphaEarth embedding were compared on the 8-class
+labels (three splits, five site rows, no input dropout). Mean mIoU gain over drone only: late
++0.054 and FiLM +0.036 (both clear in 5 of 5 rows), bottleneck +0.050 and early +0.035 (3 of 5).
+The ordering differs from the binary mangrove task, where late fusion gains least. With the
+embedding missing every design loses mIoU (late -0.041, bottleneck -0.087). The candidate for
+field use, FiLM with 30% input dropout on one embedding year, was tested on the binary task with
+each site held out: it gains +0.035, +0.039 and +0.177 mangrove IoU at the three sites, stays
+within 0.033 of drone only when the embedding is missing, and moves at most 0.013 across
+embedding years 2017 to 2025. A three-year embedding stack adds nothing clear. The candidate was
+not run on the 8 classes. This closes the fusion experiments.

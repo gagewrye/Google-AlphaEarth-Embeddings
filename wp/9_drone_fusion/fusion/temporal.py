@@ -2,6 +2,7 @@
 
     python -m fusion.temporal --task eight     # 8-class checkpoints (rounds 1-4 and round five's)
     python -m fusion.temporal --task binary    # binary site-held-out checkpoints, mangrove IoU
+    python -m fusion.temporal --task binary --set r6   # round six: FiLM + 30% dropout, one year or a 3-year stack
     python -m fusion.temporal --task change    # input change between years, per site and hand class (CPU)
 
 Years are explicit calendar years. A year is scored for a site only if every test chunk of that
@@ -75,9 +76,24 @@ def tile_change(store, ds, inp, tags, sd):
     return out
 
 
-def runs_for(task, res):
-    """Run files whose checkpoints are re-scored, as (run dict, checkpoint folder)."""
+def runs_for(task, res, rset="r5"):
+    """Run files whose checkpoints are re-scored, as (run dict, checkpoint folder).
+    rset "r5": round five's set; "r6": round six's deliverable candidate (FiLM, 30% input dropout; one year or a
+    3-year stack) and its single-year comparison."""
     out = []
+    if rset == "r6":
+        if task == "eight":
+            for f in sorted((res / "runs8_r6").glob("*.json")):
+                r = json.loads(f.read_text())
+                if r.get("aux_dropout"):
+                    out.append((r, "ckpt8"))
+        else:
+            for f in sorted((res / "runs").glob("resnet18_*_loso_*.json")):
+                r = json.loads(f.read_text())
+                if (r["arm"] in ("drone_ae", "drone_ae3") and r["fusion"] == "film" and r.get("aux_dropout") == 0.3 and not r["shuffle_train"]
+                        and r.get("fusion_lr_mult", 1) == 1 and r["config"]["epochs"] == 5 and r["arch"] == "resnet18"):
+                    out.append((r, "ckpt"))
+        return out
     if task == "eight":
         for sub in ("runs8", "runs8_temporal"):
             for f in sorted((res / sub).glob("*.json")):
@@ -111,10 +127,11 @@ def score(model, ds, n_var, device, binary, batch=16, workers=4):
         b = len(idx)
         ok = y != IGNORE
         tile = torch.arange(b, device=device)[:, None, None].expand_as(y)
+        early = getattr(model, "fusion", "") == "early" and model.aux_ch
         with torch.autocast("cuda", enabled=device.type == "cuda"):
-            feats = model.encode(x)
+            feats = None if early else model.encode(x)
             for v in range(n_var):
-                z = model.decode(feats, aux[:, v])
+                z = model(x, aux[:, v]) if early else model.decode(feats, aux[:, v])
                 if binary:
                     p, g = z[:, 0] > 0, y == 1
                     c = torch.stack([(p & g & ok).sum((1, 2)), (p & ~g & ok).sum((1, 2)), (~p & g & ok).sum((1, 2)),
@@ -127,16 +144,16 @@ def score(model, ds, n_var, device, binary, batch=16, workers=4):
     return out
 
 
-def evaluate_runs(task, cfg, only=None, force=False):
+def evaluate_runs(task, cfg, only=None, force=False, rset="r5"):
     res, data = Path(cfg["results_dir"]), Path(cfg["data_dir"])
     binary = task == "binary"
     chunks = json.loads((data / ("chunks.json" if binary else "chunks8.json")).read_text())
     by_name = {c["name"]: c for c in chunks}
     device = torch.device("cuda")
-    outdir = res / "runs_temporal"
+    outdir = res / ("runs_temporal" if rset == "r5" else "runs_temporal_r6")
     outdir.mkdir(exist_ok=True)
     cache = {}
-    for r, ck in runs_for(task, res):
+    for r, ck in runs_for(task, res, rset):
         name = r["name"]
         if only and only not in name:
             continue
@@ -179,6 +196,8 @@ def evaluate_runs(task, cfg, only=None, force=False):
                 if all(available[s][t] for s in sites):
                     var.append((t, {i: (t, (0, 0), False) for i in inputs}))
             var.append(("shuffle", {i: (eval_tag, (0, 0), True) for i in inputs}))
+            if rset == "r6":                # input missing: every channel set to its training mean (zero after standardising)
+                var.append(("mean", {i: ("mean", (0, 0), False) for i in inputs}))
         ds = Tiles(data, test_names, inputs, ts, norm, False, variants=[v for _, v in var], sub="tiles" if binary else "tiles8",
                    max_per_chunk=cfg["eval_tiles_per_chunk"] if binary else None, train_tags=[eval_tag])
         model = build("resnet18", sum(AUX_CH[i] for i in inputs), r["fusion"] if inputs else "bottleneck", False,
@@ -274,13 +293,14 @@ def main():
     ap.add_argument("--task", required=True, choices=["eight", "binary", "change"])
     ap.add_argument("--only")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--set", dest="rset", default="r5", choices=["r5", "r6"], help="r6: round six's candidate runs, with an input-missing variant")
     a = ap.parse_args()
     cfg = load_config(a.config)
     torch.set_num_threads(1)
     if a.task == "change":
         change_table(cfg)
     else:
-        evaluate_runs(a.task, cfg, a.only, a.force)
+        evaluate_runs(a.task, cfg, a.only, a.force, a.rset)
 
 
 if __name__ == "__main__":
