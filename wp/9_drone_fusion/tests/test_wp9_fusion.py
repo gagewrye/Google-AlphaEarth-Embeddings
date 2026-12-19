@@ -430,3 +430,45 @@ def test_round_six_stages():
     per_crop = out.flatten(1)
     assert bool(((per_crop == 0).all(1) | (per_crop == 1).all(1)).all())   # all 192 channels together
     assert 0.25 < float((per_crop == 0).all(1).float().mean()) < 0.35
+
+
+def test_round_seven_stages_and_report(tmp_path):
+    """Round seven: 27 dropout-0.3 runs (late, FiLM, bottleneck) seed by seed, 9 late 0.5 runs; the report pairs each
+    dropout model with drone only and with the same design without dropout."""
+    from types import SimpleNamespace
+    from fusion.queue import stage
+    from fusion.report_r6 import versus
+    from fusion.report_r7 import against_nodrop, load, summary
+    cfg = dict(seeds=[0, 1, 2], arms={}, splits8={"a": {}, "b": {}, "c": {}})
+    ns = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=None)
+    r7, r5 = stage("r7_dropout8", cfg, ns), stage("r7_late05", cfg, ns)
+    assert len(r7) == 27 and len(r5) == 9 and all("runs8_r7" in r and "--aux-dropout" in r for r in r7 + r5)
+    assert [r[r.index("--seed") + 1] for r in r7[:9]] == ["0"] * 9      # seed-major
+    assert {r[r.index("--fusion") + 1] for r in r7} == {"late", "film", "bottleneck"} and all("0.5" in r for r in r5)
+
+    def run(sub, arm, fusion, p, seed, acc_present, acc_missing):
+        cm = lambda acc: (np.eye(8) * acc + (1 - acc) / 7 * (1 - np.eye(8))) * 1e6
+        variants = ["base"] if arm == "drone" else ["base", "mean"]
+        conf = np.stack([cm(acc_present)] + ([cm(acc_missing)] if arm != "drone" else []))
+        d = tmp_path / sub
+        d.mkdir(exist_ok=True)
+        (d / f"{arm}_{fusion}_{p}_{seed}.json").write_text(json.dumps(dict(
+            arm=arm, inputs=[] if arm == "drone" else ["ae"], fusion=fusion, split="a", seed=seed, aux_dropout=p,
+            shuffle_train=False, train_tags=["flight"], variants=variants, confusion={"x": conf.tolist()})))
+
+    for s in range(3):
+        run("runs8", "drone", "none", 0.0, s, 0.60 + 0.001 * s, None)
+        run("runs8_r6", "drone_ae", "late", 0.0, s, 0.80 + 0.001 * s, 0.40)
+        run("runs8_r7", "drone_ae", "late", 0.3, s, 0.70 + 0.001 * s, 0.60 + 0.002 * s)
+    df = load(tmp_path, 1)
+    assert set(df.design) == {"drone only", "late"} and set(df.dropout) == {0.0, 0.3}
+    base = df.design.eq("drone only") & df.variant.eq("present")
+    t = versus(df[~df.design.eq("drone only") | base], ["split", "site", "design", "dropout", "variant", "metric"], base)
+    m = t[t.metric == "miou"].set_index(["dropout", "variant"])
+    assert m.loc[(0.3, "present"), "vs_drone"] > 0 and bool(m.loc[(0.3, "present"), "vs_drone_clear"])
+    assert m.loc[(0.0, "missing"), "vs_drone"] < 0 and bool(m.loc[(0.0, "missing"), "vs_drone_clear"])
+    assert not bool(m.loc[(0.3, "missing"), "vs_drone_clear"])        # 0.600-0.604 against 0.600-0.602: within noise
+    nd = against_nodrop(df).query("metric == 'miou'").set_index("variant")
+    assert nd.loc["present", "minus_nodrop"] < 0 < nd.loc["missing", "minus_nodrop"]
+    s = summary(t).set_index(["dropout", "variant"])
+    assert 0 < s.loc[(0.3, "present"), "gain_kept_share"] < 1
