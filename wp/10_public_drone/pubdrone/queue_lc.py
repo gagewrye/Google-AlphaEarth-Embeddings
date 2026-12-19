@@ -70,13 +70,20 @@ def fusion_jobs():
       F1   early, bottleneck, FiLM, late without dropout, official split
       F2   bottleneck, FiLM, late with whole-input dropout 0.3, official split
       F1d  task F1 on a second data draw: sweep draw 0 with all 56 training domains and 400 tiles
-      F3   late with dropout 0.5, official split"""
+      F3   late with dropout 0.5, official split
+      F4   follow-up: seeds 3-4 for image only, late and bottleneck (dropout 0 and 0.3), official split
+      F5   follow-up: early with dropout 0.3, seeds 0-4, official split"""
     base = ["--split", "official", "--arm", "drone_ae", "--eval", "core", "--note", FUSION_NOTE]
     out = [("F1", base + ["--fusion", f, "--seed", str(s)]) for f in ("early", "bottleneck", "film", "late") for s in SEEDS]
     out += [("F2", base + ["--fusion", f, "--seed", str(s), "--aux-dropout", "0.3"]) for f in ("film", "late", "bottleneck") for s in SEEDS]
     out += [("F1d", base + ["--fusion", f, "--seed", str(s), "--n-domains", "56", "--draw", "0"])
             for f in ("early", "bottleneck", "film", "late") for s in SEEDS]
     out += [("F3", base + ["--fusion", "late", "--seed", str(s), "--aux-dropout", "0.5"]) for s in SEEDS]
+    more = (3, 4)
+    out += [("F4", ["--split", "official", "--arm", "drone", "--eval", "core", "--note", FUSION_NOTE, "--seed", str(s)]) for s in more]
+    out += [("F4", base + ["--fusion", f, "--seed", str(s)] + (["--aux-dropout", "0.3"] if p else []))
+            for f in ("late", "bottleneck") for p in (0, 1) for s in more]
+    out += [("F5", base + ["--fusion", "early", "--seed", str(s), "--aux-dropout", "0.3"]) for s in SEEDS + more]
     return out
 
 

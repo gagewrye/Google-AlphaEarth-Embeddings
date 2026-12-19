@@ -41,10 +41,11 @@ Branch `wp/10_public_drone`, work of 2026-12-18 (round 3: 2026-12-19). Every num
    the forest classes. With the training volume fixed, the gain is about +0.06 to +0.07 whether
    training covers 2 or 56 domains. The embedding year barely matters. 132 runs, 5.7 GPU-hours.
 8. **Fusion points and input dropout (round 3).** WP9's ordering of fusion points only partly holds on
-   FLAIR. Bottleneck fusion with whole-input dropout 0.3 is the best trade-off on both: +0.039 with the
-   embedding present and -0.010 (not clear) without it. Early fusion gains most here and loses most when
-   the embedding is missing. Late fusion is not the most robust design here, and dropout does not repair
-   it. 30 new runs, 2.05 GPU-hours.
+   FLAIR. Bottleneck fusion with whole-input dropout 0.3 is the best trade-off on both: here +0.044 with
+   the embedding present and -0.006 (not clear) without it, over 5 seeds. Early fusion gains about as much
+   and loses most when the embedding is missing; dropout 0.3 repairs it as well. Late fusion is not the
+   most robust design here, and dropout repairs it only partly. Its collapse on water is one seed (seed 2),
+   repeated in every late model trained with that seed. 45 new runs, 2.96 GPU-hours.
 
 ## Round 3 (19 Dec 2026): where to fuse, and input dropout
 
@@ -52,94 +53,137 @@ Branch `wp/10_public_drone`, work of 2026-12-18 (round 3: 2026-12-19). Every num
 present and the loss when it is missing, and whole-input dropout in training traded a little of the first
 for most of the second. Does that hold on FLAIR, which is public?
 
-**What ran.** RGB aerial + AlphaEarth (flight year), the 11 coarse classes, split `official`, seeds 0-2,
-the addendum's schedule. Each model is scored with the embedding present and missing (set to its
-training mean). The image-only and bottleneck runs without dropout are the addendum's runs, reused
-unchanged. The other 30 are new (`queue_lc --only F1 F2 F1d F3`):
+**What ran.** RGB aerial + AlphaEarth (flight year), the 11 coarse classes, split `official`, the
+addendum's schedule. Each model is scored with the embedding present and missing (set to its training
+mean). Seeds 0-2 of the image-only and bottleneck-without-dropout runs are the addendum's, reused
+unchanged. The other 45 are new (`queue_lc --only F1 F2 F1d F3`, then `--only F4 F5`):
 
-- F1: early, FiLM and late fusion, no dropout.
-- F2: bottleneck, FiLM and late fusion with dropout 0.3. As in WP9 `train8 --aux-dropout`, the whole
-  embedding of a training crop is set to its mean with probability p, one draw per crop
+- F1: early, FiLM and late fusion, no dropout, seeds 0-2.
+- F2: bottleneck, FiLM and late fusion with dropout 0.3, seeds 0-2. As in WP9 `train8 --aux-dropout`, the
+  whole embedding of a training crop is set to its mean with probability p, one draw per crop
   (`train_lc --aux-dropout`).
 - F1d: F1 again on a second data draw. This is sweep draw 0 (56 training domains, 400 training tiles),
   where the image-only and bottleneck runs exist. It has less training data than `official`, so it is a
   second sample, not a replicate.
-- F3: late fusion with dropout 0.5.
+- F3: late fusion with dropout 0.5, seeds 0-2.
+- F4 (follow-up): seeds 3 and 4 for image only, late and bottleneck, each with dropout 0 and 0.3.
+- F5 (follow-up): early fusion with dropout 0.3, seeds 0-4.
 
 The fusion code is WP9's `model.py`, already copied here as `wp9_model.py` with all four fusion points;
-only the dropout was missing. Tables: `results/lc_fusion_r3.csv` (every class), `lc_fusion_summary_r3.csv`,
-`lc_fusion_vs_nodrop_r3.csv`, `lc_fusion_gpu_r3.csv` and `lc_fusion_r3.md`, from `python -m
-pubdrone.report_fusion --tag r3` (and `--gpu`, `--seeds` for `lc_fusion_gpu_r3.csv` and the per-seed
-`lc_fusion_seeds_r3.csv`). Differences are paired by seed against image only.
-**Clear** here is WP9's rule (`report_r6.clear`): all three paired differences have the same sign and the
-mean exceeds both arms' seed sd. That is stricter than the 2-standard-error rule of the addendum tables.
+only the dropout was missing.
 
-### mIoU against image only (`official`, image only 0.542 ± 0.008; * = clear)
+Tables come from `python -m pubdrone.report_fusion --tag r3b`, with the flags `--gpu`, `--seeds` and
+`--water` for the last three:
+- `results/lc_fusion_r3b.csv`: every class;
+- `lc_fusion_summary_r3b.csv`;
+- `lc_fusion_vs_nodrop_r3b.csv`;
+- `lc_fusion_r3b.md`;
+- `lc_fusion_gpu_r3b.csv`;
+- `lc_fusion_seeds_r3b.csv`: per seed;
+- `lc_fusion_water_r3b.csv`: per run, where the water pixels go.
 
-| design | dropout | present | gain | missing | change | WP9 drone, present / missing |
-|---|---|---|---|---|---|---|
-| early | 0 | 0.591 | **+0.049*** | 0.357 | -0.185* | +0.035 / -0.078 |
-| bottleneck | 0 | 0.587 | **+0.045*** | 0.405 | -0.137* | +0.050 / -0.087 |
-| FiLM | 0 | 0.560 | +0.018 | 0.428 | -0.114* | +0.036 / -0.064 |
-| late | 0 | 0.574 | +0.032* | 0.418 | -0.124* | +0.054 / -0.041 |
-| bottleneck | 0.3 | 0.580 | **+0.039*** | 0.531 | **-0.010** | +0.034 / -0.015 |
-| FiLM | 0.3 | 0.551 | +0.010 | 0.520 | -0.022 | +0.022 / -0.019 |
-| late | 0.3 | 0.562 | +0.020 | 0.445 | -0.096* | +0.033 / -0.019 |
-| late | 0.5 | 0.539 | -0.002 | 0.452 | -0.090* | +0.027 / -0.015 |
+The `_r3` files are the first, 3-seed snapshot, and their rows are unchanged where no seeds were added.
 
-The WP9 column holds the 8-class means from `wp/9_drone_fusion/README.md` (rounds 6 and 7). They come from private data and are
-not recomputed here.
+Differences are paired by seed against image only, over the seeds both arms have. **Clear** here is
+WP9's rule (`report_r6.clear`): at least 3 paired differences, all of one sign, and a mean larger than
+both arms' seed sd. That is stricter than the 2-standard-error rule of the addendum tables.
 
-Second draw (`official_d56r0`, 400 training tiles, image only 0.497 ± 0.006), no dropout: early
-+0.056* / -0.180*, bottleneck +0.064* / -0.141*, FiLM +0.043* / -0.101*, late +0.043* / -0.101*.
+### mIoU against image only (`official`, image only 0.539 ± 0.010 over seeds 0-4; * = clear)
 
-Dropout model minus the same design without dropout, paired by seed:
-- bottleneck 0.3: present -0.007*, missing +0.126*;
-- FiLM 0.3: -0.008 / +0.092*;
-- late 0.3: -0.012 / +0.027;
-- late 0.5: -0.035 / +0.034.
+| design | dropout | seeds | present | gain | missing | change | WP9 drone, present / missing |
+|---|---|---|---|---|---|---|---|
+| early | 0 | 3 | 0.591 | **+0.049*** | 0.357 | -0.185* | +0.035 / -0.078 |
+| bottleneck | 0 | 5 | 0.591 | **+0.051*** | 0.403 | -0.137* | +0.050 / -0.087 |
+| FiLM | 0 | 3 | 0.560 | +0.018 | 0.428 | -0.114* | +0.036 / -0.064 |
+| late | 0 | 5 | 0.573 | +0.034* | 0.429 | -0.110* | +0.054 / -0.041 |
+| early | 0.3 | 5 | 0.582 | +0.043* | 0.523 | -0.017 | (not run) |
+| bottleneck | 0.3 | 5 | 0.584 | **+0.044*** | 0.533 | **-0.006** | +0.034 / -0.015 |
+| FiLM | 0.3 | 3 | 0.551 | +0.010 | 0.520 | -0.022 | +0.022 / -0.019 |
+| late | 0.3 | 5 | 0.561 | +0.022 | 0.466 | -0.073* | +0.033 / -0.019 |
+| late | 0.5 | 3 | 0.539 | -0.002 | 0.452 | -0.090* | +0.027 / -0.015 |
+
+The WP9 column holds the 8-class means from `wp/9_drone_fusion/README.md` (rounds 6 and 7). They come
+from private data and are not recomputed here.
+
+Second draw (`official_d56r0`, 400 training tiles, image only 0.497 ± 0.006, 3 seeds), no dropout:
+early +0.056* / -0.180*, bottleneck +0.064* / -0.141*, FiLM +0.043* / -0.101*, late +0.043* / -0.101*.
+
+Dropout model minus the same design without dropout, paired by seed (present / missing):
+- bottleneck 0.3: -0.007* / +0.130* (5 seeds);
+- early 0.3: -0.013* / +0.162* (3 pairs);
+- FiLM 0.3: -0.008 / +0.092* (3);
+- late 0.3: -0.012* / +0.037 (5);
+- late 0.5: -0.035 / +0.034 (3).
 
 **Reading.**
 
 - **Gain with the embedding present: the ordering does not hold.** WP9 had late ≈ bottleneck >
-  FiLM ≈ early. On FLAIR, early and bottleneck lead in both draws (+0.045 to +0.064), and late and FiLM
-  trail (+0.018 to +0.043). Early fusion goes from last in WP9 to first (`official`) or second
-  (second draw). FiLM is among the weakest in both datasets; on `official` its gain is not clear.
+  FiLM ≈ early. On FLAIR, early and bottleneck lead in both draws (+0.049 to +0.064), and late and FiLM
+  trail (+0.018 to +0.043). Early fusion goes from last in WP9 to level with bottleneck at the top. FiLM is among the
+  weakest in both datasets; on `official` its gain is not clear.
 - **Loss with the embedding missing: partly.** Every design without dropout depends on the embedding,
-  as in WP9, and the losses are larger here: -0.114 to -0.185, against -0.041 to -0.087. Early is the
+  as in WP9, and the losses are larger here: -0.110 to -0.185, against -0.041 to -0.087. Early is the
   most fragile, and WP9 also had it among the two most fragile. WP9's most robust design was late fusion.
-  Here FiLM and late are about equal (-0.114 and -0.124; -0.101 each in the second draw), and bottleneck
+  Here late and FiLM are about equal (-0.110 and -0.114; -0.101 each in the second draw), and bottleneck
   sits between them and early.
-- **Dropout trade-off: holds for bottleneck and FiLM, not for late.** At 0.3, bottleneck keeps most of
-  its gain (+0.039 against +0.045) and the missing-embedding loss falls from -0.137 to -0.010. That is the
-  WP9 result, +0.034 / -0.015 there. FiLM's missing loss falls to -0.022, but its small gain falls to
-  +0.010. Late fusion is barely repaired (-0.096*, change +0.027 not clear). At 0.5 it loses its gain.
-- **Late fusion is unstable on FLAIR** (per seed: `lc_fusion_seeds_r3.csv`). In seed 2, water IoU falls
-  to 0 when the embedding is missing, without dropout and with 0.3, and in the second draw. In seed 0 at 0.5, vineyard IoU is 0 even with the embedding present.
-  In WP9's late design the embedding enters a 1x1 layer just before the output, at full resolution.
-  Here that path appears to learn to decide some whole classes from the embedding alone. With 3 seeds,
-  the late rows rest on one or two seeds behaving differently.
+- **Dropout trade-off: holds for bottleneck, early and FiLM, only partly for late.**
+  - Bottleneck at 0.3 keeps most of its gain (+0.044 against +0.051), and the loss with the embedding
+    missing falls from -0.137 to -0.006. That is the WP9 result (+0.034 / -0.015 there).
+  - Early at 0.3 behaves the same way: +0.043, and -0.017 missing.
+  - FiLM's loss falls to -0.022, but its small gain falls to +0.010.
+  - Late at 0.3 is still clearly below image only with the embedding missing (-0.073*), and its
+    improvement over late without dropout (+0.037) is not clear.
+  - At 0.5, late loses its gain.
 
-**Per class (`official`, present; `lc_fusion_r3.md`).**
+### Late fusion per seed (`lc_fusion_water_r3b.csv`, embedding missing)
+
+| dropout | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|
+| 0: mIoU / water IoU | 0.491 / 0.710 | 0.401 / 0.694 | **0.362 / 0.000** | 0.444 / 0.697 | 0.449 / 0.693 |
+| 0.3: mIoU / water IoU | 0.494 / 0.720 | 0.454 / 0.706 | **0.388 / 0.000** | 0.479 / 0.723 | 0.515 / 0.727 |
+| 0.5: mIoU / water IoU | 0.423 / 0.712 | 0.433 / 0.694 | 0.500 / 0.695 | | |
+
+- **The water collapse is one seed, not a recurring event across seeds.** Seeds 3 and 4 do not collapse.
+- **Within seed 2 it recurs.** Late fusion collapses with seed 2 without dropout, with dropout 0.3,
+  and in the second draw (water IoU 0.000 there too). It does not collapse with dropout 0.5.
+- **Seed 2 is the lowest mIoU in both 5-seed rows,** so it pulls the late means down. The other
+  seeds score 0.401-0.515 with the embedding missing, still below image only (0.539 on average).
+- **Why water goes to 0 (from the saved confusion matrices, nothing re-run).**
+  - In those seed-2 models, no pixel is predicted as water once the embedding is missing: 0 pixels
+    without dropout, 155 with 0.3.
+  - Of the true water pixels, 84-86% go to deciduous (78% in the second draw).
+  - With the embedding present, the same models find 88% of water pixels.
+  - So in those models the water decision runs wholly through the embedding branch. In WP9's late
+    design that branch is a 1x1 layer joined to the decoder just before the output, at full
+    resolution.
+  - Why only seed 2 settles there was not investigated.
+- **The vineyard collapse is a separate one-off.** In seed 0 at 0.5, vineyard IoU is 0 even with the
+  embedding present (`lc_fusion_seeds_r3b.csv`).
+
+**Per class (`official`, present; `lc_fusion_r3b.md`).**
 - Water, agricultural land and coniferous gain under every design. FiLM is the exception on coniferous
   (-0.055 without dropout, -0.071 with, neither clear), and that is most of FiLM's shortfall.
 - Early fusion has the largest gains on brushwood (+0.079), herbaceous (+0.040) and pervious
   surfaces (+0.051).
-- When the embedding is missing, water (-0.47 to -0.55 for early and bottleneck), coniferous and
-  agricultural land drop most. Dropout 0.3 brings bottleneck within 0.04 of image only on every class.
+- When the embedding is missing, water (-0.49 to -0.55 for early and bottleneck), coniferous and
+  agricultural land drop most. Dropout 0.3 brings bottleneck within 0.03 of image only on every class.
 
-**What was cut.** Nothing from the brief: tasks 1-3 and the second draw for task 1 all ran. Not done:
-dropout on the second draw, dropout for early fusion (not in WP9's dropout round either), more than
-3 seeds, and RGBI.
+**What was cut.** Nothing that was asked for. Not done: dropout on the second draw, and seeds 3-4 for
+FiLM and late 0.5 (both 3 seeds) and for early without dropout (3 seeds). RGBI was not run.
 
-**GPU time.** 30 runs, 2.05 GPU-hours from run wall times (`lc_fusion_gpu_r3.csv`): 2.5-3.0 minutes
-per run, 6.2 for late fusion. The queue's budget guard was set to 6 hours; its own count was 2.09 hours,
-including start-up. Peak working set 7.1 GB per run (`results/lc_run_memory_20261219_*.csv`), so the
-memory guard never triggered. Every run is in W&B (group `wp10`), with a description beginning
-"WP10 round 3".
+**GPU time.** 45 runs, 2.96 GPU-hours from run wall times (`lc_fusion_gpu_r3b.csv`):
+- 30 runs in the first queue (2.05 h; `lc_fusion_gpu_r3.csv`);
+- 15 in the follow-up.
+
+A run took 2.4-3.0 minutes, or 6.2 for late fusion. The queue's budget guard was set to 6 h for the first
+queue and 2.5 h for the follow-up. The queue's own counts, which include start-up, were 2.09 h and 0.93 h.
+
+Peak working set was 7.1 GB per run (`results/lc_run_memory_20261219_*.csv`), so the memory guard never
+triggered. Every run is in W&B (group `wp10`), with a description beginning "WP10 round 3".
 
 **Limits.**
-- One split (`official`) plus one data draw; 3 seeds per cell.
+- One split (`official`) plus one data draw.
+- 5 seeds for image only, bottleneck, late (0 and 0.3) and early 0.3; 3 seeds elsewhere.
 - WP9 used 8 drone classes at 0.1 m and FLAIR 11 aerial classes at 0.2 m, so a stride-32 cell is 6.4 m
   here against 3.2 m there.
 - "Missing" is the training mean, as in WP9, not a model trained without the input.
@@ -681,6 +725,7 @@ python -m pubdrone.flair_nir             # NIR band of the prepared tiles (range
 python -m pubdrone.queue_lc              # addendum training queue (GPU; budget guard --budget-h)
 python -m pubdrone.analyse_lc --tag addendum1   # results/lc_*_addendum1.csv
 python -m pubdrone.queue_lc --only F1 F2 F1d F3 --budget-h 6   # round 3: fusion points and input dropout (GPU)
-python -m pubdrone.report_fusion --tag r3        # results/lc_fusion_*_r3.csv, lc_fusion_r3.md
-python -m pubdrone.report_fusion --tag r3 --gpu  # lc_fusion_gpu_r3.csv (and --seeds: lc_fusion_seeds_r3.csv)
+python -m pubdrone.queue_lc --only F4 F5 --budget-h 2.5        # round 3 follow-up: seeds 3-4, early + dropout
+python -m pubdrone.report_fusion --tag r3b       # results/lc_fusion_*_r3b.csv, lc_fusion_r3b.md (r3: 3-seed snapshot)
+python -m pubdrone.report_fusion --tag r3b --gpu    # lc_fusion_gpu_r3b.csv; --seeds, --water: per-seed and water tables
 ```

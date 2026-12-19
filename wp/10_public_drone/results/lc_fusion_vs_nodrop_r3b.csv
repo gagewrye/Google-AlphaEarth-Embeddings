@@ -1,0 +1,121 @@
+setting,design,dropout,variant,metric,pairs,minus_nodrop,minus_nodrop_sd,minus_nodrop_clear
+official,bottleneck,0.3,missing,iou_agricultural land,5,0.2964,0.1021,True
+official,bottleneck,0.3,missing,iou_bare soil,5,0.1396,0.0731,True
+official,bottleneck,0.3,missing,iou_brushwood,5,0.021,0.024,False
+official,bottleneck,0.3,missing,iou_building,5,0.0341,0.0335,False
+official,bottleneck,0.3,missing,iou_coniferous,5,0.1119,0.0651,True
+official,bottleneck,0.3,missing,iou_deciduous,5,0.1063,0.0563,True
+official,bottleneck,0.3,missing,iou_herbaceous vegetation,5,-0.0179,0.0114,True
+official,bottleneck,0.3,missing,iou_impervious surface,5,0.0151,0.0115,False
+official,bottleneck,0.3,missing,iou_pervious surface,5,0.0828,0.0162,True
+official,bottleneck,0.3,missing,iou_vineyard,5,0.1803,0.0803,True
+official,bottleneck,0.3,missing,iou_water,5,0.4642,0.0695,True
+official,bottleneck,0.3,missing,miou,5,0.1303,0.0125,True
+official,bottleneck,0.3,present,iou_agricultural land,5,-0.0061,0.0052,False
+official,bottleneck,0.3,present,iou_bare soil,5,-0.0118,0.0227,False
+official,bottleneck,0.3,present,iou_brushwood,5,-0.028,0.0174,False
+official,bottleneck,0.3,present,iou_building,5,-0.0111,0.0045,True
+official,bottleneck,0.3,present,iou_coniferous,5,-0.0104,0.0103,True
+official,bottleneck,0.3,present,iou_deciduous,5,-0.0015,0.0048,False
+official,bottleneck,0.3,present,iou_herbaceous vegetation,5,-0.0194,0.0201,True
+official,bottleneck,0.3,present,iou_impervious surface,5,-0.0095,0.0042,False
+official,bottleneck,0.3,present,iou_pervious surface,5,-0.0018,0.0135,False
+official,bottleneck,0.3,present,iou_vineyard,5,0.0357,0.0342,False
+official,bottleneck,0.3,present,iou_water,5,-0.0166,0.0179,False
+official,bottleneck,0.3,present,miou,5,-0.0073,0.002,True
+official,early,0.3,missing,iou_agricultural land,3,0.2918,0.2013,True
+official,early,0.3,missing,iou_bare soil,3,0.175,0.0449,True
+official,early,0.3,missing,iou_brushwood,3,0.0541,0.0176,True
+official,early,0.3,missing,iou_building,3,0.0276,0.0036,True
+official,early,0.3,missing,iou_coniferous,3,0.3876,0.0308,True
+official,early,0.3,missing,iou_deciduous,3,0.1264,0.0266,True
+official,early,0.3,missing,iou_herbaceous vegetation,3,-0.0076,0.0424,False
+official,early,0.3,missing,iou_impervious surface,3,0.0771,0.0095,True
+official,early,0.3,missing,iou_pervious surface,3,0.0684,0.0265,True
+official,early,0.3,missing,iou_vineyard,3,0.093,0.0345,True
+official,early,0.3,missing,iou_water,3,0.4906,0.039,True
+official,early,0.3,missing,miou,3,0.1622,0.0251,True
+official,early,0.3,present,iou_agricultural land,3,-0.0052,0.0104,False
+official,early,0.3,present,iou_bare soil,3,-0.026,0.0257,False
+official,early,0.3,present,iou_brushwood,3,-0.0414,0.0375,False
+official,early,0.3,present,iou_building,3,-0.015,0.006,True
+official,early,0.3,present,iou_coniferous,3,0.0125,0.0147,False
+official,early,0.3,present,iou_deciduous,3,-0.0006,0.0038,False
+official,early,0.3,present,iou_herbaceous vegetation,3,-0.0189,0.0145,True
+official,early,0.3,present,iou_impervious surface,3,-0.0123,0.0078,True
+official,early,0.3,present,iou_pervious surface,3,-0.0055,0.0188,False
+official,early,0.3,present,iou_vineyard,3,-0.014,0.0815,False
+official,early,0.3,present,iou_water,3,-0.0136,0.0084,True
+official,early,0.3,present,miou,3,-0.0127,0.0109,True
+official,film,0.3,missing,iou_agricultural land,3,0.3485,0.1901,True
+official,film,0.3,missing,iou_bare soil,3,0.2795,0.0627,True
+official,film,0.3,missing,iou_brushwood,3,0.006,0.0055,False
+official,film,0.3,missing,iou_building,3,0.0184,0.0018,True
+official,film,0.3,missing,iou_coniferous,3,0.035,0.0436,False
+official,film,0.3,missing,iou_deciduous,3,0.0118,0.0087,False
+official,film,0.3,missing,iou_herbaceous vegetation,3,-0.0126,0.0294,False
+official,film,0.3,missing,iou_impervious surface,3,0.0165,0.0079,True
+official,film,0.3,missing,iou_pervious surface,3,0.0615,0.0214,True
+official,film,0.3,missing,iou_vineyard,3,0.1475,0.0524,True
+official,film,0.3,missing,iou_water,3,0.1007,0.0127,True
+official,film,0.3,missing,miou,3,0.0921,0.028,True
+official,film,0.3,present,iou_agricultural land,3,-0.0016,0.0032,False
+official,film,0.3,present,iou_bare soil,3,-0.0366,0.0563,False
+official,film,0.3,present,iou_brushwood,3,-0.019,0.018,False
+official,film,0.3,present,iou_building,3,0.0038,0.0018,False
+official,film,0.3,present,iou_coniferous,3,-0.0155,0.0162,False
+official,film,0.3,present,iou_deciduous,3,-0.0011,0.0046,False
+official,film,0.3,present,iou_herbaceous vegetation,3,-0.0056,0.0095,False
+official,film,0.3,present,iou_impervious surface,3,-0.0003,0.0025,False
+official,film,0.3,present,iou_pervious surface,3,-0.0154,0.0262,False
+official,film,0.3,present,iou_vineyard,3,0.0067,0.0128,False
+official,film,0.3,present,iou_water,3,-0.0085,0.0045,False
+official,film,0.3,present,miou,3,-0.0085,0.0054,False
+official,late,0.3,missing,iou_agricultural land,5,0.1517,0.2769,False
+official,late,0.3,missing,iou_bare soil,5,0.1125,0.2156,False
+official,late,0.3,missing,iou_brushwood,5,-0.036,0.0311,False
+official,late,0.3,missing,iou_building,5,0.0023,0.0152,False
+official,late,0.3,missing,iou_coniferous,5,0.004,0.0079,False
+official,late,0.3,missing,iou_deciduous,5,0.0137,0.0053,False
+official,late,0.3,missing,iou_herbaceous vegetation,5,-0.0071,0.0198,False
+official,late,0.3,missing,iou_impervious surface,5,0.103,0.2143,False
+official,late,0.3,missing,iou_pervious surface,5,0.0312,0.0647,False
+official,late,0.3,missing,iou_vineyard,5,0.0111,0.0102,False
+official,late,0.3,missing,iou_water,5,0.0164,0.0136,False
+official,late,0.3,missing,miou,5,0.0366,0.0245,False
+official,late,0.3,present,iou_agricultural land,5,0.0006,0.0039,False
+official,late,0.3,present,iou_bare soil,5,0.0059,0.0116,False
+official,late,0.3,present,iou_brushwood,5,-0.0249,0.0079,False
+official,late,0.3,present,iou_building,5,-0.0114,0.0128,False
+official,late,0.3,present,iou_coniferous,5,-0.0124,0.0164,False
+official,late,0.3,present,iou_deciduous,5,0.0038,0.0042,False
+official,late,0.3,present,iou_herbaceous vegetation,5,-0.015,0.0073,False
+official,late,0.3,present,iou_impervious surface,5,-0.0038,0.003,False
+official,late,0.3,present,iou_pervious surface,5,-0.0272,0.0201,False
+official,late,0.3,present,iou_vineyard,5,-0.0382,0.0733,False
+official,late,0.3,present,iou_water,5,-0.014,0.0137,False
+official,late,0.3,present,miou,5,-0.0124,0.0093,True
+official,late,0.5,missing,iou_agricultural land,3,0.0411,0.0106,False
+official,late,0.5,missing,iou_bare soil,3,0.1352,0.0762,False
+official,late,0.5,missing,iou_brushwood,3,-0.0472,0.0418,False
+official,late,0.5,missing,iou_building,3,0.0036,0.015,False
+official,late,0.5,missing,iou_coniferous,3,0.1505,0.1784,False
+official,late,0.5,missing,iou_deciduous,3,0.0643,0.0712,True
+official,late,0.5,missing,iou_herbaceous vegetation,3,-0.018,0.0324,False
+official,late,0.5,missing,iou_impervious surface,3,0.0107,0.0106,False
+official,late,0.5,missing,iou_pervious surface,3,0.0139,0.0743,False
+official,late,0.5,missing,iou_vineyard,3,-0.2152,0.4482,False
+official,late,0.5,missing,iou_water,3,0.2325,0.4008,False
+official,late,0.5,missing,miou,3,0.0338,0.1034,False
+official,late,0.5,present,iou_agricultural land,3,0.0032,0.0015,False
+official,late,0.5,present,iou_bare soil,3,0.0039,0.0133,False
+official,late,0.5,present,iou_brushwood,3,-0.045,0.0105,True
+official,late,0.5,present,iou_building,3,-0.0102,0.0083,False
+official,late,0.5,present,iou_coniferous,3,-0.0266,0.0401,False
+official,late,0.5,present,iou_deciduous,3,0.0097,0.0068,False
+official,late,0.5,present,iou_herbaceous vegetation,3,-0.0196,0.0253,True
+official,late,0.5,present,iou_impervious surface,3,-0.0088,0.0073,False
+official,late,0.5,present,iou_pervious surface,3,-0.0221,0.02,False
+official,late,0.5,present,iou_vineyard,3,-0.2324,0.4313,False
+official,late,0.5,present,iou_water,3,-0.0328,0.0274,True
+official,late,0.5,present,miou,3,-0.0346,0.0503,False

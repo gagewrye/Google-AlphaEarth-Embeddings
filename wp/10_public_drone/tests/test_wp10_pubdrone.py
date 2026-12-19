@@ -272,9 +272,9 @@ def test_queue_order_and_memory_helpers():
     import os
     phases = [p for p, _ in queue_lc.jobs()]
     order = list(dict.fromkeys(phases))
-    assert order == ["P1", "P2a", "P5", "P5s2", "P2b", "P7", "P2c", "P4", "P6", "F1", "F2", "F1d", "F3"]
+    assert order == ["P1", "P2a", "P5", "P5s2", "P2b", "P7", "P2c", "P4", "P6", "F1", "F2", "F1d", "F3", "F4", "F5"]
     f = [j for p, j in queue_lc.jobs() if p.startswith("F")]
-    assert len(f) == 36 and sum("--aux-dropout" in j for j in f) == 12 and all("--note" in j for j in f)
+    assert len(f) == 36 + 10 + 5 and sum("--aux-dropout" in j for j in f) == 12 + 4 + 5 and all("--note" in j for j in f)
     ws, pv, n = winmem.tree_memory(os.getpid())
     assert n >= 1 and ws > 0 and pv > 0 and winmem.available_bytes() > 0
 
@@ -392,3 +392,8 @@ def test_report_fusion_pairs_by_seed_with_wp9_clear_rule(tmp_path):
     rf.main(["--config", str(tmp_path / "c.yaml"), "--tag", "t", "--seeds"])
     sd = list(csv.DictReader(open(res / "lc_fusion_seeds_t.csv")))
     assert len(sd) == 3 * 3 + 2 * 3 * 2 * 3                         # image only: present x 3 metrics; late x2: 2 variants
+    from pubdrone.analyse_lc import load_runs
+    wt = rf.water_table(load_runs(res / "runs_lc"), cls="b")
+    assert len(wt) == 2 * 3 * 2 and all(0 <= r["water_recall"] <= 1 for r in wt)   # 2 late arms x 3 seeds x 2 variants
+    m = [r for r in wt if r["dropout"] == 0 and r["variant"] == "missing" and r["seed"] == 0][0]
+    assert abs(m["water_recall"] - 0.78) < 1e-9 and m["water_mostly_predicted_as"] == "b"
