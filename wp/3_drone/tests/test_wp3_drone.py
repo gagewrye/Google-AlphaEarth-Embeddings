@@ -258,3 +258,49 @@ def test_fit_split_holds_the_region_out(tmp_path):
     assert cls.tolist() == [1, 6] and proba.shape == (2, 11)
     (_, pooled, res), = train_models.fit_split(df, None, ["logreg"], 0, cfg)
     assert pooled["train_regions"] == ["ra", "rb", "rc"] and res["test_on"] == "validation_blocks"
+
+
+# ------------------------------------------------------------------ canopy lead
+def test_canopy_indices_threshold_and_variants():
+    from drone_val import canopy
+    s2 = np.full((13, 4 + 128, 4 + 128), 0.1, np.float32)
+    s2[canopy.B8] = 0.4                       # NDVI = (0.4 - 0.1) / 0.5 = 0.6
+    s2[canopy.B3, 64, 64] = np.nan
+    nd, mn = canopy.indices(s2, margin=64)
+    assert nd.shape == (4, 4) and np.isnan(nd[0, 0]) and nd[1, 1] == pytest.approx(0.6)
+    assert mn[1, 1] == pytest.approx(0.0)
+    rng = np.random.default_rng(0)
+    y = np.r_[np.full(500, 1), np.full(500, 4), np.full(100, 8)]
+    ndvi = np.r_[rng.uniform(0.45, 0.9, 500), rng.uniform(-0.3, 0.35, 500), rng.uniform(0.5, 0.9, 100)]
+    t, j = canopy.youden_threshold(ndvi, y)
+    assert 0.35 <= t <= 0.45 and j == pytest.approx(1.0)
+    y = np.array([1, 1, 1, 1, 4, 8], np.uint8)
+    ndvi = np.array([0.7, 0.1, 0.1, np.nan, 0.0, 0.0], np.float32)
+    mndwi = np.array([0.0, 0.3, -0.2, 0.5, 0.5, 0.5], np.float32)
+    assert canopy.apply_variant(y, ndvi, mndwi, "original").tolist() == y.tolist()
+    assert canopy.apply_variant(y, ndvi, mndwi, "mask@0.4").tolist() == [1, 255, 255, 1, 4, 8]
+    assert canopy.apply_variant(y, ndvi, mndwi, "relabel@0.4").tolist() == [1, 4, 3, 1, 4, 8]
+
+
+def test_canopy_draw_and_mlp(tmp_path):
+    from drone_val import canopy
+    rng = np.random.default_rng(1)
+    centers = {1: rng.normal(size=64), 4: rng.normal(size=64)}
+    paths, s2 = [], []
+    for i in range(3):
+        y = rng.choice([1, 4, 255], size=(8, 8)).astype(np.uint8)
+        x = np.zeros((64, 8, 8), np.float32)
+        for c, v in centers.items():
+            x[:, y == c] = v[:, None]
+        np.savez(tmp_path / f"c{i}.npz", x=x.astype(np.float16), y=y)
+        s = np.full((13, 8 + 128, 8 + 128), 0.1, np.float32)
+        s[canopy.B8, 64:72, 64:72] = np.where(y == 1, 0.5, 0.05)
+        np.savez(tmp_path / f"s{i}.npz", x=s)
+        paths.append(str(tmp_path / f"c{i}.npz")); s2.append(str(tmp_path / f"s{i}.npz"))
+    X, Y, N, M = canopy.draw(paths, s2, 60, np.random.default_rng(0))
+    assert len(Y) == len(X) == len(N) and set(Y) <= {1, 4}
+    assert (N[Y == 1] > 0.5).all() and (N[Y == 4] < 0).all()        # NDVI travels with its pixel
+    Xn = (X.astype(np.float32) + rng.normal(scale=0.1, size=X.shape)).repeat(20, 0)
+    b = canopy.fit_bundle("mlp_bn_do", 0, Xn, Y.repeat(20), None)
+    cls, proba = score.predict(b, np.stack([centers[1], centers[4]]).astype(np.float32))
+    assert cls.tolist() == [1, 4]

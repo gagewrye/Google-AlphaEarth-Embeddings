@@ -55,3 +55,9 @@ block_deg: 0.1
 val_frac: 0.15
 wandb_project: alphaearth-mangrove-paper
 wandb_group: wp3
+
+# Other global products on the same cells (drone_val/products.py). The NDVI rows read WP8's
+# per-cell Sentinel-2 cache and its transferred thresholds (read-only; skipped when absent).
+products:
+  s2_dir: "A:/Desktop/AlphaEarth/wt/wp8/wp/8_risk_factors/data/drone"
+  ndvi_thresholds: "A:/Desktop/AlphaEarth/wt/wp8/wp/8_risk_factors/results/drone_threshold.json"
