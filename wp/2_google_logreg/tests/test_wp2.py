@@ -239,3 +239,45 @@ def test_tables_and_summary(synthetic_root, tmp_path):
     tl = make_tables.table_lowshot(agg)
     assert len(tl) == 6 and set(tl.n_per_class) == {1, 10}
     assert "canada_crops_coarse" in make_tables.md_max(tm) and "aster_ged" in make_tables.md_lowshot(tl)
+
+
+def test_lead_year_shift_and_openet_month(synthetic_root, tmp_path):
+    from aef_eval import lead_checks
+    root, emb = synthetic_root
+    names = ("canada_crops_coarse", "aster_ged")
+    req = lead_checks.shift_requests(root, names)
+    assert set(req.year) == {2018, 2020} | {2018}          # 2019 +-1; 2017 + 1 (2016 is out of range)
+    # neighbouring-year embeddings: same vectors plus noise for 2018/2020
+    rng = np.random.default_rng(6)
+    extra = []
+    for y in (2018, 2020):
+        e = emb[emb.year.isin([2017, 2019])].copy()
+        e = e[e.year + (1 if y == 2018 else 1) == y] if y == 2020 else e[e.year == 2017].assign(year=2018)
+        e = e.assign(year=y)
+        e[BANDS] = e[BANDS].to_numpy() + 0.01 * rng.normal(size=(len(e), 64)).astype("float32")
+        extra.append(e)
+    e = emb[emb.year == 2019].assign(year=2018)
+    allemb = pd.concat([emb] + extra + [e], ignore_index=True).drop_duplicates(["x", "y", "year"])
+    fig = pd.DataFrame([dict(dataset=d, model=m, value=0.5) for d in names for m in ("knn1", "knn3", "linear")])
+    fig.to_csv(tmp_path / "fig.csv", index=False)
+    out = lead_checks.run_years(root, allemb, tmp_path / "fig.csv", names=names)
+    got = out.dropna(subset=["model"])
+    assert set(got.dataset) == set(names) and (got.delta.abs() < 0.2).all()
+    assert out[(out.dataset == "aster_ged") & (out["shift"] == -1)].note.notna().all()
+
+    # OpenET-like task: the label depends on the month and on the embedding
+    n = 600
+    X = blobs(1, n, rng)[0]
+    month = rng.integers(1, 13, n)
+    y = 50 + 40 * np.sin(2 * np.pi * (month - 1) / 12) + 100 * X[:, 0] + rng.normal(size=n)
+    x, yy = rng.uniform(-110, -100, n).round(6), rng.uniform(35, 45, n).round(6)
+    start = np.array([int(pd.Timestamp(f"2020-{m:02d}-01").value // 10**6) for m in month])
+    p = Path(root) / datasets.SPECS["openet_ensemble"].path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({"x": x, "y": yy, "label": y, "partition": 0, "split": np.where(np.arange(n) < 300, "train", "test"),
+                  "valid_time_start_ms": start, "valid_time_end_ms": start + 86400000 * 28}).to_csv(p, index=False)
+    e = pd.DataFrame(X, columns=BANDS)
+    e.insert(0, "year", 2020), e.insert(0, "y", yy), e.insert(0, "x", x)
+    r = lead_checks.run_openet(root, e).set_index(["model", "features"]).r2
+    assert r[("ridge_cv", "embedding + month one-hot")] > r[("linear_lstsq", "embedding")] + 0.1
+    assert r[("ridge_cv", "embedding + month one-hot")] > 0.8

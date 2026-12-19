@@ -70,12 +70,17 @@ def pull_with_retry(ee, pts, year, epsg, tries=7):
 
 
 def run(root, out, workers=3, names=None, limit=None):
+    return run_requests(point_requests(root, names), out, workers, limit)
+
+
+def run_requests(req, out, workers=3, limit=None):
+    """Sample an explicit table of (x, y, year) requests into `out` (its own cache directory)."""
     import ee
     ee.Initialize(project=PROJECT)
     out = Path(out)
     cache = out / "cache"
     cache.mkdir(parents=True, exist_ok=True)
-    batches = plan_batches(point_requests(root, names))
+    batches = plan_batches(req)
     todo = [k for k in batches if not (cache / f"{k}.parquet").exists()]
     # smallest (year, zone) groups first, so the two LUCAS evaluations (2018, Europe: half of all
     # points) come last and the other thirteen can be evaluated while they finish

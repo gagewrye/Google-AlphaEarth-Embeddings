@@ -14,7 +14,9 @@ tasks tuned ridge does not beat kNN.
 
 Only 6 evaluations reproduce Google's reported numbers within 2 points for all three of Google's
 probes, so "beats Google's reported score" can be claimed only there (4 of those 6 are wins). The
-other 9 gaps are listed with what is known about each; several are not explained.
+other 9 gaps were followed up (see the lead section): our year mapping is ruled out for the 7 it could be tested on (the other 2 were not tested), 3 are
+explained with a test, 5 fit documented differences that the release cannot test, and 1 (ASTER)
+is unexplained.
 
 Run on 2026-12-16 from commit `ebd1a9f` (results are stamped with it). Everything below is
 measured by the scripts in this folder unless it says otherwise.
@@ -112,6 +114,81 @@ linear probe with or without an intercept moves classification scores by at most
 breaking kNN (k=3) ties by lowest class index instead of nearest neighbour changes scores by −1.2
 to +0.1 points. Neither accounts for a gap above, apart from ASTER's linear probe.
 
+## Lead: are the reproduction gaps caused by our own choices?
+
+Follow-up run on 2026-12-16/17 (`aef_eval/lead_checks.py`; lead note in `leads/`). It rules out our
+year mapping as the cause for the seven gaps where a year shift could be run, explains three of the nine gaps and leaves one unexplained.
+
+### Where each evaluation stands
+
+| Status | Evaluations | Basis |
+|---|---|---|
+| **Reproduces within 2 points** (6) | descals, glance, lcmap_lc, lcmap_lcc, lucas_lu, us_trees | `results/table_max.csv` |
+| **Gap explained by a stated cause, with a test** (3) | openet_ensemble; canada_crops_coarse, canada_crops_fine | OpenET: labels are monthly and the annual embedding carries no month; adding the label month restores R² to 0.51-0.72 (below). Canada: the paper's embeddings were built from the 12 months *ending* on the survey date, so they saw little of the surveyed season; ours see the whole calendar year. Replacing our embedding with the previous year's brings the scores to within 0.8-3.9 points of the paper's (from +11 to +23 on the same rows). That is a stand-in for the paper's input period, not the same thing. |
+| **Gap consistent with documented differences, not testable from the release** (5) | lucas_lc, lcmap_lu, lcmap_luc, africa_crop_mask, ethiopia_crops | lucas_lc (+2.6 linear): single-date label against a calendar-year embedding. lcmap_lu (−2.3), lcmap_luc (−4.8 kNN1, 691 test points, about 2 combined sd) and africa_crop_mask (+2.4 linear): annual labels in both, so only the model version (v2.0 in the paper, v2.1 released) differs. ethiopia_crops (−12 kNN1): the released split (574 / 1,956) is not the paper's (873 / 1,657). None moves toward the paper when the year is shifted. |
+| **Gap unexplained** (1) | aster_ged | kNN R² is 11-13 points above the paper and MAE lower (table below). Same year, same annual period; shifting the year changes R² by under 0.01. The model version is the only documented difference left, and nothing here tests it. |
+
+### 1. Year choice
+
+Google's three probes at the max trial, with each row's embedding taken from the calendar year
+before or after the one used in the main run; base and shifted scores use the same rows and
+training draws (seed 0; lucas_lc on all 12,000 train rows and a fixed 20,000-row test subset).
+185,797 extra point-years were pulled. Source: `results/lead_year_sensitivity.csv`.
+
+| Evaluation | Change in score, previous year (kNN1 / kNN3 / linear) | Change in score, next year | Gap to the paper: our year → previous year (linear) |
+|---|---|---|---|
+| canada_crops_coarse | −0.199 / −0.201 / −0.175 | −0.154 / −0.155 / −0.142 | +0.183 → +0.008 |
+| canada_crops_fine | −0.161 / −0.158 / −0.131 | −0.144 / −0.142 / −0.130 | +0.113 → −0.018 |
+| lucas_lc | −0.088 / −0.090 / −0.057 | −0.075 / −0.088 / −0.061 | +0.023 → −0.034 |
+| ethiopia_crops | −0.028 / −0.005 / −0.036 | −0.028 / −0.005 / −0.051 | +0.013 → −0.023 |
+| aster_ged | 2016 is not in the product | −0.007 / +0.001 / −0.002 | n/a |
+| lcmap_lu | +0.004 / +0.006 / −0.001 | −0.009 / −0.003 / −0.009 | −0.015 → −0.016 |
+| lcmap_luc | −0.054 / −0.067 / −0.050 | +0.013 / +0.024 / −0.007 | −0.037 → −0.088 |
+
+The year we mapped to is the right one wherever the year matters: crop and single-date land-cover
+scores fall by 6 to 20 points with either neighbouring year, and nothing improves by more than 2.4
+points (lcmap_luc kNN3, next year, on 691 test points). Rows labelled 2017 have no previous year
+in the product, so the previous-year column uses 76-80% of the rows for Canada and LCMAP. No label
+period in these seven evaluations straddles two calendar years (single dates or Jan-to-Jan years),
+so there was no "both years" case to run.
+
+### 2. OpenET with the label month (what the annual product can recover; not a reproduction)
+
+Max trial (3,000 training labels), test split of 32,683. Source: `results/lead_openet_month.csv`.
+
+| Probe | Features | R² | MAE (mm) |
+|---|---|---|---|
+| Google linear (paper, Figures S17/S18) | month-specific embedding | 0.576 | 22.2 |
+| Least squares | annual embedding | −0.135 | 37.4 |
+| Least squares | month one-hot only (no embedding) | 0.042 | 32.9 |
+| Least squares | annual embedding + month one-hot | 0.514 | 24.5 |
+| Ridge, CV-tuned | annual embedding + month one-hot | 0.516 | 24.4 |
+| kNN k=3 | annual embedding, neighbours from the same month | 0.604 | 20.1 |
+| Ridge, CV-tuned | annual embedding × seasonal harmonics + month one-hot | 0.716 | 16.8 |
+
+### 3. ASTER emissivity
+
+Google's values are measured from Figures S17 and S18 with the figure reader
+(`google_reported_mae.csv`). Source: `results/lead_aster.csv`.
+
+| Probe | R² ours / Google | MAE ours / Google |
+|---|---|---|
+| kNN k=1 | 0.762 / 0.632 | 0.027 / 0.035 |
+| kNN k=3 | 0.826 / 0.720 | 0.024 / 0.030 |
+| Least squares, with intercept | 0.804 / 0.335 | 0.026 / 0.045 |
+| Least squares, no intercept | −0.261 / 0.335 | 0.064 / 0.045 |
+
+Neither linear variant matches Google's bar, so the intercept does not explain the linear gap, and
+the kNN gap stays unexplained.
+
+### 4. Housekeeping
+
+- `run_all.sh` was run end to end as one command into `results_rerun/` (cached embeddings, 2
+  workers). Every number in `table_max.csv`, `table_lowshot.csv`, `repro_checks.csv` and
+  `one_label_c_sensitivity.csv` matches the committed files to within 1e-6.
+- W&B group `wp2` holds 45 runs with 45 distinct names (15 evaluations × 3 seeds); nothing is
+  logged twice.
+
 ## Protocol
 
 **Datasets.** All 15 evaluations were obtained; none is substituted. They come in one archive:
@@ -201,6 +278,9 @@ PY=/a/anaconda3/envs/gee/python.exe bash run_all.sh
 #   python -m aef_eval.make_tables
 #   python -m aef_eval.sensitivity --repeats 200 --jobs 3
 #   python -m aef_eval.repro_checks
+# lead checks (after the above):
+#   python -m aef_eval.lead_checks pull && python -m aef_eval.lead_checks years
+#   python -m aef_eval.lead_checks openet && python -m aef_eval.lead_checks aster
 PYTHONPATH=../../src python -m pytest tests -q
 ```
 
