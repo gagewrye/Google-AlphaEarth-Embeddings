@@ -91,6 +91,10 @@ def stage(name, cfg, a):
         p, designs = ("0.3", ("late", "film", "bottleneck")) if name == "r7_dropout8" else ("0.5", ("late",))
         return [["@train8", "--split", sp, "--arm", "drone_ae", "--seed", str(s), "--fusion", f, "--aux-dropout", p, "--note", R7_NOTE] + R7
                 for s in seeds for f in designs for sp in cfg["splits8"]]
+    if name == "r7_early":             # coordinator's addition: early (full-channel) fusion with dropout 0.3
+        return [["@train8", "--split", sp, "--arm", "drone_ae", "--seed", str(s), "--fusion", "early", "--aux-dropout", "0.3",
+                 "--note", R7_NOTE + " Addition r7b: early fusion, for comparison with the public-data result."] + R7
+                for s in seeds for sp in cfg["splits8"]]
     if name == "t_eval":               # every checkpoint at every year 2017-2025 (fusion.temporal)
         return [["@temporal", "--task", t] for t in ("eight", "binary")]
     raise SystemExit(f"unknown stage {name}")

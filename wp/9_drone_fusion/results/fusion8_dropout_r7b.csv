@@ -1,0 +1,649 @@
+split,site,design,dropout,variant,metric,seeds,mean,sd,drone,drone_sd,vs_drone,vs_drone_sd,vs_drone_clear
+to_baja,la_paz,bottleneck,0.0,missing,iou_bare soil / mud,3,0.4439,0.1385,0.4889,0.0659,-0.045,0.1442,False
+to_baja,la_paz,bottleneck,0.0,missing,iou_low vegetation,3,0.146,0.0568,0.1603,0.0089,-0.0143,0.0655,False
+to_baja,la_paz,bottleneck,0.0,missing,iou_mangrove,3,0.6395,0.0655,0.7197,0.0775,-0.0802,0.1118,False
+to_baja,la_paz,bottleneck,0.0,missing,iou_water,3,0.1837,0.0529,0.1956,0.023,-0.0119,0.0578,False
+to_baja,la_paz,bottleneck,0.0,missing,miou,3,0.3533,0.0425,0.3911,0.002,-0.0378,0.0437,False
+to_baja,la_paz,bottleneck,0.0,present,iou_bare soil / mud,3,0.7393,0.06,0.4889,0.0659,0.2505,0.123,True
+to_baja,la_paz,bottleneck,0.0,present,iou_low vegetation,3,0.1892,0.0652,0.1603,0.0089,0.0289,0.0741,False
+to_baja,la_paz,bottleneck,0.0,present,iou_mangrove,3,0.8233,0.0197,0.7197,0.0775,0.1037,0.0822,True
+to_baja,la_paz,bottleneck,0.0,present,iou_water,3,0.5,0.1355,0.1956,0.023,0.3044,0.1583,True
+to_baja,la_paz,bottleneck,0.0,present,miou,3,0.563,0.0346,0.3911,0.002,0.1719,0.0361,True
+to_baja,la_paz,bottleneck,0.3,missing,iou_bare soil / mud,3,0.5067,0.0681,0.4889,0.0659,0.0178,0.1104,False
+to_baja,la_paz,bottleneck,0.3,missing,iou_low vegetation,3,0.1618,0.0354,0.1603,0.0089,0.0015,0.044,False
+to_baja,la_paz,bottleneck,0.3,missing,iou_mangrove,3,0.618,0.0552,0.7197,0.0775,-0.1016,0.1326,False
+to_baja,la_paz,bottleneck,0.3,missing,iou_water,3,0.2105,0.0333,0.1956,0.023,0.0149,0.049,False
+to_baja,la_paz,bottleneck,0.3,missing,miou,3,0.3743,0.0284,0.3911,0.002,-0.0169,0.0299,False
+to_baja,la_paz,bottleneck,0.3,present,iou_bare soil / mud,3,0.7045,0.085,0.4889,0.0659,0.2156,0.1451,True
+to_baja,la_paz,bottleneck,0.3,present,iou_low vegetation,3,0.1697,0.0941,0.1603,0.0089,0.0094,0.1005,False
+to_baja,la_paz,bottleneck,0.3,present,iou_mangrove,3,0.7327,0.0547,0.7197,0.0775,0.0131,0.1317,False
+to_baja,la_paz,bottleneck,0.3,present,iou_water,3,0.41,0.134,0.1956,0.023,0.2144,0.1555,True
+to_baja,la_paz,bottleneck,0.3,present,miou,3,0.5042,0.049,0.3911,0.002,0.1131,0.051,True
+to_baja,la_paz,early,0.0,missing,iou_bare soil / mud,3,0.5066,0.1359,0.4889,0.0659,0.0177,0.1775,False
+to_baja,la_paz,early,0.0,missing,iou_low vegetation,3,0.1386,0.0204,0.1603,0.0089,-0.0217,0.0181,True
+to_baja,la_paz,early,0.0,missing,iou_mangrove,3,0.6469,0.0544,0.7197,0.0775,-0.0728,0.0524,False
+to_baja,la_paz,early,0.0,missing,iou_water,3,0.2373,0.0794,0.1956,0.023,0.0418,0.0956,False
+to_baja,la_paz,early,0.0,missing,miou,3,0.3824,0.0716,0.3911,0.002,-0.0088,0.0736,False
+to_baja,la_paz,early,0.0,present,iou_bare soil / mud,3,0.6079,0.1442,0.4889,0.0659,0.1191,0.207,False
+to_baja,la_paz,early,0.0,present,iou_low vegetation,3,0.1241,0.0496,0.1603,0.0089,-0.0362,0.0475,False
+to_baja,la_paz,early,0.0,present,iou_mangrove,3,0.6689,0.2009,0.7197,0.0775,-0.0508,0.1354,False
+to_baja,la_paz,early,0.0,present,iou_water,3,0.4857,0.1607,0.1956,0.023,0.2901,0.1507,True
+to_baja,la_paz,early,0.0,present,miou,3,0.4717,0.0688,0.3911,0.002,0.0805,0.069,True
+to_baja,la_paz,early,0.3,missing,iou_bare soil / mud,3,0.5042,0.0405,0.4889,0.0659,0.0153,0.0265,False
+to_baja,la_paz,early,0.3,missing,iou_low vegetation,3,0.1518,0.0117,0.1603,0.0089,-0.0086,0.0096,False
+to_baja,la_paz,early,0.3,missing,iou_mangrove,3,0.6728,0.0462,0.7197,0.0775,-0.0468,0.1236,False
+to_baja,la_paz,early,0.3,missing,iou_water,3,0.2149,0.0213,0.1956,0.023,0.0193,0.0105,False
+to_baja,la_paz,early,0.3,missing,miou,3,0.3859,0.0246,0.3911,0.002,-0.0052,0.0241,False
+to_baja,la_paz,early,0.3,present,iou_bare soil / mud,3,0.5324,0.0846,0.4889,0.0659,0.0435,0.1498,False
+to_baja,la_paz,early,0.3,present,iou_low vegetation,3,0.2381,0.0777,0.1603,0.0089,0.0777,0.0711,True
+to_baja,la_paz,early,0.3,present,iou_mangrove,3,0.7148,0.0507,0.7197,0.0775,-0.0049,0.0633,False
+to_baja,la_paz,early,0.3,present,iou_water,3,0.2626,0.0616,0.1956,0.023,0.067,0.0836,False
+to_baja,la_paz,early,0.3,present,miou,3,0.437,0.0592,0.3911,0.002,0.0458,0.0601,False
+to_baja,la_paz,film,0.0,missing,iou_bare soil / mud,3,0.3766,0.0907,0.4889,0.0659,-0.1122,0.0826,True
+to_baja,la_paz,film,0.0,missing,iou_low vegetation,3,0.1145,0.0326,0.1603,0.0089,-0.0458,0.0405,True
+to_baja,la_paz,film,0.0,missing,iou_mangrove,3,0.6432,0.0678,0.7197,0.0775,-0.0764,0.0964,False
+to_baja,la_paz,film,0.0,missing,iou_water,3,0.1542,0.0207,0.1956,0.023,-0.0414,0.0235,True
+to_baja,la_paz,film,0.0,missing,miou,3,0.3222,0.0229,0.3911,0.002,-0.0689,0.0234,True
+to_baja,la_paz,film,0.0,present,iou_bare soil / mud,3,0.6509,0.069,0.4889,0.0659,0.162,0.0889,True
+to_baja,la_paz,film,0.0,present,iou_low vegetation,3,0.1393,0.0405,0.1603,0.0089,-0.0211,0.0435,False
+to_baja,la_paz,film,0.0,present,iou_mangrove,3,0.7336,0.0767,0.7197,0.0775,0.0139,0.0908,False
+to_baja,la_paz,film,0.0,present,iou_water,3,0.3059,0.068,0.1956,0.023,0.1103,0.0721,True
+to_baja,la_paz,film,0.0,present,miou,3,0.4574,0.0252,0.3911,0.002,0.0663,0.0271,True
+to_baja,la_paz,film,0.3,missing,iou_bare soil / mud,3,0.4681,0.0853,0.4889,0.0659,-0.0207,0.1301,False
+to_baja,la_paz,film,0.3,missing,iou_low vegetation,3,0.138,0.0187,0.1603,0.0089,-0.0223,0.0256,False
+to_baja,la_paz,film,0.3,missing,iou_mangrove,3,0.5928,0.0732,0.7197,0.0775,-0.1269,0.1459,False
+to_baja,la_paz,film,0.3,missing,iou_water,3,0.1925,0.0387,0.1956,0.023,-0.0031,0.0522,False
+to_baja,la_paz,film,0.3,missing,miou,3,0.3479,0.0245,0.3911,0.002,-0.0432,0.0262,True
+to_baja,la_paz,film,0.3,present,iou_bare soil / mud,3,0.5863,0.111,0.4889,0.0659,0.0974,0.1369,False
+to_baja,la_paz,film,0.3,present,iou_low vegetation,3,0.1484,0.036,0.1603,0.0089,-0.0119,0.0402,False
+to_baja,la_paz,film,0.3,present,iou_mangrove,3,0.6854,0.0457,0.7197,0.0775,-0.0343,0.1085,False
+to_baja,la_paz,film,0.3,present,iou_water,3,0.2664,0.0918,0.1956,0.023,0.0708,0.0996,False
+to_baja,la_paz,film,0.3,present,miou,3,0.4216,0.0491,0.3911,0.002,0.0305,0.051,False
+to_baja,la_paz,late,0.0,missing,iou_bare soil / mud,3,0.6421,0.0378,0.4889,0.0659,0.1532,0.0872,True
+to_baja,la_paz,late,0.0,missing,iou_low vegetation,3,0.1026,0.0139,0.1603,0.0089,-0.0577,0.0204,True
+to_baja,la_paz,late,0.0,missing,iou_mangrove,3,0.5618,0.0592,0.7197,0.0775,-0.1579,0.0306,True
+to_baja,la_paz,late,0.0,missing,iou_water,3,0.2853,0.0484,0.1956,0.023,0.0897,0.068,True
+to_baja,la_paz,late,0.0,missing,miou,3,0.3979,0.0272,0.3911,0.002,0.0068,0.0287,False
+to_baja,la_paz,late,0.0,present,iou_bare soil / mud,3,0.6526,0.0484,0.4889,0.0659,0.1637,0.1104,True
+to_baja,la_paz,late,0.0,present,iou_low vegetation,3,0.118,0.0333,0.1603,0.0089,-0.0423,0.0293,True
+to_baja,la_paz,late,0.0,present,iou_mangrove,3,0.8151,0.0314,0.7197,0.0775,0.0954,0.0471,True
+to_baja,la_paz,late,0.0,present,iou_water,3,0.3039,0.0513,0.1956,0.023,0.1083,0.0733,True
+to_baja,la_paz,late,0.0,present,miou,3,0.4724,0.0353,0.3911,0.002,0.0813,0.0363,True
+to_baja,la_paz,late,0.3,missing,iou_bare soil / mud,3,0.4975,0.0954,0.4889,0.0659,0.0086,0.0725,False
+to_baja,la_paz,late,0.3,missing,iou_low vegetation,3,0.0904,0.0447,0.1603,0.0089,-0.0699,0.0501,True
+to_baja,la_paz,late,0.3,missing,iou_mangrove,3,0.6014,0.0367,0.7197,0.0775,-0.1183,0.0518,True
+to_baja,la_paz,late,0.3,missing,iou_water,3,0.2022,0.0551,0.1956,0.023,0.0066,0.0339,False
+to_baja,la_paz,late,0.3,missing,miou,3,0.3479,0.0284,0.3911,0.002,-0.0432,0.0272,True
+to_baja,la_paz,late,0.3,present,iou_bare soil / mud,3,0.5235,0.103,0.4889,0.0659,0.0346,0.0678,False
+to_baja,la_paz,late,0.3,present,iou_low vegetation,3,0.2224,0.1006,0.1603,0.0089,0.0621,0.0938,False
+to_baja,la_paz,late,0.3,present,iou_mangrove,3,0.8069,0.0646,0.7197,0.0775,0.0872,0.02,True
+to_baja,la_paz,late,0.3,present,iou_water,3,0.2192,0.0647,0.1956,0.023,0.0236,0.0454,False
+to_baja,la_paz,late,0.3,present,miou,3,0.443,0.0375,0.3911,0.002,0.0519,0.0357,True
+to_baja,la_paz,late,0.5,missing,iou_bare soil / mud,3,0.5148,0.0404,0.4889,0.0659,0.0259,0.0363,False
+to_baja,la_paz,late,0.5,missing,iou_low vegetation,3,0.1236,0.041,0.1603,0.0089,-0.0367,0.0498,False
+to_baja,la_paz,late,0.5,missing,iou_mangrove,3,0.6537,0.0488,0.7197,0.0775,-0.066,0.0574,False
+to_baja,la_paz,late,0.5,missing,iou_water,3,0.2065,0.0298,0.1956,0.023,0.0109,0.0084,False
+to_baja,la_paz,late,0.5,missing,miou,3,0.3746,0.0265,0.3911,0.002,-0.0165,0.0247,False
+to_baja,la_paz,late,0.5,present,iou_bare soil / mud,3,0.5306,0.0558,0.4889,0.0659,0.0417,0.0204,False
+to_baja,la_paz,late,0.5,present,iou_low vegetation,3,0.244,0.0879,0.1603,0.0089,0.0836,0.0813,False
+to_baja,la_paz,late,0.5,present,iou_mangrove,3,0.805,0.086,0.7197,0.0775,0.0854,0.0231,False
+to_baja,la_paz,late,0.5,present,iou_water,3,0.2151,0.0473,0.1956,0.023,0.0195,0.0247,False
+to_baja,la_paz,late,0.5,present,miou,3,0.4487,0.0211,0.3911,0.002,0.0576,0.0201,True
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_bare soil / mud,3,0.424,0.072,0.4761,0.0222,-0.0521,0.0523,False
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_building,3,0.303,0.2626,0.4236,0.035,-0.1206,0.2714,False
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_low vegetation,3,0.1835,0.0486,0.2252,0.0322,-0.0416,0.079,False
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_mangrove,3,0.3355,0.145,0.5671,0.1337,-0.2316,0.142,True
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_other tree,3,0.0383,0.0465,0.0542,0.0141,-0.0159,0.0369,False
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_road / impervious,3,0.2103,0.0486,0.2866,0.019,-0.0763,0.0662,True
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,iou_water,3,0.6881,0.1196,0.729,0.0155,-0.0409,0.1265,False
+to_baja,puerto_san_carlos,bottleneck,0.0,missing,miou,3,0.2728,0.0256,0.3452,0.0185,-0.0724,0.0369,True
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_bare soil / mud,3,0.4773,0.0091,0.4761,0.0222,0.0012,0.02,False
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_building,3,0.2911,0.2522,0.4236,0.035,-0.1325,0.263,False
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_low vegetation,3,0.2617,0.029,0.2252,0.0322,0.0365,0.0493,False
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_mangrove,3,0.34,0.0744,0.5671,0.1337,-0.2272,0.0699,True
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_other tree,3,0.0248,0.0022,0.0542,0.0141,-0.0294,0.0121,True
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_road / impervious,3,0.4173,0.0456,0.2866,0.019,0.1307,0.0278,True
+to_baja,puerto_san_carlos,bottleneck,0.0,present,iou_water,3,0.9575,0.0242,0.729,0.0155,0.2285,0.0137,True
+to_baja,puerto_san_carlos,bottleneck,0.0,present,miou,3,0.3462,0.0405,0.3452,0.0185,0.001,0.0459,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_bare soil / mud,3,0.4888,0.0182,0.4761,0.0222,0.0127,0.0357,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_building,3,0.4148,0.0204,0.4236,0.035,-0.0087,0.0201,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_low vegetation,3,0.2142,0.0664,0.2252,0.0322,-0.0109,0.0982,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_mangrove,3,0.4118,0.0437,0.5671,0.1337,-0.1553,0.1772,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_other tree,3,0.0412,0.0121,0.0542,0.0141,-0.013,0.0043,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_road / impervious,3,0.3084,0.0592,0.2866,0.019,0.0218,0.0514,False
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,iou_water,3,0.776,0.0252,0.729,0.0155,0.0471,0.0146,True
+to_baja,puerto_san_carlos,bottleneck,0.3,missing,miou,3,0.3319,0.0176,0.3452,0.0185,-0.0133,0.0359,False
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_bare soil / mud,3,0.5085,0.0066,0.4761,0.0222,0.0324,0.0156,True
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_building,3,0.4141,0.0167,0.4236,0.035,-0.0094,0.0276,False
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_low vegetation,3,0.2341,0.0627,0.2252,0.0322,0.0089,0.0949,False
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_mangrove,3,0.3819,0.0598,0.5671,0.1337,-0.1852,0.1918,False
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_other tree,3,0.0295,0.0049,0.0542,0.0141,-0.0248,0.0129,True
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_road / impervious,3,0.3941,0.047,0.2866,0.019,0.1075,0.0325,True
+to_baja,puerto_san_carlos,bottleneck,0.3,present,iou_water,3,0.9432,0.0259,0.729,0.0155,0.2143,0.0122,True
+to_baja,puerto_san_carlos,bottleneck,0.3,present,miou,3,0.3632,0.0177,0.3452,0.0185,0.018,0.0362,False
+to_baja,puerto_san_carlos,early,0.0,missing,iou_bare soil / mud,3,0.4177,0.0396,0.4761,0.0222,-0.0584,0.0235,True
+to_baja,puerto_san_carlos,early,0.0,missing,iou_building,3,0.4506,0.045,0.4236,0.035,0.0271,0.0797,False
+to_baja,puerto_san_carlos,early,0.0,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,early,0.0,missing,iou_low vegetation,3,0.1908,0.0437,0.2252,0.0322,-0.0343,0.0184,False
+to_baja,puerto_san_carlos,early,0.0,missing,iou_mangrove,3,0.5867,0.2067,0.5671,0.1337,0.0196,0.12,False
+to_baja,puerto_san_carlos,early,0.0,missing,iou_other tree,3,0.0168,0.0118,0.0542,0.0141,-0.0375,0.0155,True
+to_baja,puerto_san_carlos,early,0.0,missing,iou_road / impervious,3,0.2642,0.047,0.2866,0.019,-0.0225,0.0659,False
+to_baja,puerto_san_carlos,early,0.0,missing,iou_water,3,0.5604,0.1881,0.729,0.0155,-0.1685,0.2003,False
+to_baja,puerto_san_carlos,early,0.0,missing,miou,3,0.3109,0.0436,0.3452,0.0185,-0.0343,0.0399,False
+to_baja,puerto_san_carlos,early,0.0,present,iou_bare soil / mud,3,0.4367,0.1276,0.4761,0.0222,-0.0394,0.1396,False
+to_baja,puerto_san_carlos,early,0.0,present,iou_building,3,0.4418,0.0422,0.4236,0.035,0.0182,0.076,False
+to_baja,puerto_san_carlos,early,0.0,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,early,0.0,present,iou_low vegetation,3,0.3004,0.0781,0.2252,0.0322,0.0753,0.0514,False
+to_baja,puerto_san_carlos,early,0.0,present,iou_mangrove,3,0.2911,0.1713,0.5671,0.1337,-0.2761,0.1,True
+to_baja,puerto_san_carlos,early,0.0,present,iou_other tree,3,0.0212,0.0054,0.0542,0.0141,-0.033,0.0091,True
+to_baja,puerto_san_carlos,early,0.0,present,iou_road / impervious,3,0.3603,0.0692,0.2866,0.019,0.0736,0.0791,False
+to_baja,puerto_san_carlos,early,0.0,present,iou_water,3,0.9529,0.005,0.729,0.0155,0.2239,0.0201,True
+to_baja,puerto_san_carlos,early,0.0,present,miou,3,0.3506,0.046,0.3452,0.0185,0.0053,0.03,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_bare soil / mud,3,0.5402,0.0118,0.4761,0.0222,0.0641,0.0284,True
+to_baja,puerto_san_carlos,early,0.3,missing,iou_building,3,0.4425,0.0284,0.4236,0.035,0.019,0.0633,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_low vegetation,3,0.1984,0.0118,0.2252,0.0322,-0.0267,0.0439,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_mangrove,3,0.4426,0.1147,0.5671,0.1337,-0.1246,0.2464,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_other tree,3,0.0527,0.0053,0.0542,0.0141,-0.0015,0.0102,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_road / impervious,3,0.3312,0.0453,0.2866,0.019,0.0445,0.0387,False
+to_baja,puerto_san_carlos,early,0.3,missing,iou_water,3,0.8569,0.0205,0.729,0.0155,0.128,0.0359,True
+to_baja,puerto_san_carlos,early,0.3,missing,miou,3,0.3581,0.0219,0.3452,0.0185,0.0129,0.0399,False
+to_baja,puerto_san_carlos,early,0.3,present,iou_bare soil / mud,3,0.4888,0.023,0.4761,0.0222,0.0127,0.0078,False
+to_baja,puerto_san_carlos,early,0.3,present,iou_building,3,0.4484,0.0325,0.4236,0.035,0.0248,0.0488,False
+to_baja,puerto_san_carlos,early,0.3,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,early,0.3,present,iou_low vegetation,3,0.2881,0.0335,0.2252,0.0322,0.063,0.0339,True
+to_baja,puerto_san_carlos,early,0.3,present,iou_mangrove,3,0.2228,0.1677,0.5671,0.1337,-0.3444,0.1278,True
+to_baja,puerto_san_carlos,early,0.3,present,iou_other tree,3,0.0198,0.0031,0.0542,0.0141,-0.0344,0.0116,True
+to_baja,puerto_san_carlos,early,0.3,present,iou_road / impervious,3,0.3619,0.0365,0.2866,0.019,0.0753,0.051,True
+to_baja,puerto_san_carlos,early,0.3,present,iou_water,3,0.9483,0.011,0.729,0.0155,0.2194,0.0096,True
+to_baja,puerto_san_carlos,early,0.3,present,miou,3,0.3473,0.0287,0.3452,0.0185,0.002,0.0199,False
+to_baja,puerto_san_carlos,film,0.0,missing,iou_bare soil / mud,3,0.3808,0.0744,0.4761,0.0222,-0.0953,0.0591,True
+to_baja,puerto_san_carlos,film,0.0,missing,iou_building,3,0.4609,0.0234,0.4236,0.035,0.0373,0.0147,True
+to_baja,puerto_san_carlos,film,0.0,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,film,0.0,missing,iou_low vegetation,3,0.1339,0.0232,0.2252,0.0322,-0.0912,0.0541,True
+to_baja,puerto_san_carlos,film,0.0,missing,iou_mangrove,3,0.3994,0.1205,0.5671,0.1337,-0.1677,0.1864,False
+to_baja,puerto_san_carlos,film,0.0,missing,iou_other tree,3,0.048,0.0343,0.0542,0.0141,-0.0063,0.04,False
+to_baja,puerto_san_carlos,film,0.0,missing,iou_road / impervious,3,0.219,0.0255,0.2866,0.019,-0.0677,0.0441,True
+to_baja,puerto_san_carlos,film,0.0,missing,iou_water,3,0.5963,0.08,0.729,0.0155,-0.1326,0.0862,True
+to_baja,puerto_san_carlos,film,0.0,missing,miou,3,0.2798,0.0089,0.3452,0.0185,-0.0654,0.0245,True
+to_baja,puerto_san_carlos,film,0.0,present,iou_bare soil / mud,3,0.5629,0.0183,0.4761,0.0222,0.0868,0.0292,True
+to_baja,puerto_san_carlos,film,0.0,present,iou_building,3,0.4341,0.0182,0.4236,0.035,0.0105,0.0327,False
+to_baja,puerto_san_carlos,film,0.0,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,film,0.0,present,iou_low vegetation,3,0.2213,0.0068,0.2252,0.0322,-0.0039,0.039,False
+to_baja,puerto_san_carlos,film,0.0,present,iou_mangrove,3,0.3605,0.0881,0.5671,0.1337,-0.2067,0.1705,True
+to_baja,puerto_san_carlos,film,0.0,present,iou_other tree,3,0.0414,0.009,0.0542,0.0141,-0.0129,0.0188,False
+to_baja,puerto_san_carlos,film,0.0,present,iou_road / impervious,3,0.3957,0.0156,0.2866,0.019,0.109,0.0333,True
+to_baja,puerto_san_carlos,film,0.0,present,iou_water,3,0.9281,0.0354,0.729,0.0155,0.1992,0.0452,True
+to_baja,puerto_san_carlos,film,0.0,present,miou,3,0.368,0.0064,0.3452,0.0185,0.0228,0.0221,True
+to_baja,puerto_san_carlos,film,0.3,missing,iou_bare soil / mud,3,0.4888,0.0306,0.4761,0.0222,0.0127,0.0178,False
+to_baja,puerto_san_carlos,film,0.3,missing,iou_building,3,0.4223,0.0079,0.4236,0.035,-0.0013,0.0426,False
+to_baja,puerto_san_carlos,film,0.3,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,film,0.3,missing,iou_low vegetation,3,0.179,0.0129,0.2252,0.0322,-0.0462,0.0307,True
+to_baja,puerto_san_carlos,film,0.3,missing,iou_mangrove,3,0.3229,0.0805,0.5671,0.1337,-0.2442,0.1566,True
+to_baja,puerto_san_carlos,film,0.3,missing,iou_other tree,3,0.0567,0.0074,0.0542,0.0141,0.0025,0.0194,False
+to_baja,puerto_san_carlos,film,0.3,missing,iou_road / impervious,3,0.3269,0.015,0.2866,0.019,0.0402,0.0099,True
+to_baja,puerto_san_carlos,film,0.3,missing,iou_water,3,0.7463,0.0684,0.729,0.0155,0.0174,0.0783,False
+to_baja,puerto_san_carlos,film,0.3,missing,miou,3,0.3179,0.0036,0.3452,0.0185,-0.0274,0.0207,True
+to_baja,puerto_san_carlos,film,0.3,present,iou_bare soil / mud,3,0.5566,0.0335,0.4761,0.0222,0.0805,0.0114,True
+to_baja,puerto_san_carlos,film,0.3,present,iou_building,3,0.438,0.0093,0.4236,0.035,0.0145,0.0372,False
+to_baja,puerto_san_carlos,film,0.3,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,film,0.3,present,iou_low vegetation,3,0.2085,0.0144,0.2252,0.0322,-0.0166,0.0287,False
+to_baja,puerto_san_carlos,film,0.3,present,iou_mangrove,3,0.3863,0.077,0.5671,0.1337,-0.1808,0.1514,True
+to_baja,puerto_san_carlos,film,0.3,present,iou_other tree,3,0.0495,0.0089,0.0542,0.0141,-0.0048,0.0147,False
+to_baja,puerto_san_carlos,film,0.3,present,iou_road / impervious,3,0.3556,0.0123,0.2866,0.019,0.069,0.0117,True
+to_baja,puerto_san_carlos,film,0.3,present,iou_water,3,0.8976,0.068,0.729,0.0155,0.1686,0.0791,True
+to_baja,puerto_san_carlos,film,0.3,present,miou,3,0.3615,0.006,0.3452,0.0185,0.0163,0.0244,False
+to_baja,puerto_san_carlos,late,0.0,missing,iou_bare soil / mud,3,0.3793,0.061,0.4761,0.0222,-0.0968,0.0761,True
+to_baja,puerto_san_carlos,late,0.0,missing,iou_building,3,0.4336,0.0022,0.4236,0.035,0.01,0.0331,False
+to_baja,puerto_san_carlos,late,0.0,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,late,0.0,missing,iou_low vegetation,3,0.1525,0.0301,0.2252,0.0322,-0.0727,0.0187,True
+to_baja,puerto_san_carlos,late,0.0,missing,iou_mangrove,3,0.3612,0.1569,0.5671,0.1337,-0.206,0.0591,True
+to_baja,puerto_san_carlos,late,0.0,missing,iou_other tree,3,0.0235,0.019,0.0542,0.0141,-0.0307,0.029,True
+to_baja,puerto_san_carlos,late,0.0,missing,iou_road / impervious,3,0.3289,0.0181,0.2866,0.019,0.0422,0.0358,True
+to_baja,puerto_san_carlos,late,0.0,missing,iou_water,3,0.516,0.1818,0.729,0.0155,-0.213,0.1668,True
+to_baja,puerto_san_carlos,late,0.0,missing,miou,3,0.2744,0.0538,0.3452,0.0185,-0.0709,0.0384,True
+to_baja,puerto_san_carlos,late,0.0,present,iou_bare soil / mud,3,0.584,0.0217,0.4761,0.0222,0.1079,0.0435,True
+to_baja,puerto_san_carlos,late,0.0,present,iou_building,3,0.4683,0.0084,0.4236,0.035,0.0447,0.0383,True
+to_baja,puerto_san_carlos,late,0.0,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,late,0.0,present,iou_low vegetation,3,0.2811,0.0746,0.2252,0.0322,0.056,0.0426,False
+to_baja,puerto_san_carlos,late,0.0,present,iou_mangrove,3,0.7478,0.1031,0.5671,0.1337,0.1807,0.0384,True
+to_baja,puerto_san_carlos,late,0.0,present,iou_other tree,3,0.1204,0.0707,0.0542,0.0141,0.0661,0.0578,False
+to_baja,puerto_san_carlos,late,0.0,present,iou_road / impervious,3,0.2874,0.032,0.2866,0.019,0.0008,0.0468,False
+to_baja,puerto_san_carlos,late,0.0,present,iou_water,3,0.9127,0.0211,0.729,0.0155,0.1837,0.009,True
+to_baja,puerto_san_carlos,late,0.0,present,miou,3,0.4252,0.0343,0.3452,0.0185,0.08,0.016,True
+to_baja,puerto_san_carlos,late,0.3,missing,iou_bare soil / mud,3,0.4943,0.0085,0.4761,0.0222,0.0182,0.0245,False
+to_baja,puerto_san_carlos,late,0.3,missing,iou_building,3,0.4096,0.0207,0.4236,0.035,-0.014,0.0144,False
+to_baja,puerto_san_carlos,late,0.3,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,late,0.3,missing,iou_low vegetation,3,0.151,0.086,0.2252,0.0322,-0.0742,0.1029,False
+to_baja,puerto_san_carlos,late,0.3,missing,iou_mangrove,3,0.4358,0.1676,0.5671,0.1337,-0.1313,0.0718,False
+to_baja,puerto_san_carlos,late,0.3,missing,iou_other tree,3,0.0343,0.0071,0.0542,0.0141,-0.02,0.0188,False
+to_baja,puerto_san_carlos,late,0.3,missing,iou_road / impervious,3,0.3648,0.0548,0.2866,0.019,0.0782,0.0726,True
+to_baja,puerto_san_carlos,late,0.3,missing,iou_water,3,0.741,0.021,0.729,0.0155,0.0121,0.0282,False
+to_baja,puerto_san_carlos,late,0.3,missing,miou,3,0.3289,0.0325,0.3452,0.0185,-0.0164,0.0291,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_bare soil / mud,3,0.53,0.0311,0.4761,0.0222,0.0539,0.0284,True
+to_baja,puerto_san_carlos,late,0.3,present,iou_building,3,0.4319,0.018,0.4236,0.035,0.0083,0.0232,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_low vegetation,3,0.2884,0.0869,0.2252,0.0322,0.0632,0.0559,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_mangrove,3,0.6812,0.2023,0.5671,0.1337,0.1141,0.0924,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_other tree,3,0.0636,0.0364,0.0542,0.0141,0.0094,0.0232,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_road / impervious,3,0.3407,0.0559,0.2866,0.019,0.0541,0.0749,False
+to_baja,puerto_san_carlos,late,0.3,present,iou_water,3,0.812,0.0123,0.729,0.0155,0.083,0.0125,True
+to_baja,puerto_san_carlos,late,0.3,present,miou,3,0.3935,0.0387,0.3452,0.0185,0.0482,0.0236,True
+to_baja,puerto_san_carlos,late,0.5,missing,iou_bare soil / mud,3,0.5046,0.0164,0.4761,0.0222,0.0285,0.0132,True
+to_baja,puerto_san_carlos,late,0.5,missing,iou_building,3,0.4276,0.0165,0.4236,0.035,0.004,0.0281,False
+to_baja,puerto_san_carlos,late,0.5,missing,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,late,0.5,missing,iou_low vegetation,3,0.1751,0.0147,0.2252,0.0322,-0.05,0.0375,True
+to_baja,puerto_san_carlos,late,0.5,missing,iou_mangrove,3,0.3861,0.089,0.5671,0.1337,-0.181,0.0452,True
+to_baja,puerto_san_carlos,late,0.5,missing,iou_other tree,3,0.0276,0.0074,0.0542,0.0141,-0.0267,0.0194,True
+to_baja,puerto_san_carlos,late,0.5,missing,iou_road / impervious,3,0.3551,0.0412,0.2866,0.019,0.0684,0.0595,True
+to_baja,puerto_san_carlos,late,0.5,missing,iou_water,3,0.7698,0.0328,0.729,0.0155,0.0408,0.028,True
+to_baja,puerto_san_carlos,late,0.5,missing,miou,3,0.3307,0.0151,0.3452,0.0185,-0.0145,0.0111,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_bare soil / mud,3,0.5197,0.057,0.4761,0.0222,0.0436,0.0435,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_building,3,0.4491,0.0282,0.4236,0.035,0.0255,0.0387,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_car,3,0.0,0.0,0.0,0.0,0.0,0.0,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_low vegetation,3,0.2822,0.0684,0.2252,0.0322,0.057,0.0387,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_mangrove,3,0.6468,0.2338,0.5671,0.1337,0.0796,0.1222,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_other tree,3,0.0388,0.0334,0.0542,0.0141,-0.0154,0.0221,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_road / impervious,3,0.3291,0.0578,0.2866,0.019,0.0425,0.074,False
+to_baja,puerto_san_carlos,late,0.5,present,iou_water,3,0.8142,0.0251,0.729,0.0155,0.0853,0.026,True
+to_baja,puerto_san_carlos,late,0.5,present,miou,3,0.385,0.0412,0.3452,0.0185,0.0398,0.0265,False
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_bare soil / mud,3,0.5962,0.0212,0.6718,0.0179,-0.0756,0.0337,True
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_building,3,0.2595,0.2263,0.4266,0.0177,-0.1671,0.2274,False
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_low vegetation,3,0.1528,0.0146,0.2163,0.0096,-0.0635,0.0051,True
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_mangrove,3,0.7676,0.0038,0.8044,0.007,-0.0369,0.0036,True
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_other tree,3,0.0444,0.039,0.0386,0.0156,0.0058,0.0518,False
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_road / impervious,3,0.245,0.0075,0.2748,0.0131,-0.0298,0.0074,True
+to_jamaica,jamaica,bottleneck,0.0,missing,iou_water,3,0.6555,0.0751,0.7895,0.0233,-0.134,0.0872,True
+to_jamaica,jamaica,bottleneck,0.0,missing,miou,3,0.3887,0.039,0.4603,0.0117,-0.0716,0.039,True
+to_jamaica,jamaica,bottleneck,0.0,present,iou_bare soil / mud,3,0.7327,0.0039,0.6718,0.0179,0.061,0.014,True
+to_jamaica,jamaica,bottleneck,0.0,present,iou_building,3,0.1939,0.171,0.4266,0.0177,-0.2327,0.1711,True
+to_jamaica,jamaica,bottleneck,0.0,present,iou_low vegetation,3,0.25,0.0179,0.2163,0.0096,0.0337,0.0273,True
+to_jamaica,jamaica,bottleneck,0.0,present,iou_mangrove,3,0.8196,0.0033,0.8044,0.007,0.0152,0.0103,True
+to_jamaica,jamaica,bottleneck,0.0,present,iou_other tree,3,0.0731,0.0604,0.0386,0.0156,0.0345,0.0517,False
+to_jamaica,jamaica,bottleneck,0.0,present,iou_road / impervious,3,0.3718,0.0061,0.2748,0.0131,0.097,0.0117,True
+to_jamaica,jamaica,bottleneck,0.0,present,iou_water,3,0.8908,0.0057,0.7895,0.0233,0.1014,0.0249,True
+to_jamaica,jamaica,bottleneck,0.0,present,miou,3,0.476,0.0145,0.4603,0.0117,0.0157,0.0126,True
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_bare soil / mud,3,0.6586,0.0114,0.6718,0.0179,-0.0132,0.0283,False
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_building,3,0.2728,0.2364,0.4266,0.0177,-0.1538,0.2389,False
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_low vegetation,3,0.2238,0.0178,0.2163,0.0096,0.0075,0.0245,False
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_mangrove,3,0.8039,0.0085,0.8044,0.007,-0.0005,0.0143,False
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_other tree,3,0.0326,0.0144,0.0386,0.0156,-0.006,0.0289,False
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_road / impervious,3,0.2623,0.0542,0.2748,0.0131,-0.0125,0.0624,False
+to_jamaica,jamaica,bottleneck,0.3,missing,iou_water,3,0.7607,0.0091,0.7895,0.0233,-0.0288,0.0324,False
+to_jamaica,jamaica,bottleneck,0.3,missing,miou,3,0.4307,0.0218,0.4603,0.0117,-0.0296,0.0199,True
+to_jamaica,jamaica,bottleneck,0.3,present,iou_bare soil / mud,3,0.7,0.0144,0.6718,0.0179,0.0283,0.0252,False
+to_jamaica,jamaica,bottleneck,0.3,present,iou_building,3,0.2487,0.216,0.4266,0.0177,-0.1779,0.2206,False
+to_jamaica,jamaica,bottleneck,0.3,present,iou_low vegetation,3,0.232,0.022,0.2163,0.0096,0.0156,0.0288,False
+to_jamaica,jamaica,bottleneck,0.3,present,iou_mangrove,3,0.8222,0.0036,0.8044,0.007,0.0178,0.0087,True
+to_jamaica,jamaica,bottleneck,0.3,present,iou_other tree,3,0.0421,0.0174,0.0386,0.0156,0.0035,0.027,False
+to_jamaica,jamaica,bottleneck,0.3,present,iou_road / impervious,3,0.2707,0.0389,0.2748,0.0131,-0.0041,0.0486,False
+to_jamaica,jamaica,bottleneck,0.3,present,iou_water,3,0.8354,0.0247,0.7895,0.0233,0.046,0.0362,True
+to_jamaica,jamaica,bottleneck,0.3,present,miou,3,0.4502,0.0248,0.4603,0.0117,-0.0101,0.0263,False
+to_jamaica,jamaica,early,0.0,missing,iou_bare soil / mud,3,0.5969,0.0455,0.6718,0.0179,-0.0749,0.0596,True
+to_jamaica,jamaica,early,0.0,missing,iou_building,3,0.4474,0.0271,0.4266,0.0177,0.0208,0.0436,False
+to_jamaica,jamaica,early,0.0,missing,iou_low vegetation,3,0.1973,0.0161,0.2163,0.0096,-0.019,0.0238,False
+to_jamaica,jamaica,early,0.0,missing,iou_mangrove,3,0.677,0.0783,0.8044,0.007,-0.1275,0.08,True
+to_jamaica,jamaica,early,0.0,missing,iou_other tree,3,0.0507,0.0132,0.0386,0.0156,0.0121,0.0263,False
+to_jamaica,jamaica,early,0.0,missing,iou_road / impervious,3,0.309,0.0381,0.2748,0.0131,0.0342,0.0389,False
+to_jamaica,jamaica,early,0.0,missing,iou_water,3,0.6042,0.1032,0.7895,0.0233,-0.1853,0.1174,True
+to_jamaica,jamaica,early,0.0,missing,miou,3,0.4118,0.0298,0.4603,0.0117,-0.0485,0.0365,True
+to_jamaica,jamaica,early,0.0,present,iou_bare soil / mud,3,0.693,0.0174,0.6718,0.0179,0.0212,0.0327,False
+to_jamaica,jamaica,early,0.0,present,iou_building,3,0.3453,0.0861,0.4266,0.0177,-0.0813,0.09,False
+to_jamaica,jamaica,early,0.0,present,iou_low vegetation,3,0.2475,0.0145,0.2163,0.0096,0.0312,0.0057,True
+to_jamaica,jamaica,early,0.0,present,iou_mangrove,3,0.8193,0.0142,0.8044,0.007,0.0149,0.0192,False
+to_jamaica,jamaica,early,0.0,present,iou_other tree,3,0.0622,0.0335,0.0386,0.0156,0.0236,0.0461,False
+to_jamaica,jamaica,early,0.0,present,iou_road / impervious,3,0.2995,0.0775,0.2748,0.0131,0.0247,0.087,False
+to_jamaica,jamaica,early,0.0,present,iou_water,3,0.8651,0.0135,0.7895,0.0233,0.0757,0.0318,True
+to_jamaica,jamaica,early,0.0,present,miou,3,0.476,0.0174,0.4603,0.0117,0.0157,0.0285,False
+to_jamaica,jamaica,early,0.3,missing,iou_bare soil / mud,3,0.6492,0.0127,0.6718,0.0179,-0.0225,0.0212,False
+to_jamaica,jamaica,early,0.3,missing,iou_building,3,0.4676,0.0292,0.4266,0.0177,0.0409,0.0372,False
+to_jamaica,jamaica,early,0.3,missing,iou_low vegetation,3,0.2342,0.0139,0.2163,0.0096,0.0179,0.0106,True
+to_jamaica,jamaica,early,0.3,missing,iou_mangrove,3,0.7995,0.0052,0.8044,0.007,-0.005,0.0101,False
+to_jamaica,jamaica,early,0.3,missing,iou_other tree,3,0.0461,0.0092,0.0386,0.0156,0.0075,0.0153,False
+to_jamaica,jamaica,early,0.3,missing,iou_road / impervious,3,0.3038,0.0458,0.2748,0.0131,0.029,0.0374,False
+to_jamaica,jamaica,early,0.3,missing,iou_water,3,0.7485,0.0081,0.7895,0.0233,-0.041,0.0162,True
+to_jamaica,jamaica,early,0.3,missing,miou,3,0.4641,0.0105,0.4603,0.0117,0.0038,0.0114,False
+to_jamaica,jamaica,early,0.3,present,iou_bare soil / mud,3,0.6961,0.0284,0.6718,0.0179,0.0243,0.011,False
+to_jamaica,jamaica,early,0.3,present,iou_building,3,0.3413,0.0996,0.4266,0.0177,-0.0853,0.1064,False
+to_jamaica,jamaica,early,0.3,present,iou_low vegetation,3,0.2287,0.0143,0.2163,0.0096,0.0124,0.011,False
+to_jamaica,jamaica,early,0.3,present,iou_mangrove,3,0.807,0.0042,0.8044,0.007,0.0026,0.003,False
+to_jamaica,jamaica,early,0.3,present,iou_other tree,3,0.0821,0.0512,0.0386,0.0156,0.0434,0.0396,False
+to_jamaica,jamaica,early,0.3,present,iou_road / impervious,3,0.2951,0.0524,0.2748,0.0131,0.0202,0.0394,False
+to_jamaica,jamaica,early,0.3,present,iou_water,3,0.8416,0.027,0.7895,0.0233,0.0521,0.014,True
+to_jamaica,jamaica,early,0.3,present,miou,3,0.4703,0.0208,0.4603,0.0117,0.01,0.0143,False
+to_jamaica,jamaica,film,0.0,missing,iou_bare soil / mud,3,0.5812,0.0319,0.6718,0.0179,-0.0906,0.0451,True
+to_jamaica,jamaica,film,0.0,missing,iou_building,3,0.355,0.0428,0.4266,0.0177,-0.0716,0.0456,True
+to_jamaica,jamaica,film,0.0,missing,iou_low vegetation,3,0.1564,0.0132,0.2163,0.0096,-0.0599,0.0193,True
+to_jamaica,jamaica,film,0.0,missing,iou_mangrove,3,0.7881,0.005,0.8044,0.007,-0.0164,0.0118,True
+to_jamaica,jamaica,film,0.0,missing,iou_other tree,3,0.0236,0.0039,0.0386,0.0156,-0.015,0.0121,False
+to_jamaica,jamaica,film,0.0,missing,iou_road / impervious,3,0.2442,0.0042,0.2748,0.0131,-0.0306,0.0134,True
+to_jamaica,jamaica,film,0.0,missing,iou_water,3,0.5931,0.0608,0.7895,0.0233,-0.1963,0.0776,True
+to_jamaica,jamaica,film,0.0,missing,miou,3,0.3917,0.0169,0.4603,0.0117,-0.0686,0.0286,True
+to_jamaica,jamaica,film,0.0,present,iou_bare soil / mud,3,0.7223,0.0016,0.6718,0.0179,0.0505,0.0184,True
+to_jamaica,jamaica,film,0.0,present,iou_building,3,0.3669,0.0605,0.4266,0.0177,-0.0598,0.0583,False
+to_jamaica,jamaica,film,0.0,present,iou_low vegetation,3,0.2212,0.0152,0.2163,0.0096,0.0049,0.0141,False
+to_jamaica,jamaica,film,0.0,present,iou_mangrove,3,0.8212,0.0065,0.8044,0.007,0.0168,0.0082,True
+to_jamaica,jamaica,film,0.0,present,iou_other tree,3,0.0328,0.0159,0.0386,0.0156,-0.0058,0.0104,False
+to_jamaica,jamaica,film,0.0,present,iou_road / impervious,3,0.3665,0.0507,0.2748,0.0131,0.0917,0.0417,True
+to_jamaica,jamaica,film,0.0,present,iou_water,3,0.8767,0.0095,0.7895,0.0233,0.0872,0.0326,True
+to_jamaica,jamaica,film,0.0,present,miou,3,0.4868,0.003,0.4603,0.0117,0.0265,0.0103,True
+to_jamaica,jamaica,film,0.3,missing,iou_bare soil / mud,3,0.6451,0.0142,0.6718,0.0179,-0.0267,0.032,False
+to_jamaica,jamaica,film,0.3,missing,iou_building,3,0.3455,0.0988,0.4266,0.0177,-0.0812,0.1087,False
+to_jamaica,jamaica,film,0.3,missing,iou_low vegetation,3,0.2166,0.0077,0.2163,0.0096,0.0003,0.0085,False
+to_jamaica,jamaica,film,0.3,missing,iou_mangrove,3,0.8021,0.0065,0.8044,0.007,-0.0023,0.0081,False
+to_jamaica,jamaica,film,0.3,missing,iou_other tree,3,0.0322,0.0046,0.0386,0.0156,-0.0064,0.0116,False
+to_jamaica,jamaica,film,0.3,missing,iou_road / impervious,3,0.3199,0.0125,0.2748,0.0131,0.0451,0.0109,True
+to_jamaica,jamaica,film,0.3,missing,iou_water,3,0.7594,0.0242,0.7895,0.0233,-0.0301,0.0447,False
+to_jamaica,jamaica,film,0.3,missing,miou,3,0.4458,0.0183,0.4603,0.0117,-0.0145,0.029,False
+to_jamaica,jamaica,film,0.3,present,iou_bare soil / mud,3,0.6887,0.0083,0.6718,0.0179,0.0169,0.0261,False
+to_jamaica,jamaica,film,0.3,present,iou_building,3,0.395,0.0465,0.4266,0.0177,-0.0317,0.0569,False
+to_jamaica,jamaica,film,0.3,present,iou_low vegetation,3,0.222,0.0053,0.2163,0.0096,0.0057,0.0043,False
+to_jamaica,jamaica,film,0.3,present,iou_mangrove,3,0.8153,0.0075,0.8044,0.007,0.0109,0.0072,True
+to_jamaica,jamaica,film,0.3,present,iou_other tree,3,0.0354,0.0067,0.0386,0.0156,-0.0032,0.01,False
+to_jamaica,jamaica,film,0.3,present,iou_road / impervious,3,0.3383,0.0215,0.2748,0.0131,0.0634,0.0108,True
+to_jamaica,jamaica,film,0.3,present,iou_water,3,0.8267,0.0188,0.7895,0.0233,0.0372,0.0392,False
+to_jamaica,jamaica,film,0.3,present,miou,3,0.4745,0.0064,0.4603,0.0117,0.0142,0.0169,False
+to_jamaica,jamaica,late,0.0,missing,iou_bare soil / mud,3,0.5525,0.0174,0.6718,0.0179,-0.1193,0.0151,True
+to_jamaica,jamaica,late,0.0,missing,iou_building,3,0.3298,0.0392,0.4266,0.0177,-0.0968,0.0445,True
+to_jamaica,jamaica,late,0.0,missing,iou_low vegetation,3,0.1786,0.0084,0.2163,0.0096,-0.0377,0.0169,True
+to_jamaica,jamaica,late,0.0,missing,iou_mangrove,3,0.7062,0.058,0.8044,0.007,-0.0983,0.0511,True
+to_jamaica,jamaica,late,0.0,missing,iou_other tree,3,0.0331,0.0238,0.0386,0.0156,-0.0055,0.0343,False
+to_jamaica,jamaica,late,0.0,missing,iou_road / impervious,3,0.2689,0.0882,0.2748,0.0131,-0.0059,0.0802,False
+to_jamaica,jamaica,late,0.0,missing,iou_water,3,0.6458,0.0608,0.7895,0.0233,-0.1437,0.049,True
+to_jamaica,jamaica,late,0.0,missing,miou,3,0.3878,0.0218,0.4603,0.0117,-0.0725,0.0123,True
+to_jamaica,jamaica,late,0.0,present,iou_bare soil / mud,3,0.7327,0.0197,0.6718,0.0179,0.0609,0.027,True
+to_jamaica,jamaica,late,0.0,present,iou_building,3,0.4494,0.0333,0.4266,0.0177,0.0228,0.039,False
+to_jamaica,jamaica,late,0.0,present,iou_low vegetation,3,0.2416,0.0232,0.2163,0.0096,0.0253,0.0319,False
+to_jamaica,jamaica,late,0.0,present,iou_mangrove,3,0.7851,0.0113,0.8044,0.007,-0.0193,0.0106,True
+to_jamaica,jamaica,late,0.0,present,iou_other tree,3,0.0277,0.0164,0.0386,0.0156,-0.0109,0.0088,False
+to_jamaica,jamaica,late,0.0,present,iou_road / impervious,3,0.309,0.0625,0.2748,0.0131,0.0342,0.0578,False
+to_jamaica,jamaica,late,0.0,present,iou_water,3,0.8764,0.0204,0.7895,0.0233,0.0869,0.0168,True
+to_jamaica,jamaica,late,0.0,present,miou,3,0.4888,0.0131,0.4603,0.0117,0.0285,0.0202,True
+to_jamaica,jamaica,late,0.3,missing,iou_bare soil / mud,3,0.6455,0.0081,0.6718,0.0179,-0.0263,0.0246,True
+to_jamaica,jamaica,late,0.3,missing,iou_building,3,0.4057,0.0578,0.4266,0.0177,-0.0209,0.0705,False
+to_jamaica,jamaica,late,0.3,missing,iou_low vegetation,3,0.2001,0.0136,0.2163,0.0096,-0.0162,0.0232,False
+to_jamaica,jamaica,late,0.3,missing,iou_mangrove,3,0.7957,0.0142,0.8044,0.007,-0.0088,0.0194,False
+to_jamaica,jamaica,late,0.3,missing,iou_other tree,3,0.0052,0.0089,0.0386,0.0156,-0.0334,0.0108,True
+to_jamaica,jamaica,late,0.3,missing,iou_road / impervious,3,0.3216,0.0313,0.2748,0.0131,0.0467,0.0367,True
+to_jamaica,jamaica,late,0.3,missing,iou_water,3,0.7476,0.0108,0.7895,0.0233,-0.0419,0.0213,True
+to_jamaica,jamaica,late,0.3,missing,miou,3,0.4459,0.0166,0.4603,0.0117,-0.0144,0.0282,False
+to_jamaica,jamaica,late,0.3,present,iou_bare soil / mud,3,0.6902,0.0283,0.6718,0.0179,0.0184,0.0423,False
+to_jamaica,jamaica,late,0.3,present,iou_building,3,0.4542,0.0264,0.4266,0.0177,0.0276,0.0268,True
+to_jamaica,jamaica,late,0.3,present,iou_low vegetation,3,0.2265,0.0231,0.2163,0.0096,0.0102,0.0326,False
+to_jamaica,jamaica,late,0.3,present,iou_mangrove,3,0.807,0.0132,0.8044,0.007,0.0026,0.0131,False
+to_jamaica,jamaica,late,0.3,present,iou_other tree,3,0.0066,0.0081,0.0386,0.0156,-0.032,0.0099,True
+to_jamaica,jamaica,late,0.3,present,iou_road / impervious,3,0.3348,0.0376,0.2748,0.0131,0.0599,0.0494,True
+to_jamaica,jamaica,late,0.3,present,iou_water,3,0.8218,0.0417,0.7895,0.0233,0.0324,0.0542,False
+to_jamaica,jamaica,late,0.3,present,miou,3,0.4773,0.0184,0.4603,0.0117,0.017,0.0301,False
+to_jamaica,jamaica,late,0.5,missing,iou_bare soil / mud,3,0.6325,0.0215,0.6718,0.0179,-0.0393,0.0361,False
+to_jamaica,jamaica,late,0.5,missing,iou_building,3,0.3851,0.0462,0.4266,0.0177,-0.0415,0.0608,False
+to_jamaica,jamaica,late,0.5,missing,iou_low vegetation,3,0.206,0.0158,0.2163,0.0096,-0.0103,0.0245,False
+to_jamaica,jamaica,late,0.5,missing,iou_mangrove,3,0.8028,0.0088,0.8044,0.007,-0.0017,0.0156,False
+to_jamaica,jamaica,late,0.5,missing,iou_other tree,3,0.0057,0.0099,0.0386,0.0156,-0.0329,0.0106,True
+to_jamaica,jamaica,late,0.5,missing,iou_road / impervious,3,0.297,0.0559,0.2748,0.0131,0.0221,0.0683,False
+to_jamaica,jamaica,late,0.5,missing,iou_water,3,0.7312,0.0304,0.7895,0.0233,-0.0582,0.0514,True
+to_jamaica,jamaica,late,0.5,missing,miou,3,0.4372,0.0234,0.4603,0.0117,-0.0231,0.0344,False
+to_jamaica,jamaica,late,0.5,present,iou_bare soil / mud,3,0.6618,0.0223,0.6718,0.0179,-0.01,0.0385,False
+to_jamaica,jamaica,late,0.5,present,iou_building,3,0.4605,0.065,0.4266,0.0177,0.0339,0.0699,False
+to_jamaica,jamaica,late,0.5,present,iou_low vegetation,3,0.229,0.0141,0.2163,0.0096,0.0126,0.0237,False
+to_jamaica,jamaica,late,0.5,present,iou_mangrove,3,0.814,0.0052,0.8044,0.007,0.0095,0.009,True
+to_jamaica,jamaica,late,0.5,present,iou_other tree,3,0.0042,0.0073,0.0386,0.0156,-0.0344,0.0113,True
+to_jamaica,jamaica,late,0.5,present,iou_road / impervious,3,0.3064,0.0583,0.2748,0.0131,0.0316,0.0712,False
+to_jamaica,jamaica,late,0.5,present,iou_water,3,0.7917,0.0331,0.7895,0.0233,0.0023,0.0531,False
+to_jamaica,jamaica,late,0.5,present,miou,3,0.4668,0.0262,0.4603,0.0117,0.0065,0.0376,False
+within8,jamaica,bottleneck,0.0,missing,iou_bare soil / mud,3,0.4743,0.0494,0.5049,0.0329,-0.0307,0.0687,False
+within8,jamaica,bottleneck,0.0,missing,iou_building,3,0.4268,0.0146,0.5102,0.0066,-0.0833,0.0193,True
+within8,jamaica,bottleneck,0.0,missing,iou_low vegetation,3,0.2677,0.0204,0.2992,0.0053,-0.0315,0.0202,True
+within8,jamaica,bottleneck,0.0,missing,iou_mangrove,3,0.6899,0.0231,0.7448,0.0114,-0.0549,0.0146,True
+within8,jamaica,bottleneck,0.0,missing,iou_other tree,3,0.0087,0.0044,0.0652,0.0283,-0.0565,0.0255,True
+within8,jamaica,bottleneck,0.0,missing,iou_road / impervious,3,0.2378,0.1183,0.4397,0.0297,-0.2019,0.1242,True
+within8,jamaica,bottleneck,0.0,missing,iou_water,3,0.7916,0.0463,0.885,0.0252,-0.0934,0.0703,True
+within8,jamaica,bottleneck,0.0,missing,miou,3,0.4138,0.0326,0.4927,0.0095,-0.0789,0.0391,True
+within8,jamaica,bottleneck,0.0,present,iou_bare soil / mud,3,0.5378,0.0149,0.5049,0.0329,0.0329,0.0181,True
+within8,jamaica,bottleneck,0.0,present,iou_building,3,0.4682,0.0575,0.5102,0.0066,-0.042,0.0639,False
+within8,jamaica,bottleneck,0.0,present,iou_low vegetation,3,0.2736,0.0059,0.2992,0.0053,-0.0256,0.0096,True
+within8,jamaica,bottleneck,0.0,present,iou_mangrove,3,0.784,0.029,0.7448,0.0114,0.0392,0.0179,True
+within8,jamaica,bottleneck,0.0,present,iou_other tree,3,0.07,0.0531,0.0652,0.0283,0.0048,0.0523,False
+within8,jamaica,bottleneck,0.0,present,iou_road / impervious,3,0.466,0.0122,0.4397,0.0297,0.0262,0.0419,False
+within8,jamaica,bottleneck,0.0,present,iou_water,3,0.968,0.0014,0.885,0.0252,0.0829,0.0259,True
+within8,jamaica,bottleneck,0.0,present,miou,3,0.5096,0.0165,0.4927,0.0095,0.0169,0.0259,False
+within8,jamaica,bottleneck,0.3,missing,iou_bare soil / mud,3,0.5021,0.019,0.5049,0.0329,-0.0028,0.0453,False
+within8,jamaica,bottleneck,0.3,missing,iou_building,3,0.5048,0.0237,0.5102,0.0066,-0.0054,0.03,False
+within8,jamaica,bottleneck,0.3,missing,iou_low vegetation,3,0.304,0.0068,0.2992,0.0053,0.0048,0.0088,False
+within8,jamaica,bottleneck,0.3,missing,iou_mangrove,3,0.7398,0.0231,0.7448,0.0114,-0.005,0.0195,False
+within8,jamaica,bottleneck,0.3,missing,iou_other tree,3,0.0752,0.0249,0.0652,0.0283,0.01,0.0214,False
+within8,jamaica,bottleneck,0.3,missing,iou_road / impervious,3,0.4676,0.0215,0.4397,0.0297,0.0279,0.0459,False
+within8,jamaica,bottleneck,0.3,missing,iou_water,3,0.881,0.0123,0.885,0.0252,-0.0041,0.0356,False
+within8,jamaica,bottleneck,0.3,missing,miou,3,0.4963,0.0089,0.4927,0.0095,0.0036,0.0183,False
+within8,jamaica,bottleneck,0.3,present,iou_bare soil / mud,3,0.5253,0.0056,0.5049,0.0329,0.0204,0.037,False
+within8,jamaica,bottleneck,0.3,present,iou_building,3,0.492,0.0489,0.5102,0.0066,-0.0181,0.0548,False
+within8,jamaica,bottleneck,0.3,present,iou_low vegetation,3,0.2835,0.0102,0.2992,0.0053,-0.0157,0.0137,True
+within8,jamaica,bottleneck,0.3,present,iou_mangrove,3,0.7693,0.0274,0.7448,0.0114,0.0245,0.0175,False
+within8,jamaica,bottleneck,0.3,present,iou_other tree,3,0.1103,0.0599,0.0652,0.0283,0.045,0.0468,False
+within8,jamaica,bottleneck,0.3,present,iou_road / impervious,3,0.4751,0.0207,0.4397,0.0297,0.0354,0.0483,False
+within8,jamaica,bottleneck,0.3,present,iou_water,3,0.9332,0.0057,0.885,0.0252,0.0482,0.0308,True
+within8,jamaica,bottleneck,0.3,present,miou,3,0.5127,0.0189,0.4927,0.0095,0.02,0.0284,False
+within8,jamaica,early,0.0,missing,iou_bare soil / mud,3,0.4511,0.0506,0.5049,0.0329,-0.0538,0.0178,True
+within8,jamaica,early,0.0,missing,iou_building,3,0.4478,0.0221,0.5102,0.0066,-0.0623,0.0287,True
+within8,jamaica,early,0.0,missing,iou_low vegetation,3,0.2284,0.0584,0.2992,0.0053,-0.0708,0.0532,True
+within8,jamaica,early,0.0,missing,iou_mangrove,3,0.6565,0.0339,0.7448,0.0114,-0.0883,0.0386,True
+within8,jamaica,early,0.0,missing,iou_other tree,3,0.0045,0.0059,0.0652,0.0283,-0.0607,0.0341,True
+within8,jamaica,early,0.0,missing,iou_road / impervious,3,0.377,0.0201,0.4397,0.0297,-0.0627,0.0452,True
+within8,jamaica,early,0.0,missing,iou_water,3,0.7147,0.0241,0.885,0.0252,-0.1703,0.0458,True
+within8,jamaica,early,0.0,missing,miou,3,0.4114,0.0116,0.4927,0.0095,-0.0813,0.0098,True
+within8,jamaica,early,0.0,present,iou_bare soil / mud,3,0.5264,0.0252,0.5049,0.0329,0.0215,0.0367,False
+within8,jamaica,early,0.0,present,iou_building,3,0.4612,0.0416,0.5102,0.0066,-0.049,0.039,True
+within8,jamaica,early,0.0,present,iou_low vegetation,3,0.289,0.0071,0.2992,0.0053,-0.0102,0.0123,False
+within8,jamaica,early,0.0,present,iou_mangrove,3,0.7553,0.0115,0.7448,0.0114,0.0105,0.0118,False
+within8,jamaica,early,0.0,present,iou_other tree,3,0.1524,0.0204,0.0652,0.0283,0.0872,0.0468,True
+within8,jamaica,early,0.0,present,iou_road / impervious,3,0.4159,0.0254,0.4397,0.0297,-0.0238,0.0045,False
+within8,jamaica,early,0.0,present,iou_water,3,0.9629,0.0009,0.885,0.0252,0.0779,0.0244,True
+within8,jamaica,early,0.0,present,miou,3,0.509,0.0049,0.4927,0.0095,0.0163,0.0095,True
+within8,jamaica,early,0.3,missing,iou_bare soil / mud,3,0.4764,0.0254,0.5049,0.0329,-0.0285,0.0552,False
+within8,jamaica,early,0.3,missing,iou_building,3,0.5124,0.0147,0.5102,0.0066,0.0023,0.0207,False
+within8,jamaica,early,0.3,missing,iou_low vegetation,3,0.3015,0.0102,0.2992,0.0053,0.0023,0.0066,False
+within8,jamaica,early,0.3,missing,iou_mangrove,3,0.722,0.0036,0.7448,0.0114,-0.0228,0.0081,True
+within8,jamaica,early,0.3,missing,iou_other tree,3,0.1198,0.0211,0.0652,0.0283,0.0546,0.0315,True
+within8,jamaica,early,0.3,missing,iou_road / impervious,3,0.4594,0.0155,0.4397,0.0297,0.0197,0.0431,False
+within8,jamaica,early,0.3,missing,iou_water,3,0.8486,0.0136,0.885,0.0252,-0.0364,0.0348,False
+within8,jamaica,early,0.3,missing,miou,3,0.4914,0.006,0.4927,0.0095,-0.0013,0.0151,False
+within8,jamaica,early,0.3,present,iou_bare soil / mud,3,0.5086,0.0361,0.5049,0.0329,0.0037,0.059,False
+within8,jamaica,early,0.3,present,iou_building,3,0.4955,0.0174,0.5102,0.0066,-0.0146,0.023,False
+within8,jamaica,early,0.3,present,iou_low vegetation,3,0.2772,0.0104,0.2992,0.0053,-0.022,0.0157,True
+within8,jamaica,early,0.3,present,iou_mangrove,3,0.7497,0.0199,0.7448,0.0114,0.0049,0.0176,False
+within8,jamaica,early,0.3,present,iou_other tree,3,0.1052,0.0491,0.0652,0.0283,0.04,0.0349,False
+within8,jamaica,early,0.3,present,iou_road / impervious,3,0.4441,0.0058,0.4397,0.0297,0.0044,0.0338,False
+within8,jamaica,early,0.3,present,iou_water,3,0.9318,0.0113,0.885,0.0252,0.0468,0.036,True
+within8,jamaica,early,0.3,present,miou,3,0.5017,0.0119,0.4927,0.0095,0.009,0.0183,False
+within8,jamaica,film,0.0,missing,iou_bare soil / mud,3,0.5268,0.023,0.5049,0.0329,0.0219,0.0541,False
+within8,jamaica,film,0.0,missing,iou_building,3,0.3843,0.0207,0.5102,0.0066,-0.1258,0.0268,True
+within8,jamaica,film,0.0,missing,iou_low vegetation,3,0.2885,0.0023,0.2992,0.0053,-0.0107,0.0037,True
+within8,jamaica,film,0.0,missing,iou_mangrove,3,0.693,0.0126,0.7448,0.0114,-0.0518,0.0231,True
+within8,jamaica,film,0.0,missing,iou_other tree,3,0.0165,0.0118,0.0652,0.0283,-0.0487,0.0289,True
+within8,jamaica,film,0.0,missing,iou_road / impervious,3,0.4091,0.0138,0.4397,0.0297,-0.0306,0.0382,False
+within8,jamaica,film,0.0,missing,iou_water,3,0.8561,0.0256,0.885,0.0252,-0.029,0.0471,False
+within8,jamaica,film,0.0,missing,miou,3,0.4535,0.0089,0.4927,0.0095,-0.0392,0.0178,True
+within8,jamaica,film,0.0,present,iou_bare soil / mud,3,0.5368,0.0149,0.5049,0.0329,0.0318,0.042,False
+within8,jamaica,film,0.0,present,iou_building,3,0.4504,0.0125,0.5102,0.0066,-0.0598,0.0127,True
+within8,jamaica,film,0.0,present,iou_low vegetation,3,0.2895,0.0038,0.2992,0.0053,-0.0097,0.0067,True
+within8,jamaica,film,0.0,present,iou_mangrove,3,0.7729,0.0058,0.7448,0.0114,0.0281,0.0078,True
+within8,jamaica,film,0.0,present,iou_other tree,3,0.0896,0.0309,0.0652,0.0283,0.0244,0.0579,False
+within8,jamaica,film,0.0,present,iou_road / impervious,3,0.4657,0.0066,0.4397,0.0297,0.026,0.0241,False
+within8,jamaica,film,0.0,present,iou_water,3,0.9553,0.0022,0.885,0.0252,0.0702,0.0247,True
+within8,jamaica,film,0.0,present,miou,3,0.5086,0.0032,0.4927,0.0095,0.0159,0.008,True
+within8,jamaica,film,0.3,missing,iou_bare soil / mud,3,0.5117,0.0396,0.5049,0.0329,0.0068,0.0626,False
+within8,jamaica,film,0.3,missing,iou_building,3,0.4975,0.0095,0.5102,0.0066,-0.0127,0.0158,True
+within8,jamaica,film,0.3,missing,iou_low vegetation,3,0.3049,0.0061,0.2992,0.0053,0.0057,0.01,False
+within8,jamaica,film,0.3,missing,iou_mangrove,3,0.7489,0.0104,0.7448,0.0114,0.0041,0.004,False
+within8,jamaica,film,0.3,missing,iou_other tree,3,0.0532,0.0328,0.0652,0.0283,-0.012,0.0605,False
+within8,jamaica,film,0.3,missing,iou_road / impervious,3,0.4579,0.0167,0.4397,0.0297,0.0182,0.0322,False
+within8,jamaica,film,0.3,missing,iou_water,3,0.8757,0.0274,0.885,0.0252,-0.0093,0.0371,False
+within8,jamaica,film,0.3,missing,miou,3,0.4928,0.008,0.4927,0.0095,0.0001,0.0133,False
+within8,jamaica,film,0.3,present,iou_bare soil / mud,3,0.513,0.0329,0.5049,0.0329,0.0081,0.0503,False
+within8,jamaica,film,0.3,present,iou_building,3,0.5026,0.0143,0.5102,0.0066,-0.0075,0.0199,False
+within8,jamaica,film,0.3,present,iou_low vegetation,3,0.2923,0.0065,0.2992,0.0053,-0.0069,0.0111,False
+within8,jamaica,film,0.3,present,iou_mangrove,3,0.766,0.0183,0.7448,0.0114,0.0212,0.0108,True
+within8,jamaica,film,0.3,present,iou_other tree,3,0.0804,0.0558,0.0652,0.0283,0.0152,0.0838,False
+within8,jamaica,film,0.3,present,iou_road / impervious,3,0.4692,0.0132,0.4397,0.0297,0.0295,0.0325,False
+within8,jamaica,film,0.3,present,iou_water,3,0.9183,0.0164,0.885,0.0252,0.0333,0.0216,True
+within8,jamaica,film,0.3,present,miou,3,0.506,0.0062,0.4927,0.0095,0.0133,0.0055,True
+within8,jamaica,late,0.0,missing,iou_bare soil / mud,3,0.4901,0.0473,0.5049,0.0329,-0.0148,0.055,False
+within8,jamaica,late,0.0,missing,iou_building,3,0.5268,0.0063,0.5102,0.0066,0.0166,0.0128,True
+within8,jamaica,late,0.0,missing,iou_low vegetation,3,0.2941,0.0112,0.2992,0.0053,-0.0051,0.0107,False
+within8,jamaica,late,0.0,missing,iou_mangrove,3,0.7111,0.0251,0.7448,0.0114,-0.0337,0.0287,True
+within8,jamaica,late,0.0,missing,iou_other tree,3,0.0094,0.0162,0.0652,0.0283,-0.0558,0.022,True
+within8,jamaica,late,0.0,missing,iou_road / impervious,3,0.4944,0.0111,0.4397,0.0297,0.0547,0.0189,True
+within8,jamaica,late,0.0,missing,iou_water,3,0.8557,0.0085,0.885,0.0252,-0.0293,0.031,False
+within8,jamaica,late,0.0,missing,miou,3,0.4831,0.0041,0.4927,0.0095,-0.0096,0.0125,False
+within8,jamaica,late,0.0,present,iou_bare soil / mud,3,0.5905,0.0218,0.5049,0.0329,0.0856,0.0257,True
+within8,jamaica,late,0.0,present,iou_building,3,0.5245,0.0063,0.5102,0.0066,0.0144,0.0127,False
+within8,jamaica,late,0.0,present,iou_low vegetation,3,0.3051,0.0225,0.2992,0.0053,0.0059,0.0173,False
+within8,jamaica,late,0.0,present,iou_mangrove,3,0.6974,0.0065,0.7448,0.0114,-0.0474,0.0049,True
+within8,jamaica,late,0.0,present,iou_other tree,3,0.0376,0.0137,0.0652,0.0283,-0.0277,0.0357,False
+within8,jamaica,late,0.0,present,iou_road / impervious,3,0.4907,0.0097,0.4397,0.0297,0.051,0.0224,True
+within8,jamaica,late,0.0,present,iou_water,3,0.9588,0.0036,0.885,0.0252,0.0738,0.0234,True
+within8,jamaica,late,0.0,present,miou,3,0.515,0.0075,0.4927,0.0095,0.0222,0.0086,True
+within8,jamaica,late,0.3,missing,iou_bare soil / mud,3,0.503,0.0422,0.5049,0.0329,-0.0019,0.0573,False
+within8,jamaica,late,0.3,missing,iou_building,3,0.5288,0.0174,0.5102,0.0066,0.0187,0.0231,False
+within8,jamaica,late,0.3,missing,iou_low vegetation,3,0.29,0.0099,0.2992,0.0053,-0.0092,0.0119,False
+within8,jamaica,late,0.3,missing,iou_mangrove,3,0.71,0.0164,0.7448,0.0114,-0.0348,0.0188,True
+within8,jamaica,late,0.3,missing,iou_other tree,3,0.0,0.0,0.0652,0.0283,-0.0652,0.0283,True
+within8,jamaica,late,0.3,missing,iou_road / impervious,3,0.4784,0.0209,0.4397,0.0297,0.0387,0.0493,False
+within8,jamaica,late,0.3,missing,iou_water,3,0.8545,0.0195,0.885,0.0252,-0.0305,0.0371,False
+within8,jamaica,late,0.3,missing,miou,3,0.4807,0.0101,0.4927,0.0095,-0.012,0.0187,False
+within8,jamaica,late,0.3,present,iou_bare soil / mud,3,0.5535,0.0101,0.5049,0.0329,0.0486,0.0313,True
+within8,jamaica,late,0.3,present,iou_building,3,0.5256,0.0206,0.5102,0.0066,0.0155,0.0271,False
+within8,jamaica,late,0.3,present,iou_low vegetation,3,0.2969,0.0102,0.2992,0.0053,-0.0023,0.0057,False
+within8,jamaica,late,0.3,present,iou_mangrove,3,0.7008,0.0145,0.7448,0.0114,-0.0441,0.009,True
+within8,jamaica,late,0.3,present,iou_other tree,3,0.0068,0.0062,0.0652,0.0283,-0.0584,0.0223,True
+within8,jamaica,late,0.3,present,iou_road / impervious,3,0.4752,0.0241,0.4397,0.0297,0.0355,0.051,False
+within8,jamaica,late,0.3,present,iou_water,3,0.9101,0.019,0.885,0.0252,0.025,0.0247,False
+within8,jamaica,late,0.3,present,miou,3,0.4955,0.0065,0.4927,0.0095,0.0028,0.0143,False
+within8,jamaica,late,0.5,missing,iou_bare soil / mud,3,0.5242,0.046,0.5049,0.0329,0.0193,0.0566,False
+within8,jamaica,late,0.5,missing,iou_building,3,0.5232,0.0215,0.5102,0.0066,0.013,0.0241,False
+within8,jamaica,late,0.5,missing,iou_low vegetation,3,0.2825,0.0299,0.2992,0.0053,-0.0167,0.0323,False
+within8,jamaica,late,0.5,missing,iou_mangrove,3,0.711,0.0214,0.7448,0.0114,-0.0338,0.0158,True
+within8,jamaica,late,0.5,missing,iou_other tree,3,0.0,0.0,0.0652,0.0283,-0.0652,0.0283,True
+within8,jamaica,late,0.5,missing,iou_road / impervious,3,0.4731,0.0125,0.4397,0.0297,0.0334,0.0347,True
+within8,jamaica,late,0.5,missing,iou_water,3,0.8649,0.0243,0.885,0.0252,-0.0201,0.0369,False
+within8,jamaica,late,0.5,missing,miou,3,0.4827,0.0102,0.4927,0.0095,-0.01,0.0179,False
+within8,jamaica,late,0.5,present,iou_bare soil / mud,3,0.5481,0.0198,0.5049,0.0329,0.0432,0.0443,True
+within8,jamaica,late,0.5,present,iou_building,3,0.5244,0.0228,0.5102,0.0066,0.0142,0.0263,False
+within8,jamaica,late,0.5,present,iou_low vegetation,3,0.2982,0.016,0.2992,0.0053,-0.001,0.0126,False
+within8,jamaica,late,0.5,present,iou_mangrove,3,0.706,0.0201,0.7448,0.0114,-0.0388,0.0098,True
+within8,jamaica,late,0.5,present,iou_other tree,3,0.0023,0.0036,0.0652,0.0283,-0.0629,0.0269,True
+within8,jamaica,late,0.5,present,iou_road / impervious,3,0.4737,0.0121,0.4397,0.0297,0.034,0.0335,True
+within8,jamaica,late,0.5,present,iou_water,3,0.9006,0.0223,0.885,0.0252,0.0155,0.029,False
+within8,jamaica,late,0.5,present,miou,3,0.4933,0.0089,0.4927,0.0095,0.0006,0.0147,False
+within8,puerto_san_carlos,bottleneck,0.0,missing,iou_bare soil / mud,3,0.4129,0.1223,0.5045,0.0046,-0.0916,0.1267,False
+within8,puerto_san_carlos,bottleneck,0.0,missing,iou_low vegetation,3,0.1631,0.0262,0.3088,0.0114,-0.1457,0.0269,True
+within8,puerto_san_carlos,bottleneck,0.0,missing,iou_mangrove,3,0.7249,0.0472,0.8588,0.0106,-0.1339,0.0545,True
+within8,puerto_san_carlos,bottleneck,0.0,missing,iou_road / impervious,3,0.2195,0.1362,0.5619,0.0259,-0.3424,0.1324,True
+within8,puerto_san_carlos,bottleneck,0.0,missing,iou_water,3,0.7315,0.1044,0.887,0.0068,-0.1555,0.1063,True
+within8,puerto_san_carlos,bottleneck,0.0,missing,miou,3,0.4504,0.0685,0.6242,0.0028,-0.1738,0.0659,True
+within8,puerto_san_carlos,bottleneck,0.0,present,iou_bare soil / mud,3,0.6467,0.0098,0.5045,0.0046,0.1422,0.0089,True
+within8,puerto_san_carlos,bottleneck,0.0,present,iou_low vegetation,3,0.2919,0.0153,0.3088,0.0114,-0.017,0.0267,False
+within8,puerto_san_carlos,bottleneck,0.0,present,iou_mangrove,3,0.834,0.0103,0.8588,0.0106,-0.0248,0.0187,True
+within8,puerto_san_carlos,bottleneck,0.0,present,iou_road / impervious,3,0.5858,0.0248,0.5619,0.0259,0.0239,0.0444,False
+within8,puerto_san_carlos,bottleneck,0.0,present,iou_water,3,0.9832,0.0007,0.887,0.0068,0.0962,0.0061,True
+within8,puerto_san_carlos,bottleneck,0.0,present,miou,3,0.6683,0.0112,0.6242,0.0028,0.0441,0.0129,True
+within8,puerto_san_carlos,bottleneck,0.3,missing,iou_bare soil / mud,3,0.4897,0.0211,0.5045,0.0046,-0.0148,0.0257,False
+within8,puerto_san_carlos,bottleneck,0.3,missing,iou_low vegetation,3,0.2788,0.028,0.3088,0.0114,-0.03,0.0165,True
+within8,puerto_san_carlos,bottleneck,0.3,missing,iou_mangrove,3,0.8198,0.0148,0.8588,0.0106,-0.0389,0.0217,True
+within8,puerto_san_carlos,bottleneck,0.3,missing,iou_road / impervious,3,0.5733,0.0066,0.5619,0.0259,0.0114,0.0196,False
+within8,puerto_san_carlos,bottleneck,0.3,missing,iou_water,3,0.8601,0.0272,0.887,0.0068,-0.0269,0.0308,False
+within8,puerto_san_carlos,bottleneck,0.3,missing,miou,3,0.6043,0.0066,0.6242,0.0028,-0.0199,0.0073,True
+within8,puerto_san_carlos,bottleneck,0.3,present,iou_bare soil / mud,3,0.5876,0.0385,0.5045,0.0046,0.0831,0.0381,True
+within8,puerto_san_carlos,bottleneck,0.3,present,iou_low vegetation,3,0.3147,0.0104,0.3088,0.0114,0.0059,0.014,False
+within8,puerto_san_carlos,bottleneck,0.3,present,iou_mangrove,3,0.8517,0.0096,0.8588,0.0106,-0.007,0.0115,False
+within8,puerto_san_carlos,bottleneck,0.3,present,iou_road / impervious,3,0.5839,0.0268,0.5619,0.0259,0.022,0.0205,False
+within8,puerto_san_carlos,bottleneck,0.3,present,iou_water,3,0.9374,0.0236,0.887,0.0068,0.0504,0.0235,True
+within8,puerto_san_carlos,bottleneck,0.3,present,miou,3,0.6551,0.0149,0.6242,0.0028,0.0309,0.0163,True
+within8,puerto_san_carlos,early,0.0,missing,iou_bare soil / mud,3,0.297,0.0508,0.5045,0.0046,-0.2075,0.0523,True
+within8,puerto_san_carlos,early,0.0,missing,iou_low vegetation,3,0.1318,0.0346,0.3088,0.0114,-0.177,0.0292,True
+within8,puerto_san_carlos,early,0.0,missing,iou_mangrove,3,0.6966,0.1018,0.8588,0.0106,-0.1622,0.112,True
+within8,puerto_san_carlos,early,0.0,missing,iou_road / impervious,3,0.2612,0.0562,0.5619,0.0259,-0.3007,0.0574,True
+within8,puerto_san_carlos,early,0.0,missing,iou_water,3,0.6521,0.0322,0.887,0.0068,-0.2349,0.0384,True
+within8,puerto_san_carlos,early,0.0,missing,miou,3,0.4078,0.0167,0.6242,0.0028,-0.2165,0.0147,True
+within8,puerto_san_carlos,early,0.0,present,iou_bare soil / mud,3,0.6623,0.0401,0.5045,0.0046,0.1578,0.0362,True
+within8,puerto_san_carlos,early,0.0,present,iou_low vegetation,3,0.2984,0.0104,0.3088,0.0114,-0.0104,0.0212,False
+within8,puerto_san_carlos,early,0.0,present,iou_mangrove,3,0.8271,0.0103,0.8588,0.0106,-0.0317,0.0149,True
+within8,puerto_san_carlos,early,0.0,present,iou_road / impervious,3,0.6306,0.0236,0.5619,0.0259,0.0687,0.0379,True
+within8,puerto_san_carlos,early,0.0,present,iou_water,3,0.9787,0.0019,0.887,0.0068,0.0917,0.0083,True
+within8,puerto_san_carlos,early,0.0,present,miou,3,0.6794,0.0164,0.6242,0.0028,0.0552,0.0185,True
+within8,puerto_san_carlos,early,0.3,missing,iou_bare soil / mud,3,0.4527,0.0142,0.5045,0.0046,-0.0519,0.0171,True
+within8,puerto_san_carlos,early,0.3,missing,iou_low vegetation,3,0.262,0.0655,0.3088,0.0114,-0.0468,0.0541,False
+within8,puerto_san_carlos,early,0.3,missing,iou_mangrove,3,0.8682,0.019,0.8588,0.0106,0.0095,0.0086,False
+within8,puerto_san_carlos,early,0.3,missing,iou_road / impervious,3,0.577,0.0144,0.5619,0.0259,0.0151,0.0401,False
+within8,puerto_san_carlos,early,0.3,missing,iou_water,3,0.8446,0.0276,0.887,0.0068,-0.0424,0.0343,True
+within8,puerto_san_carlos,early,0.3,missing,miou,3,0.6009,0.0202,0.6242,0.0028,-0.0233,0.0205,True
+within8,puerto_san_carlos,early,0.3,present,iou_bare soil / mud,3,0.5894,0.0114,0.5045,0.0046,0.0848,0.007,True
+within8,puerto_san_carlos,early,0.3,present,iou_low vegetation,3,0.289,0.0116,0.3088,0.0114,-0.0199,0.0146,True
+within8,puerto_san_carlos,early,0.3,present,iou_mangrove,3,0.8412,0.0187,0.8588,0.0106,-0.0176,0.0108,False
+within8,puerto_san_carlos,early,0.3,present,iou_road / impervious,3,0.5468,0.0153,0.5619,0.0259,-0.0151,0.0148,False
+within8,puerto_san_carlos,early,0.3,present,iou_water,3,0.9457,0.0299,0.887,0.0068,0.0587,0.0343,True
+within8,puerto_san_carlos,early,0.3,present,miou,3,0.6424,0.0061,0.6242,0.0028,0.0182,0.0067,True
+within8,puerto_san_carlos,film,0.0,missing,iou_bare soil / mud,3,0.5266,0.057,0.5045,0.0046,0.022,0.0525,False
+within8,puerto_san_carlos,film,0.0,missing,iou_low vegetation,3,0.1696,0.0058,0.3088,0.0114,-0.1393,0.0156,True
+within8,puerto_san_carlos,film,0.0,missing,iou_mangrove,3,0.8007,0.0118,0.8588,0.0106,-0.0581,0.0177,True
+within8,puerto_san_carlos,film,0.0,missing,iou_road / impervious,3,0.4254,0.058,0.5619,0.0259,-0.1365,0.0386,True
+within8,puerto_san_carlos,film,0.0,missing,iou_water,3,0.8092,0.042,0.887,0.0068,-0.0778,0.0406,True
+within8,puerto_san_carlos,film,0.0,missing,miou,3,0.5463,0.0119,0.6242,0.0028,-0.0779,0.0138,True
+within8,puerto_san_carlos,film,0.0,present,iou_bare soil / mud,3,0.6646,0.04,0.5045,0.0046,0.1601,0.0384,True
+within8,puerto_san_carlos,film,0.0,present,iou_low vegetation,3,0.2953,0.0072,0.3088,0.0114,-0.0136,0.0139,True
+within8,puerto_san_carlos,film,0.0,present,iou_mangrove,3,0.8299,0.0172,0.8588,0.0106,-0.0289,0.0276,True
+within8,puerto_san_carlos,film,0.0,present,iou_road / impervious,3,0.5836,0.0074,0.5619,0.0259,0.0217,0.0191,False
+within8,puerto_san_carlos,film,0.0,present,iou_water,3,0.9792,0.0096,0.887,0.0068,0.0922,0.0126,True
+within8,puerto_san_carlos,film,0.0,present,miou,3,0.6705,0.0113,0.6242,0.0028,0.0463,0.0113,True
+within8,puerto_san_carlos,film,0.3,missing,iou_bare soil / mud,3,0.5277,0.0185,0.5045,0.0046,0.0232,0.0183,True
+within8,puerto_san_carlos,film,0.3,missing,iou_low vegetation,3,0.2686,0.0113,0.3088,0.0114,-0.0403,0.021,True
+within8,puerto_san_carlos,film,0.3,missing,iou_mangrove,3,0.8097,0.0125,0.8588,0.0106,-0.0491,0.0098,True
+within8,puerto_san_carlos,film,0.3,missing,iou_road / impervious,3,0.5666,0.006,0.5619,0.0259,0.0047,0.0216,False
+within8,puerto_san_carlos,film,0.3,missing,iou_water,3,0.8867,0.0231,0.887,0.0068,-0.0003,0.027,False
+within8,puerto_san_carlos,film,0.3,missing,miou,3,0.6119,0.0063,0.6242,0.0028,-0.0123,0.0086,True
+within8,puerto_san_carlos,film,0.3,present,iou_bare soil / mud,3,0.6108,0.0183,0.5045,0.0046,0.1063,0.0171,True
+within8,puerto_san_carlos,film,0.3,present,iou_low vegetation,3,0.3036,0.0232,0.3088,0.0114,-0.0052,0.0315,False
+within8,puerto_san_carlos,film,0.3,present,iou_mangrove,3,0.846,0.0067,0.8588,0.0106,-0.0128,0.0163,False
+within8,puerto_san_carlos,film,0.3,present,iou_road / impervious,3,0.5843,0.0067,0.5619,0.0259,0.0224,0.0206,False
+within8,puerto_san_carlos,film,0.3,present,iou_water,3,0.9533,0.0193,0.887,0.0068,0.0663,0.0232,True
+within8,puerto_san_carlos,film,0.3,present,miou,3,0.6596,0.0068,0.6242,0.0028,0.0354,0.007,True
+within8,puerto_san_carlos,late,0.0,missing,iou_bare soil / mud,3,0.4552,0.0467,0.5045,0.0046,-0.0493,0.0511,True
+within8,puerto_san_carlos,late,0.0,missing,iou_low vegetation,3,0.2634,0.0408,0.3088,0.0114,-0.0454,0.0458,False
+within8,puerto_san_carlos,late,0.0,missing,iou_mangrove,3,0.7473,0.1004,0.8588,0.0106,-0.1115,0.0948,True
+within8,puerto_san_carlos,late,0.0,missing,iou_road / impervious,3,0.5376,0.002,0.5619,0.0259,-0.0243,0.0272,False
+within8,puerto_san_carlos,late,0.0,missing,iou_water,3,0.8285,0.0433,0.887,0.0068,-0.0585,0.0369,True
+within8,puerto_san_carlos,late,0.0,missing,miou,3,0.5664,0.0234,0.6242,0.0028,-0.0578,0.0261,True
+within8,puerto_san_carlos,late,0.0,present,iou_bare soil / mud,3,0.6653,0.0222,0.5045,0.0046,0.1608,0.0232,True
+within8,puerto_san_carlos,late,0.0,present,iou_low vegetation,3,0.3068,0.0115,0.3088,0.0114,-0.002,0.0192,False
+within8,puerto_san_carlos,late,0.0,present,iou_mangrove,3,0.8561,0.0154,0.8588,0.0106,-0.0027,0.0078,False
+within8,puerto_san_carlos,late,0.0,present,iou_road / impervious,3,0.5984,0.0146,0.5619,0.0259,0.0365,0.0396,False
+within8,puerto_san_carlos,late,0.0,present,iou_water,3,0.974,0.0042,0.887,0.0068,0.087,0.0048,True
+within8,puerto_san_carlos,late,0.0,present,miou,3,0.6801,0.0069,0.6242,0.0028,0.0559,0.0094,True
+within8,puerto_san_carlos,late,0.3,missing,iou_bare soil / mud,3,0.5076,0.0687,0.5045,0.0046,0.0031,0.0715,False
+within8,puerto_san_carlos,late,0.3,missing,iou_low vegetation,3,0.3064,0.0251,0.3088,0.0114,-0.0024,0.0251,False
+within8,puerto_san_carlos,late,0.3,missing,iou_mangrove,3,0.8391,0.0229,0.8588,0.0106,-0.0197,0.0146,False
+within8,puerto_san_carlos,late,0.3,missing,iou_road / impervious,3,0.5592,0.0166,0.5619,0.0259,-0.0028,0.0375,False
+within8,puerto_san_carlos,late,0.3,missing,iou_water,3,0.8707,0.011,0.887,0.0068,-0.0163,0.0169,True
+within8,puerto_san_carlos,late,0.3,missing,miou,3,0.6166,0.0215,0.6242,0.0028,-0.0076,0.022,False
+within8,puerto_san_carlos,late,0.3,present,iou_bare soil / mud,3,0.6192,0.0119,0.5045,0.0046,0.1147,0.0077,True
+within8,puerto_san_carlos,late,0.3,present,iou_low vegetation,3,0.2979,0.001,0.3088,0.0114,-0.0109,0.0119,False
+within8,puerto_san_carlos,late,0.3,present,iou_mangrove,3,0.854,0.0071,0.8588,0.0106,-0.0048,0.0081,False
+within8,puerto_san_carlos,late,0.3,present,iou_road / impervious,3,0.5903,0.011,0.5619,0.0259,0.0284,0.0345,False
+within8,puerto_san_carlos,late,0.3,present,iou_water,3,0.973,0.0081,0.887,0.0068,0.086,0.0108,True
+within8,puerto_san_carlos,late,0.3,present,miou,3,0.6669,0.0064,0.6242,0.0028,0.0427,0.009,True
+within8,puerto_san_carlos,late,0.5,missing,iou_bare soil / mud,3,0.5044,0.0356,0.5045,0.0046,-0.0001,0.0376,False
+within8,puerto_san_carlos,late,0.5,missing,iou_low vegetation,3,0.2932,0.0352,0.3088,0.0114,-0.0156,0.024,False
+within8,puerto_san_carlos,late,0.5,missing,iou_mangrove,3,0.85,0.0395,0.8588,0.0106,-0.0088,0.0291,False
+within8,puerto_san_carlos,late,0.5,missing,iou_road / impervious,3,0.5535,0.0098,0.5619,0.0259,-0.0084,0.0344,False
+within8,puerto_san_carlos,late,0.5,missing,iou_water,3,0.8708,0.0209,0.887,0.0068,-0.0162,0.0264,False
+within8,puerto_san_carlos,late,0.5,missing,miou,3,0.6144,0.0242,0.6242,0.0028,-0.0098,0.0245,False
+within8,puerto_san_carlos,late,0.5,present,iou_bare soil / mud,3,0.5886,0.0278,0.5045,0.0046,0.0841,0.0263,True
+within8,puerto_san_carlos,late,0.5,present,iou_low vegetation,3,0.2953,0.0168,0.3088,0.0114,-0.0136,0.0152,False
+within8,puerto_san_carlos,late,0.5,present,iou_mangrove,3,0.8531,0.0119,0.8588,0.0106,-0.0057,0.0048,False
+within8,puerto_san_carlos,late,0.5,present,iou_road / impervious,3,0.5782,0.0106,0.5619,0.0259,0.0163,0.0338,False
+within8,puerto_san_carlos,late,0.5,present,iou_water,3,0.95,0.0267,0.887,0.0068,0.063,0.032,True
+within8,puerto_san_carlos,late,0.5,present,miou,3,0.653,0.0041,0.6242,0.0028,0.0288,0.0068,True
