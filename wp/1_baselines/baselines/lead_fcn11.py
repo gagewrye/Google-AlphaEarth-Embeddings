@@ -1,0 +1,179 @@
+"""
+Lead follow-up (leads/2026-12-17-s2-fcn-matches-alphaearth.md): the repo's dilated FCN with every
+region held out in turn, on three inputs that differ only in the raster:
+
+  aef        64 ch   AlphaEarth as released (unit vectors), the shared chips
+  s2s1       14 ch   S2 + S1 composite, z-scored per channel with label-free statistics
+  aef_s2s1   78 ch   the two stacked
+
+Same architecture (TinyFCN, width 64, dilations 1-2-4-8-16), schedule, loss, validation blocks
+and scoring for all three; only the first 1x1 conv changes size with the channel count.
+
+    python -m baselines.lead_fcn11 run --budget-hours 3.75     # resumable, seed-major order
+    python -m baselines.lead_fcn11 report                      # summary.csv + table.md
+
+Folds already trained for the main table (4 regions x 3 seeds, aef and s2s1) are reused: same code
+and config. `run` starts no new fold after the budget is spent.
+"""
+import argparse
+import json
+import logging
+import shutil
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import RESULTS, ROOT, SHARED_DATA, SUMMARY_COLUMNS
+from . import fcn
+
+log = logging.getLogger(__name__)
+OUT = ROOT / "leads" / "fcn11" / "results"
+INPUTS = ["aef", "s2s1", "aef_s2s1"]
+LABEL = dict(aef="AlphaEarth (64 ch)", s2s1="S2 + S1 (14 ch)", aef_s2s1="both (78 ch)")
+FLAGGED = ["niger_delta", "papua"]
+
+
+def regions():
+    return sorted(p.parent.name for p in (Path(SHARED_DATA) / "chips").glob("*/index.csv"))
+
+
+def reuse_main_folds(out=OUT, main=RESULTS):
+    n = 0
+    for src in (Path(main) / "fcn").glob("*/loro_fcn_s*/holdout_*.json"):
+        name = src.parents[1].name
+        if name not in INPUTS:
+            continue
+        dst = Path(out) / "fcn" / name / src.parent.name / src.name
+        if not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, dst)
+            n += 1
+    return n
+
+
+def run(budget_hours, seeds=(0, 1, 2), wandb=True, out=OUT):
+    deadline = time.time() + budget_hours * 3600
+    log.info("reused %d folds from the main table", reuse_main_folds(out))
+    fcn.prepare("s2s1")
+    fcn.prepare_concat()
+    fcn.DESCRIPTION = ("WP1 lead fcn11: dilated TinyFCN LORO on {features} rasters, held-out "
+                       "{holdout}, seed {seed}; AlphaEarth vs S2+S1 composite vs both stacked")
+    regs = regions()
+    papua_first = sorted(regs, key=lambda r: r != "papua")
+    # order chosen so a partial finish is usable: the stacked input at seed 0, then seed spread
+    # for the two single inputs, then seed spread for the stacked input (Papua first)
+    queue = [("aef_s2s1", [0], regs)]
+    queue += [(n, [s], regs) for s in seeds if s != 0 for n in ("s2s1", "aef")]
+    queue += [("aef_s2s1", [s], papua_first) for s in seeds if s != 0]
+    for name, ss, order in queue:
+        if not fcn.train(name, ss, order, out=out, wandb=wandb, deadline=deadline,
+                         wandb_prefix="wp1/lead_fcn11"):
+            return False
+    return True
+
+
+# ------------------------------------------------------------------ report
+def paired(df, a, b, metric="mangrove_iou"):
+    """Per-region mean over the seeds both inputs have, and b - a."""
+    d = df[(df.metric == metric) & df.features.isin([a, b])]
+    if not {a, b} <= set(d.features):
+        return pd.DataFrame(columns=[a, b, "diff", "sd", "seeds"])
+    p = d.pivot_table(index=["region", "seed"], columns="features", values="value").dropna()
+    g = p.groupby("region").agg(["mean", "count"])
+    sd = (p[b] - p[a]).groupby("region").std(ddof=1)          # sd of the per-seed differences
+    return pd.DataFrame({a: g[a]["mean"], b: g[b]["mean"], "diff": g[b]["mean"] - g[a]["mean"],
+                         "sd": sd, "seeds": g[a]["count"]})
+
+
+def mean_sd(df, name, metric, regs):
+    """Mean over regions per seed, for seeds that cover every region -> (mean, sd, n seeds)."""
+    d = df[(df.features == name) & (df.metric == metric) & df.region.isin(regs)]
+    per = d.groupby("seed").value.agg(["mean", "count"])
+    per = per[per["count"] == len(regs)]["mean"]
+    if per.empty:
+        return None
+    return per.mean(), (per.std(ddof=1) if len(per) > 1 else float("nan")), len(per)
+
+
+def model_info(out=OUT):
+    info = {}
+    for name in INPUTS:
+        js = sorted((Path(out) / "fcn" / name).glob("loro_fcn_s*/holdout_*.json"))
+        if js:
+            info[name] = json.loads(js[0].read_text())["model_info"]["params"]
+    return info
+
+
+def report(out=OUT):
+    made = fcn.rows(out)
+    df = pd.concat([pd.read_csv(f, dtype={"n_labels": str}) for f in made], ignore_index=True)
+    df["notes"] = "lead fcn11; " + df.notes.astype(str)
+    df[SUMMARY_COLUMNS].to_csv(Path(out) / "summary.csv", index=False)
+    regs = sorted(df.region.unique())
+    fmt = lambda v: "" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:.3f}"
+    L = ["# Lead fcn11: dilated FCN, every region held out, AlphaEarth vs S2 + S1 vs both", "",
+         "Generated by `python -m baselines.lead_fcn11 report` from `summary.csv`.", ""]
+    params = model_info(out)
+    tfile = Path(out) / "fcn" / "timing.csv"
+    if tfile.exists():
+        t = pd.read_csv(tfile, names=["features", "seed", "region", "seconds"])
+        tm = t.groupby("features").seconds.agg(["mean", "count"])
+    else:
+        tm = pd.DataFrame(columns=["mean", "count"])
+    L += ["## Cost", "", "| input | parameters | minutes per fold (folds timed) |", "|---|---|---|"]
+    for n in INPUTS:
+        mins = f"{tm.loc[n, 'mean'] / 60:.1f} ({int(tm.loc[n, 'count'])})" if n in tm.index else ""
+        L.append(f"| {LABEL[n]} | {params.get(n, '')} | {mins} |")
+    for metric, title in (("mangrove_iou", "Mangrove IoU"),
+                          ("balanced_accuracy", "Balanced accuracy (mangrove vs rest)")):
+        L += ["", f"## {title}", "", "### Mean over regions, then mean ± sd over seeds", "",
+              "| input | all regions | without Niger Delta and Papua | seeds |", "|---|---|---|---|"]
+        for n in INPUTS:
+            a = mean_sd(df, n, metric, regs)
+            b = mean_sd(df, n, metric, [r for r in regs if r not in FLAGGED])
+            cell = lambda x: "" if x is None else fmt(x[0]) + ("" if np.isnan(x[1]) else f" ± {x[1]:.3f}")
+            L.append(f"| {LABEL[n]} | {cell(a)} | {cell(b)} | {'' if a is None else a[2]} |")
+        for a, b in (("aef", "s2s1"), ("aef", "aef_s2s1")):
+            p = paired(df, a, b, metric)
+            if p.empty:
+                continue
+            L += ["", f"### Paired by region: {LABEL[b]} minus {LABEL[a]} (same seeds)", "",
+                  f"| held-out region | {LABEL[a]} | {LABEL[b]} | difference | seed sd | seeds |",
+                  "|---|---|---|---|---|---|"]
+            for r, row in p.iterrows():
+                flag = " *" if r in FLAGGED else ""
+                L.append(f"| {r}{flag} | {row[a]:.3f} | {row[b]:.3f} | {row['diff']:+.3f} | "
+                         f"{fmt(float(row.sd))} | {int(row.seeds)} |")
+            L.append(f"| **mean** | {p[a].mean():.3f} | {p[b].mean():.3f} | "
+                     f"{p['diff'].mean():+.3f} | | |")
+            L.append("")
+            has = p[p.sd.notna()]
+            clear = has[has["diff"].abs() > 2 * has.sd]
+            names = ", ".join(f"{r} {v:+.3f}" for r, v in clear["diff"].items())
+            L.append(f"{LABEL[b]} is ahead in {(p['diff'] > 0).sum()} of {len(p)} regions; "
+                     f"differences range {p['diff'].min():+.3f} to {p['diff'].max():+.3f}. "
+                     f"The difference exceeds twice its seed sd in {len(clear)} of {len(has)} "
+                     "regions with more than one seed" + (f" ({names})" if names else "")
+                     + ". \* flagged regions (see the lead note).")
+    text = "\n".join(L) + "\n"
+    (Path(out) / "table.md").write_text(text, encoding="utf-8")
+    return text
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=["run", "report"])
+    ap.add_argument("--budget-hours", type=float, default=3.75)
+    ap.add_argument("--no-wandb", action="store_true")
+    a = ap.parse_args()
+    from .limits import apply
+    apply()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
+                        datefmt="%H:%M:%S")
+    if a.stage == "run":
+        done = run(a.budget_hours, wandb=not a.no_wandb)
+        print("queue complete" if done else "stopped at the GPU budget; rerun to continue")
+    else:
+        print(report())
