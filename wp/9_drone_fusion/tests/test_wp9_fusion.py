@@ -445,6 +445,8 @@ def test_round_seven_stages_and_report(tmp_path):
     assert len(r7) == 27 and len(r5) == 9 and all("runs8_r7" in r and "--aux-dropout" in r for r in r7 + r5)
     assert [r[r.index("--seed") + 1] for r in r7[:9]] == ["0"] * 9      # seed-major
     assert {r[r.index("--fusion") + 1] for r in r7} == {"late", "film", "bottleneck"} and all("0.5" in r for r in r5)
+    early = stage("r7_early", cfg, ns)
+    assert len(early) == 9 and all("early" in r and "0.3" in r and "runs8_r7" in r for r in early)
 
     def run(sub, arm, fusion, p, seed, acc_present, acc_missing):
         cm = lambda acc: (np.eye(8) * acc + (1 - acc) / 7 * (1 - np.eye(8))) * 1e6
