@@ -11,6 +11,7 @@ Runs that finished already are skipped by train_lc itself. Logs: data_dir/../log
 per run, results/lc_run_memory_<start time>.csv (peak working set and private bytes of the tree).
 
     python -m pubdrone.queue_lc [--budget-h 7.8] [--only P5 ...] [--max-runs N] [--dry]
+    python -m pubdrone.queue_lc --only F1 F2 F1d F3 --budget-h 6     # round 3: fusion points and input dropout
 """
 import argparse
 import csv
@@ -55,6 +56,27 @@ def jobs():
     out += [("P2c", j) for j in sweep(("drone_s2",), (0,), SWEEP_D)]                  # Sentinel-2 sweep arm
     out += [("P4", ["--split", "region0", "--arm", a, "--seed", str(s), "--eval", "core"]) for s in SEEDS for a in ARMS]
     out += [("P6", j) for j in sweep(("drone_s2",), (1, 2), (2, 5))]
+    out += fusion_jobs()
+    return out
+
+
+FUSION_NOTE = ("WP10 round 3: WP9's fusion-point and input-dropout comparison repeated on FLAIR-HUB; "
+               "scored with the embedding present and missing (training mean).")
+
+
+def fusion_jobs():
+    """Round 3 (WP9 design test on public data), RGB + AlphaEarth flight year, core evaluation (present, missing,
+    shuffled). The image-only and bottleneck runs without dropout exist already (P1, P2a) and are skipped by train_lc.
+      F1   early, bottleneck, FiLM, late without dropout, official split
+      F2   bottleneck, FiLM, late with whole-input dropout 0.3, official split
+      F1d  task F1 on a second data draw: sweep draw 0 with all 56 training domains and 400 tiles
+      F3   late with dropout 0.5, official split"""
+    base = ["--split", "official", "--arm", "drone_ae", "--eval", "core", "--note", FUSION_NOTE]
+    out = [("F1", base + ["--fusion", f, "--seed", str(s)]) for f in ("early", "bottleneck", "film", "late") for s in SEEDS]
+    out += [("F2", base + ["--fusion", f, "--seed", str(s), "--aux-dropout", "0.3"]) for f in ("film", "late", "bottleneck") for s in SEEDS]
+    out += [("F1d", base + ["--fusion", f, "--seed", str(s), "--n-domains", "56", "--draw", "0"])
+            for f in ("early", "bottleneck", "film", "late") for s in SEEDS]
+    out += [("F3", base + ["--fusion", "late", "--seed", str(s), "--aux-dropout", "0.5"]) for s in SEEDS]
     return out
 
 

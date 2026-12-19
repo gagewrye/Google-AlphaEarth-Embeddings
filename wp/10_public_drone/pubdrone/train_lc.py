@@ -16,6 +16,8 @@ Differences from WP9 fusion/train8.py (everything else is the same code, copied)
   - training-diversity sweep (--n-domains d --draw k --train-tiles N): see pick_domains();
   - --rgbi: R, G, B and near-infrared (data_dir/tiles8/<chunk>/nir.npy from pubdrone.flair_nir) as a
     4-channel image; the new first-layer channel starts as a copy of the red filter;
+  - --aux-dropout p (WP9 train8's whole-input dropout, round 3 of WP10): for a share p of training crops
+    the whole satellite input is set to its training mean (zero after standardising), one draw per crop;
   - results/runs_lc/<name>.json and data_dir/ckpt_lc/<name>.pt.
 """
 import argparse
@@ -287,7 +289,7 @@ def iou_from(cm, min_px=1):
 
 def run_name(K, arm, fusion, inputs, a):
     parts = ["resnet18" + ("_rgbi" if a.rgbi else ""), f"lc{K}", arm] + ([fusion] if inputs else [])
-    parts += (["shuftrain"] if a.shuffle_train else []) + [a.split]
+    parts += (["shuftrain"] if a.shuffle_train else []) + ([f"drop{a.aux_dropout:g}"] if getattr(a, "aux_dropout", 0) else []) + [a.split]
     if a.n_domains:
         parts.append(f"d{a.n_domains}r{a.draw}n{a.train_tiles}")
     return "_".join(parts + [f"s{a.seed}"])
@@ -307,6 +309,8 @@ def main(argv=None):
     ap.add_argument("--train-tiles", type=int, default=400, help="sweep: training tiles per run")
     ap.add_argument("--rgbi", action="store_true")
     ap.add_argument("--shuffle-train", action="store_true")
+    ap.add_argument("--aux-dropout", type=float, default=0.0, help="share of training crops whose whole satellite input is set to its mean")
+    ap.add_argument("--note", default="", help="extra sentence for the W&B description")
     ap.add_argument("--no-wandb", action="store_true")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
@@ -388,14 +392,17 @@ def main(argv=None):
              if a.n_domains else "")
     notes = (f"WP10 FLAIR-HUB 0.2 m aerial land cover ({K} classes, {'RGBI' if a.rgbi else 'RGB'} image): {what}"
              f"{', ' + fusion + ' fusion' if inputs else ''}"
-             f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}{sweep}; "
-             f"resnet18 U-Net, split {a.split} (held-out departements), seed {a.seed}.")
+             f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}"
+             f"{', whole satellite input set to its training mean for ' + format(a.aux_dropout, 'g') + ' of training crops (input dropout)' if a.aux_dropout else ''}"
+             f"{sweep}; "
+             f"resnet18 U-Net, split {a.split} (held-out departements), seed {a.seed}. {a.note}").strip()
     run = None
     if not a.no_wandb:
         import wandb
         run = wandb.init(entity=cfg.get("wandb_entity"), project=cfg["wandb_project"], group=cfg["wandb_group"], name=name,
                          notes=notes, config=dict(task=f"lc{K}", arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none",
                                                   split=a.split, seed=a.seed, shuffle_train=a.shuffle_train, rgbi=a.rgbi,
+                                                  aux_dropout=a.aux_dropout,
                                                   n_domains=a.n_domains or None, draw=a.draw if a.n_domains else None,
                                                   train_domains=[d for d, _ in quotas] if quotas else None,
                                                   epochs=cfg["epochs"], crops_per_epoch=cfg["crops_per_epoch"],
@@ -411,6 +418,8 @@ def main(argv=None):
             if lut_t is not None:
                 y = lut_t[y]
             with torch.autocast("cuda", enabled=device.type == "cuda"):
+                if a.aux_dropout and aux.shape[1]:   # WP9 train8: one draw per crop, the whole input at once
+                    aux = aux * (torch.rand(aux.shape[0], 1, 1, 1, device=device) >= a.aux_dropout)
                 logits = model(x, aux)
             loss = multiclass_loss(logits, y, wt)
             opt.zero_grad(set_to_none=True)
@@ -442,7 +451,8 @@ def main(argv=None):
         del st, ds, part
         gc.collect()
     res = dict(name=name, arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none", split=a.split, seed=a.seed,
-               shuffle_train=a.shuffle_train, rgbi=a.rgbi, n_domains=a.n_domains or None, draw=a.draw if a.n_domains else None,
+               shuffle_train=a.shuffle_train, rgbi=a.rgbi,
+               aux_dropout=a.aux_dropout, n_domains=a.n_domains or None, draw=a.draw if a.n_domains else None,
                quotas=quotas, n_train_tiles=n_train, train_chunks=train_names, test_chunks=test_names, classes=CLASSES,
                variants=[n for n, _ in variants], available=available, class_weights=weights.tolist(), train_class_px=train_px.tolist(),
                confusion={s: c.tolist() for s, c in cm.items()}, epoch_s=epoch_s, eval_s=time.time() - t_eval,
