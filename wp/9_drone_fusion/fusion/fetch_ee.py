@@ -15,11 +15,16 @@ native grid, so nothing is resampled) and padded by pad_px:
 Only the windows' coordinates go to Earth Engine. Outputs stay in the gitignored data folder.
 
     python -m fusion.fetch_ee [--workers 3]
+    python -m fusion.fetch_ee --years 2017-2025 --workers 1 --pause 1   # every year of the collection, politely
+
+--years replaces each site's `years` list (both inputs). A year Earth Engine has no data for is
+still written (valid = 0 everywhere) and reported as "no data" downstream, never replaced.
 """
 import argparse
 import json
 import math
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -77,6 +82,10 @@ def main():
     ap.add_argument("--config")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--chunks", default="chunks.json", help="chunk list in data/ (chunks8.json for the hand-labelled set)")
+    ap.add_argument("--years", help="explicit years for every site, e.g. 2017-2025 (default: config `years`)")
+    ap.add_argument("--inputs", default="ae,s2")
+    ap.add_argument("--no-off", action="store_true", help="skip the off-season Sentinel-2 window")
+    ap.add_argument("--pause", type=float, default=0.0, help="seconds to wait after each request (quota-restricted accounts)")
     a = ap.parse_args()
     cfg = load_config(a.config)
     import ee
@@ -85,14 +94,25 @@ def main():
     ee.Initialize(project=cfg["project"])
     data = Path(cfg["data_dir"])
     chunks = json.loads((data / a.chunks).read_text())
+    want = a.inputs.split(",")
+    if a.years:
+        lo, _, hi = a.years.partition("-")
+        years = list(range(int(lo), int(hi or lo) + 1))
     jobs = []
     for c in chunks:
-        s = cfg["sites"][c["site"]]
+        s = dict(cfg["sites"][c["site"]])
+        if a.years:
+            s["years"] = years
         g = chunk_grid(c["bounds"], cfg["cell_m"], cfg["pad_px"])
-        for y in s["years"]:
-            jobs.append((data / "ee" / f"{c['name']}_ae{y}.npz", ("ae", y), g, s["crs"]))
-        for tag, win in s2_windows(s).items():
-            jobs.append((data / "ee" / f"{c['name']}_s2_{tag}.npz", ("s2", win), g, s["crs"]))
+        if "ae" in want:
+            for y in s["years"]:
+                jobs.append((data / "ee" / f"{c['name']}_ae{y}.npz", ("ae", y), g, s["crs"]))
+        if "s2" in want:
+            for tag, win in s2_windows(s).items():
+                if not (a.no_off and tag == "off"):
+                    jobs.append((data / "ee" / f"{c['name']}_s2_{tag}.npz", ("s2", win), g, s["crs"]))
+    jobs = [j for j in jobs if not j[0].exists()]
+    print(f"{len(jobs)} files to fetch", flush=True)
 
     def run(path, kind, g, crs):
         if path.exists():
@@ -107,6 +127,8 @@ def main():
         np.savez_compressed(tmp, x=x, n=arr["valid"].astype(np.int16), x0=g[0], y1=g[1],
                             cell=cfg["cell_m"], crs=crs)
         tmp.replace(path)
+        if a.pause:
+            time.sleep(a.pause)
 
     failed = []
     with ThreadPoolExecutor(a.workers) as ex:

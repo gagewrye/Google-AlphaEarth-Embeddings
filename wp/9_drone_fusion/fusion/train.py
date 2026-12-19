@@ -32,7 +32,7 @@ from .model import build, jaccard_bce
 
 SHIFT_DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 DATE_TAGS = [-2, -1, 1, 2, "off"]
-AUX_CH = dict(s2=13, ae=64)
+AUX_CH = dict(s2=13, ae=64, aem=64, ae3=192)   # aem / ae3: multi-year AlphaEarth (data.AuxStore)
 COVER_BINS = [("none", -1, 0), ("sparse", 0, 0.2), ("mixed", 0.2, 0.8), ("dense", 0.8, 1.01)]
 
 

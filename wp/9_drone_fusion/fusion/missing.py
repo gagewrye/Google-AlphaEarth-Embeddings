@@ -5,6 +5,7 @@ Reads the checkpoints in data/ckpt (binary runs), no retraining. Same test tiles
 Writes results/missing.csv: one row per run, site and variant (base, mean, mean:<input>).
 
     python -m fusion.missing
+    python -m fusion.missing --only film_drop late_drop --out dropout_designs.csv   # round five: a new file
 """
 import argparse
 import json
@@ -22,7 +23,8 @@ from .train import AUX_CH, evaluate, make_splits
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config")
-    ap.add_argument("--only", nargs="*", help="score only runs whose name contains one of these; rows are added to missing.csv")
+    ap.add_argument("--only", nargs="*", help="score only runs whose name contains one of these; rows are added to the output")
+    ap.add_argument("--out", default="missing.csv", help="results file (rows of other runs already in it are kept)")
     a = ap.parse_args()
     cfg = load_config(a.config)
     torch.set_num_threads(1)
@@ -32,8 +34,8 @@ def main():
     splits = make_splits(chunks, cfg)
     device = torch.device("cuda")
     rows, stores = [], {}
-    if a.only and (res / "missing.csv").exists():
-        old = pd.read_csv(res / "missing.csv")
+    if a.only and (res / a.out).exists():
+        old = pd.read_csv(res / a.out)
         rows = old[~old.run.apply(lambda n: any(k in n for k in a.only))].to_dict("records")
     for f in sorted((res / "runs").glob("*.json")):
         if a.only and not any(k in f.stem for k in a.only):
@@ -67,7 +69,7 @@ def main():
         b = out["sites"]["overall"]["variants"]
         print(r["name"], {v: round(b[v]["mangrove_iou"], 4) for v in b}, flush=True)
         assert abs(b["base"]["mangrove_iou"] - r["sites"]["overall"]["variants"]["base"]["mangrove_iou"]) < 2e-3, "checkpoint does not reproduce its run"
-        pd.DataFrame(rows).round(5).to_csv(res / "missing.csv", index=False)
+        pd.DataFrame(rows).round(5).to_csv(res / a.out, index=False)
 
 
 if __name__ == "__main__":

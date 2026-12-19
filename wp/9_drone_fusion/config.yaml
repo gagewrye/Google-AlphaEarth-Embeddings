@@ -64,6 +64,8 @@ arms:
   drone_s2: [s2]
   drone_ae: [ae]
   drone_both: [s2, ae]
+  drone_aem: [aem]       # round five: mean AlphaEarth embedding over 2017-2025
+  drone_ae3: [ae3]       # round five: AlphaEarth of the years Y-1, Y, Y+1 stacked (192 channels)
 fusion: bottleneck      # bottleneck | film | early
 pretrained: true
 seeds: [0, 1, 2]

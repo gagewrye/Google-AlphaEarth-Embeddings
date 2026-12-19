@@ -13,19 +13,21 @@ import time
 from .common import HERE, load_config
 
 SPLITS = ["loso_la_paz", "loso_puerto_san_carlos", "loso_jamaica", "within"]
+BASE_ARMS = ["drone", "drone_s2", "drone_ae", "drone_both"]   # the arms of rounds one to four (config also has round five's)
+R5 = ["--out-sub", "runs8_temporal"]
 
 
 def stage(name, cfg, a):
     seeds = cfg["seeds"]
     if name == "main":
-        runs = [["--split", sp, "--arm", arm, "--seed", str(s)] for sp in SPLITS for s in seeds for arm in cfg["arms"]]
+        runs = [["--split", sp, "--arm", arm, "--seed", str(s)] for sp in SPLITS for s in seeds for arm in BASE_ARMS]
         runs += [["--split", sp, "--arm", "drone_both", "--seed", str(s), "--shuffle-train"] for sp in SPLITS for s in seeds]
         return runs
     if name == "designs":
         return [["--split", sp, "--arm", arm, "--seed", str(s), "--fusion", f]
                 for arm in ("drone_ae", "drone_s2") for sp in SPLITS for s in seeds for f in ("film", "early")]
     if name == "eight":
-        runs = [["--split", sp, "--arm", arm, "--seed", str(s)] for sp in cfg["splits8"] for s in seeds for arm in cfg["arms"]]
+        runs = [["--split", sp, "--arm", arm, "--seed", str(s)] for sp in cfg["splits8"] for s in seeds for arm in BASE_ARMS]
         return [["@train8"] + r for r in runs]
     if name == "headline":
         base = ["--arch", "segformer", "--bce-weight", "0", "--batch", "8", "--lr", "6e-5"]
@@ -49,6 +51,23 @@ def stage(name, cfg, a):
     if name == "hicks_tile":           # their tile classifier and its drone-only baseline (hybrid_tile.py)
         return [["@hybrid_tile", "--split", sp, "--arm", arm, "--seed", str(s)]
                 for sp in SPLITS for s in seeds for arm in ("drone", "drone_s2", "drone_ae")]
+    # round five (temporal), 8-class: trained on another year's input; several years as one input; a random year per crop
+    if name == "t_offyear":
+        return [["@train8", "--split", sp, "--arm", arm, "--seed", str(s), "--train-year", ty] + R5
+                for ty in ("+2", "2025") for arm in ("drone_ae", "drone_s2") for sp in cfg["splits8"] for s in seeds]
+    if name == "t_multi":
+        return [["@train8", "--split", sp, "--arm", arm, "--seed", str(s)] + R5
+                for arm in ("drone_aem", "drone_ae3") for sp in cfg["splits8"] for s in seeds]
+    if name == "t_aug":
+        return [["@train8", "--split", sp, "--arm", arm, "--seed", str(s), "--year-aug", "2017-2025"] + R5
+                for arm in ("drone_ae", "drone_s2") for sp in cfg["splits8"] for s in seeds]
+    if name in ("dropout_designs", "dropout_designs_05"):   # owner's follow-up: input dropout with FiLM and late fusion
+        p = "0.3" if name == "dropout_designs" else "0.5"
+        runs = [["--split", sp, "--arm", "drone_ae", "--seed", str(s), "--fusion", f, "--aux-dropout", p]
+                for f in ("film", "late") for sp in SPLITS[:3] for s in seeds]
+        return runs + [["@missing", "--only", f"film_drop{p}", f"late_drop{p}", "--out", "dropout_designs.csv"]]
+    if name == "t_eval":               # every checkpoint at every year 2017-2025 (fusion.temporal)
+        return [["@temporal", "--task", t] for t in ("eight", "binary")]
     raise SystemExit(f"unknown stage {name}")
 
 
@@ -64,7 +83,8 @@ def main():
     t0 = time.time()
     for st in a.stages:
         for args in stage(st, cfg, a):
-            module = {"@train8": "fusion.train8", "@hybrid_tile": "fusion.hybrid_tile"}.get(args[0], "fusion.train")
+            module = {"@train8": "fusion.train8", "@hybrid_tile": "fusion.hybrid_tile", "@temporal": "fusion.temporal",
+                      "@missing": "fusion.missing"}.get(args[0], "fusion.train")
             args = [x for x in args if not x.startswith("@")]
             cmd = [sys.executable, "-m", module, *args] + (["--config", a.config] if a.config else [])
             t = time.time()

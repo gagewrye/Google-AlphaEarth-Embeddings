@@ -366,3 +366,49 @@ def test_hicks_baseline(tmp_path):
         assert set(r["sites"]["east"]["base"]) == {"pure", "majority", "pixel"}
     assert set(iou["drone"]) == {"base"} and iou["drone_s2"]["base"] > iou["drone"]["base"] + 0.1
     assert iou["drone_s2"]["shuffle"] < iou["drone_s2"]["base"] - 0.1
+
+
+def test_temporal_inputs(tmp_path):
+    """Round five: explicit years never fall back, multi-year inputs, training-year options, change measures."""
+    from fusion.data import COLLECTION_YEARS
+    from fusion.queue import stage
+    from fusion.temporal import change_maps
+    from fusion.train8 import train_tags_for
+    from types import SimpleNamespace
+    chunks = make_world(tmp_path, T=64, n_tiles=3)
+    east = [c for c in chunks if c["site"] == "east"]
+    st = AuxStore(tmp_path, east, SITES, ["ae", "s2"], ["flight", "y2021", "y2019", -1, 1])
+    n = east[0]["name"]
+    assert st.has(n, "ae", "y2021") and st.has(n, "s2", "y2021") and st.has(n, "ae", -1)
+    assert not st.has(n, "ae", "y2019") and not st.has(n, "ae", 1)
+    ds = Tiles(tmp_path, [n], ["ae"], st, {"ae": st.stats([n], "ae")}, False, variants=[{"ae": ("y2019", (0, 0), False)}])
+    with pytest.raises(KeyError):
+        ds[0]                                         # an explicit year that is missing is an error, not the flight year
+    legacy = Tiles(tmp_path, [n], ["ae"], st, {"ae": st.stats([n], "ae")}, False, variants=[{"ae": (1, (0, 0), False)}])
+    assert legacy[0][2].shape == (1, 64, 2, 2)        # old offset tags keep their flagged fallback
+    # multi-year AlphaEarth: every collection year present for one chunk
+    x = np.load(tmp_path / "ee" / f"{n}_ae2022.npz")
+    for y in COLLECTION_YEARS:
+        f = tmp_path / "ee" / f"{n}_ae{y}.npz"
+        if not f.exists():
+            np.savez(f, x=(x["x"].astype(np.float32) + (y - 2022)).astype(np.float16), n=x["n"], x0=x["x0"], y1=x["y1"], cell=10, crs="x")
+    st = AuxStore(tmp_path, east[:1], SITES, ["aem", "ae3"], ["flight", "y2017", "y2025"])
+    assert st.rasters[(n, "ae3", "flight")].shape[0] == 192 and not st.has(n, "ae3", "y2017") and not st.has(n, "ae3", "y2025")
+    mean = st.rasters[(n, "aem", "flight")]
+    assert np.allclose(mean, np.mean([np.load(tmp_path / "ee" / f"{n}_ae{y}.npz")["x"].astype(np.float32) for y in COLLECTION_YEARS], 0), atol=1e-3)
+    assert np.allclose(st.rasters[(n, "ae3", "flight")][64:128], x["x"].astype(np.float32))
+    # training on another year, and year augmentation
+    assert train_tags_for("+2") == ([2], 2, "tr+2") and train_tags_for("2025") == (["y2025"], "y2025", "tr2025")
+    assert train_tags_for(year_aug="2017-2019") == (["y2017", "y2018", "y2019"], "flight", "yaug2017-2019")
+    st = AuxStore(tmp_path, east[:1], SITES, ["ae"], ["y2017", "y2025"])
+    tr = Tiles(tmp_path, [n], ["ae"], st, {"ae": st.stats([n], "ae", ["y2017", "y2025"])}, True, crop=32, train_tags=["y2017", "y2025"])
+    seen = {round(float(tr.aux(0, 2)[1:].mean() * 0 + tr.aux(0, 2)[0].mean()), 3) for _ in range(30)}
+    assert len(seen) == 2                             # crops draw both years
+    a = np.random.default_rng(0).random((64, 4, 4))
+    cos, z = change_maps(a, a, "ae", np.ones(64))
+    assert np.allclose(cos, 0) and np.allclose(z, 0)
+    cos, z = change_maps(a, -a, "ae", np.ones(64))
+    assert np.allclose(cos, 2)
+    cfg = dict(seeds=[0, 1, 2], arms={}, splits8={"a": {}, "b": {}, "c": {}})
+    ns = SimpleNamespace(arm="drone_ae", fusion="bottleneck", splits=None)
+    assert len(stage("t_offyear", cfg, ns)) == 36 and len(stage("t_multi", cfg, ns)) == 18 and len(stage("t_aug", cfg, ns)) == 18

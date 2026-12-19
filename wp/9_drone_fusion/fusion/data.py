@@ -5,7 +5,9 @@ with bilinear interpolation, so a 512 px tile gets a [C, 16, 16] map that covers
 satellite pixels. Control variants change only that map:
 
   shift (dx, dy)   the raster is read dx, dy satellite pixels to the east / north of the truth
-  tag              another year's raster (or the off-season Sentinel-2 composite)
+  tag              another year's raster (or the off-season Sentinel-2 composite). "flight", an int
+                   offset from the flight year, "off", or "yYYYY", an explicit calendar year. An
+                   explicit year that is missing raises KeyError: it is never replaced by another year.
   shuffle          the map of a different tile (a fixed permutation at evaluation; random in training)
   mean             tag "mean": the input replaced by its training mean (what a missing input looks like)
 """
@@ -54,36 +56,70 @@ def cell_index(meta, grid, row, col, n, shift=(0, 0)):
     return np.meshgrid(fy, fx, indexing="ij")
 
 
+COLLECTION_YEARS = list(range(2017, 2026))    # AlphaEarth annual layers available at all three sites
+
+
+def tag_year(tag, flight):
+    """Calendar year of a tag ("flight", int offset, "yYYYY"); None for "off"."""
+    if tag == "flight":
+        return flight
+    if tag == "off":
+        return None
+    if isinstance(tag, str) and tag.startswith("y"):
+        return int(tag[1:])
+    return flight + int(tag)
+
+
 class AuxStore:
-    """The 10 m rasters of a set of chunks, in memory. rasters[(chunk, input, tag)] = float32 [C, H, W]."""
+    """The 10 m rasters of a set of chunks, in memory. rasters[(chunk, input, tag)] = float32 [C, H, W].
+
+    Inputs: "s2", "ae", and two multi-year AlphaEarth inputs built from the annual files:
+      "aem"   the mean of every available year 2017-2025 (64 channels; the same at every tag)
+      "ae3"   the years Y-1, Y, Y+1 stacked (192 channels), Y the tag's year; missing if any is missing"""
 
     def __init__(self, data_dir, chunks, sites, inputs=("s2", "ae"), tags=("flight",)):
-        """tags: "flight" (the site's flight year), an int offset in years from it, or "off"
-        (Sentinel-2 off-season window of the flight year)."""
+        """tags: "flight" (the site's flight year), an int offset in years from it, "off"
+        (Sentinel-2 off-season window of the flight year), or "yYYYY" (an explicit year)."""
         self.rasters, self.grid, self.sites = {}, {}, sites
         ee = Path(data_dir) / "ee"
         for c in chunks:
             year = sites[c["site"]]["year"]
+
+            def load(kind, t):
+                f = ee / (f"{c['name']}_ae{t}.npz" if kind == "ae" else f"{c['name']}_s2_{t}.npz")
+                if not f.exists():
+                    return None
+                z = np.load(f)
+                self.grid[c["name"]] = dict(x0=float(z["x0"]), y1=float(z["y1"]), cell=float(z["cell"]))
+                if int(np.asarray(z["n"]).max()) == 0:          # Earth Engine had nothing for that window
+                    return None
+                return z["x"].astype(np.float32)
+
             for inp in inputs:
                 for tag in tags:
-                    t = str(year) if tag == "flight" else "off" if tag == "off" else str(year + int(tag))
-                    if inp == "ae" and tag == "off":
+                    if inp != "s2" and tag == "off":
                         continue
-                    f = ee / (f"{c['name']}_ae{t}.npz" if inp == "ae" else f"{c['name']}_s2_{t}.npz")
-                    if not f.exists():
-                        continue
-                    z = np.load(f)
-                    x = z["x"].astype(np.float32)
-                    self.rasters[(c["name"], inp, tag)] = s2_features(x) if inp == "s2" else x
-                    self.grid[c["name"]] = dict(x0=float(z["x0"]), y1=float(z["y1"]), cell=float(z["cell"]))
+                    y = tag_year(tag, year)
+                    if inp == "aem":
+                        xs = [load("ae", t) for t in COLLECTION_YEARS]
+                        x = np.mean([v for v in xs if v is not None], 0) if all(v is not None for v in xs) else None
+                    elif inp == "ae3":
+                        xs = [load("ae", y + d) for d in (-1, 0, 1)]
+                        x = np.concatenate(xs) if all(v is not None for v in xs) else None
+                    else:
+                        x = load(inp, "off" if tag == "off" else y)
+                        if x is not None and inp == "s2":
+                            x = s2_features(x)
+                    if x is not None:
+                        self.rasters[(c["name"], inp, tag)] = x
 
     def has(self, chunk, inp, tag):
         return (chunk, inp, tag) in self.rasters
 
-    def stats(self, chunks, inp):
-        """Per-channel mean and sd over the flight-year rasters of the given chunks."""
-        v = np.concatenate([self.rasters[(c, inp, "flight")].reshape(self.rasters[(c, inp, "flight")].shape[0], -1)
-                            for c in chunks], 1)
+    def stats(self, chunks, inp, tags=("flight",)):
+        """Per-channel mean and sd over the rasters of the given chunks and tags (default the flight year)."""
+        rs = [self.rasters[(c, inp, t)] for c in chunks for t in tags if (c, inp, t) in self.rasters]
+        v = np.concatenate([r.reshape(r.shape[0], -1) for r in rs], 1)
         return v.mean(1), v.std(1) + 1e-6
 
 
@@ -96,12 +132,15 @@ class Tiles(Dataset):
     entry of `variants`, one satellite map: returns aux [V, C, n, n].
 
     variants: list of dicts {input: (tag, (dx, dy), shuffle)} giving, per satellite input, what to
-    feed; inputs not named use ("flight", (0, 0), False).
+    feed; inputs not named use (train_tags[0], (0, 0), False).
+    train_tags: the tag(s) the training crops read; with several, each crop draws one at random
+    (year augmentation). Default ("flight",).
     """
 
     def __init__(self, data_dir, chunks, inputs, store, norm, train, crop=448, variants=None,
-                 max_per_chunk=None, shuffle_aux=False, seed=0, sub="tiles"):
+                 max_per_chunk=None, shuffle_aux=False, seed=0, sub="tiles", train_tags=("flight",)):
         self.inputs, self.store, self.norm, self.train, self.crop = list(inputs), store, norm, train, crop
+        self.train_tags = list(train_tags)
         self.variants = variants or [{}]
         self.shuffle_aux = shuffle_aux
         self.roots, self.meta, self.index = {}, {}, []
@@ -139,14 +178,17 @@ class Tiles(Dataset):
         if not self.inputs:
             return np.zeros((0, n, n), np.float32)
         out = []
+        default = self.train_tags[np.random.randint(len(self.train_tags))] if self.train else self.train_tags[0]
         for inp in self.inputs:
-            tag, shift, shuffle = (spec or {}).get(inp, ("flight", (0, 0), False))
+            tag, shift, shuffle = (spec or {}).get(inp, (default, (0, 0), False))
             if tag == "mean":                    # input missing: the training mean, which is zero after standardising
                 out.append(np.zeros((len(self.norm[inp][0]), n, n), np.float32))
                 continue
             c, t = self.index[self.perm[i]] if shuffle else self.index[i]
             if not self.store.has(c, inp, tag):
-                tag = "flight"                       # a year the site does not have: fall back, flagged by the caller
+                if isinstance(tag, str) and tag.startswith("y") or self.train:
+                    raise KeyError(f"no {inp} raster for {tag}")   # explicit years and training inputs: never substituted
+                tag = "flight"                       # legacy offset tags: fall back, flagged by the caller
             fy, fx = cell_index(self.meta[c], self.store.grid[c], *self.pos[c][t], n, shift)
             m, s = self.norm[inp]
             out.append((bilinear(self.store.rasters[(c, inp, tag)], fy, fx) - m[:, None, None]) / s[:, None, None])

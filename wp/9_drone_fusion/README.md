@@ -684,6 +684,268 @@ trust. The mangrove result flips sign between La Paz and Puerto San Carlos under
 models, so the 8-class runs do not say whether the satellite input helps mangrove on a new site;
 the binary runs, with 73 chunks and two regions in training, say it does.
 
+## Round five: an input from another year, 8 classes first
+
+**Question (Gage):** can a previous year's, or a much older or newer, AlphaEarth embedding or
+Sentinel-2 composite still help, so that fusion does not need date-matched inputs? The 8-class
+models are the main result, with per-class IoU; binary mangrove on the 73-chunk set supports it.
+Tables: `results/tables_temporal.md`; CSVs `results/temporal_*.csv`; code `fusion/temporal.py`,
+`fusion/report_temporal.py`, the `--train-year` / `--year-aug` options of `fusion/train8.py`, and
+the `aem` / `ae3` inputs in `fusion/data.py`.
+
+**What was done.**
+
+- **Every year 2017-2025, explicit years.** Both inputs were fetched for every year and all 76
+  chunks (632 new files, 2 requests at a time, in the account's restricted quota mode; one request
+  failed once and was retried). Sentinel-2 is the flight-month window of each year (same season).
+  A year is scored at a site only when every test chunk has it; nothing is replaced by another
+  year (`fusion/data.py` raises on a missing explicit year; the old ±2 tags keep their flagged
+  fallback only for the earlier tables). No year was missing. The 2017 Sentinel-2 composites rest
+  on 6 to 8.5 clear observations per pixel (median), against 13 to 38 in later years.
+- **Models.** The existing 8-class checkpoints (`to_baja`, `to_jamaica`, `within8`; drone only,
+  + AlphaEarth, + Sentinel-2, bottleneck; seeds 0-2) and the binary site-held-out checkpoints were
+  scored with the input of each year, without retraining. The flight-year scores reproduce the
+  earlier tables exactly (8-class confusion matrices identical bit for bit). New 8-class models
+  (seeds 0-2, same schedule; 72 runs): trained on the input of flight year + 2, or of 2025 at
+  every site (+3 for Jamaica, +7 for Baja); trained with a random year per crop from 2017-2025
+  ("year-aug"); and two multi-year AlphaEarth inputs, the mean of 2017-2025 (`aem`, 64 channels,
+  the same at every test year) and the years Y-1, Y, Y+1 stacked (`ae3`, 192 channels; test years
+  2018-2024 only).
+- Offsets are test year minus flight year (Jamaica 2022; La Paz and Puerto San Carlos 2018).
+  "Clear" is the package rule (all three seeds agree in sign and the mean is larger than the seed
+  sd of both sides).
+
+### 1. A trained model fed another year's input (8 classes, mIoU)
+
+Models trained on the flight year. Range = lowest to highest mean mIoU over the nine test years;
+"gain at worst year" is against drone only; last column = test years whose gain over drone only
+is clear, of the years scored.
+
+| split | site | drone only | input | flight year | range over 2017-2025 | gain at worst year | mean gain | years with a clear gain |
+|---|---|---|---|---|---|---|---|---|
+| Jamaica to Baja | La Paz | 0.391 ± 0.002 | AlphaEarth | 0.563 ± 0.035 | 0.531 to 0.582 | +0.140 | +0.173 | 9 / 9 |
+| Jamaica to Baja | La Paz | | Sentinel-2 | 0.521 ± 0.029 | 0.501 to 0.523 | +0.110 | +0.122 | 9 / 9 |
+| Jamaica to Baja | Puerto San Carlos | 0.345 ± 0.018 | AlphaEarth | 0.346 ± 0.041 | 0.346 to 0.386 | +0.001 | +0.025 | 3 / 9 |
+| Jamaica to Baja | Puerto San Carlos | | Sentinel-2 | 0.375 ± 0.016 | 0.365 to 0.377 | +0.020 | +0.026 | 1 / 9 |
+| Baja to Jamaica | Jamaica | 0.460 ± 0.012 | AlphaEarth | 0.476 ± 0.015 | 0.468 to 0.486 | +0.008 | +0.016 | 5 / 9 |
+| Baja to Jamaica | Jamaica | | Sentinel-2 | 0.483 ± 0.001 | 0.471 to 0.487 | +0.011 | +0.021 | 7 / 9 |
+| chunks held out | Jamaica | 0.493 ± 0.009 | AlphaEarth | 0.510 ± 0.017 | 0.510 to 0.522 | +0.017 | +0.023 | 6 / 9 |
+| chunks held out | Jamaica | | Sentinel-2 | 0.531 ± 0.013 | 0.518 to 0.533 | +0.026 | +0.035 | 9 / 9 |
+| chunks held out | Puerto San Carlos | 0.624 ± 0.003 | AlphaEarth | 0.668 ± 0.011 | 0.663 to 0.674 | +0.039 | +0.043 | 9 / 9 |
+| chunks held out | Puerto San Carlos | | Sentinel-2 | 0.624 ± 0.012 | 0.615 to 0.625 | -0.009 | -0.002 | 0 / 9 |
+
+- **mIoU barely depends on the year.** The change against the flight year is at most 0.040
+  (AlphaEarth) and 0.021 (Sentinel-2) in any split and year; the mean absolute change over the off
+  years is 0.003 to 0.027 for AlphaEarth and 0.003 to 0.010 for Sentinel-2. No year takes a
+  fused model clearly below drone only. Where the flight-year gain was clear, it stays at least
+  +0.008 in every year.
+- **AlphaEarth moves more than Sentinel-2 in mIoU, mostly upward.** The largest moves are in
+  Jamaica to Baja at Puerto San Carlos, where *every* other year scores higher than the flight year
+  (up to +0.040). The flight-year (2018) embedding is the outlier there, not the other years
+  (next point).
+
+**Per class** (all numbers in `tables_temporal.md`, "IoU against test year"; changes are against
+the flight year, `*` clear):
+
+- **Mangrove.** Stable within ±0.02 in Jamaica and La Paz with both inputs, except after Hurricane
+  Beryl (below). At Puerto San Carlos, Jamaica-trained, the AlphaEarth model's mangrove IoU is 0.34
+  with the 2018 embedding and 0.38 to 0.62 with any other year (+0.04 to +0.28; three years
+  clear). The large loss of mangrove at that site under the 8-class Jamaica-only model (round
+  two, -0.23 against drone only) is therefore specific to the 2018 embedding there. With
+  Sentinel-2 the same model moves -0.02 to +0.04.
+- **Water.** With AlphaEarth, within ±0.01 everywhere except La Paz from Jamaica (-0.09 to +0.07,
+  none clear). With Sentinel-2, lower in every off year at La Paz (-0.002 to -0.04, six of eight
+  clear), and -0.07* in Jamaica with the 2023 composite.
+- **Bare soil / mud.** Sentinel-2 in Jamaica: -0.08* with 2023 (the same year as the water drop),
+  others within ±0.02. AlphaEarth: -0.05 to +0.05, and at Puerto San Carlos higher in six years.
+- **Low vegetation.** Sentinel-2, Baja to Jamaica: lower in every year before the flight
+  (-0.02 to -0.05, all five clear). AlphaEarth within ±0.04.
+- **Road / impervious.** AlphaEarth at Puerto San Carlos, Jamaica-trained: lower in every off year
+  (-0.03 to -0.09, four clear); chunks held out at the same site -0.01 to -0.06. Sentinel-2
+  -0.00 to -0.01.
+- **Building** (about 1 M pixels per site): Sentinel-2 in Jamaica swings from +0.07* (2023) to
+  -0.09* (2024). Other tree and car are too small or too rarely right to read.
+
+**Hurricane Beryl (Jamaica, July 2024).** The flight was March 2022; the 2024 embedding covers a
+year that includes the storm and 2025 the year after; the 2025 Sentinel-2 window (February to
+April) is after it.
+
+- Binary mangrove, Jamaica held out (62 chunks): AlphaEarth 0.795 at 2022, 0.784 at 2024 (-0.011),
+  **0.760 at 2025 (-0.035 ± 0.010, clear)**; the gain over drone only falls from +0.059 to +0.025.
+  The other seven years are within -0.004 to +0.011. Sentinel-2: 2025 -0.008, 2024 +0.008.
+- On the quarter of Jamaica tiles whose embedding changed most between 2022 and 2025, the binary
+  model loses 0.122 ± 0.070 mangrove IoU, against 0.010 on the rest (2024: 0.041 against 0.005).
+- 8 classes: mangrove IoU -0.01* at 2024 and 2025 with AlphaEarth (Baja to Jamaica); with
+  Sentinel-2 -0.01* and -0.03*, and -0.06* at 2025 on the held-out Jamaica clusters.
+- So the one test year that follows a disturbance is the one year where a recent embedding
+  clearly costs mangrove skill. One storm at one site; not a general estimate.
+
+### 2. How much the inputs change between years (`temporal_change.csv`)
+
+Per 3.2 m cell of the scored tiles, against the flight year: cosine distance (AlphaEarth 64
+values; Sentinel-2 its 10 reflectance bands, i.e. the spectral angle) and the standardised
+distance (RMS over channels of the change in units of each channel's sd across the flight-year
+rasters, so the two inputs can be compared). A cell takes a hand class that covers at least half
+of it.
+
+| site | input | ±1 year (standardised) | furthest years | mangrove, furthest | water, furthest | bare soil / mud, furthest | low vegetation, furthest |
+|---|---|---|---|---|---|---|---|
+| Jamaica | AlphaEarth | 0.32 / 0.32 | 0.53 (-5), 0.54 (+3) | 0.50 / 0.53 | 0.38 / 0.34 | 0.72 / 0.79 | 0.68 / 0.64 |
+| Jamaica | Sentinel-2 | 0.29 / 0.30 | 0.30 (-5), 0.24 (+3) | 0.27 / 0.19 | 0.21 / 0.14 | 0.45 / 0.38 | 0.39 / 0.31 |
+| La Paz | AlphaEarth | 0.42 / 0.39 | 0.39 (+7) | 0.30 | 0.32 | 0.44 | 0.42 |
+| La Paz | Sentinel-2 | 0.11 / 0.10 | 0.18 (+7) | 0.15 | 0.23 | 0.20 | 0.11 |
+| Puerto San Carlos | AlphaEarth | 0.36 / 0.43 | 0.47 (+7) | 0.47 | 0.31 | 0.57 | 0.54 |
+| Puerto San Carlos | Sentinel-2 | 0.19 / 0.09 | 0.19 (+7) | 0.11 | 0.21 | 0.22 | 0.17 |
+
+(13 hand-labelled chunks; the binary chunks give the same picture. Cosine distances: AlphaEarth
+0.016 to 0.027 at ±1 year and 0.020 to 0.052 at the far years; Sentinel-2 spectral angles are below
+0.01 throughout, so the standardised column is the comparable one.)
+
+- **The embedding changes more from year to year than the same-season composite**, in standardised
+  units 1.1 to 2.3 times as much in Jamaica and 2 to 5 times in Baja, and it grows with the gap in Jamaica (0.32 at ±1 to 0.53 at
+  -5). Sentinel-2's year-to-year change does not grow with the gap; it is set by the scene mix in
+  each window (Jamaica 2023: bare soil / mud 0.82, the year the water and mud IoU fall).
+- **By class:** in the embedding, bare soil / mud and low vegetation change most and water least
+  (0.72 to 0.79 against 0.34 to 0.38 in Jamaica); mangrove is in between. Jamaica's mangrove
+  cells change most in 2025 (cosine 0.051, the largest of any year there). In Sentinel-2 at the Baja
+  sites water changes most (0.13 to 0.32), consistent with tide.
+- **A larger input change does not by itself cost IoU.** On the quarter of tiles that changed most,
+  the IoU loss against the flight year is no larger than on the rest at La Paz and Puerto San
+  Carlos with either input (-0.04 to +0.01 mIoU on the top quarter, within 0.01 of the rest),
+  which suggests the model reads the stable part of the
+  signal. The exceptions are the disturbance year (above) and the thin 2017 and 2018 Sentinel-2
+  composites in Jamaica (binary, top quarter -0.08 and -0.07).
+
+### 3. Trained on another year's input
+
+Gain in mIoU over drone only at the training year ("matched") and over all nine test years.
+Seeds 0-2 per model; the flight-year-trained model is repeated for reference.
+
+| split | site | input | trained on flight year: gain at flight / worst year | trained +2: matched / worst | trained 2025: matched / worst | year-aug: at flight / worst |
+|---|---|---|---|---|---|---|
+| Jamaica to Baja | La Paz | AlphaEarth | +0.172 / +0.140 | +0.138 / +0.106 | +0.213 / +0.159 | +0.130 / +0.113 |
+| Jamaica to Baja | La Paz | Sentinel-2 | +0.130 / +0.110 | +0.135 / +0.126 | +0.077 / +0.071 | +0.088 / +0.073 |
+| Jamaica to Baja | Puerto San Carlos | AlphaEarth | +0.001 / +0.001 | +0.045 / +0.026 | +0.029 / -0.007 | +0.009 / +0.008 |
+| Jamaica to Baja | Puerto San Carlos | Sentinel-2 | +0.030 / +0.020 | +0.029 / +0.026 | +0.012 / +0.007 | +0.026 / +0.022 |
+| Baja to Jamaica | Jamaica | AlphaEarth | +0.016 / +0.008 | +0.030 / +0.030 | +0.004 / -0.006 | +0.019 / +0.014 |
+| Baja to Jamaica | Jamaica | Sentinel-2 | +0.023 / +0.011 | +0.015 / +0.015 | +0.008 / +0.008 | +0.044 / +0.032 |
+| chunks held out | Jamaica | AlphaEarth | +0.017 / +0.017 | +0.021 / +0.013 | +0.015 / +0.004 | +0.023 / +0.022 |
+| chunks held out | Jamaica | Sentinel-2 | +0.038 / +0.026 | +0.031 / +0.025 | +0.026 / +0.025 | +0.041 / +0.027 |
+| chunks held out | Puerto San Carlos | AlphaEarth | +0.044 / +0.039 | +0.040 / +0.036 | +0.057 / +0.042 | +0.046 / +0.039 |
+| chunks held out | Puerto San Carlos | Sentinel-2 | +0.000 / -0.009 | +0.006 / +0.005 | -0.006 / -0.011 | -0.002 / -0.009 |
+
+- **Training on a year two years off keeps the gain.** With +2 the gain is clear in every test
+  year in eight of the ten rows (8 of 9 years and 5 of 9 in the other two), and no row falls
+  below drone only in any year. Matched and
+  mismatched test years differ by little (the +2 models' range over the nine years is 0.006 to
+  0.056 mIoU).
+- **Training on 2025 is the weak option for the embedding in Jamaica-related splits:** the gain
+  over drone only is gone in Baja to Jamaica (+0.004 matched, never clear) and at Puerto San
+  Carlos from Jamaica (not clear in any year), and smaller on the held-out Jamaica clusters
+  (+0.015, none clear). Jamaica's 2025 embedding is the post-storm year; the Baja 2025 rows (+0.213
+  at La Paz, +0.057 within Puerto San Carlos) do not show a loss. Sentinel-2 trained on 2025
+  keeps a smaller gain everywhere, not clear at Puerto San Carlos in either split.
+- **Year augmentation does not buy stability for the embedding** (it was already stable) and
+  costs gain at La Paz (+0.130 against +0.172). For Sentinel-2 it is the best Jamaica model
+  (+0.044 Baja to Jamaica, all years clear) and among the lowest at La Paz (+0.088 against +0.130).
+- Model-to-model differences here are differences between separately trained sets of three
+  seeds; the per-seed sd of a mIoU is 0.01 to 0.09 at La Paz and Puerto San Carlos from Jamaica,
+  so the columns of one row should be compared only where they differ by more than that.
+
+### 4. Several years as one input
+
+| split | site | AlphaEarth, flight year | 3-year stack (Y-1, Y, Y+1) | stack, worst test year | mean 2017-2025 | stack minus single, paired |
+|---|---|---|---|---|---|---|
+| Jamaica to Baja | La Paz | +0.172 | +0.191 | +0.189 | +0.135 | +0.019 ± 0.019 |
+| Jamaica to Baja | Puerto San Carlos | +0.001 | +0.033 | +0.033 | +0.029 | +0.032 ± 0.029 |
+| Baja to Jamaica | Jamaica | +0.016 | +0.020 | +0.013 | +0.007 | +0.004 ± 0.026 |
+| chunks held out | Jamaica | +0.017 | +0.022 | +0.019 | +0.021 | +0.006 ± 0.019 |
+| chunks held out | Puerto San Carlos | +0.044 | +0.060 | +0.051 | +0.047 | +0.016 ± 0.018 |
+
+(mIoU gain over drone only at the flight year; the stack is also scored at 2018-2024 test windows.)
+
+- **The stack is at least as good as one year in all five rows** (+0.004 to +0.032), with all three
+  seeds positive at both Baja sites, but no difference is clear by the package rule. It also
+  removes the Puerto San Carlos 2018 anomaly (+0.033 against +0.001) and its gain is clear in 6 of
+  7 test windows there.
+- **The 9-year mean is no better than one year** and worse at La Paz (+0.135 against +0.172); it
+  has the advantage that it has no year at all.
+- **Cost** (`temporal_cost.csv`): the stack adds 16,384 parameters and under 0.1% multiply-adds (the
+  first 1 x 1 convolution of the fusion block); it needs three annual layers per site (13.8 kB per
+  fetched hectare against 4.6); the mean needs nine (41.4 kB).
+
+### Answer: can we use any recent year, and for which classes is that unsafe?
+
+- **Yes for mIoU and for mangrove at stable sites.** A model trained on the flight year and fed
+  any year 2017-2025 kept its gain over drone only wherever it had one: the change against the
+  flight year is at most 0.04 mIoU, never clearly below drone only, and binary mangrove moves at
+  most 0.012 with AlphaEarth outside the storm year (Sentinel-2 up to 0.020, with the thin
+  2017-2018 composites in Jamaica). Training on a year two years off also kept the gain.
+- **Unsafe after a disturbance.** In Jamaica the 2025 embedding (after Hurricane Beryl) costs
+  0.035 binary mangrove IoU and 0.12 on the tiles that changed most, and a model trained on it lost
+  the gain on Jamaica splits. Use the latest year *before* a known disturbance, or check the
+  year-to-year cosine distance at the site first (it was largest exactly there).
+- **Unsafe classes with Sentinel-2:** water, bare soil / mud and low vegetation (clear losses of
+  0.02 to 0.08 in single years: tide and season fill the window differently each year), and
+  building. With AlphaEarth: road / impervious at Puerto San Carlos (-0.03 to -0.09) and, more
+  loosely, water at La Paz (±0.09, not clear).
+- **Practical choice:** the embedding is the safer input for "any recent year" (smaller class
+  swings in water and mud), and a 3-year stack is a cheap hedge against one odd year.
+
+**Limits.** 13 hand-labelled chunks, one annotator, three sites; La Paz is one chunk and Puerto
+San Carlos two, so each Baja number rests on one or two chunks. Tide state is confounded with year
+for water and mud: neither the embedding (a year) nor the composite (three months) is tied to one
+tide, and we pulled no tide heights. Only one disturbance (Beryl, one site). The off-year
+*training* runs use one schedule and three seeds; their differences from the flight-year models
+are often inside the seed spread. AlphaEarth 2017 and Sentinel-2 2017 are thinner (fewer sensors;
+6 to 8.5 Sentinel-2 observations).
+
+## Input dropout with FiLM and late fusion (owner's request)
+
+Binary mangrove, ResNet18, drone + AlphaEarth, site held out, seeds 0-2; the embedding is zeroed
+for 30% or 50% of training crops, as in the bottleneck dropout runs above. Each model is scored
+with the embedding present and with it missing (replaced by its training mean, as
+`fusion/missing.py` does). Mangrove IoU, mean ± sd; gain and loss are paired against drone only
+by seed, `*` clear of seed noise. Files: `results/dropout_designs.csv` (new rows),
+`results/dropout_designs_summary.csv`, `results/tables_dropout.md`; the bottleneck and
+no-dropout rows are the existing `missing.csv` rows.
+
+| site | design | dropout | present | gain when present | missing | change against drone only when missing |
+|---|---|---|---|---|---|---|
+| Jamaica | drone only | | 0.735 ± 0.009 | | | |
+| Jamaica | bottleneck | 0 / 0.3 / 0.5 | 0.795 / 0.782 / 0.765 | +0.059* / +0.047* / +0.030* | 0.692 / 0.747 / 0.746 | -0.043* / +0.012* / +0.011* |
+| Jamaica | FiLM | 0 / 0.3 / 0.5 | 0.779 / 0.770 / 0.764 | +0.043* / +0.035* / +0.028* | 0.752 / 0.752 / 0.748 | +0.017 / +0.017* / +0.013* |
+| Jamaica | late | 0 / 0.3 / 0.5 | 0.746 / 0.744 / 0.745 | +0.011* / +0.009 / +0.010* | 0.747 / 0.744 / 0.743 | +0.012* / +0.009 / +0.008 |
+| La Paz | drone only | | 0.764 ± 0.020 | | | |
+| La Paz | bottleneck | 0 / 0.3 / 0.5 | 0.839 / 0.815 / 0.803 | +0.075* / +0.051* / +0.039* | 0.651 / 0.756 / 0.746 | -0.113* / -0.008 / -0.019 |
+| La Paz | FiLM | 0 / 0.3 / 0.5 | 0.820 / 0.803 / 0.798 | +0.056* / +0.039* / +0.034* | 0.727 / 0.742 / 0.744 | -0.037* / -0.022 / -0.020 |
+| La Paz | late | 0 / 0.3 / 0.5 | 0.850 / 0.818 / 0.813 | +0.086* / +0.053* / +0.049* | 0.712 / 0.736 / 0.756 | -0.052* / -0.028 / -0.008 |
+| Puerto San Carlos | drone only | | 0.670 ± 0.015 | | | |
+| Puerto San Carlos | bottleneck | 0 / 0.3 / 0.5 | 0.866 / 0.782 / 0.772 | +0.196* / +0.112* / +0.103* | 0.225 / 0.606 / 0.629 | -0.445* / -0.063* / -0.040 |
+| Puerto San Carlos | FiLM | 0 / 0.3 / 0.5 | 0.863 / 0.847 / 0.813 | +0.193* / +0.177* / +0.144* | 0.329 / 0.636 / 0.651 | -0.341* / -0.033 / -0.019 |
+| Puerto San Carlos | late | 0 / 0.3 / 0.5 | 0.813 / 0.772 / 0.752 | +0.144* / +0.102* / +0.083* | 0.529 / 0.677 / 0.673 | -0.141* / +0.007 / +0.003 |
+
+Mean over the three sites (gain when present / change when missing / worst site when missing):
+
+| dropout | bottleneck | FiLM | late |
+|---|---|---|---|
+| 0 | +0.110 / -0.200 / -0.445 | +0.098 / -0.120 / -0.341 | +0.080 / -0.060 / -0.141 |
+| 0.3 | +0.070 / -0.020 / -0.063 | +0.084 / -0.013 / -0.033 | +0.055 / -0.004 / -0.028 |
+| 0.5 | +0.057 / -0.016 / -0.040 | +0.069 / -0.009 / -0.020 | +0.047 / +0.001 / -0.008 |
+
+- **Best trade: FiLM with 30% dropout.** It keeps the most gain of any dropout model (+0.084
+  over the sites; +0.177 at Puerto San Carlos, against +0.112 for the bottleneck) and costs
+  0.013 on average when the embedding is missing, with no site clearly below drone only. The
+  bottleneck with dropout keeps less gain and is the only dropout model clearly below drone
+  only when the input is missing (Puerto San Carlos at 0.3, -0.063).
+- **Late fusion with 50% dropout is the safest** (missing: +0.001 on average, worst -0.008) but
+  keeps the least gain (+0.047; +0.010 in Jamaica). Use it if a missing embedding is likely and
+  the gain matters less.
+- Dropout always trades some present-input gain for safety: 0.3 already removes most of the
+  missing-input loss for every design; 0.5 adds a little safety and costs more gain.
+- Missing-input scores at Puerto San Carlos have seed sd 0.03 to 0.08, so differences between
+  designs there under about 0.05 are not reliable. Three sites and three seeds.
+
 ## What a deliverable needs
 
 - **Fetching the embedding for a new flight.** `fusion/fetch_ee.py` is the recipe: take the
@@ -692,11 +954,12 @@ the binary runs, with 73 chunks and two regions in training, say it does.
   .filterDate(year).mosaic()` with that grid. About a second and 5.5 kB per hectare. It needs an
   Earth Engine account; nothing but the footprint's coordinates leaves the machine. The model
   reads the raster at 3.2 m cell centres with bilinear interpolation (`fusion/data.py`).
-- **Which year when the flight year is not released.** Use the most recent year available. In
-  these runs an embedding one or two years off changed mangrove IoU by at most 0.02, inside seed
-  noise, at all three sites. That is for stands that did not change much in those years; after a
-  storm or clearing the previous year's embedding describes a different place, and we have no
-  such site to test on. The collection currently ends at 2025.
+- **Which year when the flight year is not released.** Use the most recent year available
+  *before* any known disturbance. Fed every year 2017-2025 (round five, above), the fused models
+  kept their gain over drone only in mIoU and in mangrove IoU at every year, except that in
+  Jamaica the year after Hurricane Beryl (2025) cost 0.035 binary mangrove IoU, 0.12 on the
+  quarter of tiles whose embedding changed most. A three-year stack of embeddings is a cheap
+  hedge against one odd year. The collection currently ends at 2025.
 - **If the embedding is missing, do not feed the fused model a blank.** With the input replaced
   by its training mean (zeros after standardising), site held out (`results/missing.csv`):
 
@@ -788,7 +1051,8 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
   jointly trained Hicks-style form were run, above); the Hicks baselines with both inputs, with
   input dropout, or on the 8-class labels; drone + both with FiLM or
   full channels; SegFormer with Sentinel-2 or with both; 8-class runs with FiLM or full channels;
-  a tide-height covariate; input dropout with FiLM or on the 8-class models.
+  a tide-height covariate; input dropout on the 8-class models (FiLM and late fusion with
+  dropout were run in round five); FiLM and late fusion on the 8-class labels (noted, not approved).
 - **Tide is not controlled.** The Sentinel-2 composite is a median over three months of
   whatever tides were imaged, and the embedding a summary of a year.
 - **Puerto San Carlos's flight date.** May 2018 is the working date. It comes from E4E's file
@@ -805,6 +1069,8 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
   counted, so its figure is a lower bound.
 - The lit review's citations were each opened; which ones rest on the abstract alone is marked there.
 - GPU time used: about 21.4 hours of the 30 allowed (12; + 6 for the 8-class addition; + 5 for the dropout and second SegFormer follow-ups, which took 2.3; + 3 for the reviewer's controls, which took 1.5; + 4 for the Hicks et al. baseline, which took 3.8).
+  Round five (8 GPU hours allowed): 3.13 h for the off-year, multi-year and year-aug 8-class runs and the re-scoring of
+  every checkpoint at every year, and 2.68 h for the FiLM / late dropout runs with their missing-input scoring; 5.8 h in all.
 
 ## Reproduce
 
@@ -831,8 +1097,15 @@ python -m fusion.queue hicks_tile hicks_pixel          # Hicks et al. baseline: 
 python -m fusion.missing --only _late_ && python -m fusion.tilescore && python -m fusion.bench_hicks
 python -m fusion.report_hicks          # hicks_tile.csv, hicks_controls.csv, tables_hicks.md
 python -m fusion.report && python -m fusion.report8    # summary.csv, arms.csv, tables.md, tables8.md, ...
+python -m fusion.fetch_ee --years 2017-2025 --inputs ae,s2 --no-off --workers 2 --pause 1   # round five: every year, explicit
+python -m fusion.fetch_ee --chunks chunks8.json --years 2017-2025 --inputs ae,s2 --no-off --workers 2 --pause 1
+python -m fusion.queue t_offyear t_multi t_aug t_eval  # off-year, multi-year, year-aug 8-class runs; re-scoring by year
+python -m fusion.temporal --task change               # temporal_change.csv
+python -m fusion.report_temporal       # temporal_*.csv, tables_temporal.md
+python -m fusion.queue dropout_designs dropout_designs_05   # FiLM and late, dropout 0.3 and 0.5 -> dropout_designs.csv
+python -m fusion.report_dropout        # dropout_designs_summary.csv, tables_dropout.md
 python -m fusion.wandb_clean
-pytest wp/9_drone_fusion/tests         # 17 tests on synthetic data
+pytest wp/9_drone_fusion/tests         # 18 tests on synthetic data
 ```
 
 W&B: project `alphaearth-mangrove-paper`, group `wp9`, one run per training run, scalars only.

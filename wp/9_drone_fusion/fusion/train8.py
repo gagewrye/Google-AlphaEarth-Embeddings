@@ -13,6 +13,13 @@ mean, mean:<input> (the input replaced by its training mean, as if it were missi
 shift:<input>:<dx>,<dy>; date:<input>:<tag>.
 
 Writes results/runs8/<name>.json (confusion matrices only) and data/ckpt8/<name>.pt.
+
+Round five (temporal) options, which also change the run name and go to results/<--out-sub>:
+  --train-year +2 | -1 | 2025   train (and score `base`) with the satellite input of another year:
+                                a signed offset from each site's flight year, or a calendar year
+  --year-aug 2017-2025          each training crop reads a random year of that range; scored with the
+                                flight year. Normalisation statistics come from the training year(s).
+Evaluation at every year is done afterwards by fusion.temporal.
 """
 import argparse
 import json
@@ -83,15 +90,20 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--fusion", default=None)
     ap.add_argument("--shuffle-train", action="store_true")
+    ap.add_argument("--train-year", help="+N / -N (offset from the flight year) or a calendar year")
+    ap.add_argument("--year-aug", help="random training year per crop from this range, e.g. 2017-2025")
+    ap.add_argument("--out-sub", default="runs8", help="folder under results/ for the run file")
+    ap.add_argument("--note", default="")
     ap.add_argument("--no-wandb", action="store_true")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     fusion = a.fusion or cfg["fusion"]
     inputs = cfg["arms"][a.arm]
+    train_tags, eval_tag, ytag = train_tags_for(a.train_year, a.year_aug)
     name = "_".join(["resnet18", "8class", a.arm] + ([fusion] if inputs else []) + (["shuftrain"] if a.shuffle_train else [])
-                    + [a.split, f"s{a.seed}"])
-    out = Path(cfg["results_dir"]) / "runs8" / f"{name}.json"
+                    + ([ytag] if ytag else []) + [a.split, f"s{a.seed}"])
+    out = Path(cfg["results_dir"]) / a.out_sub / f"{name}.json"
     if out.exists() and not a.force:
         print(f"{name}: done already")
         return
@@ -105,12 +117,16 @@ def main(argv=None):
     test_names = list(cfg["splits8"][a.split]["test"])
     train_names = [n for n in cfg["splits8"][a.split].get("train") or by_name if n not in test_names]
     assert not set(train_names) & set(test_names) and set(train_names + test_names) <= set(by_name)
-    store = AuxStore(data, [by_name[n] for n in train_names], cfg["sites"], inputs)
-    test_store = AuxStore(data, [by_name[n] for n in test_names], cfg["sites"], inputs, ["flight"] + DATE_TAGS)
-    norm = {i: store.stats(train_names, i) for i in inputs}
-    train = Tiles(data, train_names, inputs, store, norm, True, cfg["crop"], shuffle_aux=a.shuffle_train, sub="tiles8")
-    variants = variants8(inputs, cfg["shift_px"])
-    test = Tiles(data, test_names, inputs, test_store, norm, False, variants=[v for _, v in variants], sub="tiles8")
+    store = AuxStore(data, [by_name[n] for n in train_names], cfg["sites"], inputs, train_tags)
+    test_store = AuxStore(data, [by_name[n] for n in test_names], cfg["sites"], inputs,
+                          list(dict.fromkeys(["flight", eval_tag] + DATE_TAGS)))
+    norm = {i: store.stats(train_names, i, train_tags) for i in inputs}
+    train = Tiles(data, train_names, inputs, store, norm, True, cfg["crop"], shuffle_aux=a.shuffle_train, sub="tiles8",
+                  train_tags=train_tags)
+    variants = variants8(inputs, cfg["shift_px"]) if not ytag else [(n, v) for n, v in variants8(inputs, cfg["shift_px"])
+                                                                     if not n.startswith(("date", "shift"))]
+    test = Tiles(data, test_names, inputs, test_store, norm, False, variants=[v for _, v in variants], sub="tiles8",
+                 train_tags=[eval_tag])
     available = {s: {n: all(spec[i][0] == "mean" or test_store.has(c, i, spec[i][0]) for i in spec for c in test_names
                             if by_name[c]["site"] == s) for n, spec in variants} for s in cfg["sites"]}
     site = np.array([train.site_of(i) for i in range(len(train))])
@@ -131,12 +147,13 @@ def main(argv=None):
             "drone_both": "drone + Sentinel-2 + AlphaEarth"}.get(a.arm, a.arm)
     notes = (f"WP9 8-class land cover on hand relabels: {what}{', ' + fusion + ' fusion' if inputs else ''}"
              f"{', satellite input shuffled between tiles in training (capacity control)' if a.shuffle_train else ''}; "
-             f"resnet18, split {a.split}, seed {a.seed}.")
+             f"resnet18, split {a.split}, seed {a.seed}."
+             f"{' Round five (temporal): trained on the satellite input of ' + ytag_text(a) + '.' if ytag else ''} {a.note}").strip()
     run = None
     if not a.no_wandb:
         import wandb
         run = wandb.init(project=cfg["wandb_project"], group=cfg["wandb_group"], name=name, notes=notes,
-                         config=dict(task="8class", arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none", split=a.split,
+                         config=dict(task="8class", arm=a.arm, inputs=inputs, train_tags=[str(t) for t in train_tags], fusion=fusion if inputs else "none", split=a.split,
                                      seed=a.seed, shuffle_train=a.shuffle_train, epochs=cfg["epochs"], crops_per_epoch=cfg["crops_per_epoch"],
                                      batch=cfg["batch"], lr=cfg["lr"], n_train_tiles=len(train), n_test_tiles=len(test),
                                      class_weights=dict(zip(CLASSES, weights.round(3).tolist())), commit=git_commit()))
@@ -164,7 +181,7 @@ def main(argv=None):
     torch.save(model.state_dict(), data / "ckpt8" / f"{name}.pt")
     cm = evaluate8(model, test, len(variants), device, cfg["batch"], workers)
     res = dict(name=name, arm=a.arm, inputs=inputs, fusion=fusion if inputs else "none", split=a.split, seed=a.seed,
-               shuffle_train=a.shuffle_train, train_chunks=train_names, test_chunks=test_names, classes=CLASSES,
+               shuffle_train=a.shuffle_train, train_tags=[str(t) for t in train_tags], eval_tag=str(eval_tag), train_chunks=train_names, test_chunks=test_names, classes=CLASSES,
                variants=[n for n, _ in variants], available=available, class_weights=weights.tolist(), train_class_px=train_px.tolist(),
                confusion={s: c.tolist() for s, c in cm.items()}, epoch_s=epoch_s, commit=git_commit(), date=time.strftime("%Y-%m-%d"),
                n_params=sum(p.numel() for p in model.parameters()))
@@ -179,6 +196,25 @@ def main(argv=None):
     if run:
         run.summary.update(flat)
         run.finish()
+
+
+def train_tags_for(train_year=None, year_aug=None):
+    """(training tags, tag `base` is scored with, name part) for the round-five options."""
+    if year_aug:
+        lo, _, hi = year_aug.partition("-")
+        return [f"y{y}" for y in range(int(lo), int(hi or lo) + 1)], "flight", f"yaug{lo}-{hi or lo}"
+    if train_year:
+        if train_year[0] in "+-":
+            t = int(train_year)
+            return [t], t, f"tr{train_year}"
+        return [f"y{int(train_year)}"], f"y{int(train_year)}", f"tr{int(train_year)}"
+    return ["flight"], "flight", ""
+
+
+def ytag_text(a):
+    if a.year_aug:
+        return f"a random year per crop from {a.year_aug}"
+    return f"{a.train_year} years from the flight year" if a.train_year[0] in "+-" else f"year {a.train_year} at every site"
 
 
 def iou_from(cm, min_px=1):
