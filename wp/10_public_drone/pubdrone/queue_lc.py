@@ -21,6 +21,11 @@ ARMS = ("drone", "drone_s2", "drone_ae", "drone_both")
 SWEEP_D = (2, 5, 15, 56)
 
 
+def pid_alive(pid):
+    out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+    return f" {pid} " in out
+
+
 def jobs():
     """[(phase, args)] in priority order."""
     out = []
@@ -32,11 +37,15 @@ def jobs():
         return [["--split", "official", "--arm", a, "--seed", str(s), "--eval", "core", "--n-domains", str(d), "--draw", str(r)]
                 for r in draws for d in ds for s in SEEDS for a in arms]
     out += [("P2a", j) for j in sweep(("drone", "drone_ae"), (0,), SWEEP_D)]          # 2: diversity sweep, one draw
+    # owner's addition (queued after P2a, the stage running when it came): {RGB, RGBI} x {none, + AlphaEarth}, then + Sentinel-2
+    out += [("P5", ["--split", "official", "--arm", a, "--seed", str(s), "--eval", "full", "--rgbi"])
+            for a in ("drone", "drone_ae") for s in SEEDS]
+    out += [("P5s2", ["--split", "official", "--arm", "drone_s2", "--seed", str(s), "--eval", "full", "--rgbi"]) for s in SEEDS]
     out += [("P2b", j) for j in sweep(("drone", "drone_ae"), (1, 2), (2, 5))]         #    more domain draws where few
     out += [("P2c", j) for j in sweep(("drone_s2",), (0,), SWEEP_D)]                  #    + Sentinel-2 arm
     out += [("P4", ["--split", "region0", "--arm", a, "--seed", str(s), "--eval", "core"]) for s in SEEDS for a in ARMS]
-    out += [("P5", ["--split", "official", "--arm", "drone", "--seed", str(s), "--eval", "full", "--rgbi"]) for s in SEEDS]
     out += [("P6", j) for j in sweep(("drone_s2",), (1, 2), (2, 5))]
+    out += [("P7", j) for j in sweep(("drone", "drone_ae"), (1, 2), (15, 56))]        # spare budget: every d with 3 draws
     return out
 
 
@@ -47,8 +56,11 @@ def main():
     ap.add_argument("--used-h", type=float, default=0.0)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--wait-pid", type=int, help="start only after this process (a run of an earlier queue) has exited")
     a = ap.parse_args()
     cfg = load_config(a.config)
+    while a.wait_pid and pid_alive(a.wait_pid):
+        time.sleep(10)
     log = Path(cfg["data_dir"]).parent / "logs" / "queue_lc.csv"
     log.parent.mkdir(parents=True, exist_ok=True)
     new = not log.exists()

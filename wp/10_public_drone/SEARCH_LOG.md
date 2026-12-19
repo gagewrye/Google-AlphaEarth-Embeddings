@@ -191,3 +191,15 @@ GitHub (gh search repos): "alphaearth drone", "alphaearth uav", "alphaearth segm
 | 23 | curl | https://zenodo.org/api/records/14062530 | processed data (orthomosaics + labels), 9.2 GB zip, access open, **licence field empty** |
 | 24 | curl | https://zenodo.org/api/records/14169485 | raw images only, 22.8 GB, CC BY 4.0 |
 | 25 | python (range requests) | https://zenodo.org/api/records/14062530/files/Data%20all%20study%20sites.zip/content | zip listing: 27 site folders, one 5-band multiband GeoTIFF (RGB, DSM, NDVI rescaled 0-255) per site, 194-333 MB; labels are train/validation polygon shapefiles plus classifier outputs; CRS WGS 84 / UTM 34N (.prj) |
+
+## 2026-12-18, addendum: prior-work numbers re-read by the coordinating agent itself
+
+| # | tool | URL | result |
+|---|---|---|---|
+| 26 | WebFetch | https://arxiv.org/abs/2612.13028 | PinMix, Jia, Marsocci, Vergauwen, Nascetti, v1 8 Dec 2026 |
+| 27 | WebFetch | https://arxiv.org/html/2612.13028v1 (chars 0-100k and 100k-138k) | Table 1, m-FLAIR-2 mIoU (mean ± sd, 3 seeds): AlphaEarth only 32.71, DINOv3 only 53.38, Concat 53.44, Late fusion 53.98, Gated 54.25, GeminiFusion 53.51, CMX 54.92, **PinMix 55.22**. m-FLAIR-2 = the FLAIR-2 subset of GEO-Bench-2, "official domain-based splits", 4,049 / 1,022 / 3,022 tiles, 13 classes; AlphaEarth year for it not stated. **Corrects the survey: there is a PinMix number on m-FLAIR-2 (+1.8 over DINOv3 alone).** |
+| 28 | WebFetch | https://arxiv.org/abs/2506.07080 and https://arxiv.org/html/2506.07080v2 (chars 0-100k) | FLAIR-HUB, Garioud et al.; Table X (UPerFuse, Swin-B + UPerNet): aerial only 64.1, + S2 64.7, + S1 + S2 64.9, S2 alone 34.2, best 65.8; test split domain-wise (one landscape cluster held out). Confirms the survey. |
+| 29 | WebFetch | https://arxiv.org/abs/2310.13336 and https://arxiv.org/html/2310.13336v1 | FLAIR #2 (NeurIPS 2023 D&B). Table 3, 10 held-out departements, 5 runs: U-Net aerial 54.7, U-T&T 54.9 (+0.2); with augmentation etc. U-Net 55.2, U-T&T 56.9 (+1.7). Table 4 best runs 54.7 vs 58.6: largest class gains bare soil +12.9, coniferous +6.6, pervious +4.7, vineyard +4.5; herbaceous and agricultural +0.7. **Corrects the survey's "+0.2 to +2.9" and class list.** |
+| 30 | WebFetch | https://arxiv.org/html/2611.08095v1 (chars 0-100k) | Zhou et al., tree-species shares at 30 m from 0.1 m Swiss aerial, RGB-anchored **gated** fusion (survey said "late"); Table 4: with AlphaEarth R2 0.485 ± 0.038, without 0.464 ± 0.070; authors: smaller than fold-to-fold sd; 10 km spatial blocks, 5 folds. |
+| 31 | WebFetch | https://arxiv.org/html/2611.13612v1 | **HTTP 404** (no HTML version) |
+| 32 | WebFetch + pdftotext | https://arxiv.org/abs/2611.13612, https://arxiv.org/pdf/2611.13612 | Ma et al., section 4.2: 0.6 m NAIP RGBN, 103 patches of 256 px, U-Net, AlphaEarth resampled to the NAIP grid and concatenated to the input bands; F1 NAIP 0.74 vs NAIP + AEF 0.72; train/test split by crown sets "with similar distributions", not geographic. Confirms the survey. |

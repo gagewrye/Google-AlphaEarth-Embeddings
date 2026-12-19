@@ -201,6 +201,58 @@ def test_sweep_domains_nested_and_tile_count_fixed():
     assert {site(k) for k in keep} == {d for d, _ in q}
 
 
+def test_analyse_lc_tables(tmp_path, monkeypatch):
+    import csv
+    import yaml
+    from pubdrone import analyse_lc
+    data, res = tmp_path / "data", tmp_path / "res"
+    (res / "runs_lc").mkdir(parents=True)
+    data.mkdir()
+    (data / "sites.json").write_text(json.dumps({"A": {"year": 2019}, "B": {"year": 2021}}))
+    cfg = yaml.safe_load(open(load_config.__globals__["HERE"] / "config.yaml"))
+    cfg.update(data_dir=str(data), results_dir=str(res))
+    (tmp_path / "c.yaml").write_text(yaml.safe_dump(cfg))
+    cm = lambda good: [[good, 100 - good], [100 - good, good]]
+    years = [f"year:ae:{y}" for y in range(2017, 2026)]
+
+    def run(arm, seed, good, variants, **kw):
+        r = dict(arm=arm, shuffle_train=False, rgbi=False, split="official", seed=seed, n_domains=None, draw=None,
+                 n_train_tiles=10, quotas=None, classes=["a", "b"], variants=variants, available={"A": {}, "B": {}},
+                 confusion={s: [cm(good + (5 if v == "year:ae:2017" else 0)) for v in variants] for s in "AB"},
+                 epoch_s=[1], eval_s=1, wall_s=3600)
+        r.update(kw)
+        (res / "runs_lc" / f"{arm}_{seed}_{kw.get('n_domains')}_{kw.get('rgbi')}.json").write_text(json.dumps(r))
+    for s in range(3):
+        run("drone", s, 80 + s, ["base"])
+        run("drone_ae", s, 85 + s, ["base", "mean", "shuffle"] + years)
+        for arm, g in (("drone", 60), ("drone_ae", 70)):
+            run(arm, s, g + s, ["base", "mean", "shuffle"] if arm == "drone_ae" else ["base"], n_domains=2, draw=s,
+                quotas=[["A", 5], ["B", 5]])
+    monkeypatch.setattr("sys.argv", ["x", "--config", str(tmp_path / "c.yaml"), "--tag", "t"])
+    analyse_lc.main()
+    rows = list(csv.DictReader(open(res / "lc_arms_t.csv")))
+    ae = [r for r in rows if r["arm_id"] == "drone_ae" and r["eval_variant"] == "base"][0]
+    want = np.mean([(85 + s) / (115 - s) - (80 + s) / (120 - s) for s in range(3)])
+    assert abs(float(ae["gain_vs_aerial_only_mean"]) - want) < 1e-4 and ae["clear_of_seed_noise"] == "True"
+    sw = {(r["n_domains"], r["arm"]): r for r in csv.DictReader(open(res / "lc_sweep_t.csv"))}
+    assert sw[("2", "+ AlphaEarth")]["n_pairs"] == "3" and float(sw[("2", "+ AlphaEarth")]["gain_vs_aerial_only_mean"]) > 0.1
+    off = {r["ae_offset_years"]: r for r in csv.DictReader(open(res / "lc_years_offset_t.csv"))}
+    assert off["-4"]["n_test_domains"] == "1" and float(off["-4"]["change_mean"]) > 0 and off["-2"]["n_test_domains"] == "2" and off["0"]["change_mean"] in ("0.0", "0")
+    gpu = list(csv.DictReader(open(res / "lc_gpu_t.csv")))
+    assert gpu[-1]["runs"] == "12" and float(gpu[-1]["gpu_hours"]) == 12
+    assert list(csv.DictReader(open(res / "lc_rgbi_2x2_t.csv"))) == []       # no RGBI runs yet
+    with pytest.raises(SystemExit):
+        analyse_lc.main()
+    for s in range(3):                                                        # RGBI: NIR closes most of the gap
+        run("drone", s, 84 + s, ["base"], rgbi=True)
+        run("drone_ae", s, 86 + s, ["base", "mean", "shuffle"] + years, rgbi=True)
+    monkeypatch.setattr("sys.argv", ["x", "--config", str(tmp_path / "c.yaml"), "--tag", "t2"])
+    analyse_lc.main()
+    t = {r["metric_or_class"]: r for r in csv.DictReader(open(res / "lc_rgbi_2x2_t2.csv"))}
+    assert set(t) == {"mIoU", "a", "b"} and float(t["mIoU"]["nir_gain_no_sat_mean"]) > 0
+    assert float(t["mIoU"]["gain_rgbi_mean"]) < float(t["mIoU"]["gain_rgb_mean"]) and t["mIoU"]["gain_rgbi_minus_gain_rgb_clear"] == "True"
+
+
 def test_rgbi_stack_and_stem():
     rgb = np.arange(2 * 3 * 4 * 4, dtype=np.uint8).reshape(2, 3, 4, 4)
     nir = np.full((2, 1, 4, 4), 7, np.uint8)

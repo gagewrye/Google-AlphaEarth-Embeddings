@@ -1,0 +1,15 @@
+arm,arm_id,shuffle_train,rgbi,eval_variant,miou_mean,miou_sd,n_seeds,gain_vs_aerial_only_mean,gain_sd,n_pairs,clear_of_seed_noise
+aerial only,drone,False,False,base,0.5417,0.0076,3,0.0,0.0,3,False
++ Sentinel-2,drone_s2,False,False,base,0.5606,0.011,3,0.0189,0.0034,3,True
++ Sentinel-2,drone_s2,False,False,mean,0.4554,0.0094,3,-0.0862,0.0041,3,True
++ Sentinel-2,drone_s2,False,False,shuffle,0.4099,0.0048,3,-0.1317,0.006,3,True
++ AlphaEarth,drone_ae,False,False,base,0.5871,0.002,3,0.0454,0.0097,3,True
++ AlphaEarth,drone_ae,False,False,mean,0.405,0.0155,3,-0.1367,0.0208,3,True
++ AlphaEarth,drone_ae,False,False,shuffle,0.2652,0.0033,3,-0.2764,0.0104,3,True
++ both,drone_both,False,False,base,0.6,0.0072,3,0.0583,0.0056,3,True
++ both,drone_both,False,False,mean,0.4021,0.0073,3,-0.1396,0.0103,3,True
++ both,drone_both,False,False,shuffle,0.2544,0.0093,3,-0.2873,0.0132,3,True
++ AlphaEarth (shuffled in training),drone_ae,True,False,base,0.5339,0.0072,3,-0.0078,0.0134,3,False
++ AlphaEarth (shuffled in training),drone_ae,True,False,mean,0.5342,0.0071,3,-0.0075,0.0137,3,False
++ AlphaEarth (shuffled in training),drone_ae,True,False,shuffle,0.5342,0.007,3,-0.0074,0.0135,3,False
+aerial only RGBI,drone,False,True,base,0.5592,0.01,3,0.0175,0.0086,3,True

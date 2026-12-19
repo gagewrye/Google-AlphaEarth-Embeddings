@@ -2,8 +2,9 @@
 
 **Question:** on which public, non-coastal sub-0.3 m segmentation datasets can WP9's test be repeated:
 does adding the AlphaEarth annual embedding (and Sentinel-2) to high-resolution imagery improve
-land-cover segmentation on held-out sites? This package is a survey, a feasibility check and data
-preparation. Nothing was trained and no GPU was used.
+land-cover segmentation on held-out sites? This package began as a survey, a feasibility check and data
+preparation with no training. The **addendum** below (18 Dec) reports the first FLAIR-HUB training runs,
+which the coordinator approved after the survey.
 
 Branch `wp/10_public_drone`, work of 2026-12-18. Every number below comes from a script in
 `pubdrone/` and a table in `results/` (commands at the end). The search is logged query by query in
@@ -30,11 +31,155 @@ Branch `wp/10_public_drone`, work of 2026-12-18. Every number below comes from a
    imagery sits a median of 4 m (Sentinel-2) or 3 m (embedding) from where the 10 m data says it
    should; 97-99% of ROIs are within 10 m.
 5. **FLAIR is not new ground.** PinMix (8 Dec 2026) fused AlphaEarth with FLAIR aerial imagery on
-   held-out domains (+0.1 to +1.5 mIoU). FLAIR #2 / FLAIR-HUB fused Sentinel-2 (+0.2 to +2.9). A
+   held-out domains (+0.06 to +1.84 mIoU). FLAIR #2 / FLAIR-HUB fused Sentinel-2 (+0.2 to +1.7, +0.6). A
    FLAIR run would test whether WP9's large held-out-site gain survives when training already spans
    about 50 departements. The published numbers suggest it will be much smaller.
 6. **Estimated cost of the WP9 arm set:** 105 ResNet18 runs (7 splits x 15) in about 9 GPU-hours.
    Allow 13 with a 1.5x margin. The official split alone is 15 runs, about 1.3 hours.
+
+## Addendum (18 Dec 2026): training on FLAIR-HUB, `official` split
+
+**What ran.** `pubdrone/queue_lc.py` runs `pubdrone/train_lc.py` (WP9's `train8`). Every run has:
+
+- the 11 coarse classes;
+- a ResNet18 U-Net with AlphaEarth or Sentinel-2 injected at the bottleneck;
+- WP9's schedule, 5 x 6,000 crops of 448 px in batches of 16, so 1,875 optimisation steps in every run;
+- seeds 0-2;
+- the aerial image as **RGB** unless marked RGBI.
+
+`official` holds out FLAIR-HUB's 16 benchmark test departements: 48 ROIs and 4,323 tiles. Training uses the
+other 56 domains: 166 ROIs and 14,282 tiles.
+
+mIoU comes from the confusion matrix pooled over all test tiles. A difference is called **clear** when all
+three paired differences (same seed, and the same draw in the sweep) share a sign and the mean exceeds
+twice their standard error. All tables are `results/lc_*_addendum1.csv`, from `python -m pubdrone.analyse_lc`;
+the per-run JSONs are in `results/runs_lc/`. Every run is in W&B under `gagepersonal/alphaearth-mangrove-paper`,
+group `wp10`, with a description.
+
+**Stopped early.** At about 18:33 the queue was killed by Claude Code's low-memory guard while the session was idle.
+- 42 runs finished: priority 1, the first sweep draw, and RGBI aerial-only.
+- Still owed:
+  - the owner's 2x2 (RGBI + AlphaEarth and RGBI + Sentinel-2, 6 runs; RGBI + AlphaEarth seed 0 was killed after training, before evaluation);
+  - sweep draws 1-2;
+  - the Sentinel-2 sweep arm;
+  - the region fold.
+- It was not restarted, as the guard instructs; that needs a go-ahead.
+- The memory use of a run was not measured. Each loader worker holds a copy of the satellite rasters
+  (all nine AlphaEarth years at evaluation), so a run may exceed the team's 8 GB guideline.
+
+**Arms on `official`** (`lc_arms_addendum1.csv`, `lc_controls_addendum1.csv`):
+
+| arm | mIoU (mean ± sd) | gain over aerial only (paired) | input missing at test | input shuffled at test |
+|---|---|---|---|---|
+| aerial only (RGB) | 0.542 ± 0.008 | | | |
+| + Sentinel-2 | 0.561 ± 0.011 | **+0.019 ± 0.003, clear** | 0.455 | 0.410 |
+| + AlphaEarth | 0.587 ± 0.002 | **+0.045 ± 0.010, clear** | 0.405 | 0.265 |
+| + both | 0.600 ± 0.007 | **+0.058 ± 0.006, clear** | 0.402 | 0.254 |
+| + AlphaEarth, shuffled between tiles in training | 0.534 ± 0.007 | -0.008 ± 0.013, not clear | 0.534 | 0.534 |
+| aerial only, **RGBI** | 0.559 ± 0.010 | +0.018 ± 0.009, clear | | |
+
+- The gain comes from the embedding's content, not from extra capacity. The shuffled-in-training
+  control learns to ignore the input and matches aerial only.
+- The models rely on the satellite input. Missing it (training mean) or getting another tile's input
+  costs 0.11-0.35 mIoU, far below aerial only. That matches WP9.
+- In "+ both", AlphaEarth carries almost everything:
+  - AlphaEarth missing: -0.132;
+  - Sentinel-2 missing: -0.005.
+
+**Per class** (`lc_classes_addendum1.csv`; IoU gain over aerial-only RGB, * = clear):
+
+| class | aerial RGB | + S2 | + AE | + both | RGBI |
+|---|---|---|---|---|---|
+| coniferous | 0.485 | +0.065* | **+0.180*** | +0.179* | +0.101* |
+| water | 0.721 | +0.048* | **+0.091*** | +0.095* | +0.065* |
+| bare soil | 0.467 | +0.063* | +0.049 | +0.070* | -0.014 |
+| agricultural | 0.667 | +0.003 | +0.046* | +0.050* | +0.005* |
+| deciduous | 0.650 | +0.011 | +0.042* | +0.038* | +0.032* |
+| pervious | 0.366 | +0.024 | +0.040* | +0.031* | -0.033* |
+| herbaceous | 0.352 | +0.015 | +0.034* | +0.064* | +0.048* |
+| brushwood | 0.173 | +0.004 | +0.024 | +0.061* | -0.008 |
+| building | 0.712 | -0.004 | +0.011 | +0.026* | -0.016* |
+| impervious | 0.624 | -0.001 | +0.006 | +0.017* | -0.006 |
+| vineyard | 0.741 | -0.020* | -0.024 | +0.012 | +0.018* |
+
+- AlphaEarth helps most on coniferous, water, agricultural, deciduous and pervious. Vineyard is the
+  only class it may hurt (not clear).
+- Near-infrared alone recovers part of the AlphaEarth gain on the vegetation and water classes:
+  - water: +0.065 of +0.091;
+  - coniferous: +0.101 of +0.180;
+  - deciduous: +0.032 of +0.042;
+  - herbaceous: +0.048 against +0.034.
+- NIR gives nothing on agricultural (+0.005 against +0.046), pervious (-0.033 against +0.040) or bare soil.
+- **Whether AlphaEarth still adds on top of RGBI (the owner's 2x2) is not answered: those runs were not finished.**
+
+**Training-diversity sweep** (`lc_sweep_addendum1.csv`, `lc_sweep_runs_addendum1.csv`). Same `official`
+test set, training on nested subsets of 2, 5, 15 or all 56 training domains.
+
+Every sweep run uses exactly **400 training tiles** and the same 1,875 steps, so the number of domains
+varies and the data volume does not:
+- Domains are shuffled with seed 1000 + draw, and the first d are taken, so for one draw the subsets are nested.
+- The first two places go to domains holding at least 200 training tiles.
+- Each domain gives floor(400 / d) tiles (the remainder one each to the leading domains), drawn at random with seed 2000 + draw.
+- Class weights and input standardisation come from the subset.
+
+Only **draw 0** finished, so the spread below is over seeds only.
+
+| training domains | tiles | aerial only | + AlphaEarth | gain (paired over 3 seeds) |
+|---|---|---|---|---|
+| 2 | 400 | 0.325 ± 0.009 | 0.402 ± 0.006 | +0.077 ± 0.003, clear |
+| 5 | 400 | 0.406 ± 0.002 | 0.493 ± 0.009 | +0.086 ± 0.009, clear |
+| 15 | 400 | 0.455 ± 0.008 | 0.504 ± 0.002 | +0.049 ± 0.010, clear |
+| 56 | 400 | 0.497 ± 0.006 | 0.561 ± 0.005 | +0.064 ± 0.005, clear |
+| 56 | 14,282 (priority 1) | 0.542 ± 0.008 | 0.587 ± 0.002 | +0.045 ± 0.010, clear |
+
+**Hypothesis ("the satellite input helps most when training sites are few"): not supported as a clear
+trend.**
+- The gain is larger with 2-5 domains (+0.08 to +0.09) than with 15-56 (+0.05 to +0.06), but it does
+  not fall steadily: 56 domains beats 15.
+- It comes from one domain draw. Draw-to-draw spread, which the coordinator expected to dominate at
+  2-5 domains, is unmeasured.
+- What does hold: **the gain stays large (+0.05 to +0.09) at every diversity level.** It shrinks a
+  little with more data (+0.064 at 400 tiles against +0.045 at all 14,282, both with 56 domains).
+
+**Year offset** (evaluation only; `lc_years_addendum1.csv`, `lc_years_offset_addendum1.csv`,
+`lc_s2dates_addendum1.csv`, per class `lc_years_classes_addendum1.csv`):
+
+| model, input changed at test | change in mIoU against the flight-year input |
+|---|---|
+| + AlphaEarth, AlphaEarth of calendar year 2017 … 2025 | -0.006 to +0.005 (mIoU 0.581-0.592) |
+| + AlphaEarth, flight year -2 / -1 / +1 / +2 | -0.001 / +0.003 / -0.006 / -0.000 |
+| + both, AlphaEarth 2017 … 2025 | -0.005 to +0.002 |
+| + Sentinel-2, flight window -2 / -1 / +1 / +2 years | +0.005 / -0.000 / +0.002 / +0.000 |
+| + Sentinel-2, off-season window | **-0.066 ± 0.012, clear** |
+| + both, Sentinel-2 off-season | -0.018 ± 0.003, clear |
+
+- Some of the year changes pass the "clear" rule, because one model compared with itself has little
+  seed noise. None reaches 0.01.
+- **On FLAIR the AlphaEarth year barely matters.** The embedding is used as a near-constant
+  description of the place. Sentinel-2 depends on the season, not the year.
+
+**Compared with published FLAIR fusion** (re-read; see Prior work):
+
+| source | added input | gain (mIoU points) |
+|---|---|---|
+| FLAIR-HUB | Sentinel-2 | +0.6 |
+| U-T&T | Sentinel-2 | +0.2 to +1.7 |
+| PinMix | AlphaEarth | +0.06 to +1.84 |
+| this package | Sentinel-2 | +1.9 |
+| this package | AlphaEarth | +4.5 |
+| this package | both | +5.8 |
+
+Our gains are larger. Likely reasons, none tested separately:
+- **A weaker image baseline.** We use RGB only, where they use RGBI, and NIR alone is worth +1.8 here.
+  We also use a ResNet18 U-Net with a short schedule, against Swin-B UPerNet or DINOv3. Our aerial-only
+  0.542 on 11 classes is below FLAIR-HUB's 0.641 on 15, though the two numbers are not directly comparable.
+- **Less training data.** We train on 14,282 tiles from 166 ROIs, a small subset of FLAIR-HUB.
+- **A different Sentinel-2 input.** Our L1C composite is a single snapshot; theirs is a time series.
+- **A different test set.** Our 4,323 test tiles are a sample of the 16 test departements, not FLAIR-HUB's full 50,700-patch test set.
+
+**GPU time:** 1.88 GPU-hours for the 42 finished runs (`lc_gpu_addendum1.csv`, from each run's wall
+time). Add about 0.05 h for the run killed after training and a smoke test. A full-data run takes
+2.4-3.7 minutes, a sweep run 2.4-3.4. `lc_rgbi_2x2` and `lc_region` tables are written by `analyse_lc` once those runs exist; with none yet they were header-only and are not committed.
 
 ## Ranked datasets
 
@@ -76,34 +221,43 @@ FLAIR-HUB at 0.2 m.
 A sub-agent searched arXiv, OpenAlex (711 works citing the AlphaEarth paper, keyword-filtered),
 Semantic Scholar (partly rate-limited), GitHub and the web (log in `SEARCH_LOG.md`). It read the
 papers marked "full" through a fetch tool, often only the first 100,000 characters; "abstract" means
-abstract only. I did not reread them. **FLAIR is not virgin ground for this question:**
+abstract only. For the addendum I re-read PinMix, FLAIR #2, FLAIR-HUB, Zhou et al. and Ma et al.
+myself (marked "re-read", SEARCH_LOG #26-32) and corrected the entries below; the others were not
+re-read. **FLAIR is not virgin ground for this question:**
 
-- **PinMix** (Jia, Marsocci, Vergauwen, Nascetti, arXiv 2612.13028, 8 Dec 2026; full). Fuses
-  AlphaEarth with frozen DINOv3 features of the image, including **m-FLAIR-2 (0.2 m aerial, official
-  held-out domains)**. On m-FLAIR-2 its table gives AlphaEarth alone 32.7 mIoU, DINOv3 alone 53.4,
-  concatenation 53.4 to 54.9, so +0.1 to +1.5 from AlphaEarth. No PinMix number on m-FLAIR-2. This is
-  the closest predecessor: same embedding, same dataset, held-out domains. It differs from WP9 in
+- **PinMix** (Jia, Marsocci, Vergauwen, Nascetti, arXiv 2612.13028, 8 Dec 2026; **re-read**). Fuses
+  AlphaEarth with frozen DINOv3 features of the image, including **m-FLAIR-2** (the FLAIR-2 subset of
+  GEO-Bench-2, 0.2 m aerial, "official domain-based splits", 4,049 / 1,022 / 3,022 tiles, 13 classes;
+  AlphaEarth year not stated). Table 1, mIoU over 3 seeds: AlphaEarth only 32.71, DINOv3 only 53.38,
+  concatenation 53.44, late fusion 53.98, gated 54.25, CMX 54.92, **PinMix 55.22**: +0.06
+  (concatenation) to +1.84 (PinMix) from AlphaEarth. (The survey said there was no PinMix number on
+  m-FLAIR-2; there is.) This is the closest predecessor: same embedding, same dataset, held-out domains. It differs from WP9 in
   using a frozen foundation backbone and a coordinate read-out instead of a trained U-Net with
   bottleneck injection, and in having no drone data.
-- **FLAIR #2 / U-T&T** (Garioud et al., arXiv 2305.14467 and NeurIPS 2023 D&B 2310.13336; full).
-  Sentinel-2 time series injected at every encoder stage of an aerial U-Net, 10 held-out
-  departements: +0.2 to +2.9 mIoU over aerial only (54.7 to 56.9 at best, like-for-like about
-  +1.7). Largest class gains: bare soil, vineyard, coniferous, impervious, building. The 2023
+- **FLAIR #2 / U-T&T** (Garioud et al., arXiv 2305.14467 and NeurIPS 2023 D&B 2310.13336; **re-read**
+  2310.13336). Sentinel-2 time series in a second branch fused with an aerial U-Net, 10 held-out
+  departements, 5 runs (Table 3): U-Net 54.7 against U-T&T 54.9 (+0.2) without extras; 55.2 against
+  56.9 (+1.7) with their filtering, monthly averaging, metadata and augmentation. Largest class gains
+  (Table 4, best runs, 54.7 against 58.6): bare soil +12.9, coniferous +6.6, pervious +4.7, vineyard
+  +4.5; herbaceous and agricultural +0.7. The 2023
   challenge winner (Straka & Gruber, WACVW 2024) built on U-T&T and reached 0.641; no clean
   aerial-only ablation.
-- **FLAIR-HUB paper** (arXiv 2506.07080; full; also printed on the dataset card). Held-out
-  departements: aerial only 64.1 mIoU, aerial + Sentinel-2 64.7, aerial + S1 + S2 64.9, Sentinel-2
-  alone 34.2.
+- **FLAIR-HUB paper** (arXiv 2506.07080 v2; **re-read**). Table X, UPerFuse (Swin-B + UPerNet),
+  RGBI aerial, test domains held out domain-wise: aerial only 64.1 mIoU, aerial + Sentinel-2 time
+  series 64.7, aerial + S1 + S2 64.9, Sentinel-2 alone 34.2, best (nearly all modalities) 65.8.
 - **LF-DLM** (Dimitrovski et al., arXiv 2410.00469; full): late fusion with Sentinel-2 on FLAIR #2,
   62.81 to 63.10 (+0.3).
 - **Robinson et al., CVPR 2019** (full): Landsat concatenated to 1 m NAIP in a U-Net, tested on
   held-out regions, +9.5 to +25.0 Jaccard. The conceptual predecessor of "coarse satellite context
   helps a sub-metre model in a new region".
-- **Zhou et al., arXiv 2611.08095** (Nov 2026; full): 0.1 m Swiss aerial + AlphaEarth (late fusion)
-  for tree-species share regression at 30 m, spatial block CV: AlphaEarth worth about +0.02 R2.
-- **Ma et al., "Earth Embeddings in Environmental Remote Sensing", arXiv 2611.13612** (Nov 2026; the
-  relevant section read in full): AlphaEarth concatenated to 0.6 m NAIP in a U-Net for tree crowns
-  **did not help** (F1 0.74 to 0.72); split not geographic. A negative result to cite.
+- **Zhou et al., arXiv 2611.08095** (Nov 2026; **re-read**): 0.1 m Swiss aerial + AlphaEarth
+  (RGB-anchored gated fusion, not late fusion as the survey said) for tree-species basal-area shares
+  at 30 m, 10 km spatial blocks in 5 folds: R2 0.485 ± 0.038 with AlphaEarth, 0.464 ± 0.070 without
+  (+0.02, inside the fold-to-fold sd, as the authors say).
+- **Ma et al., "Earth Embeddings in Environmental Remote Sensing", arXiv 2611.13612** (Nov 2026;
+  **re-read** from the PDF, section 4.2): AlphaEarth resampled to the 0.6 m NAIP grid and
+  concatenated to its four bands in a U-Net for tree crowns **did not help** (F1 0.74 to 0.72); train
+  and test crowns split "with similar distributions", not geographically. A negative result to cite.
 - AlphaEarth with 2-4 m satellite imagery: SSDM (arXiv 2604.19591; +10.9 to +12.7 mIoU, not
   geographic splits) and SAGE-Net (Remote Sensing 18:3540; random and blocked splits). Sentinel-2
   with 0.9 m Jilin-1 for burn severity (Fire 9:570; abstract): gains mainly across fires. Sentinel-2
@@ -115,7 +269,7 @@ abstract only. I did not reread them. **FLAIR is not virgin ground for this ques
 **Not found:** AlphaEarth (or any 10 m embedding) fused with drone imagery; injection at a U-Net's
 stride-32 map compared with other injection points; a within-site against held-out-site comparison
 at drone resolution. On FLAIR, the published gains from Sentinel-2 or AlphaEarth on held-out
-departements are small (+0.1 to +2.9 mIoU). A FLAIR experiment would therefore test whether WP9's
+departements are small (+0.06 to +1.84 mIoU). A FLAIR experiment would therefore test whether WP9's
 held-out-site gain (+0.06 to +0.20 IoU at 0.1 m) survives in a setting where the training set already
 spans about 50 departements. It is not a first.
 
@@ -326,5 +480,7 @@ python -m pubdrone.serbia_check --fetch --ortho Zlot   # serbia_labels.csv, serb
 python -m pubdrone.summary               # flair_prepared.csv, ee_fetch.csv, disk.csv
 python -m pubdrone.gpu_estimate          # gpu_estimate.csv
 pytest wp/10_public_drone/tests          # synthetic data only
-# training (not run here):  python -m pubdrone.train_lc --split official --arm drone_ae --seed 0
+python -m pubdrone.flair_nir             # NIR band of the prepared tiles (range reads, ~47 min, 19.6 GB read)
+python -m pubdrone.queue_lc              # addendum training queue (GPU; budget guard --budget-h)
+python -m pubdrone.analyse_lc --tag addendum1   # results/lc_*_addendum1.csv
 ```
