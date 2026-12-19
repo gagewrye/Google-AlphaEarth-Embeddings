@@ -312,3 +312,16 @@ implementation of the hybrid design of Hicks et al. (2020), input dropout for wh
 is missing, sensitivity to misregistration, season and year (2017 to 2025), and 8-class runs.
 SegFormer did not use the embedding in three designs. Drone imagery and labels are not in the
 repository.
+
+### 2026-12-19: the same fusion on public aerial imagery (`wp/10_public_drone`, PR #22)
+
+A survey of public drone and aerial segmentation datasets found none at 0.1 m that is
+georeferenced, multi-class, multi-site and licensed for this use, so the fusion design was tested
+on FLAIR-HUB (IGN France, 0.2 m aerial, 11 coarse land-cover classes) with FLAIR's 16 test
+departements held out. Adding the AlphaEarth embedding to an RGB ResNet18 U-Net raises mIoU from
+0.542 to 0.587; Sentinel-2 raises it to 0.561; a model trained on shuffled embeddings gains
+nothing. With near-infrared in the image the AlphaEarth gain is unchanged overall (+0.043) and
+smaller on the forest classes. The gain does not depend on how many training domains are used at
+fixed data volume, and the embedding year (2017 to 2025) changes mIoU by at most 0.006, while an
+off-season Sentinel-2 composite costs 0.066. The baseline here is weaker than published FLAIR
+models, which is the likely reason these gains are larger than published ones.
