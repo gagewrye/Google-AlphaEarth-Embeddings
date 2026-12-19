@@ -339,6 +339,15 @@ within 0.033 of drone only when the embedding is missing, and moves at most 0.01
 embedding years 2017 to 2025. A three-year embedding stack adds nothing clear. The candidate was
 not run on the 8 classes. This closes the fusion experiments.
 
+### 2026-12-19: fusion point and input dropout on public aerial imagery (`wp/10_public_drone`, PR #27)
+
+WP9's comparison of fusion points repeated on FLAIR-HUB (RGB, 11 classes, FLAIR's test departements
+held out, 3 seeds). With the embedding present, early (+0.049 mIoU) and bottleneck (+0.045) fusion
+gain most, then late (+0.032) and FiLM (+0.018, not clear). WP9 had late and bottleneck first. With
+the embedding missing every design loses 0.11 to 0.19, early most. Whole-input dropout of 0.3 repairs
+bottleneck (+0.039 present, -0.010 missing) and FiLM, as in WP9, but not late fusion, which is also
+unstable across seeds here. A second data draw (400 training tiles) gives the same ordering.
+
 ### 2026-12-19: storm damage in Sentinel-2 and the embeddings (`wp/8_storms`, PR #23)
 
 The storm tables cut from the closed risk-factor package, with the cached open-data samples they
