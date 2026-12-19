@@ -177,6 +177,41 @@ def test_train_lc_class_lists_and_weights(tmp_path):
 def test_variants_include_missing_and_shuffle():
     v = [n for n, _ in train_lc.variants8(["s2", "ae"], [1])]
     assert v[:4] == ["base", "mean", "mean:s2", "mean:ae"] and "shuffle:ae" in v and "date:ae:off" not in v
+    full = dict(train_lc.variants_lc(["s2", "ae"], "full"))
+    assert not any(n.startswith(("shift", "date:ae")) for n in full) and "date:s2:off" in full
+    assert full["year:ae:2017"] == {"ae": ("y2017", (0, 0), False)} and "year:ae:2025" in full
+    assert [n for n, _ in train_lc.variants_lc(["ae"], "core")] == ["base", "mean", "shuffle"]
+    assert train_lc.variants_lc([], "full") == [("base", {})]
+
+
+def test_sweep_domains_nested_and_tile_count_fixed():
+    per = {f"D{i:03d}-2020": (100 if i == 0 else 150 if i == 1 else 300) for i in range(20)}
+    for draw in range(5):
+        picks = {d: train_lc.pick_domains(per, d, draw, 400) for d in (2, 5, 15, 20)}
+        for small, big in ((2, 5), (5, 15), (15, 20)):
+            assert [d for d, _ in picks[small]] == [d for d, _ in picks[big]][:small]
+        for d, q in picks.items():
+            assert sum(n for _, n in q) == 400 and len(q) == d and all(per[x] >= n for x, n in q)
+        assert all(per[x] >= 200 for x, _ in picks[2])
+    index = [(f"{d}_c{k % 3}", k) for d in per for k in range(per[d])]
+    site = lambda k: index[k][0].split("_")[0]
+    q = train_lc.pick_domains(per, 5, 0, 400)
+    keep = train_lc.subsample_tiles(index, site, q, 0)
+    assert len(keep) == len(set(keep)) == 400 and keep == train_lc.subsample_tiles(index, site, q, 0)
+    assert {site(k) for k in keep} == {d for d, _ in q}
+
+
+def test_rgbi_stack_and_stem():
+    rgb = np.arange(2 * 3 * 4 * 4, dtype=np.uint8).reshape(2, 3, 4, 4)
+    nir = np.full((2, 1, 4, 4), 7, np.uint8)
+    s = train_lc._Stack4(rgb, nir)
+    assert s.shape == (2, 4, 4, 4) and s[1].shape == (4, 4, 4) and (s[1][3] == 7).all()
+    assert s[0, :, 1:3, 0:2].shape == (4, 2, 2) and (s[0, :, 1:3, 0:2][:3] == rgb[0, :, 1:3, 0:2]).all()
+    import torch
+    m = train_lc.widen_stem(train_lc.build("resnet18", 0, "bottleneck", False, n_out=3))
+    w = m.stem[0].weight
+    assert w.shape[1] == 4 and torch.equal(w[:, 3], w[:, 0])
+    assert m(torch.zeros(1, 4, 64, 64)).shape == (1, 3, 64, 64)
 
 
 # ---------------------------------------------------------------- splits

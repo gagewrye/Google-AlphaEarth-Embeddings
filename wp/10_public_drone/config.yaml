@@ -54,7 +54,7 @@ tile: 512
 crop: 448
 min_labelled: 0.1
 
-# Training settings copied from WP9 so train_lc.py runs the same arms; nothing is trained in WP10.
+# Training settings copied from WP9 so train_lc.py runs the same arms (addendum runs: pubdrone.queue_lc).
 arms:
   drone: []
   drone_s2: [s2]
@@ -72,6 +72,7 @@ workers: 4
 shift_px: [1, 2]
 eval_tiles_per_chunk: 100
 min_class_px: 100000
+wandb_entity: gagepersonal
 wandb_project: alphaearth-mangrove-paper
 wandb_group: wp10
 # splits8 is written by `python -m pubdrone.splits` into data_dir/splits.json and merged on load.
