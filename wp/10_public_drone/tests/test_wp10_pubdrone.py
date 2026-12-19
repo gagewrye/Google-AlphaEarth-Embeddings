@@ -272,7 +272,9 @@ def test_queue_order_and_memory_helpers():
     import os
     phases = [p for p, _ in queue_lc.jobs()]
     order = list(dict.fromkeys(phases))
-    assert order == ["P1", "P2a", "P5", "P5s2", "P2b", "P7", "P2c", "P4", "P6"]
+    assert order == ["P1", "P2a", "P5", "P5s2", "P2b", "P7", "P2c", "P4", "P6", "F1", "F2", "F1d", "F3", "F4", "F5"]
+    f = [j for p, j in queue_lc.jobs() if p.startswith("F")]
+    assert len(f) == 36 + 10 + 5 and sum("--aux-dropout" in j for j in f) == 12 + 4 + 5 and all("--note" in j for j in f)
     ws, pv, n = winmem.tree_memory(os.getpid())
     assert n >= 1 and ws > 0 and pv > 0 and winmem.available_bytes() > 0
 
@@ -334,3 +336,64 @@ def test_shapefile_area_and_dbf(tmp_path):
     (tmp_path / "t.dbf").write_bytes(hdr + fld + b"\x0d" + b" " + b"3".ljust(5) + b"\x1a")
     assert serbia_check.read_shp_areas(tmp_path / "t.shp") == [100.0]
     assert serbia_check.read_dbf(tmp_path / "t.dbf") == [{"class": "3"}]
+
+
+def test_dropout_run_name():
+    import argparse
+    a = argparse.Namespace(rgbi=False, shuffle_train=False, split="official", n_domains=0, seed=1, aux_dropout=0.3)
+    assert train_lc.run_name(11, "drone_ae", "film", ["ae"], a) == "resnet18_lc11_drone_ae_film_drop0.3_official_s1"
+    a.aux_dropout = 0.0
+    assert train_lc.run_name(11, "drone_ae", "late", ["ae"], a) == "resnet18_lc11_drone_ae_late_official_s1"
+
+
+def test_report_fusion_pairs_by_seed_with_wp9_clear_rule(tmp_path):
+    import csv
+    import yaml
+    from pubdrone import report_fusion as rf
+    assert rf.clear([0.02, 0.03, 0.025], 0.005, 0.01) and not rf.clear([0.02, -0.01, 0.03], 0.0, 0.0)
+    assert not rf.clear([0.02, 0.03], 0.0, 0.0) and not rf.clear([0.02, 0.03, 0.025], 0.03, 0.0)
+    data, res = tmp_path / "data", tmp_path / "res"
+    (res / "runs_lc").mkdir(parents=True)
+    data.mkdir()
+    cfg = yaml.safe_load(open(load_config.__globals__["HERE"] / "config.yaml"))
+    cfg.update(data_dir=str(data), results_dir=str(res))
+    (tmp_path / "c.yaml").write_text(yaml.safe_dump(cfg))
+    cm = lambda good: [[good, 100 - good], [100 - good, good]]       # IoU of each class = good / (200 - good)
+
+    def run(fusion, seed, good, missing=None, drop=0.0, **kw):
+        variants = ["base"] if fusion is None else ["base", "mean", "shuffle"]
+        goods = [good] if fusion is None else [good, missing, 50]
+        r = dict(arm="drone" if fusion is None else "drone_ae", inputs=[] if fusion is None else ["ae"],
+                 fusion=fusion or "none", shuffle_train=False, rgbi=False, split="official", seed=seed, n_domains=None,
+                 draw=None, n_train_tiles=10, aux_dropout=drop, classes=["a", "b"], variants=variants,
+                 confusion={"A": [cm(g) for g in goods]}, wall_s=60)
+        r.update(kw)
+        (res / "runs_lc" / f"{fusion}_{drop}_{seed}_{kw.get('rgbi')}.json").write_text(json.dumps(r))
+    for s in range(3):
+        run(None, s, 80 + s)
+        run("late", s, 85 + s, missing=78 + s)                    # gains when present, loses when missing
+        run("late", s, 84 + s, missing=80 + s, drop=0.3)          # dropout: smaller loss when missing
+        run("film", s, 90, missing=60, rgbi=True)                 # RGBI: not part of the comparison
+    rf.main(["--config", str(tmp_path / "c.yaml"), "--tag", "t"])
+    s = {(r["design"], r["dropout"]): r for r in csv.DictReader(open(res / "lc_fusion_summary_t.csv"))}
+    assert set(s) == {("late", "0.0"), ("late", "0.3")}
+    iou = lambda g: g / (200 - g)
+    want = np.mean([iou(85 + k) - iou(80 + k) for k in range(3)])
+    assert abs(float(s[("late", "0.0")]["present_vs_image"]) - want) < 1e-4 and s[("late", "0.0")]["present_clear"] == "True"
+    assert float(s[("late", "0.0")]["missing_vs_image"]) < 0 and s[("late", "0.0")]["missing_clear"] == "True"
+    nd = {(r["variant"], r["metric"]): r for r in csv.DictReader(open(res / "lc_fusion_vs_nodrop_t.csv"))}
+    assert float(nd[("missing", "miou")]["minus_nodrop"]) > 0 and nd[("missing", "miou")]["pairs"] == "3"
+    assert "late" in (res / "lc_fusion_t.md").read_text(encoding="utf-8")
+    with pytest.raises(SystemExit):                                # never overwrites
+        rf.main(["--config", str(tmp_path / "c.yaml"), "--tag", "t"])
+    rf.main(["--config", str(tmp_path / "c.yaml"), "--tag", "t", "--gpu"])
+    g = list(csv.DictReader(open(res / "lc_fusion_gpu_t.csv")))
+    assert [r["runs"] for r in g] == ["3", "3", "6"]                # late 0 and 0.3 are new; image only is reused
+    rf.main(["--config", str(tmp_path / "c.yaml"), "--tag", "t", "--seeds"])
+    sd = list(csv.DictReader(open(res / "lc_fusion_seeds_t.csv")))
+    assert len(sd) == 3 * 3 + 2 * 3 * 2 * 3                         # image only: present x 3 metrics; late x2: 2 variants
+    from pubdrone.analyse_lc import load_runs
+    wt = rf.water_table(load_runs(res / "runs_lc"), cls="b")
+    assert len(wt) == 2 * 3 * 2 and all(0 <= r["water_recall"] <= 1 for r in wt)   # 2 late arms x 3 seeds x 2 variants
+    m = [r for r in wt if r["dropout"] == 0 and r["variant"] == "missing" and r["seed"] == 0][0]
+    assert abs(m["water_recall"] - 0.78) < 1e-9 and m["water_mostly_predicted_as"] == "b"
