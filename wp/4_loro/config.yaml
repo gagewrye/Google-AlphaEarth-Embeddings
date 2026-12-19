@@ -1,0 +1,36 @@
+# WP4 config: configs/default.yaml with the shared extraction as data_dir and results kept in
+# this package. Regions, year, chip size and sampling are unchanged from the default.
+project: intricate-web-334523
+
+year: 2020
+mangrove_label: extent
+scales: [0, 1, 3, 7]
+coast_buffer_m: 5000
+n_per_class: 300
+n_unlabeled: 3000
+n_edge: 1500
+edge_radius_px: 3
+chip_px: 128
+chip_n_mangrove: 150
+chip_n_random: 150
+tile_deg: 0.25
+workers: 3
+block_deg: 0.05
+anchor: jamaica
+seed: 42
+
+data_dir: A:/Desktop/AlphaEarth/repo/data      # shared, read-only
+results_dir: wp/4_loro/results                 # relative to the worktree root
+
+regions:
+  mexico_pacific: [-112.3, 24.2, -110.2, 25.4]
+  sundarbans:     [88.4, 21.5, 89.6, 22.4]
+  mekong:         [104.6, 8.5, 106.9, 10.5]
+  mahakam:        [117.1, -1.1, 117.7, -0.3]
+  matang:         [100.4, 4.6, 100.8, 5.1]
+  niger_delta:    [5.6, 4.2, 7.0, 4.8]
+  para:           [-47.6, -1.2, -45.8, -0.6]
+  papua:          [137.5, -5.0, 138.6, -4.3]
+  everglades:     [-81.5, 25.1, -80.7, 25.8]
+  rufiji:         [39.1, -8.2, 39.5, -7.7]
+  jamaica:        [-78.4, 17.7, -76.2, 18.6]

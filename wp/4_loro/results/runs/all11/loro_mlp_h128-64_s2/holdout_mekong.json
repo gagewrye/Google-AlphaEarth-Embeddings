@@ -1,0 +1,361 @@
+{
+  "tag": "holdout_mekong",
+  "best_epoch": 32,
+  "val_mangrove_iou": 0.9087325441894629,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 2.5603877971338673,
+      "val_mangrove_iou": 0.43485652553625115,
+      "val_miou": 0.11004677421920409
+    },
+    {
+      "epoch": 1,
+      "loss": 1.6236292709444844,
+      "val_mangrove_iou": 0.7613626285261546,
+      "val_miou": 0.2956167758426175
+    },
+    {
+      "epoch": 2,
+      "loss": 1.037868353863095,
+      "val_mangrove_iou": 0.8567443788518974,
+      "val_miou": 0.43543224747975934
+    },
+    {
+      "epoch": 3,
+      "loss": 0.8998303773791291,
+      "val_mangrove_iou": 0.8673005057352022,
+      "val_miou": 0.5544280010278279
+    },
+    {
+      "epoch": 4,
+      "loss": 0.8361827706874803,
+      "val_mangrove_iou": 0.8818503008585168,
+      "val_miou": 0.5660662179742842
+    },
+    {
+      "epoch": 5,
+      "loss": 0.799260605213254,
+      "val_mangrove_iou": 0.8741688731221495,
+      "val_miou": 0.5691336478844021
+    },
+    {
+      "epoch": 6,
+      "loss": 0.781382410332214,
+      "val_mangrove_iou": 0.8889434396904081,
+      "val_miou": 0.5848710440471272
+    },
+    {
+      "epoch": 7,
+      "loss": 0.7643475234508514,
+      "val_mangrove_iou": 0.8876858315218928,
+      "val_miou": 0.5861342439322473
+    },
+    {
+      "epoch": 8,
+      "loss": 0.7532266239787258,
+      "val_mangrove_iou": 0.8977282757913373,
+      "val_miou": 0.5999560684162089
+    },
+    {
+      "epoch": 9,
+      "loss": 0.7415638053139975,
+      "val_mangrove_iou": 0.8939461914122699,
+      "val_miou": 0.5946526650959943
+    },
+    {
+      "epoch": 10,
+      "loss": 0.7344602989249451,
+      "val_mangrove_iou": 0.8965580460916888,
+      "val_miou": 0.6029914519768446
+    },
+    {
+      "epoch": 11,
+      "loss": 0.7259578493445419,
+      "val_mangrove_iou": 0.8958903523410956,
+      "val_miou": 0.613249655385071
+    },
+    {
+      "epoch": 12,
+      "loss": 0.7206608710247416,
+      "val_mangrove_iou": 0.8988151282187109,
+      "val_miou": 0.6136186399159563
+    },
+    {
+      "epoch": 13,
+      "loss": 0.7168221854886343,
+      "val_mangrove_iou": 0.9024826716001807,
+      "val_miou": 0.6183549847620425
+    },
+    {
+      "epoch": 14,
+      "loss": 0.7106273482705272,
+      "val_mangrove_iou": 0.902435246109289,
+      "val_miou": 0.6143558316810597
+    },
+    {
+      "epoch": 15,
+      "loss": 0.704312069298223,
+      "val_mangrove_iou": 0.9006024612642259,
+      "val_miou": 0.6252693619792714
+    },
+    {
+      "epoch": 16,
+      "loss": 0.7003931541775548,
+      "val_mangrove_iou": 0.9020344065507908,
+      "val_miou": 0.624569232698492
+    },
+    {
+      "epoch": 17,
+      "loss": 0.695370209078456,
+      "val_mangrove_iou": 0.9024666506403812,
+      "val_miou": 0.616899998994231
+    },
+    {
+      "epoch": 18,
+      "loss": 0.6933663606990216,
+      "val_mangrove_iou": 0.9064394642349412,
+      "val_miou": 0.626866857463435
+    },
+    {
+      "epoch": 19,
+      "loss": 0.6881493180990219,
+      "val_mangrove_iou": 0.9054801321668864,
+      "val_miou": 0.6264006765033098
+    },
+    {
+      "epoch": 20,
+      "loss": 0.6882561531870864,
+      "val_mangrove_iou": 0.9081224126854464,
+      "val_miou": 0.6285149017279102
+    },
+    {
+      "epoch": 21,
+      "loss": 0.6854207243683726,
+      "val_mangrove_iou": 0.9079738102291733,
+      "val_miou": 0.630195718759066
+    },
+    {
+      "epoch": 22,
+      "loss": 0.6820597139208816,
+      "val_mangrove_iou": 0.9039630613292496,
+      "val_miou": 0.6303348991242401
+    },
+    {
+      "epoch": 23,
+      "loss": 0.6821500988200654,
+      "val_mangrove_iou": 0.9037256410961163,
+      "val_miou": 0.62859890139986
+    },
+    {
+      "epoch": 24,
+      "loss": 0.6764732320294824,
+      "val_mangrove_iou": 0.9075432469318184,
+      "val_miou": 0.6346221026794718
+    },
+    {
+      "epoch": 25,
+      "loss": 0.6763235379097073,
+      "val_mangrove_iou": 0.9059574829101249,
+      "val_miou": 0.635386624274609
+    },
+    {
+      "epoch": 26,
+      "loss": 0.6729098253471907,
+      "val_mangrove_iou": 0.9072767913323305,
+      "val_miou": 0.6334743885811606
+    },
+    {
+      "epoch": 27,
+      "loss": 0.6753595325835916,
+      "val_mangrove_iou": 0.9079169858839147,
+      "val_miou": 0.633658552868458
+    },
+    {
+      "epoch": 28,
+      "loss": 0.6700154977828957,
+      "val_mangrove_iou": 0.9063537501670281,
+      "val_miou": 0.6347366363551824
+    },
+    {
+      "epoch": 29,
+      "loss": 0.6694826475063036,
+      "val_mangrove_iou": 0.9069216358110922,
+      "val_miou": 0.6338139150448384
+    },
+    {
+      "epoch": 30,
+      "loss": 0.6708631797931915,
+      "val_mangrove_iou": 0.9075868809470421,
+      "val_miou": 0.6320876025756615
+    },
+    {
+      "epoch": 31,
+      "loss": 0.6695279730267303,
+      "val_mangrove_iou": 0.9083205082250364,
+      "val_miou": 0.6365841638238329
+    },
+    {
+      "epoch": 32,
+      "loss": 0.6680231981499251,
+      "val_mangrove_iou": 0.9087325441894629,
+      "val_miou": 0.6352491076767168
+    },
+    {
+      "epoch": 33,
+      "loss": 0.6673338290217311,
+      "val_mangrove_iou": 0.9079092390262603,
+      "val_miou": 0.6354603626000157
+    },
+    {
+      "epoch": 34,
+      "loss": 0.6664099410869354,
+      "val_mangrove_iou": 0.9074606238193996,
+      "val_miou": 0.6355857259067078
+    },
+    {
+      "epoch": 35,
+      "loss": 0.6672597073538359,
+      "val_mangrove_iou": 0.9076103339133771,
+      "val_miou": 0.6353986611657835
+    },
+    {
+      "epoch": 36,
+      "loss": 0.6673788970639539,
+      "val_mangrove_iou": 0.9077812906920898,
+      "val_miou": 0.6356638416382735
+    },
+    {
+      "epoch": 37,
+      "loss": 0.666856010985929,
+      "val_mangrove_iou": 0.9076616670048866,
+      "val_miou": 0.6359997083507832
+    },
+    {
+      "epoch": 38,
+      "loss": 0.6645078134051589,
+      "val_mangrove_iou": 0.9075581026896206,
+      "val_miou": 0.6358210320193102
+    },
+    {
+      "epoch": 39,
+      "loss": 0.664486687890319,
+      "val_mangrove_iou": 0.9075753670189489,
+      "val_miou": 0.6358848458873794
+    }
+  ],
+  "train_chips": 2758,
+  "val_chips": 242,
+  "train_class_px": {
+    "mangrove": 20100017,
+    "salt_marsh": 94156,
+    "tidal_flat": 1713860,
+    "water": 8096066,
+    "seasonal_water": 741184,
+    "built_up": 239059,
+    "barren": 492901,
+    "coastal_forest": 5822334,
+    "cropland": 354102,
+    "herbaceous_wetland": 482693,
+    "other_land": 2635036
+  },
+  "model_info": {
+    "mlp_hidden": [
+      128,
+      64
+    ],
+    "mlp_norm": false,
+    "mlp_dropout": 0.0,
+    "mlp_context": [],
+    "receptive_field_px": 1,
+    "receptive_field_m": 10,
+    "params": 17291,
+    "model_in_channels": 64,
+    "pretrained": false,
+    "device": "cuda",
+    "amp": true
+  },
+  "config": {
+    "chips_dir": "A:/Desktop/AlphaEarth/repo/data/chips",
+    "out_dir": "wp\\4_loro\\results\\runs\\all11",
+    "weights": "nvidia/segformer-b0-finetuned-ade-512-512",
+    "stem_stride": 2,
+    "epochs": 40,
+    "batch_size": 16,
+    "lr_backbone": 6e-05,
+    "lr_new": 0.0006,
+    "weight_decay": 0.01,
+    "alpha": 0.5,
+    "block_deg": 0.1,
+    "val_frac": 0.1,
+    "workers": 0,
+    "seed": 2,
+    "max_chips_per_region": null,
+    "device": null,
+    "model": "mlp",
+    "pca": null,
+    "input_proj": null,
+    "fcn_width": 64,
+    "fcn_dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "mlp_hidden": [
+      128,
+      64
+    ],
+    "mlp_norm": false,
+    "mlp_dropout": 0.0,
+    "mlp_context": [],
+    "name_seed": true,
+    "from_scratch": false,
+    "amp": null,
+    "wandb": true,
+    "wandb_project": "alphaearth-mangrove-paper",
+    "wandb_entity": null,
+    "wandb_name": "all11/loro_mlp_h128-64_s2",
+    "wandb_group": "wp4",
+    "wandb_tags": [
+      "wp4",
+      "all11",
+      "mlp_h128-64"
+    ],
+    "wandb_notes": "WP4 LORO all11: per-pixel MLP 128-64 (1x1 convs), no regularization; hold out mekong, train on the other 10 regions, seed 2"
+  },
+  "test": {
+    "mekong": {
+      "mangrove_iou": 0.8301610549199319,
+      "mangrove_precision": 0.910130866135653,
+      "mangrove_recall": 0.9042879505133,
+      "mangrove_f1": 0.9072000004461365,
+      "mangrove_ap": 0.9701218423394008,
+      "miou": 0.3204321840616738,
+      "overall_acc": 0.7627163064871831,
+      "mangrove_px": 1798948,
+      "valid_px": 4250566,
+      "per_class_iou": {
+        "mangrove": 0.8301610549199319,
+        "salt_marsh": 0.0,
+        "tidal_flat": 0.5233438648072795,
+        "water": 0.7472746593960089,
+        "seasonal_water": 0.3845772105994373,
+        "built_up": 0.463831023613728,
+        "barren": 0.07238684947663276,
+        "coastal_forest": 0.10201515106147259,
+        "cropland": 0.37380121432327773,
+        "herbaceous_wetland": 0.0,
+        "other_land": 0.02736299648064354
+      },
+      "threshold": 0.32,
+      "val_mangrove_iou_tuned": 0.9114564564564565,
+      "mangrove_iou_tuned": 0.8273347647696592,
+      "mangrove_f1_tuned": 0.9055097957094328,
+      "mangrove_precision_tuned": 0.8921824850985787,
+      "mangrove_recall_tuned": 0.9192413076341648,
+      "chips": 300
+    }
+  }
+}

@@ -1,0 +1,11 @@
+model,source,run,regions,regions_without_test_mangrove,mean_iou_all_regions,mean_iou_regions_with_mangrove,mean_iou_tuned,readme
+fcn_rf1,rerun,pooled_fcn_rf1,11,1,0.84679,0.93147,0.93433,0.91
+mlp_bn,rerun,pooled_mlp_h128-64_bn_do0.1_s0,11,0,0.89919,0.89919,0.90566,0.9
+logreg,rerun,pooled_pixel_logreg_s0,11,0,0.88765,0.88765,0.89232,0.9
+logreg,rerun,pooled_pixel_logreg_s1,11,0,0.8899,0.8899,0.88916,0.9
+logreg,rerun,pooled_pixel_logreg_s2,11,0,0.92559,0.92559,0.92969,0.9
+fcn_rf1,committed,pooled_fcn_rf1,11,1,0.82577,0.90835,0.91147,0.91
+mlp_bn,committed,pooled_mlp_h128-64_bn_do0.1_s0,11,0,0.90651,0.90651,0.91141,0.9
+logreg,committed,pooled_pixel_logreg_s0,11,0,0.90231,0.90231,0.90439,0.9
+logreg,committed,pooled_pixel_logreg_s1,11,0,0.89064,0.89064,0.88031,0.9
+logreg,committed,pooled_pixel_logreg_s2,11,0,0.92665,0.92665,0.9301,0.9

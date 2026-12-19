@@ -1,0 +1,63 @@
+# WP3 drone-label validation. Paths are overridable on every script's command line.
+
+# Private E4E drone data: read-only, never copied into git.
+labels_dir: "A:/Drone_Data/0_1m_relabelled"
+label_key: "A:/Drone_Data/0_1m/LABEL_KEY.txt"
+
+# Shared default extraction (read-only) and this package's own outputs.
+shared_data_dir: "A:/Desktop/AlphaEarth/repo/data"
+data_dir: data          # gitignored: 10 m aggregates, embeddings, models
+results_dir: results    # committed: aggregate metric tables only
+
+project: intricate-web-334523
+label_year: 2020        # training labels and embeddings (GMW v3)
+
+# Label file used for a chunk: first match wins. labels_merged.tif is the hand relabel with the
+# old hand-drawn mangrove mask burned in; labels_final*.tif is a relabel exported after the merge.
+label_priority: ["labels_merged.tif", "labels_final_v2.tif", "labels_final.tif"]
+
+# A chunk belongs to the site whose CRS and lon/lat box contain its footprint centre.
+# year = embedding year scored (flight year); stable_years = years whose maps must agree for the
+# "mangrove unchanged" mask; holdout = region left out of training for the held-out models.
+sites:
+  jamaica:
+    crs: "EPSG:32618"
+    bbox: [-78.4, 17.7, -76.2, 18.6]          # the `jamaica` training box
+    year: 2022                                 # flown March 2022
+    stable_years: [2021, 2022, 2023]
+    holdout: jamaica
+  la_paz:
+    crs: "EPSG:32612"
+    bbox: [-110.8, 24.0, -110.2, 24.4]        # 3 km south of the `mexico_pacific` box edge
+    year: 2018                                 # flown July 2018
+    stable_years: [2017, 2018, 2019]
+    holdout: mexico_pacific
+  puerto_san_carlos:
+    crs: "EPSG:32612"
+    bbox: [-112.3, 24.6, -111.9, 25.0]        # Magdalena Bay, inside `mexico_pacific`
+    year: 2018                                 # May 2018, from E4E's original mask file names; unconfirmed
+    stable_years: [2017, 2018, 2019]
+    extra_years: [2017, 2019]                  # year-sensitivity rows
+    holdout: mexico_pacific
+
+# 10 m aggregation
+cell_m: 10
+narrow_road_m: 10       # road narrower than this (at 0.5 m) counts as narrow
+pad_px: 3               # margin of 10 m pixels fetched around each chunk (registration check)
+
+# Models (per-pixel, CPU). Seeds follow the team convention.
+models: [logreg, mlp, knn]
+seeds: [0, 1, 2]
+n_train_per_region: 30000
+n_val: 30000
+n_test: 100000
+block_deg: 0.1
+val_frac: 0.15
+wandb_project: alphaearth-mangrove-paper
+wandb_group: wp3
+
+# Other global products on the same cells (drone_val/products.py). The NDVI rows read WP8's
+# per-cell Sentinel-2 cache and its transferred thresholds (read-only; skipped when absent).
+products:
+  s2_dir: "A:/Desktop/AlphaEarth/wt/wp8/wp/8_risk_factors/data/drone"
+  ndvi_thresholds: "A:/Desktop/AlphaEarth/wt/wp8/wp/8_risk_factors/results/drone_threshold.json"
