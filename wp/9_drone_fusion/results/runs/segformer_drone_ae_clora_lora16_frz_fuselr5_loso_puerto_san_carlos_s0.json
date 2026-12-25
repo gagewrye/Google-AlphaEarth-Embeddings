@@ -1,0 +1,340 @@
+{
+ "sites": {
+  "puerto_san_carlos": {
+   "variants": {
+    "base": {
+     "counts": [
+      123968974,
+      3620571,
+      13606336,
+      153138670
+     ],
+     "mangrove_iou": 0.8779928502305248,
+     "precision": 0.971623294055951,
+     "recall": 0.9010989980687668,
+     "balanced_accuracy": 0.9390013090300697
+    },
+    "shuffle": {
+     "counts": [
+      76192083,
+      9110028,
+      61383227,
+      147649213
+     ],
+     "mangrove_iou": 0.5194253497919472,
+     "precision": 0.8932027836919534,
+     "recall": 0.5538209072543613,
+     "balanced_accuracy": 0.7478530661906084
+    }
+   },
+   "strata": {
+    "edge": {
+     "counts": [
+      9484895,
+      2305000,
+      5350976,
+      9664299
+     ],
+     "mangrove_iou": 0.5533496518350789,
+     "precision": 0.8044935938784866,
+     "recall": 0.6393217492926435,
+     "balanced_accuracy": 0.7233728631261818
+    },
+    "interior": {
+     "counts": [
+      114484079,
+      1315571,
+      8255360,
+      143474371
+     ],
+     "mangrove_iou": 0.9228492988715248,
+     "precision": 0.9886392489096469,
+     "recall": 0.932740771285422,
+     "balanced_accuracy": 0.961827352536171
+    },
+    "none": {
+     "counts": [
+      0,
+      80648,
+      0,
+      70367713
+     ],
+     "mangrove_iou": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "balanced_accuracy": 0.49942760911073575
+    },
+    "sparse": {
+     "counts": [
+      1757649,
+      523256,
+      1238248,
+      39686302
+     ],
+     "mangrove_iou": 0.49945228297831895,
+     "precision": 0.7705928129404775,
+     "recall": 0.5866853900517942,
+     "balanced_accuracy": 0.7868360828417991
+    },
+    "mixed": {
+     "counts": [
+      37658871,
+      2131217,
+      7625782,
+      39104007
+     ],
+     "mangrove_iou": 0.7942250347826582,
+     "precision": 0.9464384949337131,
+     "recall": 0.8316033911091247,
+     "balanced_accuracy": 0.8899595053920935
+    },
+    "dense": {
+     "counts": [
+      84552454,
+      885450,
+      4742306,
+      3980648
+     ],
+     "mangrove_iou": 0.9375943347215536,
+     "precision": 0.9896363328388768,
+     "recall": 0.9468915533229497,
+     "balanced_accuracy": 0.8824642551220402
+    }
+   },
+   "class_fp": {
+    "0": [
+     3075309,
+     122767126
+    ],
+    "2": [
+     130584,
+     602581
+    ],
+    "3": [
+     275602,
+     4231241
+    ],
+    "4": [
+     28199,
+     10882404
+    ],
+    "5": [
+     106295,
+     12703068
+    ],
+    "6": [
+     4,
+     1305076
+    ],
+    "7": [
+     4558,
+     4101318
+    ],
+    "8": [
+     20,
+     166427
+    ]
+   }
+  },
+  "overall": {
+   "variants": {
+    "base": {
+     "counts": [
+      123968974,
+      3620571,
+      13606336,
+      153138670
+     ],
+     "mangrove_iou": 0.8779928502305248,
+     "precision": 0.971623294055951,
+     "recall": 0.9010989980687668,
+     "balanced_accuracy": 0.9390013090300697
+    },
+    "shuffle": {
+     "counts": [
+      76192083,
+      9110028,
+      61383227,
+      147649213
+     ],
+     "mangrove_iou": 0.5194253497919472,
+     "precision": 0.8932027836919534,
+     "recall": 0.5538209072543613,
+     "balanced_accuracy": 0.7478530661906084
+    }
+   }
+  }
+ },
+ "chunks": {
+  "Chunk 10 0-0": [
+   5142469,
+   470175,
+   2141995,
+   11554739
+  ],
+  "Chunk 11 0-0": [
+   16831139,
+   571437,
+   3039427,
+   29694186
+  ],
+  "Chunk 12": [
+   3766770,
+   460765,
+   533415,
+   18691376
+  ],
+  "Chunk 13 0-0": [
+   15590044,
+   545262,
+   596968,
+   33446853
+  ],
+  "Chunk 8": [
+   38580026,
+   638087,
+   2568598,
+   24231833
+  ],
+  "Chunk 8 2-2": [
+   39525657,
+   756028,
+   4353846,
+   26969484
+  ],
+  "Chunk 9 0-0": [
+   4532869,
+   178817,
+   372087,
+   8550199
+  ]
+ },
+ "name": "segformer_drone_ae_clora_lora16_frz_fuselr5_loso_puerto_san_carlos_s0",
+ "arm": "drone_ae",
+ "inputs": [
+  "ae"
+ ],
+ "fusion": "clora",
+ "arch": "segformer",
+ "split": "loso_puerto_san_carlos",
+ "seed": 0,
+ "shuffle_train": false,
+ "train_chunks": [
+  "Chunk 1",
+  "Chunk 1 0-0",
+  "Chunk 1 0-1",
+  "Chunk 1 0-2",
+  "Chunk 1 1-0",
+  "Chunk 1 1-1",
+  "Chunk 1 1-2",
+  "Chunk 1 2-1",
+  "Chunk 1 2-2",
+  "Chunk 10",
+  "Chunk 11",
+  "Chunk 12 0-2",
+  "Chunk 12 0-3",
+  "Chunk 12 0-4",
+  "Chunk 12 0-5",
+  "Chunk 12 0-6",
+  "Chunk 12 0-7",
+  "Chunk 13",
+  "Chunk 14",
+  "Chunk 15",
+  "Chunk 16",
+  "Chunk 17",
+  "Chunk 18",
+  "Chunk 19",
+  "Chunk 2 0-0",
+  "Chunk 2 0-1",
+  "Chunk 2 1-0",
+  "Chunk 2 2-2",
+  "Chunk 2 3-1",
+  "Chunk 2 3-2",
+  "Chunk 2 4-2",
+  "Chunk 21",
+  "Chunk 22",
+  "Chunk 23",
+  "Chunk 3 0-0",
+  "Chunk 3 0-1",
+  "Chunk 3 1-0",
+  "Chunk 3 1-1",
+  "Chunk 3 1-2",
+  "Chunk 3 2-0",
+  "Chunk 3 2-2",
+  "Chunk 4",
+  "Chunk 4 0-0",
+  "Chunk 4 0-1",
+  "Chunk 4 1-0",
+  "Chunk 4 1-1",
+  "Chunk 4 2-1",
+  "Chunk 4 3-0",
+  "Chunk 4 3-1",
+  "Chunk 5",
+  "Chunk 5 0-0",
+  "Chunk 6",
+  "Chunk 6 0-1",
+  "Chunk 6 1-0",
+  "Chunk 6 1-1",
+  "Chunk 6 2-0",
+  "Chunk 6 2-1",
+  "Chunk 7 0-2",
+  "Chunk 7 1-1",
+  "Chunk 7 1-2",
+  "Chunk 7 2-1",
+  "Chunk 7 2-2",
+  "Chunk 7 3-0",
+  "Chunk 7 3-1",
+  "Chunk 7 4-1",
+  "Chunk 9"
+ ],
+ "test_chunks": [
+  "Chunk 10 0-0",
+  "Chunk 11 0-0",
+  "Chunk 12",
+  "Chunk 13 0-0",
+  "Chunk 8",
+  "Chunk 8 2-2",
+  "Chunk 9 0-0"
+ ],
+ "available": {
+  "jamaica": {
+   "base": true,
+   "shuffle": true
+  },
+  "la_paz": {
+   "base": true,
+   "shuffle": true
+  },
+  "puerto_san_carlos": {
+   "base": true,
+   "shuffle": true
+  }
+ },
+ "epoch_s": [
+  343.16505765914917,
+  263.02456736564636,
+  192.25520133972168,
+  317.13388991355896,
+  317.29363656044006
+ ],
+ "eval_s": 49.075194120407104,
+ "train_peak_gb": 6.397390365600586,
+ "n_params": 28321473,
+ "commit": "de2c10a",
+ "date": "2026-12-24",
+ "config": {
+  "epochs": 5,
+  "crops_per_epoch": 6000,
+  "batch": 8,
+  "lr": 6e-05,
+  "crop": 448,
+  "tile": 512
+ },
+ "bce_weight": 0.0,
+ "fusion_lr_mult": 5.0,
+ "aux_dropout": 0.0,
+ "lora": 16,
+ "lora_on": "all",
+ "freeze": true,
+ "n_trainable": 4125185
+}

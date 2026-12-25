@@ -1,11 +1,32 @@
 # WP9 drone fusion. Paths are overridable on every script's command line.
+# Machine paths below are placeholders. Put the real ones in config.local.yaml beside this file (gitignored;
+# see config.local.example.yaml): its keys replace the keys here.
 
 # Private E4E drone data: read-only, never copied into git, W&B or logs.
-drone_dirs: ["A:/Drone_Data/0_1m", "A:/Drone_Data/0_1m_relabelled"]   # first wins a name clash
+drone_dirs: ["/path/to/Drone_Data/0_1m", "/path/to/Drone_Data/0_1m_relabelled"]   # first wins a name clash
 # Masks rebuilt by ml-mangrove's fix_masks.py (Chunk 10, Chunk 3 0-0, Chunk 12, ...); used when present.
-label_fixes: "A:/Machine/GitHub/ml-mangrove/DroneClassification/experiments/label_fixes"
+label_fixes: "/path/to/ml-mangrove/DroneClassification/experiments/label_fixes"
 # Hand 8-class relabels, used only to break errors down by class. First match wins.
 hand_labels: ["labels_merged.tif", "labels_final-oldmangrove.tif", "labels_final_v2.tif", "labels_final.tif"]
+
+# Round eight (Dec 20): hand 8-class relabels saved under other file names; checked first for these chunks.
+hand_overrides:
+  "Chunk 1 0-1": "labels.tif"
+  "Chunk 23": "labels_final (1).tif"
+  "Chunk 3 2-1": "labels_2_mangrove.tif"
+  "Chunk 7 0-2": "labels_final (1).tif"
+  "Chunk 7 1-1": "labels_final (2).tif"
+  "Chunk 7 1-2": "labels_final (3).tif"
+  "Chunk 7 2-1": "labels_final (4).tif"
+  "Chunk 7 2-2": "labels_final.tif"
+  "Chunk 7 4-1": "labels_final.tif"
+  "Chunk 8": "labels_final.tif"
+  "Chunk 8 2-2": "Chunk8_2-2_labels_final.tif"
+
+# Round nine: public datasets read by fusion.external (FloodNet subset, OpenEarthMap).
+external_dir: "/path/to/Mangrove_External"
+# Rounds eleven to fourteen: private 0.3 m partner mosaics and what partner_zones/ builds from them. Never committed.
+zones_dir: "/path/to/partner_zones"
 
 data_dir: data          # gitignored: tiles, 10 m rasters, checkpoints
 results_dir: results    # committed: aggregate metric tables only
@@ -88,4 +109,8 @@ splits8:
   to_jamaica:           # site hold-out the other way: train on the three Baja chunks, test on Jamaica
     test: ["Chunk 1 0-0", "Chunk 1 0-2", "Chunk 1 1-0", "Chunk 2 0-1", "Chunk 2 1-1", "Chunk 2 1-2", "Chunk 2 3-1", "Chunk 2 3-2", "Chunk 3 2-0", "Chunk 4 0-0"]
   within8:              # chunk hold-out within site: whole spatial clusters, at least 100 m from any training chunk
+    test: ["Chunk 2 3-1", "Chunk 2 3-2", "Chunk 4 0-0", "Chunk 1 3-0"]
+  within8_r8:           # round eight: the within8 test chunks, trained on all 20 other hand-labelled chunks (11 added Dec 20;
+                        # none of the added chunks is within 100 m of a test chunk). The three splits above were trained on
+                        # the 13 chunks of data/chunks8_r7_13chunks.json; rerunning them now would also train on the added chunks.
     test: ["Chunk 2 3-1", "Chunk 2 3-2", "Chunk 4 0-0", "Chunk 1 3-0"]

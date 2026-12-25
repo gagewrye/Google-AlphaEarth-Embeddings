@@ -1373,10 +1373,103 @@ with the six chunks left out of scoring (mangrove IoU gain against drone only):
   Round six (4 GPU hours allowed): 5.5 h, over budget; see the round-six section.
   Round seven (5 GPU hours allowed, + 1 for the early-fusion addition): 2.6 h + 0.39 h.
 
+## Rounds eight to fourteen: more labels, outside data, partner zones, SegFormer
+
+These rounds moved from the drone sites to the partner's 0.3 m mosaics. All use the 8 classes and the split
+`within8_r8` (the four `within8` test chunks, trained on the 20 other hand-labelled chunks). Scores are mean IoU over
+the 8 classes, mean of 3 seeds unless a row says otherwise. Every table named here is under `results/`.
+
+| Round | Question | Result | Tables |
+|---|---|---|---|
+| 8 | Do 11 more hand-labelled chunks help? | +0.04 to +0.06 on the unchanged test chunks | `round8_more_labels.csv`, `round8_dino_backbone.csv` |
+| 9 | Do FloodNet and OpenEarthMap help? | OpenEarthMap helps on a 0.3 m stand-in test, FloodNet does not | `ext_r9_summary.csv`, `ext_r9_per_seed.csv` |
+| 10 | Does the ml-mangrove loss or a boundary term help? | No clear gain over the default loss | `loss_r10_summary.csv` |
+| 11 | Hand labels of one partner zone as training data | Held-out blocks of that zone: 0.293 to 0.675 | `zone_r11_summary.csv` |
+| 12 | Agent-labelled tiles of three more zones; class mapping, resolution input, mixing shares | Best mix: zone 15%, agent tiles 30%, 0.3 m drone copies 15% | `agent_r12/iou8*.csv` |
+| 13 | The agent tiles relabelled with the final rulebook | Zone 189 blocks 0.699 to 0.714 with the model unchanged | `agent_r13/iou8.csv` |
+| 14 | SegFormer-B2 that reads the embedding | As 64 extra input channels it uses the embedding fully | `seglora_r14/summary.csv`, `seg_r14/iou8*.csv`, `seg_r14/ens/` |
+
+Round fourteen on the round-thirteen recipe (drone test / Zone 189 held-out blocks / Zone 190 tiles where both label
+versions agree):
+
+| Model | Drone test | Zone 189 | Zone 190 |
+|---|---|---|---|
+| ResNet18, image only | 0.494 | 0.679 | 0.619 |
+| ResNet18 + AlphaEarth (bottleneck, input dropout 0.3) | 0.526 | 0.714 | 0.654 |
+| SegFormer-B2, image only | 0.557 | 0.693 | 0.658 |
+| SegFormer-B2 + AlphaEarth (input channels, input dropout 0.3) | 0.576 | 0.729 | 0.721 |
+| Mean of the six image-only networks (one average) | not scored | 0.714 | 0.689 |
+| Mean of the six fused networks (one average) | not scored | 0.738 | 0.749 |
+
+The partner test sets are not fully independent: they come from the same mosaics or the same labelling process as
+the training tiles. Zone 190 was never trained on.
+
+### Reproduce rounds eight to fourteen
+
+Environment used: Python 3.11.17, torch 2.14.1 (CUDA 13.0), transformers 4.57.6, numpy 2.4.6, rasterio 1.4.4,
+scipy 1.17.1, pyproj 3.7.2, earthengine-api 1.7.49, wandb 0.31.0, one RTX 5090. `requirements-rounds8-14.txt` pins
+these. Pretrained weights are downloaded on first use (the torchvision ResNet18 ImageNet weights by URL,
+`nvidia/segformer-b2-finetuned-ade-512-512`, and for the backbone test timm's DINOv3 ViT-L/16 SAT-493M).
+
+Data. The drone data and the partner zones are private and are not in this repository. Copy
+`config.local.example.yaml` to `config.local.yaml` and set the paths there. The public datasets of round nine
+(FloodNet, OpenEarthMap from Zenodo record 7223446) go under `external_dir`. `partner_zones/README.md` lists the files
+the partner scripts expect.
+
+Each queue script records the exact training and scoring commands of its round, runs from this folder and takes the
+interpreter from `PY` (default `python`). Every training run writes a run file with its settings, seed and confusion
+matrices; the report modules build the tables from those files alone, so the tables can be rebuilt without retraining.
+
+```
+cd wp/9_drone_fusion         # PYTHONPATH=../../src
+# round 8: 24 hand-labelled chunks (config hand_overrides), split within8_r8
+python -m fusion.tiles --hand && python -m fusion.fetch_ee --chunks chunks8.json
+for s in 0 1 2; do python -m fusion.train8 --split within8_r8 --arm drone --seed $s --out-sub runs8_r8
+                   python -m fusion.train8 --split within8_r8 --arm drone_ae --aux-dropout 0.3 --seed $s --out-sub runs8_r8; done
+python -m fusion.report_r8             # round8_more_labels.csv
+python -m fusion.report_dino           # round8_dino_backbone.csv (runs: train8 --arch dinov3_vitl16_sat --out-sub runs8_dino)
+python -m fusion.label_chunks --split within8_r8 --model drone_ae_bottleneck --tag v4ae   # pseudo-labels, written beside the private data
+# round 9: outside data
+python -m fusion.external convert && python -m fusion.proxy03 --chunks all
+bash diag_external/queue_e0_e3.sh; bash diag_external/queue_followup.sh; bash diag_external/queue_e5more.sh
+bash diag_external/queue_e4.sh "<ext spec>" <log tag> "<note>"     # the 0.3 m drone copies, see its header
+python -m fusion.report_external       # ext_r9_summary.csv, ext_r9_per_seed.csv, ext_r9_exposure*.csv
+# round 10: loss comparison
+bash diag_loss/queue_loss.sh && python -m fusion.report_loss
+# round 11: Zone 189 hand relabel
+python -I partner_zones/fetch_ae.py 2024 <zones_dir>/mosaics/Zone_*.tif
+python -I partner_zones/build_zone_train.py
+bash diag_zone/queue_zone.sh && python -m fusion.report_zone
+# round 12: agent-labelled tiles (a to g), tables iou8.csv to iou8_i.csv
+python -I partner_zones/build_agent_train.py && python -I partner_zones/build_agent_train_mbox.py
+python -I partner_zones/build_agent_train_v2.py && python -I partner_zones/build_agent_test_cons.py
+for q in agent agent_b agent_c agent_d agent_e agent_f agent_g; do bash diag_zone/queue_$q.sh; done
+python -m fusion.report_agent <tag>
+# round 13: guideline 4.2 relabel
+python -I partner_zones/build_agent_train_v42.py
+bash diag_zone/queue_agent_h.sh && python -m fusion.report_agent13
+# round 14: SegFormer
+bash diag_zone/queue_seg_lora.sh "0 1 2"; bash diag_zone/queue_seg_lora2.sh; python -m fusion.report_seglora
+bash diag_zone/queue_seg8.sh <arm> "0 1 2"; bash diag_zone/queue_res8_drone.sh; bash diag_zone/queue_seg8_eval.sh
+python -m fusion.report_seg8 <tag>     # seg_r14/iou8<tag>.csv
+python -m fusion.eval_ens --name <label> --out-sub seg_r14/ens results/.../<run>.json ...   # mean of several networks
+ZONES_DIR=<zones_dir> bash partner_zones/run_seg14_zones.sh       # the delivered zone maps
+```
+
+`diag_building/` and `diag_chm/` hold two side checks (why building IoU fell on the drone chunks after round eight,
+and whether a public canopy-height map separates trees from low vegetation), each with its own scripts and tables.
+
+What was checked on 2026-12-25, and what was not. The 20 package tests pass. `report_seg8`, `report_seglora` and
+`report_agent13` rebuilt their tables from the run files byte for byte. `partner_zones/predict_ae.py` reproduced the
+delivered Zone 190 map on a 2048 px window. Nothing was retrained for this check, so seed-to-seed repeatability of
+training is not verified; GPU training here is not bit-exact. The run files of these rounds record commit `de2c10a`
+because the code was committed only afterwards. `report_loss`, `report_zone`, `report_external`, `report_r8` and
+`report_dino` rewrite their tables in place; the other report modules take a tag and refuse to overwrite.
+
 ## Reproduce
 
 ```
-cd wp/9_drone_fusion         # PYTHONPATH=../../src, interpreter A:\anaconda3\envs\gee\python.exe
+cd wp/9_drone_fusion         # PYTHONPATH=../../src; machine paths go in config.local.yaml
 python -m fusion.tiles                 # 0.1 m tiles and 1 m aggregates (data/, never committed)
 python -m fusion.fetch_ee              # AlphaEarth and Sentinel-2 per chunk, flight year and others
 python -m fusion.align                 # registration.csv, registration_spread.csv, autocorrelation.csv

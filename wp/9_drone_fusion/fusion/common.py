@@ -19,6 +19,9 @@ COLUMNS = ["package", "model", "features", "split", "region", "seed", "n_labels"
 
 def load_config(path=None):
     cfg = yaml.safe_load(Path(path or HERE / "config.yaml").read_text())
+    local = HERE / "config.local.yaml"            # this machine's paths; gitignored
+    if local.exists():
+        cfg.update(yaml.safe_load(local.read_text()) or {})
     for k in ("data_dir", "results_dir"):
         p = Path(cfg[k])
         cfg[k] = p if p.is_absolute() else HERE / p
@@ -79,11 +82,15 @@ def list_hand_chunks(cfg):
         if d.is_dir():
             folders.update({p.name: p for p in d.iterdir() if p.is_dir()
                             if any((p / h).exists() for h in cfg["hand_labels"])})
+    over = cfg.get("hand_overrides") or {}                         # chunk -> label file in the relabelled dir (round eight)
+    rel = Path(cfg["drone_dirs"][-1])
+    folders.update({n: rel / n for n, h in over.items() if (rel / n / h).exists()})
     rows = []
     for name in sorted(folders):
         f = folders[name]
-        images = [t for t in f.glob("*.tif") if not t.name.startswith("labels")]
-        hand = next(f / h for h in cfg["hand_labels"] if (f / h).exists())
+        hand = f / over[name] if name in over and (f / over[name]).exists() else \
+            next(f / h for h in cfg["hand_labels"] if (f / h).exists())
+        images = [t for t in f.glob("*.tif") if "labels" not in t.name and t != hand]
         if len(images) != 1:
             continue
         try:

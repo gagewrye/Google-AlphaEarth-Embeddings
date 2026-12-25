@@ -1,0 +1,173 @@
+test,arm,metric,mean,min,max,seeds,per_seed
+zone189 ne_bend,drone only,mIoU,0.2104,0.1253,0.3367,3,0.337 0.125 0.169
+zone189 ne_bend,drone only,mangrove,0.0973,0.0659,0.1432,3,0.143 0.066 0.083
+zone189 ne_bend,drone only,other tree,0.0355,0.0336,0.0392,3,0.034 0.034 0.039
+zone189 ne_bend,drone only,low vegetation,0.1883,0.1211,0.3223,3,0.322 0.121 0.121
+zone189 ne_bend,drone only,water,0.5204,0.2798,0.8476,3,0.848 0.280 0.434
+zone189 ne_bend,mixed recipe,mIoU,0.4163,0.3744,0.4397,3,0.440 0.435 0.374
+zone189 ne_bend,mixed recipe,mangrove,0.0078,0.0037,0.0131,3,0.007 0.004 0.013
+zone189 ne_bend,mixed recipe,other tree,0.0307,0.0261,0.0334,3,0.033 0.026 0.033
+zone189 ne_bend,mixed recipe,low vegetation,0.7655,0.7392,0.7797,3,0.778 0.780 0.739
+zone189 ne_bend,mixed recipe,water,0.8613,0.7118,0.9419,3,0.942 0.930 0.712
+zone189 ne_bend,drone + zone 30%,mIoU,0.6816,0.6607,0.6928,3,0.693 0.661 0.691
+zone189 ne_bend,drone + zone 30%,mangrove,0.6973,0.6328,0.7373,3,0.722 0.633 0.737
+zone189 ne_bend,drone + zone 30%,other tree,0.1170,0.0988,0.1308,3,0.131 0.099 0.121
+zone189 ne_bend,drone + zone 30%,low vegetation,0.9620,0.9618,0.9621,3,0.962 0.962 0.962
+zone189 ne_bend,drone + zone 30%,water,0.9503,0.9453,0.9563,3,0.956 0.949 0.945
+zone189 ne_bend,mixed recipe + zone 25%,mIoU,0.6896,0.6798,0.7072,3,0.682 0.680 0.707
+zone189 ne_bend,mixed recipe + zone 25%,mangrove,0.7166,0.6903,0.7579,3,0.702 0.690 0.758
+zone189 ne_bend,mixed recipe + zone 25%,other tree,0.1299,0.1112,0.1592,3,0.111 0.119 0.159
+zone189 ne_bend,mixed recipe + zone 25%,low vegetation,0.9612,0.9598,0.9630,3,0.961 0.960 0.963
+zone189 ne_bend,mixed recipe + zone 25%,water,0.9509,0.9486,0.9542,3,0.954 0.950 0.949
+zone189 east_village,drone only,mIoU,0.3949,0.3796,0.4198,3,0.420 0.385 0.380
+zone189 east_village,drone only,mangrove,0.1245,0.0677,0.1674,3,0.167 0.138 0.068
+zone189 east_village,drone only,other tree,0.6834,0.6026,0.7401,3,0.707 0.740 0.603
+zone189 east_village,drone only,low vegetation,0.1806,0.1089,0.2384,3,0.194 0.238 0.109
+zone189 east_village,drone only,water,0.8595,0.7383,0.9317,3,0.932 0.738 0.908
+zone189 east_village,drone only,bare soil / mud,0.3398,0.3005,0.3795,3,0.301 0.379 0.339
+zone189 east_village,drone only,building,0.1341,0.0000,0.2131,3,0.189 0.000 0.213
+zone189 east_village,drone only,road / impervious,0.4423,0.4167,0.4621,3,0.448 0.462 0.417
+zone189 east_village,mixed recipe,mIoU,0.4894,0.4827,0.4979,3,0.487 0.483 0.498
+zone189 east_village,mixed recipe,mangrove,0.0001,0.0000,0.0002,3,0.000 0.000 0.000
+zone189 east_village,mixed recipe,other tree,0.7816,0.7715,0.7873,3,0.786 0.771 0.787
+zone189 east_village,mixed recipe,low vegetation,0.4912,0.4704,0.5158,3,0.516 0.470 0.487
+zone189 east_village,mixed recipe,water,0.9429,0.8906,0.9735,3,0.964 0.973 0.891
+zone189 east_village,mixed recipe,bare soil / mud,0.1656,0.1366,0.2123,3,0.137 0.148 0.212
+zone189 east_village,mixed recipe,building,0.6244,0.5584,0.6668,3,0.558 0.667 0.648
+zone189 east_village,mixed recipe,road / impervious,0.4200,0.3491,0.4599,3,0.451 0.349 0.460
+zone189 east_village,drone + zone 30%,mIoU,0.6507,0.6404,0.6578,3,0.658 0.654 0.640
+zone189 east_village,drone + zone 30%,mangrove,0.6764,0.6234,0.7146,3,0.623 0.715 0.691
+zone189 east_village,drone + zone 30%,other tree,0.8262,0.8222,0.8312,3,0.822 0.831 0.825
+zone189 east_village,drone + zone 30%,low vegetation,0.6123,0.6074,0.6212,3,0.608 0.621 0.607
+zone189 east_village,drone + zone 30%,water,0.9801,0.9791,0.9812,3,0.979 0.981 0.980
+zone189 east_village,drone + zone 30%,bare soil / mud,0.1619,0.0986,0.2470,3,0.247 0.140 0.099
+zone189 east_village,drone + zone 30%,building,0.6990,0.6943,0.7047,3,0.705 0.698 0.694
+zone189 east_village,drone + zone 30%,road / impervious,0.5992,0.5863,0.6200,3,0.620 0.591 0.586
+zone189 east_village,mixed recipe + zone 25%,mIoU,0.6330,0.6125,0.6442,3,0.642 0.644 0.612
+zone189 east_village,mixed recipe + zone 25%,mangrove,0.7155,0.5940,0.7820,3,0.782 0.770 0.594
+zone189 east_village,mixed recipe + zone 25%,other tree,0.8244,0.8222,0.8259,3,0.822 0.826 0.825
+zone189 east_village,mixed recipe + zone 25%,low vegetation,0.6079,0.5947,0.6221,3,0.595 0.607 0.622
+zone189 east_village,mixed recipe + zone 25%,water,0.9791,0.9756,0.9826,3,0.979 0.976 0.983
+zone189 east_village,mixed recipe + zone 25%,bare soil / mud,0.0588,0.0137,0.0862,3,0.086 0.076 0.014
+zone189 east_village,mixed recipe + zone 25%,building,0.7035,0.6934,0.7091,3,0.709 0.708 0.693
+zone189 east_village,mixed recipe + zone 25%,road / impervious,0.5421,0.5239,0.5563,3,0.524 0.546 0.556
+zone189 both blocks,drone only,mIoU,0.2932,0.2440,0.3642,3,0.364 0.244 0.271
+zone189 both blocks,drone only,mangrove,0.0987,0.0709,0.1443,3,0.144 0.071 0.081
+zone189 both blocks,drone only,other tree,0.5269,0.4573,0.5886,3,0.535 0.589 0.457
+zone189 both blocks,drone only,low vegetation,0.1872,0.1188,0.2985,3,0.299 0.144 0.119
+zone189 both blocks,drone only,water,0.5891,0.3590,0.8756,3,0.876 0.359 0.532
+zone189 both blocks,drone only,bare soil / mud,0.0761,0.0652,0.0832,3,0.065 0.083 0.080
+zone189 both blocks,drone only,building,0.1341,0.0000,0.2131,3,0.189 0.000 0.213
+zone189 both blocks,drone only,road / impervious,0.4401,0.4167,0.4621,3,0.442 0.462 0.417
+zone189 both blocks,mixed recipe,mIoU,0.4602,0.4523,0.4655,3,0.466 0.463 0.452
+zone189 both blocks,mixed recipe,mangrove,0.0075,0.0036,0.0126,3,0.006 0.004 0.013
+zone189 both blocks,mixed recipe,other tree,0.5166,0.4828,0.5368,3,0.530 0.483 0.537
+zone189 both blocks,mixed recipe,low vegetation,0.7116,0.6898,0.7262,3,0.726 0.719 0.690
+zone189 both blocks,mixed recipe,water,0.8871,0.7664,0.9498,3,0.950 0.945 0.766
+zone189 both blocks,mixed recipe,bare soil / mud,0.0561,0.0376,0.0735,3,0.038 0.074 0.057
+zone189 both blocks,mixed recipe,building,0.6232,0.5582,0.6667,3,0.558 0.667 0.645
+zone189 both blocks,mixed recipe,road / impervious,0.4194,0.3491,0.4587,3,0.451 0.349 0.459
+zone189 both blocks,drone + zone 30%,mIoU,0.6750,0.6612,0.6958,3,0.696 0.661 0.668
+zone189 both blocks,drone + zone 30%,mangrove,0.6956,0.6363,0.7348,3,0.716 0.636 0.735
+zone189 both blocks,drone + zone 30%,other tree,0.7430,0.7295,0.7529,3,0.753 0.729 0.746
+zone189 both blocks,drone + zone 30%,low vegetation,0.8923,0.8909,0.8936,3,0.892 0.894 0.891
+zone189 both blocks,drone + zone 30%,water,0.9606,0.9573,0.9643,3,0.964 0.960 0.957
+zone189 both blocks,drone + zone 30%,bare soil / mud,0.1475,0.0903,0.2245,3,0.224 0.128 0.090
+zone189 both blocks,drone + zone 30%,building,0.6986,0.6935,0.7047,3,0.705 0.698 0.693
+zone189 both blocks,drone + zone 30%,road / impervious,0.5876,0.5627,0.6163,3,0.616 0.584 0.563
+zone189 both blocks,mixed recipe + zone 25%,mIoU,0.6587,0.6572,0.6605,3,0.657 0.658 0.661
+zone189 both blocks,mixed recipe + zone 25%,mangrove,0.7156,0.6939,0.7476,3,0.705 0.694 0.748
+zone189 both blocks,mixed recipe + zone 25%,other tree,0.7488,0.7335,0.7668,3,0.734 0.746 0.767
+zone189 both blocks,mixed recipe + zone 25%,low vegetation,0.8911,0.8889,0.8943,3,0.889 0.890 0.894
+zone189 both blocks,mixed recipe + zone 25%,water,0.9607,0.9589,0.9629,3,0.963 0.959 0.960
+zone189 both blocks,mixed recipe + zone 25%,bare soil / mud,0.0548,0.0134,0.0799,3,0.080 0.071 0.013
+zone189 both blocks,mixed recipe + zone 25%,building,0.7032,0.6925,0.7091,3,0.709 0.708 0.692
+zone189 both blocks,mixed recipe + zone 25%,road / impervious,0.5368,0.5206,0.5486,3,0.521 0.541 0.549
+"zone189 both blocks, embedding missing",drone only,mIoU,0.2579,0.2286,0.2923,3,0.292 0.229 0.253
+"zone189 both blocks, embedding missing",drone only,mangrove,0.0189,0.0097,0.0248,3,0.010 0.025 0.022
+"zone189 both blocks, embedding missing",drone only,other tree,0.3609,0.2328,0.4695,3,0.470 0.380 0.233
+"zone189 both blocks, embedding missing",drone only,low vegetation,0.1825,0.0981,0.2952,3,0.295 0.098 0.154
+"zone189 both blocks, embedding missing",drone only,water,0.4869,0.4170,0.5687,3,0.569 0.417 0.475
+"zone189 both blocks, embedding missing",drone only,bare soil / mud,0.0884,0.0569,0.1083,3,0.057 0.108 0.100
+"zone189 both blocks, embedding missing",drone only,building,0.1871,0.0000,0.2914,3,0.270 0.000 0.291
+"zone189 both blocks, embedding missing",drone only,road / impervious,0.4806,0.3761,0.5716,3,0.376 0.572 0.494
+"zone189 both blocks, embedding missing",mixed recipe,mIoU,0.3689,0.3092,0.4590,3,0.309 0.338 0.459
+"zone189 both blocks, embedding missing",mixed recipe,mangrove,0.0000,0.0000,0.0001,3,0.000 0.000 0.000
+"zone189 both blocks, embedding missing",mixed recipe,other tree,0.4968,0.4414,0.5255,3,0.523 0.441 0.526
+"zone189 both blocks, embedding missing",mixed recipe,low vegetation,0.6807,0.6047,0.7921,3,0.645 0.605 0.792
+"zone189 both blocks, embedding missing",mixed recipe,water,0.4746,0.0634,0.8812,3,0.063 0.479 0.881
+"zone189 both blocks, embedding missing",mixed recipe,bare soil / mud,0.0010,0.0002,0.0024,3,0.000 0.000 0.002
+"zone189 both blocks, embedding missing",mixed recipe,building,0.5724,0.5176,0.6006,3,0.518 0.599 0.601
+"zone189 both blocks, embedding missing",mixed recipe,road / impervious,0.3568,0.2447,0.4145,3,0.414 0.245 0.411
+"zone189 both blocks, embedding missing",drone + zone 30%,mIoU,0.6317,0.6131,0.6469,3,0.647 0.613 0.635
+"zone189 both blocks, embedding missing",drone + zone 30%,mangrove,0.5620,0.4410,0.6449,3,0.600 0.441 0.645
+"zone189 both blocks, embedding missing",drone + zone 30%,other tree,0.7071,0.6845,0.7235,3,0.713 0.685 0.724
+"zone189 both blocks, embedding missing",drone + zone 30%,low vegetation,0.8889,0.8867,0.8914,3,0.887 0.891 0.889
+"zone189 both blocks, embedding missing",drone + zone 30%,water,0.9606,0.9554,0.9658,3,0.966 0.961 0.955
+"zone189 both blocks, embedding missing",drone + zone 30%,bare soil / mud,0.1137,0.0757,0.1623,3,0.162 0.103 0.076
+"zone189 both blocks, embedding missing",drone + zone 30%,building,0.6884,0.6728,0.6976,3,0.695 0.698 0.673
+"zone189 both blocks, embedding missing",drone + zone 30%,road / impervious,0.5009,0.4838,0.5136,3,0.505 0.514 0.484
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,mIoU,0.6111,0.6047,0.6177,3,0.605 0.611 0.618
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,mangrove,0.5394,0.4982,0.5922,3,0.498 0.528 0.592
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,other tree,0.6906,0.6738,0.7005,3,0.674 0.701 0.697
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,low vegetation,0.8866,0.8825,0.8895,3,0.883 0.890 0.888
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,water,0.9612,0.9569,0.9643,3,0.963 0.964 0.957
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,bare soil / mud,0.0125,0.0019,0.0183,3,0.017 0.018 0.002
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,building,0.6899,0.6840,0.6996,3,0.686 0.700 0.684
+"zone189 both blocks, embedding missing",mixed recipe + zone 25%,road / impervious,0.4976,0.4769,0.5125,3,0.512 0.477 0.503
+drone 0.1 m jamaica,drone only,mIoU,0.5609,0.5218,0.5833,3,0.578 0.522 0.583
+drone 0.1 m jamaica,drone only,mangrove,0.8264,0.8085,0.8434,3,0.827 0.843 0.809
+drone 0.1 m jamaica,drone only,other tree,0.3823,0.3352,0.4420,3,0.335 0.442 0.370
+drone 0.1 m jamaica,drone only,low vegetation,0.3188,0.3185,0.3194,3,0.319 0.319 0.318
+drone 0.1 m jamaica,drone only,water,0.9610,0.9593,0.9635,3,0.960 0.964 0.959
+drone 0.1 m jamaica,drone only,bare soil / mud,0.6217,0.6201,0.6236,3,0.624 0.621 0.620
+drone 0.1 m jamaica,drone only,building,0.3566,0.0000,0.5404,3,0.529 0.000 0.540
+drone 0.1 m jamaica,drone only,road / impervious,0.4598,0.4490,0.4669,3,0.449 0.463 0.467
+drone 0.1 m jamaica,mixed recipe,mIoU,0.5940,0.5869,0.6008,3,0.601 0.587 0.594
+drone 0.1 m jamaica,mixed recipe,mangrove,0.8287,0.8083,0.8444,3,0.844 0.808 0.834
+drone 0.1 m jamaica,mixed recipe,other tree,0.5185,0.4865,0.5485,3,0.549 0.487 0.520
+drone 0.1 m jamaica,mixed recipe,low vegetation,0.2998,0.2911,0.3053,3,0.303 0.291 0.305
+drone 0.1 m jamaica,mixed recipe,water,0.9597,0.9589,0.9608,3,0.959 0.961 0.959
+drone 0.1 m jamaica,mixed recipe,bare soil / mud,0.5907,0.5879,0.5932,3,0.593 0.588 0.591
+drone 0.1 m jamaica,mixed recipe,building,0.5345,0.5219,0.5454,3,0.545 0.536 0.522
+drone 0.1 m jamaica,mixed recipe,road / impervious,0.4263,0.4111,0.4378,3,0.411 0.438 0.430
+drone 0.1 m jamaica,drone + zone 30%,mIoU,0.5864,0.5803,0.5928,3,0.586 0.593 0.580
+drone 0.1 m jamaica,drone + zone 30%,mangrove,0.8274,0.8136,0.8398,3,0.829 0.840 0.814
+drone 0.1 m jamaica,drone + zone 30%,other tree,0.3795,0.3410,0.4357,3,0.362 0.341 0.436
+drone 0.1 m jamaica,drone + zone 30%,low vegetation,0.3141,0.3096,0.3191,3,0.319 0.310 0.314
+drone 0.1 m jamaica,drone + zone 30%,water,0.9560,0.9488,0.9610,3,0.958 0.961 0.949
+drone 0.1 m jamaica,drone + zone 30%,bare soil / mud,0.6241,0.5910,0.6427,3,0.643 0.639 0.591
+drone 0.1 m jamaica,drone + zone 30%,building,0.5694,0.5330,0.6158,3,0.559 0.616 0.533
+drone 0.1 m jamaica,drone + zone 30%,road / impervious,0.4346,0.4264,0.4438,3,0.434 0.444 0.426
+drone 0.1 m jamaica,mixed recipe + zone 25%,mIoU,0.5856,0.5771,0.5966,3,0.583 0.597 0.577
+drone 0.1 m jamaica,mixed recipe + zone 25%,mangrove,0.8605,0.8564,0.8643,3,0.856 0.861 0.864
+drone 0.1 m jamaica,mixed recipe + zone 25%,other tree,0.5323,0.5177,0.5587,3,0.518 0.521 0.559
+drone 0.1 m jamaica,mixed recipe + zone 25%,low vegetation,0.2837,0.2692,0.2926,3,0.289 0.293 0.269
+drone 0.1 m jamaica,mixed recipe + zone 25%,water,0.9671,0.9664,0.9682,3,0.968 0.967 0.966
+drone 0.1 m jamaica,mixed recipe + zone 25%,bare soil / mud,0.5626,0.5234,0.5956,3,0.569 0.596 0.523
+drone 0.1 m jamaica,mixed recipe + zone 25%,building,0.4842,0.4506,0.5174,3,0.485 0.517 0.451
+drone 0.1 m jamaica,mixed recipe + zone 25%,road / impervious,0.4085,0.3959,0.4226,3,0.396 0.423 0.407
+drone 0.1 m puerto_san_carlos,drone only,mIoU,0.6720,0.6635,0.6778,3,0.663 0.678 0.675
+drone 0.1 m puerto_san_carlos,drone only,mangrove,0.9078,0.8917,0.9222,3,0.892 0.922 0.909
+drone 0.1 m puerto_san_carlos,drone only,low vegetation,0.3366,0.3329,0.3411,3,0.333 0.341 0.336
+drone 0.1 m puerto_san_carlos,drone only,water,0.9789,0.9718,0.9847,3,0.980 0.972 0.985
+drone 0.1 m puerto_san_carlos,drone only,bare soil / mud,0.5855,0.5717,0.6007,3,0.572 0.584 0.601
+drone 0.1 m puerto_san_carlos,drone only,road / impervious,0.5513,0.5406,0.5697,3,0.541 0.570 0.544
+drone 0.1 m puerto_san_carlos,mixed recipe,mIoU,0.6880,0.6756,0.7042,3,0.676 0.684 0.704
+drone 0.1 m puerto_san_carlos,mixed recipe,mangrove,0.9306,0.9241,0.9400,3,0.928 0.924 0.940
+drone 0.1 m puerto_san_carlos,mixed recipe,low vegetation,0.3642,0.3440,0.3877,3,0.361 0.344 0.388
+drone 0.1 m puerto_san_carlos,mixed recipe,water,0.9837,0.9817,0.9857,3,0.986 0.982 0.984
+drone 0.1 m puerto_san_carlos,mixed recipe,bare soil / mud,0.6017,0.5781,0.6350,3,0.578 0.592 0.635
+drone 0.1 m puerto_san_carlos,mixed recipe,road / impervious,0.5600,0.5257,0.5798,3,0.526 0.580 0.575
+drone 0.1 m puerto_san_carlos,drone + zone 30%,mIoU,0.6776,0.6671,0.6873,3,0.679 0.667 0.687
+drone 0.1 m puerto_san_carlos,drone + zone 30%,mangrove,0.9152,0.9111,0.9189,3,0.916 0.911 0.919
+drone 0.1 m puerto_san_carlos,drone + zone 30%,low vegetation,0.3130,0.2886,0.3399,3,0.310 0.289 0.340
+drone 0.1 m puerto_san_carlos,drone + zone 30%,water,0.9830,0.9822,0.9834,3,0.982 0.983 0.983
+drone 0.1 m puerto_san_carlos,drone + zone 30%,bare soil / mud,0.6436,0.6317,0.6555,3,0.655 0.644 0.632
+drone 0.1 m puerto_san_carlos,drone + zone 30%,road / impervious,0.5334,0.5087,0.5626,3,0.529 0.509 0.563
+drone 0.1 m puerto_san_carlos,mixed recipe + zone 25%,mIoU,0.6953,0.6744,0.7117,3,0.712 0.674 0.700
+drone 0.1 m puerto_san_carlos,mixed recipe + zone 25%,mangrove,0.9265,0.9152,0.9348,3,0.935 0.915 0.929
+drone 0.1 m puerto_san_carlos,mixed recipe + zone 25%,low vegetation,0.3342,0.3064,0.3536,3,0.343 0.306 0.354
+drone 0.1 m puerto_san_carlos,mixed recipe + zone 25%,water,0.9827,0.9801,0.9848,3,0.985 0.980 0.983
+drone 0.1 m puerto_san_carlos,mixed recipe + zone 25%,bare soil / mud,0.6399,0.6055,0.6725,3,0.672 0.606 0.642
+drone 0.1 m puerto_san_carlos,mixed recipe + zone 25%,road / impervious,0.5933,0.5650,0.6239,3,0.624 0.565 0.591

@@ -1,0 +1,101 @@
+test set,group,seeds,class,iou_mean,iou_sd,label_px_seed0
+drone,drone only,3,mangrove,0.8421,0.0129,17663622
+drone,drone only,3,other tree,0.3819,0.0446,6272330
+drone,drone only,3,low vegetation,0.3208,0.0003,5494706
+drone,drone only,3,water,0.9653,0.0003,24282173
+drone,drone only,3,bare soil / mud,0.6151,0.0010,15848655
+drone,drone only,3,building,0.3481,0.2462,703871
+drone,drone only,3,road / impervious,0.4955,0.0078,2773987
+drone,drone only,3,car,0.0000,0.0000,2468
+drone,drone only,3,mean over classes present,0.4961,0.0233,73041812
+zone189,drone only,3,mangrove,0.0987,0.0325,8515674
+zone189,drone only,3,other tree,0.5269,0.0539,21516633
+zone189,drone only,3,low vegetation,0.1872,0.0794,60173366
+zone189,drone only,3,water,0.5891,0.2147,17648030
+zone189,drone only,3,bare soil / mud,0.0761,0.0079,1125291
+zone189,drone only,3,building,0.1341,0.0953,591397
+zone189,drone only,3,road / impervious,0.4401,0.0186,528054
+zone189,drone only,3,mean over classes present,0.2932,0.0514,110098445
+zone190,drone only,3,other tree,0.6412,0.0382,5561269
+zone190,drone only,3,low vegetation,0.3361,0.0536,5744920
+zone190,drone only,3,water,0.8286,0.0817,1943071
+zone190,drone only,3,bare soil / mud,0.2674,0.0080,674664
+zone190,drone only,3,building,0.2790,0.1973,363968
+zone190,drone only,3,road / impervious,0.2471,0.0414,589570
+zone190,drone only,3,car,0.0000,0.0000,16105
+zone190,drone only,3,mean over classes present,0.3713,0.0337,14893567
+drone,zone189 0.3,3,mangrove,0.8444,0.0083,17663622
+drone,zone189 0.3,3,other tree,0.3793,0.0406,6272330
+drone,zone189 0.3,3,low vegetation,0.3140,0.0047,5494706
+drone,zone189 0.3,3,water,0.9625,0.0040,24282173
+drone,zone189 0.3,3,bare soil / mud,0.6278,0.0206,15848655
+drone,zone189 0.3,3,building,0.5555,0.0322,703871
+drone,zone189 0.3,3,road / impervious,0.4710,0.0041,2773987
+drone,zone189 0.3,3,car,0.0000,0.0000,2468
+drone,zone189 0.3,3,mean over classes present,0.5193,0.0018,73041812
+zone189,zone189 0.3,3,mangrove,0.6956,0.0427,8515674
+zone189,zone189 0.3,3,other tree,0.7430,0.0099,21516633
+zone189,zone189 0.3,3,low vegetation,0.8923,0.0011,60173366
+zone189,zone189 0.3,3,water,0.9606,0.0028,17648030
+zone189,zone189 0.3,3,bare soil / mud,0.1475,0.0565,1125291
+zone189,zone189 0.3,3,building,0.6986,0.0046,591397
+zone189,zone189 0.3,3,road / impervious,0.5876,0.0221,528054
+zone189,zone189 0.3,3,mean over classes present,0.6750,0.0150,110098445
+zone190,zone189 0.3,3,other tree,0.8287,0.0031,5561269
+zone190,zone189 0.3,3,low vegetation,0.7604,0.0037,5744920
+zone190,zone189 0.3,3,water,0.9497,0.0051,1943071
+zone190,zone189 0.3,3,bare soil / mud,0.2766,0.0203,674664
+zone190,zone189 0.3,3,building,0.6087,0.0097,363968
+zone190,zone189 0.3,3,road / impervious,0.5592,0.0279,589570
+zone190,zone189 0.3,3,car,0.0000,0.0000,16105
+zone190,zone189 0.3,3,mean over classes present,0.5690,0.0026,14893567
+drone,zone189 0.15 + agent 0.3,3,mangrove,0.8479,0.0098,17663622
+drone,zone189 0.15 + agent 0.3,3,other tree,0.3471,0.0783,6272330
+drone,zone189 0.15 + agent 0.3,3,low vegetation,0.3058,0.0044,5494706
+drone,zone189 0.15 + agent 0.3,3,water,0.9635,0.0017,24282173
+drone,zone189 0.15 + agent 0.3,3,bare soil / mud,0.5979,0.0095,15848655
+drone,zone189 0.15 + agent 0.3,3,building,0.4509,0.0304,703871
+drone,zone189 0.15 + agent 0.3,3,road / impervious,0.4468,0.0114,2773987
+drone,zone189 0.15 + agent 0.3,3,car,0.0056,0.0079,2468
+drone,zone189 0.15 + agent 0.3,3,mean over classes present,0.4957,0.0094,73041812
+zone189,zone189 0.15 + agent 0.3,3,mangrove,0.6250,0.0212,8515674
+zone189,zone189 0.15 + agent 0.3,3,other tree,0.7206,0.0078,21516633
+zone189,zone189 0.15 + agent 0.3,3,low vegetation,0.9030,0.0007,60173366
+zone189,zone189 0.15 + agent 0.3,3,water,0.9746,0.0008,17648030
+zone189,zone189 0.15 + agent 0.3,3,bare soil / mud,0.2509,0.0290,1125291
+zone189,zone189 0.15 + agent 0.3,3,building,0.7071,0.0031,591397
+zone189,zone189 0.15 + agent 0.3,3,road / impervious,0.5700,0.0215,528054
+zone189,zone189 0.15 + agent 0.3,3,mean over classes present,0.6787,0.0106,110098445
+zone190,zone189 0.15 + agent 0.3,3,other tree,0.8497,0.0009,5561269
+zone190,zone189 0.15 + agent 0.3,3,low vegetation,0.8035,0.0021,5744920
+zone190,zone189 0.15 + agent 0.3,3,water,0.9636,0.0012,1943071
+zone190,zone189 0.15 + agent 0.3,3,bare soil / mud,0.3222,0.0054,674664
+zone190,zone189 0.15 + agent 0.3,3,building,0.6315,0.0101,363968
+zone190,zone189 0.15 + agent 0.3,3,road / impervious,0.5994,0.0316,589570
+zone190,zone189 0.15 + agent 0.3,3,car,0.1361,0.1925,16105
+zone190,zone189 0.15 + agent 0.3,3,mean over classes present,0.6151,0.0313,14893567
+drone,zone189 0.15 + agent 0.3 + fine head,3,mangrove,0.8379,0.0056,17663622
+drone,zone189 0.15 + agent 0.3 + fine head,3,other tree,0.3076,0.0372,6272330
+drone,zone189 0.15 + agent 0.3 + fine head,3,low vegetation,0.3045,0.0092,5494706
+drone,zone189 0.15 + agent 0.3 + fine head,3,water,0.9618,0.0012,24282173
+drone,zone189 0.15 + agent 0.3 + fine head,3,bare soil / mud,0.5970,0.0024,15848655
+drone,zone189 0.15 + agent 0.3 + fine head,3,building,0.4435,0.0327,703871
+drone,zone189 0.15 + agent 0.3 + fine head,3,road / impervious,0.4272,0.0070,2773987
+drone,zone189 0.15 + agent 0.3 + fine head,3,car,0.0011,0.0015,2468
+drone,zone189 0.15 + agent 0.3 + fine head,3,mean over classes present,0.4851,0.0032,73041812
+zone189,zone189 0.15 + agent 0.3 + fine head,3,mangrove,0.5304,0.0247,8515674
+zone189,zone189 0.15 + agent 0.3 + fine head,3,other tree,0.7048,0.0086,21516633
+zone189,zone189 0.15 + agent 0.3 + fine head,3,low vegetation,0.9037,0.0021,60173366
+zone189,zone189 0.15 + agent 0.3 + fine head,3,water,0.9754,0.0007,17648030
+zone189,zone189 0.15 + agent 0.3 + fine head,3,bare soil / mud,0.3173,0.0250,1125291
+zone189,zone189 0.15 + agent 0.3 + fine head,3,building,0.7076,0.0105,591397
+zone189,zone189 0.15 + agent 0.3 + fine head,3,road / impervious,0.6467,0.0242,528054
+zone189,zone189 0.15 + agent 0.3 + fine head,3,mean over classes present,0.6837,0.0118,110098445
+zone190,zone189 0.15 + agent 0.3 + fine head,3,other tree,0.8424,0.0033,5561269
+zone190,zone189 0.15 + agent 0.3 + fine head,3,low vegetation,0.8010,0.0044,5744920
+zone190,zone189 0.15 + agent 0.3 + fine head,3,water,0.9659,0.0020,1943071
+zone190,zone189 0.15 + agent 0.3 + fine head,3,bare soil / mud,0.3826,0.0111,674664
+zone190,zone189 0.15 + agent 0.3 + fine head,3,building,0.6465,0.0115,363968
+zone190,zone189 0.15 + agent 0.3 + fine head,3,road / impervious,0.6158,0.0202,589570
+zone190,zone189 0.15 + agent 0.3 + fine head,3,car,0.0000,0.0000,16105
+zone190,zone189 0.15 + agent 0.3 + fine head,3,mean over classes present,0.6077,0.0033,14893567
