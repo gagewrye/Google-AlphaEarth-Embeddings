@@ -1,0 +1,340 @@
+{
+ "sites": {
+  "puerto_san_carlos": {
+   "variants": {
+    "base": {
+     "counts": [
+      122712842,
+      3313414,
+      14862468,
+      153445827
+     ],
+     "mangrove_iou": 0.8709912228319989,
+     "precision": 0.9737085421310937,
+     "recall": 0.8919684934745922,
+     "balanced_accuracy": 0.9354157661205775
+    },
+    "shuffle": {
+     "counts": [
+      70504541,
+      7387898,
+      67070769,
+      149371343
+     ],
+     "mangrove_iou": 0.4863616221848512,
+     "precision": 0.9051525655782842,
+     "recall": 0.5124796084413693,
+     "balanced_accuracy": 0.7326753305958091
+    }
+   },
+   "strata": {
+    "edge": {
+     "counts": [
+      9314625,
+      2172932,
+      5521246,
+      9796367
+     ],
+     "mangrove_iou": 0.5476355390793815,
+     "precision": 0.8108447252971193,
+     "recall": 0.6278448363429421,
+     "balanced_accuracy": 0.7231513546363384
+    },
+    "interior": {
+     "counts": [
+      113398217,
+      1140482,
+      9341222,
+      143649460
+     ],
+     "mangrove_iou": 0.9153881927322185,
+     "precision": 0.9900428238668924,
+     "recall": 0.9238938838558648,
+     "balanced_accuracy": 0.9580085399082672
+    },
+    "none": {
+     "counts": [
+      0,
+      52469,
+      0,
+      70395892
+     ],
+     "mangrove_iou": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "balanced_accuracy": 0.49962760666639217
+    },
+    "sparse": {
+     "counts": [
+      1754661,
+      462838,
+      1241236,
+      39746720
+     ],
+     "mangrove_iou": 0.5073129337749206,
+     "precision": 0.7912792745340584,
+     "recall": 0.5856880259902126,
+     "balanced_accuracy": 0.7870886898453219
+    },
+    "mixed": {
+     "counts": [
+      37099804,
+      1897362,
+      8184849,
+      39337862
+     ],
+     "mangrove_iou": 0.786312411625489,
+     "precision": 0.951346156795086,
+     "recall": 0.819257773709782,
+     "balanced_accuracy": 0.8866223184899417
+    },
+    "dense": {
+     "counts": [
+      83858377,
+      900745,
+      5436383,
+      3965353
+     ],
+     "mangrove_iou": 0.929740090706294,
+     "precision": 0.9893728842542753,
+     "recall": 0.9391186784084531,
+     "balanced_accuracy": 0.8770062299162509
+    }
+   },
+   "class_fp": {
+    "0": [
+     2657811,
+     122767126
+    ],
+    "2": [
+     122155,
+     602581
+    ],
+    "3": [
+     375689,
+     4231241
+    ],
+    "4": [
+     32841,
+     10882404
+    ],
+    "5": [
+     119520,
+     12703068
+    ],
+    "6": [
+     0,
+     1305076
+    ],
+    "7": [
+     5362,
+     4101318
+    ],
+    "8": [
+     36,
+     166427
+    ]
+   }
+  },
+  "overall": {
+   "variants": {
+    "base": {
+     "counts": [
+      122712842,
+      3313414,
+      14862468,
+      153445827
+     ],
+     "mangrove_iou": 0.8709912228319989,
+     "precision": 0.9737085421310937,
+     "recall": 0.8919684934745922,
+     "balanced_accuracy": 0.9354157661205775
+    },
+    "shuffle": {
+     "counts": [
+      70504541,
+      7387898,
+      67070769,
+      149371343
+     ],
+     "mangrove_iou": 0.4863616221848512,
+     "precision": 0.9051525655782842,
+     "recall": 0.5124796084413693,
+     "balanced_accuracy": 0.7326753305958091
+    }
+   }
+  }
+ },
+ "chunks": {
+  "Chunk 10 0-0": [
+   4427173,
+   302901,
+   2857291,
+   11722013
+  ],
+  "Chunk 11 0-0": [
+   16185535,
+   613281,
+   3685031,
+   29652342
+  ],
+  "Chunk 12": [
+   3710405,
+   310521,
+   589780,
+   18841620
+  ],
+  "Chunk 13 0-0": [
+   15643187,
+   655603,
+   543825,
+   33336512
+  ],
+  "Chunk 8": [
+   38626398,
+   553472,
+   2522226,
+   24316448
+  ],
+  "Chunk 8 2-2": [
+   39449114,
+   708712,
+   4430389,
+   27016800
+  ],
+  "Chunk 9 0-0": [
+   4671030,
+   168924,
+   233926,
+   8560092
+  ]
+ },
+ "name": "segformer_drone_ae_clora_lora16_fuselr5_loso_puerto_san_carlos_s0",
+ "arm": "drone_ae",
+ "inputs": [
+  "ae"
+ ],
+ "fusion": "clora",
+ "arch": "segformer",
+ "split": "loso_puerto_san_carlos",
+ "seed": 0,
+ "shuffle_train": false,
+ "train_chunks": [
+  "Chunk 1",
+  "Chunk 1 0-0",
+  "Chunk 1 0-1",
+  "Chunk 1 0-2",
+  "Chunk 1 1-0",
+  "Chunk 1 1-1",
+  "Chunk 1 1-2",
+  "Chunk 1 2-1",
+  "Chunk 1 2-2",
+  "Chunk 10",
+  "Chunk 11",
+  "Chunk 12 0-2",
+  "Chunk 12 0-3",
+  "Chunk 12 0-4",
+  "Chunk 12 0-5",
+  "Chunk 12 0-6",
+  "Chunk 12 0-7",
+  "Chunk 13",
+  "Chunk 14",
+  "Chunk 15",
+  "Chunk 16",
+  "Chunk 17",
+  "Chunk 18",
+  "Chunk 19",
+  "Chunk 2 0-0",
+  "Chunk 2 0-1",
+  "Chunk 2 1-0",
+  "Chunk 2 2-2",
+  "Chunk 2 3-1",
+  "Chunk 2 3-2",
+  "Chunk 2 4-2",
+  "Chunk 21",
+  "Chunk 22",
+  "Chunk 23",
+  "Chunk 3 0-0",
+  "Chunk 3 0-1",
+  "Chunk 3 1-0",
+  "Chunk 3 1-1",
+  "Chunk 3 1-2",
+  "Chunk 3 2-0",
+  "Chunk 3 2-2",
+  "Chunk 4",
+  "Chunk 4 0-0",
+  "Chunk 4 0-1",
+  "Chunk 4 1-0",
+  "Chunk 4 1-1",
+  "Chunk 4 2-1",
+  "Chunk 4 3-0",
+  "Chunk 4 3-1",
+  "Chunk 5",
+  "Chunk 5 0-0",
+  "Chunk 6",
+  "Chunk 6 0-1",
+  "Chunk 6 1-0",
+  "Chunk 6 1-1",
+  "Chunk 6 2-0",
+  "Chunk 6 2-1",
+  "Chunk 7 0-2",
+  "Chunk 7 1-1",
+  "Chunk 7 1-2",
+  "Chunk 7 2-1",
+  "Chunk 7 2-2",
+  "Chunk 7 3-0",
+  "Chunk 7 3-1",
+  "Chunk 7 4-1",
+  "Chunk 9"
+ ],
+ "test_chunks": [
+  "Chunk 10 0-0",
+  "Chunk 11 0-0",
+  "Chunk 12",
+  "Chunk 13 0-0",
+  "Chunk 8",
+  "Chunk 8 2-2",
+  "Chunk 9 0-0"
+ ],
+ "available": {
+  "jamaica": {
+   "base": true,
+   "shuffle": true
+  },
+  "la_paz": {
+   "base": true,
+   "shuffle": true
+  },
+  "puerto_san_carlos": {
+   "base": true,
+   "shuffle": true
+  }
+ },
+ "epoch_s": [
+  381.18870973587036,
+  366.63430547714233,
+  321.49006724357605,
+  356.22841358184814,
+  366.717298746109
+ ],
+ "eval_s": 69.93151497840881,
+ "train_peak_gb": 6.99606990814209,
+ "n_params": 28321473,
+ "commit": "de2c10a",
+ "date": "2026-12-24",
+ "config": {
+  "epochs": 5,
+  "crops_per_epoch": 6000,
+  "batch": 8,
+  "lr": 6e-05,
+  "crop": 448,
+  "tile": 512
+ },
+ "bce_weight": 0.0,
+ "fusion_lr_mult": 5.0,
+ "aux_dropout": 0.0,
+ "lora": 16,
+ "lora_on": "all",
+ "freeze": false,
+ "n_trainable": 28321473
+}

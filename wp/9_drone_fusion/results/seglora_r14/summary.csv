@@ -1,0 +1,28 @@
+model,held-out site,seeds,iou_mean,iou_sd,edge_iou_mean,interior_iou_mean,shuffled_iou_mean,reads_mean,reads_sd
+"ResNet18 U-Net, drone only",jamaica,3,0.7353,0.0071,0.6146,0.7542,,,
+"ResNet18 U-Net, drone only",la_paz,3,0.7642,0.0164,0.5223,0.8262,,,
+"ResNet18 U-Net, drone only",puerto_san_carlos,3,0.6696,0.0126,0.3876,0.7076,,,
+ResNet18 U-Net + AlphaEarth at the bottleneck,jamaica,3,0.7946,0.0039,0.5423,0.8371,0.5938,0.2009,0.0638
+ResNet18 U-Net + AlphaEarth at the bottleneck,la_paz,3,0.8393,0.0083,0.5963,0.9041,0.6372,0.2021,0.0345
+ResNet18 U-Net + AlphaEarth at the bottleneck,puerto_san_carlos,3,0.8657,0.0169,0.5263,0.9148,0.4428,0.4230,0.0097
+"SegFormer, drone only",jamaica,3,0.7201,0.0020,0.5944,0.7391,,,
+"SegFormer, drone only",la_paz,3,0.8016,0.0133,0.5386,0.8709,,,
+"SegFormer, drone only",puerto_san_carlos,3,0.6498,0.0686,0.3809,0.6851,,,
+SegFormer + AlphaEarth block after the encoder,jamaica,3,0.7362,0.0084,0.6068,0.7559,0.7351,0.0010,0.0005
+SegFormer + AlphaEarth block after the encoder,la_paz,3,0.8154,0.0102,0.5558,0.8837,0.8101,0.0053,0.0019
+SegFormer + AlphaEarth block after the encoder,puerto_san_carlos,3,0.6845,0.0324,0.3877,0.7233,0.6129,0.0716,0.0185
+SegFormer + AlphaEarth block on every decoder input,jamaica,3,0.7472,0.0085,0.6138,0.7676,0.7456,0.0016,0.0020
+SegFormer + AlphaEarth block on every decoder input,la_paz,3,0.8170,0.0053,0.5532,0.8856,0.8068,0.0102,0.0032
+SegFormer + AlphaEarth block on every decoder input,puerto_san_carlos,3,0.6550,0.0725,0.4111,0.6873,0.5969,0.0582,0.0161
+"SegFormer, LoRA 16, encoder frozen, drone only",jamaica,1,0.7105,0.0000,0.5823,0.7292,,,
+"SegFormer, LoRA 16, encoder frozen, drone only",la_paz,1,0.8069,0.0000,0.5398,0.8766,,,
+"SegFormer, LoRA 16, encoder frozen, drone only",puerto_san_carlos,1,0.7134,0.0000,0.3944,0.7557,,,
+"SegFormer, AlphaEarth-gated LoRA 16, encoder frozen",jamaica,1,0.7804,0.0000,0.5375,0.8207,0.6534,0.1270,0.0000
+"SegFormer, AlphaEarth-gated LoRA 16, encoder frozen",la_paz,1,0.8571,0.0000,0.5749,0.9346,0.6952,0.1619,0.0000
+"SegFormer, AlphaEarth-gated LoRA 16, encoder frozen",puerto_san_carlos,1,0.8780,0.0000,0.5533,0.9228,0.5194,0.3586,0.0000
+"SegFormer, AlphaEarth-gated LoRA 16, encoder training",jamaica,1,0.7832,0.0000,0.5845,0.8160,0.6423,0.1409,0.0000
+"SegFormer, AlphaEarth-gated LoRA 16, encoder training",la_paz,1,0.8545,0.0000,0.5907,0.9274,0.6683,0.1862,0.0000
+"SegFormer, AlphaEarth-gated LoRA 16, encoder training",puerto_san_carlos,1,0.8710,0.0000,0.5476,0.9154,0.4864,0.3846,0.0000
+SegFormer + AlphaEarth as 64 extra input channels,jamaica,3,0.7950,0.0007,0.5545,0.8350,0.5810,0.2140,0.0226
+SegFormer + AlphaEarth as 64 extra input channels,la_paz,3,0.8786,0.0054,0.5960,0.9598,0.5162,0.3624,0.0258
+SegFormer + AlphaEarth as 64 extra input channels,puerto_san_carlos,3,0.8876,0.0060,0.5649,0.9342,0.4160,0.4716,0.0029

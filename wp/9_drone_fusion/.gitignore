@@ -2,3 +2,11 @@ logs/
 data/
 .venv/
 wandb/
+config.local.yaml
+# run logs name local folders and accounts
+diag_*/*.log
+# per-image statistics of the private drone labels: rebuilt by the scripts beside them, not committed
+diag_building/chunk_class_shares.csv
+diag_building/new_chunk_labels.csv
+diag_chm/chm_by_class.csv
+diag_chm/chm_separability.csv

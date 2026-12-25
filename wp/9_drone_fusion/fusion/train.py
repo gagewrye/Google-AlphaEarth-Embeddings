@@ -86,7 +86,7 @@ def evaluate(model, ds, names, device, batch=16, workers=4, edge_px=10, amp=True
               for s in sites}
     cls_fp = {s: torch.zeros(9, 2, dtype=torch.long, device=device) for s in sites}      # per hand class: predicted mangrove, total
     chunk = {}
-    early = getattr(model, "fusion", "") == "early" and model.aux_ch
+    early = (getattr(model, "fusion", "") == "early" and model.aux_ch) or getattr(model, "aux_in_encoder", False)
     loader = DataLoader(ds, batch_size=batch, num_workers=workers, shuffle=False)
     for x, y, aux, cls, idx in loader:
         x, y, aux, cls = finish(x.to(device), False), y.to(device).long(), aux.to(device), cls.to(device).long()
@@ -146,7 +146,12 @@ def main(argv=None):
     ap.add_argument("--batch", type=int)
     ap.add_argument("--lr", type=float)
     ap.add_argument("--bce-weight", type=float, default=1.0, help="0 = Jaccard loss only")
-    ap.add_argument("--fusion-lr-mult", type=float, default=1.0, help="learning rate of the fusion block as a multiple of --lr")
+    ap.add_argument("--fusion-lr-mult", type=float, default=1.0, help="learning rate of the fusion block (and of low-rank updates and "
+                    "satellite projections) as a multiple of --lr")
+    ap.add_argument("--lora", type=int, default=0, help="SegFormer: rank of low-rank updates on every encoder block (needed by --fusion clora)")
+    ap.add_argument("--lora-on", default="all", help="which encoder linear layers get the low-rank updates: all, attn, mlp")
+    ap.add_argument("--freeze", action="store_true", help="SegFormer: the encoder's pretrained weights do not train")
+    ap.add_argument("--variants", default="", help="comma list of evaluation variants to keep (default all), e.g. base,shuffle")
     ap.add_argument("--aux-dropout", type=float, default=0.0,
                     help="share of training crops whose satellite input is replaced by its mean (zeros after standardising)")
     ap.add_argument("--name")
@@ -162,6 +167,7 @@ def main(argv=None):
     fusion = a.fusion or cfg["fusion"]
     inputs = cfg["arms"][a.arm]
     name = a.name or "_".join([a.arch, a.arm] + ([fusion] if inputs else []) + (["shuftrain"] if a.shuffle_train else [])
+                              + ([f"lora{a.lora}{a.lora_on if a.lora_on != 'all' else ''}"] if a.lora else []) + (["frz"] if a.freeze else [])
                               + ([f"fuselr{a.fusion_lr_mult:g}"] if a.fusion_lr_mult != 1 else [])
                               + ([f"drop{a.aux_dropout:g}"] if a.aux_dropout else [])
                               + ([f"ep{cfg['epochs']}"] if cfg["epochs"] != default_epochs else []) + [a.split, f"s{a.seed}"])
@@ -182,6 +188,8 @@ def main(argv=None):
     norm = {i: store.stats([n for n in train_names if store.has(n, i, "flight")], i) for i in inputs}
     train = Tiles(data, train_names, inputs, store, norm, True, cfg["crop"], shuffle_aux=a.shuffle_train)
     variants = variants_for(inputs, cfg["shift_px"])
+    if a.variants:
+        variants = [v for v in variants if v[0] in a.variants.split(",")]
     test = Tiles(data, test_names, inputs, test_store, norm, False, variants=[v for _, v in variants],
                  max_per_chunk=cfg["eval_tiles_per_chunk"])
     # date variants a site has no raster for fall back to the flight year: record which are real
@@ -199,9 +207,10 @@ def main(argv=None):
     loader = DataLoader(train, batch_size=cfg["batch"], sampler=sampler, num_workers=workers, drop_last=True,
                         pin_memory=True, persistent_workers=workers > 0, worker_init_fn=partial(seed_worker, a.seed))
     aux_ch = sum(AUX_CH[i] for i in inputs)
-    model = build(a.arch, aux_ch, fusion, cfg.get("pretrained", True)).to(device)
-    fuse = [p for n, p in model.named_parameters() if n.startswith("fuse.")]
-    rest = [p for n, p in model.named_parameters() if not n.startswith("fuse.")]
+    model = build(a.arch, aux_ch, fusion, cfg.get("pretrained", True), lora=a.lora, freeze=a.freeze, lora_on=a.lora_on).to(device)
+    new = lambda n: n.startswith(("fuse.", "aux_proj.")) or "lora_" in n
+    fuse = [p for n, p in model.named_parameters() if new(n) and p.requires_grad]
+    rest = [p for n, p in model.named_parameters() if not new(n) and p.requires_grad]
     groups = [dict(params=rest, lr=cfg["lr"])] + ([dict(params=fuse, lr=cfg["lr"] * a.fusion_lr_mult)] if fuse else [])
     opt = torch.optim.AdamW(groups, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     steps = cfg["epochs"] * len(loader)
@@ -259,7 +268,8 @@ def main(argv=None):
                available=available, epoch_s=epoch_s, eval_s=time.time() - t0, train_peak_gb=train_mem,
                n_params=sum(p.numel() for p in model.parameters()), commit=git_commit(),
                date=time.strftime("%Y-%m-%d"), config={k: cfg[k] for k in ("epochs", "crops_per_epoch", "batch", "lr", "crop", "tile")},
-               bce_weight=a.bce_weight, fusion_lr_mult=a.fusion_lr_mult, aux_dropout=a.aux_dropout)
+               bce_weight=a.bce_weight, fusion_lr_mult=a.fusion_lr_mult, aux_dropout=a.aux_dropout, lora=a.lora, lora_on=a.lora_on, freeze=a.freeze,
+               n_trainable=sum(p.numel() for p in model.parameters() if p.requires_grad))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     for s, r in res["sites"].items():

@@ -1,0 +1,113 @@
+arm,pixels,site,metric,mean,min,max,seeds,per_seed
+default,all,jamaica,mIoU,0.5685,0.5218,0.5936,5,0.578 0.522 0.583 0.566 0.594
+default,all,jamaica,mangrove,0.8230,0.8085,0.8434,5,0.827 0.843 0.809 0.809 0.827
+default,all,jamaica,other tree,0.3666,0.2776,0.4420,5,0.335 0.442 0.370 0.278 0.408
+default,all,jamaica,low vegetation,0.3205,0.3185,0.3277,5,0.319 0.319 0.318 0.319 0.328
+default,all,jamaica,water,0.9610,0.9577,0.9642,5,0.960 0.964 0.959 0.958 0.964
+default,all,jamaica,bare soil / mud,0.6264,0.6201,0.6364,5,0.624 0.621 0.620 0.630 0.636
+default,all,jamaica,building,0.4284,0.0000,0.5404,5,0.529 0.000 0.540 0.536 0.536
+default,all,jamaica,road / impervious,0.4534,0.4330,0.4669,5,0.449 0.463 0.467 0.433 0.455
+mlm,all,jamaica,mIoU,0.5584,0.5205,0.5793,3,0.579 0.520 0.575
+mlm,all,jamaica,mangrove,0.8289,0.8153,0.8371,3,0.837 0.834 0.815
+mlm,all,jamaica,other tree,0.3824,0.3449,0.4427,3,0.345 0.443 0.359
+mlm,all,jamaica,low vegetation,0.3227,0.3131,0.3353,3,0.313 0.335 0.320
+mlm,all,jamaica,water,0.9628,0.9614,0.9644,3,0.961 0.964 0.962
+mlm,all,jamaica,bare soil / mud,0.6063,0.5910,0.6192,3,0.619 0.609 0.591
+mlm,all,jamaica,building,0.3629,0.0000,0.5468,3,0.547 0.000 0.542
+mlm,all,jamaica,road / impervious,0.4429,0.4329,0.4579,3,0.433 0.458 0.438
+mlm_abl0.3,all,jamaica,mIoU,0.5586,0.5184,0.5798,3,0.577 0.518 0.580
+mlm_abl0.3,all,jamaica,mangrove,0.8308,0.8242,0.8422,3,0.824 0.842 0.826
+mlm_abl0.3,all,jamaica,other tree,0.3891,0.3423,0.4447,3,0.342 0.445 0.380
+mlm_abl0.3,all,jamaica,low vegetation,0.3189,0.3141,0.3236,3,0.314 0.319 0.324
+mlm_abl0.3,all,jamaica,water,0.9572,0.9540,0.9604,3,0.954 0.960 0.957
+mlm_abl0.3,all,jamaica,bare soil / mud,0.6030,0.5887,0.6107,3,0.609 0.611 0.589
+mlm_abl0.3,all,jamaica,building,0.3649,0.0000,0.5524,3,0.552 0.000 0.542
+mlm_abl0.3,all,jamaica,road / impervious,0.4460,0.4404,0.4519,3,0.446 0.452 0.440
+abl0.3,all,jamaica,mIoU,0.5615,0.5187,0.5832,3,0.583 0.519 0.582
+abl0.3,all,jamaica,mangrove,0.8228,0.8152,0.8367,3,0.837 0.815 0.816
+abl0.3,all,jamaica,other tree,0.3899,0.3478,0.4367,3,0.348 0.437 0.385
+abl0.3,all,jamaica,low vegetation,0.3252,0.3180,0.3360,3,0.318 0.336 0.322
+abl0.3,all,jamaica,water,0.9606,0.9579,0.9637,3,0.958 0.964 0.960
+abl0.3,all,jamaica,bare soil / mud,0.6142,0.6010,0.6240,3,0.624 0.618 0.601
+abl0.3,all,jamaica,building,0.3568,0.0000,0.5416,3,0.529 0.000 0.542
+abl0.3,all,jamaica,road / impervious,0.4608,0.4513,0.4692,3,0.469 0.462 0.451
+default,band3px,jamaica,mIoU,0.3427,0.3133,0.3560,5,0.351 0.313 0.356 0.344 0.349
+default,band3px,jamaica,mangrove,0.4093,0.4036,0.4173,5,0.410 0.417 0.404 0.406 0.409
+default,band3px,jamaica,other tree,0.2357,0.1994,0.2663,5,0.232 0.266 0.224 0.199 0.257
+default,band3px,jamaica,low vegetation,0.2992,0.2917,0.3100,5,0.310 0.292 0.297 0.297 0.300
+default,band3px,jamaica,water,0.4582,0.4247,0.5014,5,0.456 0.501 0.464 0.444 0.425
+default,band3px,jamaica,bare soil / mud,0.3432,0.3330,0.3552,5,0.342 0.348 0.333 0.355 0.338
+default,band3px,jamaica,building,0.2981,0.0000,0.3917,5,0.351 0.000 0.392 0.379 0.368
+default,band3px,jamaica,road / impervious,0.3552,0.3292,0.3785,5,0.353 0.368 0.378 0.329 0.347
+mlm,band3px,jamaica,mIoU,0.3428,0.3164,0.3587,3,0.353 0.316 0.359
+mlm,band3px,jamaica,mangrove,0.4108,0.4066,0.4141,3,0.414 0.407 0.412
+mlm,band3px,jamaica,other tree,0.2482,0.2346,0.2673,3,0.243 0.267 0.235
+mlm,band3px,jamaica,low vegetation,0.3074,0.3056,0.3093,3,0.309 0.307 0.306
+mlm,band3px,jamaica,water,0.4910,0.4650,0.5190,3,0.465 0.519 0.489
+mlm,band3px,jamaica,bare soil / mud,0.3267,0.3052,0.3457,3,0.346 0.329 0.305
+mlm,band3px,jamaica,building,0.2543,0.0000,0.3948,3,0.368 0.000 0.395
+mlm,band3px,jamaica,road / impervious,0.3609,0.3280,0.3850,3,0.328 0.385 0.370
+mlm_abl0.3,band3px,jamaica,mIoU,0.3347,0.3062,0.3519,3,0.346 0.306 0.352
+mlm_abl0.3,band3px,jamaica,mangrove,0.4113,0.4048,0.4167,3,0.412 0.417 0.405
+mlm_abl0.3,band3px,jamaica,other tree,0.2497,0.2301,0.2686,3,0.230 0.269 0.250
+mlm_abl0.3,band3px,jamaica,low vegetation,0.2980,0.2847,0.3069,3,0.307 0.285 0.302
+mlm_abl0.3,band3px,jamaica,water,0.4399,0.4229,0.4592,3,0.423 0.459 0.438
+mlm_abl0.3,band3px,jamaica,bare soil / mud,0.3223,0.3095,0.3324,3,0.332 0.325 0.309
+mlm_abl0.3,band3px,jamaica,building,0.2496,0.0000,0.3846,3,0.364 0.000 0.385
+mlm_abl0.3,band3px,jamaica,road / impervious,0.3724,0.3537,0.3895,3,0.354 0.389 0.374
+abl0.3,band3px,jamaica,mIoU,0.3377,0.3050,0.3553,3,0.353 0.305 0.355
+abl0.3,band3px,jamaica,mangrove,0.4051,0.3818,0.4265,3,0.426 0.382 0.407
+abl0.3,band3px,jamaica,other tree,0.2508,0.2354,0.2706,3,0.235 0.271 0.246
+abl0.3,band3px,jamaica,low vegetation,0.3034,0.3024,0.3047,3,0.303 0.305 0.302
+abl0.3,band3px,jamaica,water,0.4539,0.4417,0.4702,3,0.442 0.470 0.450
+abl0.3,band3px,jamaica,bare soil / mud,0.3294,0.3078,0.3421,3,0.342 0.338 0.308
+abl0.3,band3px,jamaica,building,0.2452,0.0000,0.3923,3,0.343 0.000 0.392
+abl0.3,band3px,jamaica,road / impervious,0.3763,0.3692,0.3809,3,0.379 0.369 0.381
+default,all,puerto_san_carlos,mIoU,0.6775,0.6635,0.6870,5,0.663 0.678 0.675 0.685 0.687
+default,all,puerto_san_carlos,mangrove,0.9023,0.8812,0.9222,5,0.892 0.922 0.909 0.881 0.907
+default,all,puerto_san_carlos,low vegetation,0.3351,0.3200,0.3456,5,0.333 0.341 0.336 0.320 0.346
+default,all,puerto_san_carlos,water,0.9788,0.9718,0.9847,5,0.980 0.972 0.985 0.974 0.983
+default,all,puerto_san_carlos,bare soil / mud,0.6051,0.5717,0.6507,5,0.572 0.584 0.601 0.651 0.618
+default,all,puerto_san_carlos,road / impervious,0.5663,0.5406,0.5964,5,0.541 0.570 0.544 0.596 0.581
+mlm,all,puerto_san_carlos,mIoU,0.6705,0.6679,0.6752,3,0.668 0.675 0.668
+mlm,all,puerto_san_carlos,mangrove,0.9077,0.8872,0.9218,3,0.887 0.914 0.922
+mlm,all,puerto_san_carlos,low vegetation,0.3376,0.3112,0.3605,3,0.311 0.341 0.360
+mlm,all,puerto_san_carlos,water,0.9835,0.9812,0.9851,3,0.985 0.981 0.984
+mlm,all,puerto_san_carlos,bare soil / mud,0.5764,0.5573,0.5890,3,0.583 0.589 0.557
+mlm,all,puerto_san_carlos,road / impervious,0.5473,0.5184,0.5729,3,0.573 0.551 0.518
+mlm_abl0.3,all,puerto_san_carlos,mIoU,0.6755,0.6698,0.6829,3,0.683 0.670 0.674
+mlm_abl0.3,all,puerto_san_carlos,mangrove,0.9120,0.8956,0.9246,3,0.896 0.916 0.925
+mlm_abl0.3,all,puerto_san_carlos,low vegetation,0.3496,0.3316,0.3642,3,0.332 0.353 0.364
+mlm_abl0.3,all,puerto_san_carlos,water,0.9830,0.9820,0.9838,3,0.983 0.982 0.984
+mlm_abl0.3,all,puerto_san_carlos,bare soil / mud,0.5857,0.5621,0.6171,3,0.617 0.562 0.578
+mlm_abl0.3,all,puerto_san_carlos,road / impervious,0.5471,0.5183,0.5870,3,0.587 0.536 0.518
+abl0.3,all,puerto_san_carlos,mIoU,0.6823,0.6729,0.6935,3,0.673 0.694 0.680
+abl0.3,all,puerto_san_carlos,mangrove,0.9122,0.8914,0.9252,3,0.891 0.925 0.920
+abl0.3,all,puerto_san_carlos,low vegetation,0.3463,0.3224,0.3595,3,0.322 0.359 0.357
+abl0.3,all,puerto_san_carlos,water,0.9806,0.9734,0.9846,3,0.984 0.973 0.985
+abl0.3,all,puerto_san_carlos,bare soil / mud,0.6058,0.5977,0.6188,3,0.601 0.619 0.598
+abl0.3,all,puerto_san_carlos,road / impervious,0.5665,0.5427,0.5907,3,0.566 0.591 0.543
+default,band3px,puerto_san_carlos,mIoU,0.4022,0.3911,0.4196,5,0.391 0.404 0.401 0.395 0.420
+default,band3px,puerto_san_carlos,mangrove,0.3100,0.2737,0.3431,5,0.281 0.343 0.319 0.274 0.333
+default,band3px,puerto_san_carlos,low vegetation,0.3424,0.3282,0.3592,5,0.359 0.334 0.328 0.332 0.358
+default,band3px,puerto_san_carlos,water,0.5891,0.5615,0.6166,5,0.562 0.603 0.596 0.568 0.617
+default,band3px,puerto_san_carlos,bare soil / mud,0.3446,0.3194,0.3640,5,0.332 0.319 0.354 0.364 0.355
+default,band3px,puerto_san_carlos,road / impervious,0.4246,0.4077,0.4355,5,0.422 0.422 0.408 0.435 0.436
+mlm,band3px,puerto_san_carlos,mIoU,0.4001,0.3973,0.4023,3,0.402 0.397 0.401
+mlm,band3px,puerto_san_carlos,mangrove,0.3116,0.2909,0.3290,3,0.291 0.315 0.329
+mlm,band3px,puerto_san_carlos,low vegetation,0.3431,0.3400,0.3493,3,0.349 0.340 0.340
+mlm,band3px,puerto_san_carlos,water,0.5886,0.5808,0.5950,3,0.595 0.581 0.590
+mlm,band3px,puerto_san_carlos,bare soil / mud,0.3267,0.3235,0.3292,3,0.329 0.327 0.323
+mlm,band3px,puerto_san_carlos,road / impervious,0.4303,0.4204,0.4469,3,0.447 0.424 0.420
+mlm_abl0.3,band3px,puerto_san_carlos,mIoU,0.4048,0.4022,0.4074,3,0.402 0.407 0.405
+mlm_abl0.3,band3px,puerto_san_carlos,mangrove,0.3258,0.3123,0.3328,3,0.312 0.332 0.333
+mlm_abl0.3,band3px,puerto_san_carlos,low vegetation,0.3457,0.3313,0.3547,3,0.351 0.355 0.331
+mlm_abl0.3,band3px,puerto_san_carlos,water,0.5983,0.5852,0.6114,3,0.585 0.611 0.598
+mlm_abl0.3,band3px,puerto_san_carlos,bare soil / mud,0.3304,0.3124,0.3450,3,0.334 0.312 0.345
+mlm_abl0.3,band3px,puerto_san_carlos,road / impervious,0.4236,0.4157,0.4289,3,0.429 0.426 0.416
+abl0.3,band3px,puerto_san_carlos,mIoU,0.4072,0.4042,0.4130,3,0.404 0.413 0.404
+abl0.3,band3px,puerto_san_carlos,mangrove,0.3422,0.3105,0.3642,3,0.310 0.364 0.352
+abl0.3,band3px,puerto_san_carlos,low vegetation,0.3427,0.3337,0.3490,3,0.349 0.345 0.334
+abl0.3,band3px,puerto_san_carlos,water,0.5958,0.5898,0.6057,3,0.590 0.606 0.592
+abl0.3,band3px,puerto_san_carlos,bare soil / mud,0.3374,0.3258,0.3452,3,0.341 0.345 0.326
+abl0.3,band3px,puerto_san_carlos,road / impervious,0.4180,0.4044,0.4306,3,0.431 0.404 0.419
